@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import {
-    PENDING_TAX_POLICY,
+    EGYPT_VAT_POLICY,
+    INTERNATIONAL_NO_EGYPTIAN_VAT_POLICY,
+    getTaxPolicyForRegion,
     TaxPolicyError,
     allocateTax,
     computeTaxAmount,
@@ -11,13 +13,7 @@ import {
 } from '../../server/payments/tax';
 import { buildQuote } from '../../server/payments/quote';
 
-/**
- * Tax is a legal/business decision that has NOT been made, so the shipped policy
- * is an explicit zero. These tests protect both sides of that:
- *   - the zero policy reproduces today's amounts to the cent (parity), and
- *   - the machinery is correct the day a rate is approved, so enabling it is a
- *     constant change rather than a money-math rewrite.
- */
+/** Owner-approved Egyptian VAT policy and its region-specific quote behavior. */
 
 const policy = (over: Partial<TaxPolicy> = {}): TaxPolicy => ({
     version: 'test-14',
@@ -31,11 +27,25 @@ beforeAll(() => {
     process.env.QUOTE_TOKEN_SECRET = 'tax-policy-test-secret-do-not-use-in-production';
 });
 
-describe('PENDING_TAX_POLICY', () => {
-    it('is an explicit zero, not an undefined default', () => {
-        expect(isZeroRate(PENDING_TAX_POLICY)).toBe(true);
-        expect(computeTaxAmount(1000, PENDING_TAX_POLICY)).toBe(0);
-        expect(computeTaxableBase({ subtotal: 1000, discount: 0, shipping: 199, policy: PENDING_TAX_POLICY })).toBe(1000);
+describe('approved region tax policy', () => {
+    it('defines Egyptian VAT as inclusive at 14%, including local shipping', () => {
+        expect(EGYPT_VAT_POLICY).toMatchObject({
+            version: 'egypt-vat-inclusive-14-effective-2026-11-28',
+            rate: 0.14,
+            mode: 'inclusive',
+            appliesToShipping: true,
+        });
+        expect(getTaxPolicyForRegion('EGYPT')).toBe(EGYPT_VAT_POLICY);
+    });
+
+    it('does not apply Egyptian VAT to international/USD orders', () => {
+        expect(INTERNATIONAL_NO_EGYPTIAN_VAT_POLICY).toMatchObject({
+            version: 'international-no-egyptian-vat-effective-2026-11-28',
+            rate: 0,
+            mode: 'inclusive',
+            appliesToShipping: false,
+        });
+        expect(getTaxPolicyForRegion('GLOBAL')).toBe(INTERNATIONAL_NO_EGYPTIAN_VAT_POLICY);
     });
 });
 
@@ -83,9 +93,14 @@ describe('computeTaxableBase', () => {
 
 describe('allocateTax', () => {
     it('splits proportionally and loses no cent', () => {
-        const allocations = allocateTax([{ line_total: 749 }, { line_total: 199 }], 132.72, { appliesToShipping: false });
-        expect(allocations.reduce((sum, value) => sum + value, 0)).toBe(132.72);
-        expect(allocations[0]).toBeGreaterThan(allocations[1]);
+        const allocations = allocateTax(
+            [{ line_total: 749 }, { line_total: 199, is_shipping: true }],
+            104.86,
+            { appliesToShipping: false },
+        );
+        expect(allocations.reduce((sum, value) => sum + value, 0)).toBe(104.86);
+        expect(allocations[0]).toBe(104.86);
+        expect(allocations[1]).toBe(0);
     });
 
     it('absorbs rounding residual in the largest line', () => {
@@ -109,26 +124,39 @@ describe('allocateTax', () => {
     });
 });
 
-describe('buildQuote parity with the pending policy', () => {
+describe('buildQuote parity with the approved policy', () => {
     const cart = {
         region: 'EG' as const,
         lines: [{ sku: 'bundle', quantity: 1, language: 'ar' as const }],
         shippingAddress: { address: '1 Test Street', city: 'Cairo' },
     };
 
-    it('keeps the live amounts untouched while no rate is approved', () => {
+    it('extracts Egyptian VAT from existing prices without increasing the payable total', () => {
         const quote = buildQuote(cart as never);
         expect(quote.subtotal).toBe(749);
         expect(quote.shipping).toBe(199);
-        expect(quote.tax).toBe(0);
+        expect(quote.tax).toBe(116.42);
         expect(quote.total).toBe(948);
-        expect(quote.lines.every((line) => line.tax_amount === 0)).toBe(true);
+        expect(quote.lines.find((line) => line.line_type === 'product')?.line_total).toBe(749);
+        expect(quote.lines.find((line) => line.line_type === 'product')?.tax_amount).toBe(91.98);
+        expect(quote.lines.find((line) => line.line_type === 'shipping')?.tax_amount).toBe(24.44);
+    });
+
+    it('does not add Egyptian VAT to international/USD quotes', () => {
+        const quote = buildQuote({
+            region: 'GLOBAL',
+            lines: [{ sku: 'digital', language: 'en' }],
+        } as never);
+        expect(quote.currency).toBe('USD');
+        expect(quote.subtotal).toBe(49.99);
+        expect(quote.tax).toBe(0);
+        expect(quote.total).toBe(49.99);
     });
 
     it('charges tax and keeps Σ(line_total) == total when a policy is supplied', () => {
         const quote = buildQuote(cart as never, { taxPolicy: policy() });
 
-        // Taxable base is the goods subtotal (749): shipping is excluded by policy.
+        // This explicit test policy excludes shipping and adds exclusive tax.
         expect(quote.tax).toBe(104.86);
         expect(quote.total).toBe(1052.86);
         const lineSum = quote.lines.reduce((sum, line) => sum + line.line_total, 0);
@@ -144,8 +172,8 @@ describe('buildQuote parity with the pending policy', () => {
     });
 
     it('makes the policy version part of the cart hash so an old token cannot be re-priced silently', () => {
-        const pending = buildQuote(cart as never);
-        const taxed = buildQuote(cart as never, { taxPolicy: policy() });
-        expect(taxed.cart_hash).not.toBe(pending.cart_hash);
+        const approved = buildQuote(cart as never);
+        const alternatePolicy = buildQuote(cart as never, { taxPolicy: policy() });
+        expect(alternatePolicy.cart_hash).not.toBe(approved.cart_hash);
     });
 });

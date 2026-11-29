@@ -17,6 +17,12 @@ import {
 } from '../pricing';
 import { PRODUCT_NAMES } from '../quote';
 import type { QuoteLine } from '../quote';
+import {
+    allocateTax,
+    computeTaxAmount,
+    computeTaxableBase,
+    getTaxPolicyForRegion,
+} from '../tax';
 
 export class InvoiceLineWriteError extends Error {
     constructor(message: string) {
@@ -142,6 +148,30 @@ export function buildLegacyInvoiceLinePayload(input: LegacyInvoiceLineInput): Qu
             position: position++,
             metadata: { legacy: true, promo_code: input.promoCode || null },
         });
+    }
+
+    // Legacy checkouts use this same invoice-line contract. Preserve their
+    // displayed/charged amount while recording the VAT portion for new EGP
+    // invoices; USD invoices resolve to the zero-Egyptian-VAT policy.
+    const taxPolicy = getTaxPolicyForRegion(currency === 'EGP' ? 'EGYPT' : 'GLOBAL');
+    const taxableSubtotal = round2(lines
+        .filter((line) => line.line_type !== 'shipping' && line.line_type !== 'discount')
+        .reduce((sum, line) => sum + line.line_total, 0));
+    const tax = computeTaxAmount(computeTaxableBase({
+        subtotal: taxableSubtotal,
+        discount,
+        shipping,
+        policy: taxPolicy,
+    }), taxPolicy);
+    const taxAllocations = allocateTax(
+        lines.map((line) => ({ line_total: line.line_total, is_shipping: line.line_type === 'shipping' })),
+        tax,
+        { appliesToShipping: taxPolicy.appliesToShipping },
+    );
+    for (let index = 0; index < lines.length; index += 1) {
+        if (taxAllocations[index] > 0) {
+            lines[index] = { ...lines[index], tax_amount: taxAllocations[index] };
+        }
     }
 
     return lines;

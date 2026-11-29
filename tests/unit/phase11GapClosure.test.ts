@@ -142,6 +142,38 @@ describe('P1.6 — legacy paths write invoice_lines', () => {
         expect(sumInvoiceLineTotals(lines)).toBe(expected);
     });
 
+    it('records inclusive Egypt VAT on legacy lines without changing their payable sum', () => {
+        const digital = buildLegacyInvoiceLinePayload({
+            pricing: basePricing(),
+            tierId: 'digital',
+            currency: 'EGP',
+        });
+        expect(digital[0].tax_amount).toBe(61.28);
+        expect(sumInvoiceLineTotals(digital)).toBe(499);
+
+        const physical = buildLegacyInvoiceLinePayload({
+            pricing: basePricing(),
+            tierId: 'bundle',
+            currency: 'EGP',
+            shippingCost: 199,
+            shippingProviderId: 'eg_standard',
+        });
+        const shipping = physical.find((line) => line.line_type === 'shipping');
+        expect(physical.find((line) => line.line_type === 'product')?.tax_amount).toBe(91.98);
+        expect(shipping?.tax_amount).toBe(24.44);
+        expect(sumInvoiceLineTotals(physical)).toBe(948);
+    });
+
+    it('keeps international legacy invoices free of Egyptian VAT', () => {
+        const lines = buildLegacyInvoiceLinePayload({
+            pricing: basePricing(),
+            tierId: 'digital',
+            currency: 'USD',
+        });
+        expect(lines[0].tax_amount).toBe(0);
+        expect(sumInvoiceLineTotals(lines)).toBe(49.99);
+    });
+
     it('refuses to persist lines whose sum differs from the invoice amount', async () => {
         const lines = buildLegacyInvoiceLinePayload({
             pricing: basePricing(),

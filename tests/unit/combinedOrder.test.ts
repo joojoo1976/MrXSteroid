@@ -42,6 +42,9 @@ describe('computeCombinedOrder — single line (parity with single-tier checkout
         const r = egp([{ kind: 'product', tierId: 'bundle' }]);
         expect(r.subtotal).toBe(BUNDLE);
         expect(r.shippingCost).toBe(SHIPPING);
+        expect(r.tax).toBe(116.42);
+        expect(r.shippingTaxAmount).toBe(24.44);
+        expect(r.lines[0].taxAmount).toBe(91.98);
         expect(r.total).toBe(BUNDLE + SHIPPING);
     });
 });
@@ -313,6 +316,9 @@ describe('computeCombinedOrder — USD/Global', () => {
         expect(r.currency).toBe('USD');
         expect(r.subtotal).toBe(49.99);
         expect(r.shippingCost).toBe(0);
+        expect(r.tax).toBe(0);
+        expect(r.shippingTaxAmount).toBe(0);
+        expect(r.lines[0].taxAmount).toBe(0);
         expect(r.total).toBe(49.99);
     });
 

@@ -19,10 +19,10 @@
 import { createHash, createHmac, timingSafeEqual } from 'crypto';
 import { z } from 'zod';
 import {
-    PENDING_TAX_POLICY,
     allocateTax,
     computeTaxAmount,
     computeTaxableBase,
+    getTaxPolicyForRegion,
     validateTaxPolicy,
     type TaxPolicy,
 } from './tax';
@@ -331,9 +331,8 @@ export interface BuildQuoteOptions {
      */
     pricing?: PricingConfig;
     /**
-     * Tax policy for this quote. Defaults to PENDING_TAX_POLICY (rate 0), which
-     * reproduces the pre-tax behaviour exactly. The rate is an owner/legal
-     * decision; see server/payments/tax.ts.
+     * Tax policy for this quote. Defaults to the effective region-specific
+     * owner-approved policy; see server/payments/tax.ts.
      */
     taxPolicy?: TaxPolicy;
 }
@@ -572,7 +571,7 @@ export function buildQuote(input: QuoteRequest, options: BuildQuoteOptions = {})
         });
     }
 
-    const taxPolicy = validateTaxPolicy(options.taxPolicy ?? PENDING_TAX_POLICY);
+    const taxPolicy = validateTaxPolicy(options.taxPolicy ?? getTaxPolicyForRegion(region));
     const taxableBase = computeTaxableBase({ subtotal, discount, shipping, policy: taxPolicy });
     const tax = computeTaxAmount(taxableBase, taxPolicy);
 
@@ -581,7 +580,14 @@ export function buildQuote(input: QuoteRequest, options: BuildQuoteOptions = {})
         // grow by it, so Σ(line_total) stays equal to `total` — the invariant the
         // invoice path and invoice_lines enforce. Tax-inclusive: the tax portion
         // is carved out of the existing totals and `total` must not move.
-        const allocations = allocateTax(lines, tax, { appliesToShipping: taxPolicy.appliesToShipping });
+        const allocations = allocateTax(
+            lines.map((line) => ({
+                line_total: line.line_total,
+                is_shipping: line.line_type === 'shipping',
+            })),
+            tax,
+            { appliesToShipping: taxPolicy.appliesToShipping }
+        );
         for (let index = 0; index < lines.length; index += 1) {
             const share = allocations[index];
             if (share <= 0) continue;

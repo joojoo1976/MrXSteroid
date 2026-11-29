@@ -1,21 +1,16 @@
 /**
- * Tax policy — decision surface, deliberately zero until the rate is approved.
+ * Tax policy — owner-approved policy effective 2026-11-28.
  *
- * The invoice line schema already carries `tax_amount` and `line_type='tax'`, and
- * the quote already exposes `tax` in its totals, but nothing computes it: tax is
- * hardcoded to 0 and `total` is the sum of the lines. That is correct for a
- * business with no registered tax, and wrong the moment a rate exists.
+ * Egypt/EGP orders: Egyptian VAT at 14%, included in the displayed/current
+ * prices. The VAT portion is extracted from taxable goods and local shipping
+ * after discounts. The total payable and catalog prices therefore do not increase.
  *
- * This module is the single place where the decision lands. It is pure, it is
- * tested, and the pending policy is an explicit zero — so wiring it in changes
- * nothing today while making the future change a one-line constant instead of a
- * money-math refactor.
+ * International/USD orders: no Egyptian VAT. Any import tax or customs duties
+ * are the buyer's responsibility. This policy applies to new quotes only; it
+ * does not modify amounts on already-paid orders or invoices.
  *
- * What is still an owner/legal decision (cannot be inferred from code):
- *   1. the rate(s) and whether EG and GLOBAL differ,
- *   2. whether prices are advertised tax-inclusive or tax-exclusive,
- *   3. whether shipping is taxable,
- *   4. the registration/threshold obligations that come with charging it.
+ * The policy version is included in quote hashes so a policy change invalidates
+ * old quotes instead of silently repricing them.
  */
 
 export type TaxRegion = 'EGYPT' | 'GLOBAL';
@@ -35,18 +30,25 @@ export interface TaxPolicy {
     appliesToShipping: boolean;
 }
 
-/**
- * The policy in force. Zero rate, exclusive mode: `total` is untouched and every
- * line keeps `tax_amount = 0`, which is exactly the pre-tax behaviour.
- */
-export const PENDING_TAX_POLICY: TaxPolicy = {
-    version: 'pending-2026-11',
+/** Owner-approved Egyptian VAT policy, effective 2026-11-28. */
+export const EGYPT_VAT_POLICY: TaxPolicy = {
+    version: 'egypt-vat-inclusive-14-effective-2026-11-28',
+    rate: 0.14,
+    mode: 'inclusive',
+    appliesToShipping: true,
+};
+
+/** Egyptian VAT does not apply to international/USD orders. */
+export const INTERNATIONAL_NO_EGYPTIAN_VAT_POLICY: TaxPolicy = {
+    version: 'international-no-egyptian-vat-effective-2026-11-28',
     rate: 0,
-    mode: 'exclusive',
+    mode: 'inclusive',
     appliesToShipping: false,
 };
 
-export const ZERO_TAX_POLICY = PENDING_TAX_POLICY;
+export function getTaxPolicyForRegion(region: TaxRegion): TaxPolicy {
+    return region === 'EGYPT' ? EGYPT_VAT_POLICY : INTERNATIONAL_NO_EGYPTIAN_VAT_POLICY;
+}
 
 export class TaxPolicyError extends Error {
     constructor(message: string) {
@@ -110,6 +112,8 @@ export function computeTaxableBase(input: {
 
 export interface AllocatableLine {
     line_total: number;
+    /** Marks shipping so allocation can honor the policy's shipping-tax flag. */
+    is_shipping?: boolean;
 }
 
 /**
@@ -128,8 +132,8 @@ export function allocateTax(
     if (taxAmount <= 0 || lines.length === 0) return allocations;
 
     const eligible = lines
-        .map((line, index) => ({ index, net: line.line_total }))
-        .filter((entry) => entry.net > 0);
+        .map((line, index) => ({ index, net: line.line_total, isShipping: line.is_shipping === true }))
+        .filter((entry) => entry.net > 0 && (options.appliesToShipping || !entry.isShipping));
 
     if (eligible.length === 0) return allocations;
 

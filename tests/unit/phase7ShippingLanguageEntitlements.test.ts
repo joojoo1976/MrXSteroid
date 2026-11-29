@@ -69,7 +69,9 @@ describe('Phase 7 — shipping line and totals', () => {
         expect(quote.total).toBe(
             Math.round(quote.lines.reduce((sum, line) => sum + line.line_total, 0) * 100) / 100
         );
-        expect(quote.total).toBe(quote.subtotal + quote.shipping - quote.discount + quote.tax);
+        // VAT is already included in the displayed goods price; tax is
+        // informational and must not be added to the payable total again.
+        expect(quote.total).toBe(quote.subtotal + quote.shipping - quote.discount);
     });
 
     it('passes the shipping line metadata unchanged into the invoice payload', () => {

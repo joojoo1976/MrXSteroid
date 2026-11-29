@@ -91,6 +91,9 @@ export interface CombinedCheckoutSessionResult {
     subtotal: number;
     shippingCost: number;
     discount: number;
+    tax: number;
+    shippingTaxAmount: number;
+    taxPolicyVersion: string;
     idempotent: boolean;
     paymentLegs?: PaymentLeg[];
     isMultiLeg?: boolean;
@@ -234,6 +237,9 @@ async function buildIdempotentResult(
         subtotal: context.totals.subtotal,
         shippingCost: context.totals.shippingCost,
         discount: context.totals.discount,
+        tax: context.totals.tax,
+        shippingTaxAmount: context.totals.shippingTaxAmount,
+        taxPolicyVersion: context.totals.taxPolicyVersion,
         idempotent: true,
     };
 }
@@ -332,6 +338,7 @@ export async function createCombinedCheckoutSession(
         quantity: line.quantity,
         unitAmount: line.unitAmount,
         amount: line.amount,
+        taxAmount: line.taxAmount ?? 0,
         shippable: line.shippable,
     }));
 
@@ -385,6 +392,9 @@ export async function createCombinedCheckoutSession(
                     order_kind: 'combined',
                     lines: orderLines,
                     subtotal: totals.subtotal,
+                    tax: totals.tax,
+                    shipping_tax_amount: totals.shippingTaxAmount,
+                    tax_policy_version: totals.taxPolicyVersion,
                     shipping_provider_id: totals.shippingProviderId,
                     is_multi_leg: isMultiLegOrder,
                 },
@@ -476,7 +486,10 @@ export async function createCombinedCheckoutSession(
                 orderKind: 'combined',
                 lines: orderLines,
                 subtotal: totals.subtotal,
+                tax: totals.tax,
+                taxPolicyVersion: totals.taxPolicyVersion,
                 shippingCost: totals.shippingCost,
+                shippingTaxAmount: totals.shippingTaxAmount,
                 discount: totals.discount,
                 idempotencyKey,
                 isMultiLeg: isMultiLegOrder,
@@ -581,7 +594,10 @@ export async function createCombinedCheckoutSession(
                     ...(input.metadata || {}),
                     order_kind: 'combined',
                     subtotal: totals.subtotal,
+                    tax: totals.tax,
+                    taxPolicyVersion: totals.taxPolicyVersion,
                     shippingCost: totals.shippingCost,
+                    shippingTaxAmount: totals.shippingTaxAmount,
                     discount: totals.discount,
                     idempotencyKey,
                 },
@@ -618,6 +634,9 @@ export async function createCombinedCheckoutSession(
                 order_kind: 'combined',
                 lines: orderLines,
                 subtotal: totals.subtotal,
+                tax: totals.tax,
+                shipping_tax_amount: totals.shippingTaxAmount,
+                tax_policy_version: totals.taxPolicyVersion,
                 shipping_provider_id: totals.shippingProviderId,
                 is_multi_leg: isMultiLegOrder,
                 payment_legs: finalLegs,
@@ -668,6 +687,9 @@ export async function createCombinedCheckoutSession(
         subtotal: totals.subtotal,
         shippingCost: totals.shippingCost,
         discount: totals.discount,
+        tax: totals.tax,
+        shippingTaxAmount: totals.shippingTaxAmount,
+        taxPolicyVersion: totals.taxPolicyVersion,
         idempotent: false,
         paymentLegs: finalLegs,
         isMultiLeg: isMultiLegOrder,

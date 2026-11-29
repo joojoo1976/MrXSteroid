@@ -52,8 +52,9 @@ describe('POST /api/checkout/quote (Phase 3)', () => {
         expect(body.subtotal).toBe(499);
         expect(body.shipping).toBe(0);
         expect(body.discount).toBe(0);
-        expect(body.tax).toBe(0);
+        expect(body.tax).toBe(61.28);
         expect(body.total).toBe(499);
+        expect(body.lines[0].tax_amount).toBe(61.28);
         expect(body.pricing_version).toBe(PRICING_VERSION);
         expect(body.cart_hash).toMatch(/^[a-f0-9]{64}$/);
         expect(body.lines).toHaveLength(1);
@@ -78,8 +79,12 @@ describe('POST /api/checkout/quote (Phase 3)', () => {
 
         expect(body.subtotal).toBe(749);
         expect(body.shipping).toBe(199);
+        expect(body.tax).toBe(116.42);
         expect(body.total).toBe(948);
+        const product = body.lines.find((line: { line_type: string }) => line.line_type === 'product');
+        expect(product.tax_amount).toBe(91.98);
         const shipping = body.lines.find((line: { line_type: string }) => line.line_type === 'shipping');
+        expect(shipping.tax_amount).toBe(24.44);
         expect(shipping).toMatchObject({
             unit_price: 199,
             line_total: 199,
@@ -96,6 +101,7 @@ describe('POST /api/checkout/quote (Phase 3)', () => {
         try {
             const quote = buildQuote(DIGITAL_EG as never);
             expect(quote.total).toBe(555);
+            expect(quote.tax).toBe(68.16);
         } finally {
             delete process.env.PRICING_DIGITAL_EGP;
         }
@@ -130,7 +136,8 @@ describe('POST /api/checkout/quote (Phase 3)', () => {
         expect(product.unit_price).toBe(849);
         expect(addon.unit_price).toBe(9999);
         expect(body.subtotal).toBe(10848);
-        expect(body.total).toBe(11047); // + 199 shipping
+        expect(body.tax).toBe(1356.65);
+        expect(body.total).toBe(11047); // inclusive VAT; + 199 shipping
     });
 
     it('quotes GLOBAL digital in USD without Egypt shipping', async () => {
@@ -164,6 +171,7 @@ describe('POST /api/checkout/quote (Phase 3)', () => {
         const discount = body.lines.find((line: { line_type: string }) => line.line_type === 'discount');
         expect(discount.line_total).toBe(-1);
         expect(body.discount).toBe(1);
+        expect(body.tax).toBe(61.16);
         expect(body.total).toBe(498);
     });
 

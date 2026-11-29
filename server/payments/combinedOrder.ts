@@ -38,6 +38,12 @@ import {
     type PricingConfig,
     type TierId,
 } from './pricing';
+import {
+    allocateTax,
+    computeTaxAmount,
+    computeTaxableBase,
+    getTaxPolicyForRegion,
+} from './tax';
 
 export type CombinedLineKind = 'product' | 'addon' | 'consultation';
 
@@ -65,6 +71,8 @@ export interface ResolvedOrderLine {
     unitAmount: number;
     /** The line's own authoritative amount, rounded to 2dp. */
     amount: number;
+    /** VAT portion included in this line's displayed amount. */
+    taxAmount?: number;
     currency: string;
     shippable: boolean;
 }
@@ -92,6 +100,11 @@ export interface CombinedOrderTotals {
     shippingCost: number;
     shippingProviderId: string | null;
     discount: number;
+    /** VAT portion included in the payable amount; informational, not added again. */
+    tax: number;
+    /** VAT portion allocated to local shipping, included in shippingCost. */
+    shippingTaxAmount: number;
+    taxPolicyVersion: string;
     total: number;
     currency: string;
     /**
@@ -223,6 +236,26 @@ export function computeCombinedOrder(
         : { amount: 0, providerId: null, currency: input.currency };
 
     const discount = computePromoDiscount(input.promoCode, subtotal, input.currency);
+    const taxPolicy = getTaxPolicyForRegion(input.region);
+    const tax = computeTaxAmount(computeTaxableBase({
+        subtotal,
+        discount,
+        shipping: shipping.amount,
+        policy: taxPolicy,
+    }), taxPolicy);
+    const taxAllocations = allocateTax(
+        [
+            ...lines.map((line) => ({ line_total: line.amount })),
+            { line_total: shipping.amount, is_shipping: true },
+        ],
+        tax,
+        { appliesToShipping: taxPolicy.appliesToShipping },
+    );
+    const linesWithTax = lines.map((line, index) => ({ ...line, taxAmount: taxAllocations[index] }));
+    const shippingTaxAmount = taxAllocations[lines.length] ?? 0;
+
+    // VAT is inclusive in current Egypt prices: expose its accounting portion
+    // without increasing the total charged to the customer.
     const total = Math.max(0, round2(subtotal + shipping.amount - discount));
 
     if (!(total > 0)) {
@@ -250,11 +283,14 @@ export function computeCombinedOrder(
     }
 
     return {
-        lines,
+        lines: linesWithTax,
         subtotal,
         shippingCost: round2(shipping.amount),
         shippingProviderId: shipping.providerId,
         discount: round2(discount),
+        tax: round2(tax),
+        shippingTaxAmount: round2(shippingTaxAmount),
+        taxPolicyVersion: taxPolicy.version,
         total,
         currency: input.currency,
         primaryTierId: firstProduct.tierId,

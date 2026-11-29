@@ -169,6 +169,10 @@ describe('createCombinedCheckoutSession — one artifact per combined purchase',
         expect(res.subtotal).toBe(BUNDLE + ADDON);
         expect(res.shippingCost).toBe(SHIPPING);
         expect(res.discount).toBe(0);
+        expect(res.tax).toBe(1344.37);
+        expect(res.shippingTaxAmount).toBe(24.44);
+        expect(res.taxPolicyVersion).toContain('egypt-vat-inclusive-14');
+        expect(res.lines.map((line) => line.taxAmount)).toEqual([91.98, 1227.95]);
 
         // Exactly one of everything.
         expect(supabase._db.invoices).toHaveLength(1);
@@ -217,6 +221,11 @@ describe('createCombinedCheckoutSession — one artifact per combined purchase',
         const order = supabase._db.orders[0];
 
         expect(invoice.metadata.order_kind).toBe('combined');
+        expect(invoice.metadata.tax).toBe(1344.37);
+        expect(invoice.metadata.shipping_tax_amount).toBe(24.44);
+        expect(invoice.metadata.tax_policy_version).toContain('egypt-vat-inclusive-14');
+        expect(invoice.metadata.lines[0].taxAmount).toBe(91.98);
+        expect(invoice.metadata.lines[1].taxAmount).toBe(1227.95);
         expect(invoice.metadata.lines).toHaveLength(2);
         expect(invoice.amount).toBe(BUNDLE + ADDON + SHIPPING);
         expect(invoice.shipping_cost).toBe(SHIPPING);
