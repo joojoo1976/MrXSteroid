@@ -1,26 +1,54 @@
 import { describe, it, expect } from 'vitest';
-import { optimizeSpermProduction } from './tool-064-sperm-production-optimizer';
+import { calculateSpermTimeline, optimizeSpermProduction } from './tool-064-sperm-production-optimizer';
 
-describe('tool-064 sperm production engine', () => {
-  it('scores a long-off, HCG-supported context as recovered', () => {
-    const r = optimizeSpermProduction({ months_since_last_cycle: 9, age: 32, hcg_used: true, weekly_training_hours: 4, sleep_hours: 8 });
-    expect(r.recovery_score).toBe(85); // 75 +5 hcg +5 sleep
-    expect(r.band).toBe('recovered-context');
-    expect(r.recommendations).toEqual([]);
-    expect(r.warnings).toContain('educational_not_fertility_treatment');
+const base = { reported_sleep_hours: null };
+
+describe('tool-064 descriptive sperm timeline engine', () => {
+  it('converts six months to weeks and completed twelve-week blocks', () => {
+    const r = calculateSpermTimeline({ months_since_last_cycle: 6, ...base });
+    expect(r.cycle_weeks).toBe(26.1);
+    expect(r.completed_12_week_blocks).toBe(2);
+    expect(r.weeks_into_current_block).toBe(2.1);
   });
 
-  it('recommends the wait and HCG discussion early after a cycle', () => {
-    const r = optimizeSpermProduction({ months_since_last_cycle: 2, age: 32, hcg_used: false, weekly_training_hours: 10, sleep_hours: 8 });
-    expect(r.recovery_score).toBe(35); // 30 +5 sleep(8)
-    expect(r.band).toBe('early-recovery');
-    expect(r.recommendations).toEqual(['wait_spermatogenesis_74d', 'hcg_discuss_with_physician', 'training_6h_cap']);
+  it('keeps zero at zero', () => {
+    const r = calculateSpermTimeline({ months_since_last_cycle: 0, ...base });
+    expect(r.cycle_weeks).toBe(0);
+    expect(r.completed_12_week_blocks).toBe(0);
+    expect(r.weeks_into_current_block).toBe(0);
   });
 
-  it('applies the age-40 penalty while keeping recommendations honest', () => {
-    const r = optimizeSpermProduction({ months_since_last_cycle: 12, age: 45, hcg_used: true, weekly_training_hours: 4, sleep_hours: 6 });
-    expect(r.recovery_score).toBe(70); // 75 +5 hcg −10 age +0 sleep(6<7)
-    expect(r.band).toBe('recovering');
-    expect(r.recommendations).toEqual(['sleep_7h']);
+  it('rounds three months and completes one block', () => {
+    const r = calculateSpermTimeline({ months_since_last_cycle: 3, ...base });
+    expect(r.cycle_weeks).toBe(13);
+    expect(r.completed_12_week_blocks).toBe(1);
+    expect(r.weeks_into_current_block).toBe(1);
+  });
+
+  it('handles the 36-month boundary without overflow', () => {
+    const r = calculateSpermTimeline({ months_since_last_cycle: 36, ...base });
+    expect(r.cycle_weeks).toBe(156.4);
+    expect(r.completed_12_week_blocks).toBe(13);
+    expect(r.weeks_into_current_block).toBe(0.4);
+  });
+
+  it('records sleep as self-reported context without changing arithmetic', () => {
+    const without = calculateSpermTimeline({ months_since_last_cycle: 6, reported_sleep_hours: null });
+    const withSleep = calculateSpermTimeline({ months_since_last_cycle: 6, reported_sleep_hours: 7 });
+    expect(withSleep.cycle_weeks).toBe(without.cycle_weeks);
+    expect(withSleep.sleep_context_status).toBe('SELF_REPORTED_NOT_CLINICALLY_ASSESSED');
+    expect(without.sleep_context_status).toBe('NOT_PROVIDED');
+  });
+
+  it('does not expose a recovery score, band or recommendation', () => {
+    const r = calculateSpermTimeline({ months_since_last_cycle: 9, ...base });
+    expect(r).not.toHaveProperty('recovery_score');
+    expect(r).not.toHaveProperty('band');
+    expect(r).not.toHaveProperty('recommendations');
+    expect(r.constants_id).toBe('none');
+  });
+
+  it('keeps the compatibility alias on the same descriptive function', () => {
+    expect(optimizeSpermProduction).toBe(calculateSpermTimeline);
   });
 });

@@ -56,15 +56,19 @@ describe('tools 061-065 adapters — canonical envelope', () => {
     expect(out.provenance.confidence).toBeNull();
   });
 
-  it('064 wraps sperm production with registry identity', () => {
+  it('064 wraps the descriptive cycle-free timeline with registry identity', () => {
     const out = buildSpermProductionOutput(
-      { months_since_last_cycle: 9, age: 32, hcg_used: true, weekly_training_hours: 4, sleep_hours: 8 },
+      { months_since_last_cycle: 6, reported_sleep_hours: null },
       OPTS,
     );
     expect(out.toolId).toBe('mrx.tool.064-sperm-production-optimizer');
-    expect(out.result.recovery_score).toBe(85);
+    expect(out.result.cycle_weeks).toBe(26.1);
+    expect(out.result.recovery_score).toBeNull();
+    expect(out.result.fertility_status).toBe('NOT_AVAILABLE');
+    expect(out.result.clinical_assessment).toBe('NOT_AVAILABLE');
     expect(out.keyFindings.some((f) => f.code === 'RECOVERY_SCORE')).toBe(true);
-    expect(out.provenance.unit).toBe('score');
+    expect(out.provenance.unit).toBe('months');
+    expect(out.provenance.confidence).toBeNull();
   });
 
   it('065 wraps aromatization with registry identity', () => {

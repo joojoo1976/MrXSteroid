@@ -1,49 +1,46 @@
 /**
  * Tool #064 — Sperm Production Optimizer
- * Spermatogenesis recovery support: deterministic recovery score over time
- * off cycle (~74-day spermatogenesis cycle basis), HCG support, sleep,
- * training load and age. Educational, not a fertility treatment.
- * Pure engine, no I/O.
+ * Pure descriptive cycle-free timeline arithmetic.
+ *
+ * This engine does not estimate a recovery score, fertility, spermatogenesis
+ * stage, HCG/age/sleep/training effect, recommendation or any individual
+ * clinical outcome. There is no approved model behind those claims, so the
+ * result exposes only the entered months, a one-decimal week conversion and
+ * completed twelve-week calendar blocks.
  */
+import type { SpermTimelineInput, SpermTimelineResult } from '@/lib/tools/schemas/tool-064-sperm-production-optimizer';
 
-export interface SpermProductionInput {
-  months_since_last_cycle: number; // 0..36
-  age: number; // 18..70
-  hcg_used: boolean;
-  weekly_training_hours: number; // 0..30
-  sleep_hours: number; // 0..14
-}
+export const WEEKS_PER_MONTH = 4.345;
+export const BLOCK_WEEKS = 12;
+export const FORMULA_ID = 'descriptive-cycle-free-timeline-v1' as const;
 
-export interface SpermProductionResult {
-  recovery_score: number; // 0..100
-  band: 'early-recovery' | 'recovering' | 'recovered-context';
-  recommendations: string[]; // fixed machine codes, in documented order
-  warnings: string[];
-}
+const round1 = (value: number): number => Math.round(value * 10) / 10;
 
-export function optimizeSpermProduction(input: SpermProductionInput): SpermProductionResult {
-  const { months_since_last_cycle, age, hcg_used, weekly_training_hours, sleep_hours } = input;
-  const warnings: string[] = ['educational_not_fertility_treatment'];
-
-  let score = months_since_last_cycle < 3 ? 30 : months_since_last_cycle < 6 ? 55 : 75;
-  if (hcg_used) score += 5;
-  if (age >= 40) score -= 10;
-  if (sleep_hours >= 7) score += 5;
-  score = Math.min(100, Math.max(0, score));
-
-  const recommendations: string[] = [];
-  if (months_since_last_cycle < 6) recommendations.push('wait_spermatogenesis_74d');
-  if (!hcg_used) recommendations.push('hcg_discuss_with_physician');
-  if (sleep_hours < 7) recommendations.push('sleep_7h');
-  if (weekly_training_hours > 6) recommendations.push('training_6h_cap');
-
-  const band: SpermProductionResult['band'] =
-    score < 50 ? 'early-recovery' : score < 75 ? 'recovering' : 'recovered-context';
+export function calculateSpermTimeline(input: SpermTimelineInput): SpermTimelineResult {
+  const months = input.months_since_last_cycle;
+  const totalWeeks = months * WEEKS_PER_MONTH;
+  let completed = Math.floor(totalWeeks / BLOCK_WEEKS);
+  let into = round1(totalWeeks - completed * BLOCK_WEEKS);
+  if (into >= BLOCK_WEEKS) {
+    completed += 1;
+    into = 0;
+  }
 
   return {
-    recovery_score: score,
-    band,
-    recommendations,
-    warnings: [...new Set(warnings)],
+    months_since_last_cycle: months,
+    cycle_weeks: round1(totalWeeks),
+    completed_12_week_blocks: completed,
+    weeks_into_current_block: into,
+    reported_sleep_hours: input.reported_sleep_hours,
+    sleep_context_status:
+      input.reported_sleep_hours === null
+        ? 'NOT_PROVIDED'
+        : 'SELF_REPORTED_NOT_CLINICALLY_ASSESSED',
+    formula_id: FORMULA_ID,
+    constants_id: 'none',
   };
 }
+
+/** Compatibility alias for the retired optimization import. */
+export const optimizeSpermProduction = calculateSpermTimeline;
+export type { SpermTimelineResult };
