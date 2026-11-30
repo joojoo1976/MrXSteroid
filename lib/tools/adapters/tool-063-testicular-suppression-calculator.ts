@@ -1,93 +1,43 @@
 /**
  * Tool #063 — Testicular Suppression Calculator
- * Layer 3: canonical ToolOutput envelope.
+ * Layer 3 compatibility adapter. The guarded pipeline is the only builder;
+ * this module never assigns clinical confidence, suppression depth, recovery
+ * months, a tier interpretation or a reference range.
  */
+import type { ToolOutput } from '../contracts';
 import {
-  deriveDataQuality,
-  type DataProvenance,
-  type DataSource,
-  type KeyFinding,
-  type Locale,
-  type SnapshotType,
-  type ToolOutput,
-  type UnitSystem,
-} from '../contracts';
-import { buildToolOutput, requireTool, buildSeoLinks } from '../registry';
-import {
-  projectSuppression,
-  type SuppressionInput,
-  type SuppressionResult,
-} from '../engines/tool-063-testicular-suppression-calculator';
+  buildSuppressionOutputFromResult,
+  calculateSuppressionOutput,
+  toDescriptiveResult,
+  type SuppressionBuildOptions,
+} from '../r6/tool-063-testicular-suppression-calculator-pipeline';
+import type {
+  SuppressionDescriptiveResult,
+  SuppressionInput,
+} from '../schemas/tool-063-testicular-suppression-calculator';
 
-export interface SuppressionOutputOptions {
-  locale: Locale;
-  unitSystem: UnitSystem;
-  snapshotType: SnapshotType;
-  calculatedAt: string;
-  recordedAt: string;
-  timezone?: string;
-  provenanceSource?: DataSource;
-}
+export type SuppressionOutputOptions = SuppressionBuildOptions;
 
-export function buildSuppressionProvenance(options: SuppressionOutputOptions): DataProvenance {
-  const source: DataSource = options.provenanceSource ?? 'manual';
-  const confidence = source === 'manual' ? 0.8 : 0.7;
+/** @deprecated Use the guarded pipeline result. Kept for import compatibility. */
+export function buildSuppressionProvenance(options: SuppressionOutputOptions) {
   return {
-    source,
+    source: 'manual' as const,
     recordedAt: options.recordedAt,
     timezone: options.timezone ?? 'UTC',
-    unit: '%',
-    measurementMethod: 'documented cycle-length and compound suppression tier baseline projection (deterministic)',
-    confidence,
-    dataQuality: deriveDataQuality(confidence),
-    referenceRange: { low: 0, high: 100, unit: '%', source: 'educational suppression depth model' },
+    unit: 'weeks' as const,
+    originalUnit: 'weeks' as const,
+    measurementMethod:
+      'User-entered cycle duration; descriptive duration arithmetic only, not a clinical measurement or interpretation.',
+    confidence: null,
+    dataQuality: 'not_assessed' as const,
   };
 }
 
-export function buildSuppressionKeyFindings(result: SuppressionResult): KeyFinding[] {
-  const findings: KeyFinding[] = [
-    {
-      code: 'SUPPRESSION_DEPTH',
-      labelAr: 'عمق القمع التقديري',
-      labelEn: 'Suppression depth',
-      value: `${result.suppression_depth_pct}%`,
-      severity: result.band === 'deep-suppression' ? 'important' : result.band === 'moderate-suppression' ? 'monitor' : 'info',
-    },
-    {
-      code: 'RECOVERY_MONTHS',
-      labelAr: 'مدة التعافي المتوقعة',
-      labelEn: 'Estimated recovery',
-      value: `~${result.estimated_recovery_months} months`,
-      severity: result.estimated_recovery_months >= 6 ? 'important' : 'info',
-    },
-    {
-      code: 'BAND',
-      labelAr: 'مستوى القمع',
-      labelEn: 'Suppression tier band',
-      value: result.band,
-      severity: result.band === 'deep-suppression' ? 'important' : 'info',
-    },
-  ];
-  for (const w of result.warnings) {
-    findings.push({ code: 'WARNING', labelAr: 'تنبيه', labelEn: 'Warning', value: w, severity: 'important' });
-  }
-  return findings;
+export function buildSuppressionOutput(
+  input: SuppressionInput,
+  options: SuppressionOutputOptions,
+): ToolOutput<SuppressionDescriptiveResult> {
+  return calculateSuppressionOutput(input, options);
 }
 
-export function buildSuppressionOutput(rawInput: SuppressionInput, options: SuppressionOutputOptions): ToolOutput<SuppressionResult> {
-  const tool = requireTool('tool-063-testicular-suppression-calculator');
-  const result = projectSuppression(rawInput);
-  return buildToolOutput<SuppressionResult>({
-    toolId: tool.toolId,
-    toolSlug: tool.slug,
-    calculatedAt: options.calculatedAt,
-    locale: options.locale,
-    unitSystem: options.unitSystem,
-    snapshotType: options.snapshotType,
-    accessTier: tool.accessTier,
-    result,
-    provenance: buildSuppressionProvenance(options),
-    keyFindings: buildSuppressionKeyFindings(result),
-    seoLinks: buildSeoLinks(tool),
-  });
-}
+export { buildSuppressionOutputFromResult, toDescriptiveResult };

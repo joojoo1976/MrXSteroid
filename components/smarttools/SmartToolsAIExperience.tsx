@@ -9,10 +9,11 @@ export default function SmartToolsAIExperience({ children }: { children: ReactNo
   const pathname = usePathname() ?? '';
   const finalSegment = pathname.split('/').filter(Boolean).at(-1) ?? '';
   const toolSlug = /^tool-\d{3}-[a-z0-9-]+$/.test(finalSegment) ? finalSegment : null;
-  // Tool 062 handles health data and has no approved AI transfer path or AI
-  // control in its R6.1 scope.
+  // Tools 062 and 063 handle health data and have no approved AI transfer
+  // path or AI control in their R6.1 scope.
   const aiExplanationAllowed = toolSlug !== 'tool-150-ai-performance-command-center'
-    && toolSlug !== 'tool-062-prostate-health-manager';
+    && toolSlug !== 'tool-062-prostate-health-manager'
+    && toolSlug !== 'tool-063-testicular-suppression-calculator';
 
   return (
     <AIInsightProvider>

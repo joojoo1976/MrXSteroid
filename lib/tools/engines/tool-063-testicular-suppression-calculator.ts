@@ -1,52 +1,39 @@
 /**
  * Tool #063 — Testicular Suppression Calculator
- * Suppression depth and recovery projection: documented suppression tiers
- * (mild 40% / moderate 70% / severe 90% baseline depth, +5% per 8-week block,
- * capped at 95%) with a recovery-months estimate. Educational projection.
- * Pure engine, no I/O.
+ * Pure descriptive cycle-timeline arithmetic.
+ *
+ * This engine does not estimate suppression depth, recovery time, a tier,
+ * an age effect, fertility or any individual clinical outcome. There is no
+ * approved model behind those claims, so the result exposes only entered
+ * duration, a one-decimal month conversion and completed eight-week blocks.
  */
+import type { SuppressionInput, SuppressionResult } from '@/lib/tools/schemas/tool-063-testicular-suppression-calculator';
 
-export interface SuppressionInput {
-  weeks_on_cycle: number; // 0..104
-  suppression_tier: 'mild' | 'moderate' | 'severe';
-  age: number; // 18..70
-}
+export const WEEKS_PER_MONTH = 4.345;
+export const BLOCK_WEEKS = 8;
+export const FORMULA_ID = 'descriptive-cycle-timeline-v1' as const;
 
-export interface SuppressionResult {
-  suppression_depth_pct: number;
-  estimated_recovery_months: number;
-  band: 'shallow-suppression' | 'moderate-suppression' | 'deep-suppression';
-  warnings: string[];
-}
+const round1 = (value: number): number => Math.round(value * 10) / 10;
 
-const TIER_BASE_DEPTH: Record<SuppressionInput['suppression_tier'], number> = {
-  mild: 40,
-  moderate: 70,
-  severe: 90,
-};
-
-const TIER_RECOVERY_MONTHS: Record<SuppressionInput['suppression_tier'], number> = {
-  mild: 0,
-  moderate: 2,
-  severe: 4,
-};
-
-export function projectSuppression(input: SuppressionInput): SuppressionResult {
-  const { weeks_on_cycle, suppression_tier, age } = input;
-  const warnings: string[] = ['educational_projection_not_guarantee'];
-
-  const suppression_depth_pct = Math.min(95, TIER_BASE_DEPTH[suppression_tier] + Math.floor(weeks_on_cycle / 8) * 5);
-  const estimated_recovery_months = Math.max(2, Math.ceil(weeks_on_cycle / 8) + TIER_RECOVERY_MONTHS[suppression_tier] + (age >= 35 ? 2 : 0));
-
-  if (suppression_depth_pct >= 85) warnings.push('deep_suppression_extended_recovery');
-
-  const band: SuppressionResult['band'] =
-    suppression_depth_pct < 50 ? 'shallow-suppression' : suppression_depth_pct < 70 ? 'moderate-suppression' : 'deep-suppression';
+export function calculateSuppressionTimeline(input: SuppressionInput): SuppressionResult {
+  const weeks = input.weeks_on_cycle;
+  const completed = Math.floor(weeks / BLOCK_WEEKS);
 
   return {
-    suppression_depth_pct,
-    estimated_recovery_months,
-    band,
-    warnings: [...new Set(warnings)],
+    weeks_on_cycle: weeks,
+    cycle_months: round1(weeks / WEEKS_PER_MONTH),
+    completed_8_week_blocks: completed,
+    weeks_into_current_block: weeks - completed * BLOCK_WEEKS,
+    reported_suppression_label: input.reported_suppression_label,
+    label_status:
+      input.reported_suppression_label === 'not_set'
+        ? 'NOT_PROVIDED'
+        : 'SELF_REPORTED_NOT_CLINICALLY_VALIDATED',
+    formula_id: FORMULA_ID,
+    constants_id: 'none',
   };
 }
+
+/** Compatibility alias for the retired projection import. */
+export const projectSuppression = calculateSuppressionTimeline;
+export type { SuppressionResult };

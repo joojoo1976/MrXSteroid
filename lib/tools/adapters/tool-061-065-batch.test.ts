@@ -41,12 +41,19 @@ describe('tools 061-065 adapters — canonical envelope', () => {
     expect(out.provenance.confidence).toBeNull();
   });
 
-  it('063 wraps suppression projection with registry identity', () => {
-    const out = buildSuppressionOutput({ weeks_on_cycle: 12, suppression_tier: 'moderate', age: 28 }, OPTS);
+  it('063 wraps descriptive cycle duration with registry identity', () => {
+    const out = buildSuppressionOutput(
+      { weeks_on_cycle: 12, reported_suppression_label: 'moderate' },
+      OPTS,
+    );
     expect(out.toolId).toBe('mrx.tool.063-testicular-suppression-calculator');
-    expect(out.result.suppression_depth_pct).toBe(75);
-    expect(out.keyFindings.some((f) => f.code === 'SUPPRESSION_DEPTH')).toBe(true);
-    expect(out.provenance.unit).toBe('%');
+    expect(out.result.cycle_months).toBe(2.8);
+    expect(out.result.suppression_depth_pct).toBeNull();
+    expect(out.result.recovery_months).toBeNull();
+    expect(out.result.clinical_assessment).toBe('NOT_AVAILABLE');
+    expect(out.keyFindings.some((f) => f.code === 'RECOVERY_ESTIMATE')).toBe(true);
+    expect(out.provenance.unit).toBe('weeks');
+    expect(out.provenance.confidence).toBeNull();
   });
 
   it('064 wraps sperm production with registry identity', () => {
