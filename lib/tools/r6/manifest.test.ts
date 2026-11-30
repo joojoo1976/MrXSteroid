@@ -34,6 +34,7 @@ describe('R6 manifest', () => {
     expect(R6_EXEMPT_SLUGS).toContain('tool-062-prostate-health-manager');
     expect(R6_EXEMPT_SLUGS).toContain('tool-063-testicular-suppression-calculator');
     expect(R6_EXEMPT_SLUGS).toContain('tool-064-sperm-production-optimizer');
+    expect(R6_EXEMPT_SLUGS).toContain('tool-065-aromatase-conversion-calculator');
     for (const slug of R6_EXEMPT_SLUGS) {
       expect(getR6ManifestEntry(slug)?.hasOwnBoxes).toBe(true);
     }

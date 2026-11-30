@@ -71,11 +71,14 @@ describe('tools 061-065 adapters — canonical envelope', () => {
     expect(out.provenance.confidence).toBeNull();
   });
 
-  it('065 wraps aromatization with registry identity', () => {
-    const out = buildAromatizationOutput({ testosterone_mg_week: 200, body_fat_pct: 15, aromatase_inhibitor: 'none' }, OPTS);
+  it('065 wraps descriptive exposure with registry identity', () => {
+    const out = buildAromatizationOutput({ testosterone_mg_per_dose: 200, doses_per_week: 3 }, OPTS);
     expect(out.toolId).toBe('mrx.tool.065-aromatase-conversion-calculator');
-    expect(out.result.e2_estimate_pg_ml).toBe(45);
+    expect(out.result.weekly_testosterone_mg).toBe(600);
+    expect(out.result.e2_estimate).toBeNull();
+    expect(out.result.e2_band).toBe('NOT_AVAILABLE');
     expect(out.keyFindings.some((f) => f.code === 'E2_ESTIMATE')).toBe(true);
-    expect(out.provenance.unit).toBe('pg/mL');
+    expect(out.provenance.unit).toBe('mg/week');
+    expect(out.provenance.confidence).toBeNull();
   });
 });

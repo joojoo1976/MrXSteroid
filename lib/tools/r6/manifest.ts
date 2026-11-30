@@ -64,6 +64,9 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   // Tool 064 displays a descriptive cycle-free timeline with explicit
   // NOT_AVAILABLE fertility/recovery panels; the shell must not add them.
   'tool-064-sperm-production-optimizer',
+  // Tool 065 displays descriptive exposure arithmetic with explicit
+  // NOT_AVAILABLE E2/rate/band/inhibitor panels; the shell must not add them.
+  'tool-065-aromatase-conversion-calculator',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;
