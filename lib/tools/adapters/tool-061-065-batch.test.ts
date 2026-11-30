@@ -27,12 +27,18 @@ describe('tools 061-065 adapters — canonical envelope', () => {
     expect(out.provenance.unit).toBe('hairs/week');
   });
 
-  it('062 wraps prostate health with registry identity', () => {
-    const out = buildProstateHealthOutput({ age: 55, psa_ng_ml: 6, psa_prev_1y_ng_ml: 5 }, OPTS);
+  it('062 wraps descriptive PSA arithmetic with registry identity', () => {
+    const out = buildProstateHealthOutput(
+      { current_psa_ng_ml: 3.4, previous_psa_ng_ml: 2.8 },
+      OPTS,
+    );
     expect(out.toolId).toBe('mrx.tool.062-prostate-health-manager');
-    expect(out.result.psa_ceiling).toBe(3.5);
-    expect(out.keyFindings.some((f) => f.code === 'PSA_BAND')).toBe(true);
+    expect(out.result.psa_difference).toBe(0.6);
+    expect(out.result.clinical_assessment).toBe('NOT_AVAILABLE');
+    expect(out.keyFindings.some((f) => f.code === 'PSA_DIFFERENCE')).toBe(true);
+    expect(out.keyFindings.some((f) => f.code === 'PSA_BAND')).toBe(false);
     expect(out.provenance.unit).toBe('ng/mL');
+    expect(out.provenance.confidence).toBeNull();
   });
 
   it('063 wraps suppression projection with registry identity', () => {

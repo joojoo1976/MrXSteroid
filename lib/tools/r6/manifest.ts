@@ -55,6 +55,9 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   'tool-049-bone-density',
   'tool-050-mental-health',
   'tool-051-peptide-dosage-calculator',
+  // Tool 062 renders descriptive PSA boxes with explicit NOT_AVAILABLE
+  // clinical/risk/screening/velocity panels; the shell must not duplicate them.
+  'tool-062-prostate-health-manager',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;

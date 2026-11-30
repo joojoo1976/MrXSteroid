@@ -30,7 +30,8 @@ describe('R6 manifest', () => {
     expect(new Set(indexes).size).toBe(268);
   });
 
-  it('freezes the five already-upgraded tools', () => {
+  it('freezes the already-upgraded tools with custom GENIUS boxes', () => {
+    expect(R6_EXEMPT_SLUGS).toContain('tool-062-prostate-health-manager');
     for (const slug of R6_EXEMPT_SLUGS) {
       expect(getR6ManifestEntry(slug)?.hasOwnBoxes).toBe(true);
     }

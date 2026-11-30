@@ -1,0 +1,44 @@
+[
+  {
+    "tool": "056",
+    "entries": 17,
+    "evidenceEntries": 17,
+    "bad": 0,
+    "badEvidence": 0
+  },
+  {
+    "tool": "057",
+    "entries": 35,
+    "evidenceEntries": 35,
+    "bad": 0,
+    "badEvidence": 0
+  },
+  {
+    "tool": "058",
+    "entries": 23,
+    "evidenceEntries": 23,
+    "bad": 0,
+    "badEvidence": 0
+  },
+  {
+    "tool": "059",
+    "entries": 44,
+    "evidenceEntries": 27,
+    "bad": 2,
+    "badEvidence": 0
+  },
+  {
+    "tool": "060",
+    "entries": 39,
+    "evidenceEntries": 39,
+    "bad": 0,
+    "badEvidence": 0
+  },
+  {
+    "tool": "061",
+    "entries": 44,
+    "evidenceEntries": 44,
+    "bad": 0,
+    "badEvidence": 0
+  }
+]

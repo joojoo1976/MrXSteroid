@@ -1,0 +1,11 @@
+
+> 008mr.-x-steroid-landing-page@0.0.0 start
+> next start -p 3102
+
+   ▲ Next.js 15.5.23
+   - Local:        http://localhost:3102
+   - Network:      http://172.26.240.1:3102
+
+ ✓ Starting...
+ ✓ Ready in 1197ms
+✅ Supabase configured: https://alghvtpkpspnqupbvodu.supabase.co
