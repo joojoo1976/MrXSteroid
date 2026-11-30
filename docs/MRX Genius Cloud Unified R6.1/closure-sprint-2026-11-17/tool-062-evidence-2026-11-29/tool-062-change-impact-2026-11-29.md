@@ -28,14 +28,14 @@ The complete machine-readable table, including shared files, is `tool-062-before
 
 | Path | Status | Before | After | 062-specific delta |
 |---|---|---|---|---|
-| `lib/tools/smartToolsCatalog7.ts` | MODIFIED | `C64784AFDD7CF2FD1DA63526D44904F34DC31BDFCACCD8D51DFF4F1D0E2B4985` | `55CA90E98896D2E5175033FC66654DDF8A9EB53181F3A0B62F85994600DE2FFB` | description becomes “Descriptive PSA value difference…” / Arabic equivalent; identity fields untouched |
-| `lib/tools/r6/manifest.ts` | MODIFIED | `5827FA6D1F45E733E361F15FB8FC22B113B28C8BD82B23BCA13FBAC59E274F2D` | `885112FA5B109855155E84C54FCB68F77983778C95A09A275C54B8523F254FA9` | adds 062 to `R6_EXEMPT_SLUGS`; one comment |
-| `lib/tools/r6/manifest.test.ts` | MODIFIED | `BC7D18B0A8A531FFB882F549A054314976AF4F5124B0A937C3D70FE5EE39AC1F` | `1CFBF4387F26C93DC3BFDF6529883D137B622D8D8DBEC62839AFB74C04B87B55` | explicit 062 exemption assertion |
-| `components/smarttools/SmartToolsAIExperience.tsx` | MODIFIED | `401A393D71D72E7D54FE0F0553DB515D8E6B2D7ED987D5996BFBF5CB56F2D621` | `EBC14B4405382FB58E028662461C3F3E595AD351B0ECCACC44C7EEE7E2113627` | 062 added to suppression set |
-| `components/smarttools/SmartToolsAIExperience.test.tsx` | MODIFIED | `9940D825DEAA652C22C35BE827C184365BF7443478A8D0D69D4D7D5E5DBB1783` | `9273354DDA8D830DCFC8F7E3109BC1209C9A2665CFA4FC09650967B00B6802D5` | 062 no-AI test |
-| `lib/tools/adapters/tool-061-065-batch.test.ts` | MODIFIED | `F89432BEB8015899863E3180D8BF4F24C24533BE5AF8074A8A35C1C30D399D51` | `632344C99F273086A6E46AE252EDB1BBBF36BE773FF7D6A0B9698CB0C3D44983` | 062 expectation changed from `PSA_BAND` to descriptive arithmetic |
+| `lib/tools/smartToolsCatalog7.ts` | MODIFIED | `C64784AFDD7CF2FD1DA63526D44904F34DC31BDFCACCD8D51DFF4F1D0E2B4985` | `EBF95B8A88DAD86EBFC4766D7C111B46C1DA575830A843C0DB32204EF66C02C0` | description becomes “Descriptive PSA value difference…” / Arabic equivalent; identity fields untouched |
+| `lib/tools/r6/manifest.ts` | MODIFIED | `5827FA6D1F45E733E361F15FB8FC22B113B28C8BD82B23BCA13FBAC59E274F2D` | `DFFEB25C2ECEB94DB254C89FB3D50BA037EB4A9DB8CBE6F2AE7017804F25C2DA` | adds 062 to `R6_EXEMPT_SLUGS`; one comment |
+| `lib/tools/r6/manifest.test.ts` | MODIFIED | `BC7D18B0A8A531FFB882F549A054314976AF4F5124B0A937C3D70FE5EE39AC1F` | `3D0C3088F53137EBF62BFD4177EEF4408AB5BE8CD380F5570E1A70BDD49A0B0A` | explicit 062 exemption assertion |
+| `components/smarttools/SmartToolsAIExperience.tsx` | MODIFIED | `401A393D71D72E7D54FE0F0553DB515D8E6B2D7ED987D5996BFBF5CB56F2D621` | `816DC752296C1A3F2DDF9B871007399681098BD42F3031E3C2D00C2877051C17` | 062 added to suppression set |
+| `components/smarttools/SmartToolsAIExperience.test.tsx` | MODIFIED | `9940D825DEAA652C22C35BE827C184365BF7443478A8D0D69D4D7D5E5DBB1783` | `3B89F0570E22E5EE34FDE1691860D97B7030FF917F0B18716BB0F430C7E24820` | 062 no-AI test |
+| `lib/tools/adapters/tool-061-065-batch.test.ts` | MODIFIED | `F89432BEB8015899863E3180D8BF4F24C24533BE5AF8074A8A35C1C30D399D51` | `9A6ACA8964996C8F146C06A19FA7B266B8CB8E860A4925739921DD2F064D4A97` | 062 expectation changed from `PSA_BAND` to descriptive arithmetic |
 
-For shared files the “before” value is the R0 table hash where it exists, otherwise the Git HEAD blob. “After” is the current working-tree SHA-256. Line-ending normalization can affect a blob-vs-worktree hash, so the 062-specific delta above is the authoritative description; the hashes are integrity references, not a claim that every byte difference is attributable to 062.
+For shared files the “before” value is the R0 table hash where it exists, otherwise the Git HEAD blob. “After” is the SHA-256 of the **committed 062-only blob**, not the wider local worktree, which still contains additional uncommitted 061/other changes. Line-ending normalization can affect a blob-vs-worktree hash, so the 062-specific delta above is the authoritative description; the hashes are integrity references for the pushed commit.
 
 ## 3. Explicitly unchanged
 

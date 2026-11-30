@@ -1,0 +1,29 @@
+
+ RUN  v4.1.10 E:/MrXSteroid-062-verify
+
+ ✓ |node| lib/tools/r6/tool-062-prostate-health-manager-pipeline.test.ts (4 tests) 29ms
+ ✓ |node| lib/tools/adapters/tool-061-065-batch.test.ts (5 tests) 27ms
+ ✓ |node| lib/tools/schemas/tool-062-prostate-health-manager.test.ts (10 tests) 39ms
+ ✓ |node| lib/tools/r6/tool-062-prostate-health-manager-contract.test.ts (15 tests) 23ms
+ ✓ |node| lib/tools/engines/tool-062-prostate-health-manager.test.ts (7 tests) 13ms
+ ✓ |node| lib/tools/r6/manifest.test.ts (6 tests) 6264ms
+     ✓ uses the published catalog total of 268  1442ms
+     ✓ uses the published catalog position for the progress index  987ms
+     ✓ gives every published tool a unique 1..268 progress index  827ms
+     ✓ freezes the already-upgraded tools with custom GENIUS boxes  960ms
+     ✓ returns null for an unknown slug  917ms
+     ✓ builds all twelve boxes in fixed order with honest sources  1126ms
+ ✓ |jsdom| components/smarttools/SmartToolsAIExperience.test.tsx (3 tests) 113ms
+ ✓ |jsdom| components/tools/tool-062-prostate-health-manager.degraded.test.tsx (1 test) 689ms
+     ✓ shows DEGRADED with no substitute value when the guarded pipeline fails  686ms
+ ✓ |jsdom| components/tools/tool-062-prostate-health-manager.test.tsx (8 tests) 2015ms
+     ✓ starts EMPTY with blank fields and no value prefilled  612ms
+ ✓ |jsdom| components/tools/tool-061-080-header-preferences.test.tsx (18 tests) 1617ms
+     ✓ Tool 061 follows global locale while retaining domain units  464ms
+     ✓ Tool 062 follows global locale while retaining domain units  319ms
+
+ Test Files  10 passed (10)
+      Tests  77 passed (77)
+   Start at  08:56:58
+   Duration  12.65s (transform 4.90s, setup 2.52s, import 11.76s, tests 10.83s, environment 25.86s)
+

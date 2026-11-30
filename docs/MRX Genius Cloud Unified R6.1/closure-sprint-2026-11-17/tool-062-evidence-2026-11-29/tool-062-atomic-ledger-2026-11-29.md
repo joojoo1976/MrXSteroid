@@ -86,7 +86,7 @@ Completion = 100 × PASS(E3+) / Applicable Atomic Requirements
 - 12 GENIUS boxes, CORE-5 at 2/3/7/9/12, no generic duplicate shell.
 - No health-value storage/network/AI transfer; refresh clears; global shell traffic documented.
 - EN/AR 143-key parity, explicit cross-link label/href checks, RTL/LTR numeric direction, 1440/390 no overflow.
-- 78 focused tests, `tsc`, scoped ESLint, clean production build, browser evidence and historical preservation.
+- 77 focused tests on the pushed 062-only commit, `tsc`, scoped ESLint, clean production build, browser evidence and historical preservation.
 
 ## 6. What the PASS rows do **not** establish
 

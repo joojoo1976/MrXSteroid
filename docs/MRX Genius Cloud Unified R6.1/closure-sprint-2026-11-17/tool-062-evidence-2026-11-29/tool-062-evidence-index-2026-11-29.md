@@ -9,7 +9,7 @@
 1. `tool-062-closure-2026-11-29.md` — Arabic final closure.
 2. `tool-062-atomic-ledger-2026-11-29.md` — 94 rows; 86 PASS / 91 applicable = **94.51%**.
 3. `tool-062-open-gates-2026-11-29.md` — D-C4, D-C5, D-CLIN, E4, E5, owner.
-4. `tool-062-test-log-2026-11-29.md` — 78 tests, tsc, ESLint, build.
+4. `tool-062-test-log-2026-11-29.md` — 77 tests on the pushed commit, tsc, ESLint, build.
 5. `tool-062-browser-evidence-2026-11-29.md` — 16 snapshots + 14 screenshots.
 6. `tool-062-change-impact-2026-11-29.md` — files and SHA-256.
 7. `tool-062-historical-preservation-2026-11-29.md` — 056–061 untouched.
@@ -40,7 +40,8 @@
 
 ## Logs
 
-- `focused-tests.log` — 78/78
+- `commit-focused-tests.log` — 77/77 (pushed tree)
+- `focused-tests.log` — 78/78 (extended worktree, includes 061 test)
 - `tsc.log` — empty on success
 - `eslint.log` — empty on success
 - `tool-062-build.log`
