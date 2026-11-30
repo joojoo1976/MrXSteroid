@@ -33,6 +33,8 @@ Build ID: qtrdi23GQiTUKos493euD
 | source-sha.json | 20 committed source blobs with SHA-256 |
 | tool-063-before-after-sha-2026-11-29.csv | per-file before/after bytes and hashes |
 | tool-063-git-sync-2026-11-29.md | branch, commit and push verification |
+| tool-063-historical-preservation-2026-11-29.md | 056–061 manifest re-verification, 185/185 evidence entries |
+| historical-056-061-check.json / .log | raw preservation check output |
 | route-probe.json / route-probe.log | production route status and content checks |
 | route-en.html / route-ar.html | captured server HTML |
 | browser-capture.cjs / route-probe.cjs | reproducible capture scripts |
