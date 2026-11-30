@@ -1,7 +1,7 @@
 # Tool 062 — Evidence Index (2026-11-29)
 
 **Tool:** `mrx.tool.062-prostate-health-manager` — Prostate Health Manager / مدير صحة البروستاتا
-**Cycle:** R6.1, local E3 closure
+**Cycle:** R6.1, pushed E3-local closure
 **Release:** **NOT RELEASED**
 
 ## Read in this order
@@ -13,6 +13,7 @@
 5. `tool-062-browser-evidence-2026-11-29.md` — 16 snapshots + 14 screenshots.
 6. `tool-062-change-impact-2026-11-29.md` — files and SHA-256.
 7. `tool-062-historical-preservation-2026-11-29.md` — 056–061 untouched.
+8. `tool-062-git-sync-2026-11-29.md` — feature branch, remote SHA and push verification.
 
 ## Baseline and reconciliation
 
@@ -56,4 +57,4 @@
 
 ## Status
 
-**Implementation: complete locally. E3: 94.51%. E4: blocked. E5: not run. Owner: pending. Release: blocked.**
+**Implementation: complete and pushed to the feature branch. E3: 94.51%. E4: blocked. E5: not run. Owner: pending. Release: blocked.**
