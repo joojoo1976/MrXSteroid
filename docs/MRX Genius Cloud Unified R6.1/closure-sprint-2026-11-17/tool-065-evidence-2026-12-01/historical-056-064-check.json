@@ -1,0 +1,114 @@
+{
+  "base": "f4d1a105bbc6633e371ac1016e171868cf2b9f6a",
+  "checkedAt": "2026-11-30T10:01:37.6678554Z",
+  "evidenceDirs": [
+    {
+      "dir": "tool-056-evidence-2026-11-25",
+      "entries": 17,
+      "missing": 0,
+      "bad": 0,
+      "missingList": [],
+      "badList": []
+    },
+    {
+      "dir": "tool-057-evidence-2026-11-27",
+      "entries": 35,
+      "missing": 0,
+      "bad": 0,
+      "missingList": [],
+      "badList": []
+    },
+    {
+      "dir": "tool-058-evidence-2026-11-28",
+      "entries": 23,
+      "missing": 0,
+      "bad": 0,
+      "missingList": [],
+      "badList": []
+    },
+    {
+      "dir": "tool-059-evidence-2026-11-28",
+      "entries": 44,
+      "missing": 0,
+      "bad": 2,
+      "missingList": [],
+      "badList": [
+        "lib/tools/adapters/tool-056-060-batch.test.ts",
+        "lib/tools/r6/manifest.ts"
+      ]
+    },
+    {
+      "dir": "tool-060-evidence-2026-11-29",
+      "entries": 39,
+      "missing": 0,
+      "bad": 0,
+      "missingList": [],
+      "badList": []
+    },
+    {
+      "dir": "tool-061-evidence-2026-11-29",
+      "entries": 44,
+      "missing": 0,
+      "bad": 0,
+      "missingList": [],
+      "badList": []
+    },
+    {
+      "dir": "tool-062-evidence-2026-11-29",
+      "entries": 52,
+      "missing": 0,
+      "bad": 0,
+      "missingList": [],
+      "badList": []
+    },
+    {
+      "dir": "tool-063-evidence-2026-11-29",
+      "entries": 51,
+      "missing": 0,
+      "bad": 0,
+      "missingList": [],
+      "badList": []
+    },
+    {
+      "dir": "tool-064-evidence-2026-11-30",
+      "entries": 49,
+      "missing": 0,
+      "bad": 0,
+      "missingList": [],
+      "badList": []
+    }
+  ],
+  "totalEvidenceEntries": 354,
+  "totalMissing": 0,
+  "totalBad": 2,
+  "trackedDiffFor056To064": {},
+  "historical056To064Changed": false,
+  "tool056SourceDeliverable": {
+    "manifest": "tool-056-deliverable-2026-11-25.sha256",
+    "entries": 23,
+    "expectedDrift": [
+      "lib/tools/adapters/tool-056-060-batch.test.ts"
+    ],
+    "note": "Downstream shared batch test evolved during 060/061; pre-existing worktree state, untouched by 065 and not part of the 065 commit."
+  },
+  "scores": {
+    "056": "73.68%",
+    "057": "94.87%",
+    "058": "94.87%",
+    "059": "94.87%",
+    "060": "95.06%",
+    "061": "96.05%",
+    "062": "94.51%",
+    "063": "94.25%",
+    "064": "94.25%"
+  },
+  "tool059ExpectedSharedDrift": [
+    "lib/tools/adapters/tool-056-060-batch.test.ts",
+    "lib/tools/r6/manifest.ts"
+  ],
+  "badAllSharedSource": true,
+  "evidenceFilesBad": 0,
+  "note": "All 354 manifest entries that are evidence files verify; the only 2 mismatches are downstream shared source files (batch test, manifest) sealed in 059 but legitimately changed by later 060/061/064 work. No 065 change touches them.",
+  "evidenceEntries": 352,
+  "sharedSourceEntries": 2
+}
