@@ -1,0 +1,33 @@
+{
+  "baselineCommit": "e8408c2e9c50b5fa00ab113ff119dc39e1b26812",
+  "source065Commit": "9ff01064a7e93b2f635a0e7d9afc08598499c14e",
+  "testWorktreeBase": "e8408c2e9c50b5fa00ab113ff119dc39e1b26812",
+  "files": 33,
+  "tests": 223,
+  "passed": 223,
+  "failed": 0,
+  "log": "historical-056-065-tests.log",
+  "tool065Cycle": {
+    "reportedCompletion": "94.25%",
+    "strict": "81/87 = 93.10%",
+    "inclusive": "82/87 = 94.25%",
+    "e4": "BLOCKED",
+    "e5": "NOT RUN",
+    "owner": "PENDING_OWNER",
+    "release": "NOT RELEASED"
+  },
+  "links": [
+    {
+      "tool": "065",
+      "href": "/smarttools/pharmacokinetics/tool-065-aromatase-conversion-calculator",
+      "mode": "manual-reentry"
+    },
+    {
+      "tool": "067",
+      "href": "/smarttools/hormonal-health/tool-067-estrogen-balance-calculator",
+      "mode": "manual-reentry"
+    }
+  ],
+  "historyFeature": "NOT_AVAILABLE",
+  "note": "066 does not change the 065 cycle result or evidence baseline."
+}

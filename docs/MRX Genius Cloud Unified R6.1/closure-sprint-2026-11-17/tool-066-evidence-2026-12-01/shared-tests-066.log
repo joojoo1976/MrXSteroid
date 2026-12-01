@@ -1,0 +1,20 @@
+
+ RUN  v4.1.10 E:/MrXSteroid-main
+
+ ✓ |node| lib/tools/adapters/tool-066-070-batch.test.ts (5 tests) 33ms
+ ✓ |jsdom| components/smarttools/SmartToolsAIExperience.test.tsx (7 tests) 138ms
+ ✓ |jsdom| components/tools/tool-061-080-header-preferences.test.tsx (18 tests) 3317ms
+     ✓ Tool 061 follows global locale while retaining domain units  1583ms
+ ✓ |node| lib/tools/r6/manifest.test.ts (6 tests) 8879ms
+     ✓ uses the published catalog total of 268  1431ms
+     ✓ uses the published catalog position for the progress index  1355ms
+     ✓ gives every published tool a unique 1..268 progress index  1720ms
+     ✓ freezes the already-upgraded tools with custom GENIUS boxes  1854ms
+     ✓ returns null for an unknown slug  1349ms
+     ✓ builds all twelve boxes in fixed order with honest sources  1164ms
+
+ Test Files  4 passed (4)
+      Tests  36 passed (36)
+   Start at  05:54:35
+   Duration  11.42s (transform 4.83s, setup 397ms, import 6.93s, tests 12.37s, environment 4.06s)
+

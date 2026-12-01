@@ -1,0 +1,76 @@
+{
+  "toolId": "mrx.tool.066-estrogen-sensitivity-manager",
+  "sourceCommit": "7dacdefe4d83fff5418e539667be7e1ad8c7f4fb",
+  "tree": "9dab6e4fdf335c27ce972b0004a3681a3fea026e",
+  "focused": {
+    "files": 6,
+    "tests": 44,
+    "passed": 44,
+    "failed": 0,
+    "log": "focused-tests-066.log"
+  },
+  "shared": {
+    "files": 4,
+    "tests": 36,
+    "passed": 36,
+    "failed": 0,
+    "log": "shared-tests-066.log"
+  },
+  "exactTree": {
+    "worktreeBase": "52e036c9f05523251141fa7943da98aba4c0b6c0",
+    "files": 9,
+    "tests": 62,
+    "passed": 62,
+    "failed": 0,
+    "log": "isolated-tree-tests.log"
+  },
+  "historical": {
+    "baseline": "e8408c2e9c50b5fa00ab113ff119dc39e1b26812",
+    "files": 33,
+    "tests": 223,
+    "passed": 223,
+    "failed": 0,
+    "log": "historical-056-065-tests.log"
+  },
+  "staticGates": {
+    "tsc": {
+      "exitCode": 0,
+      "log": "tsc-066.log"
+    },
+    "eslint": {
+      "exitCode": 0,
+      "log": "eslint-066.log"
+    },
+    "productionBuild": {
+      "exitCode": 0,
+      "compiled": true,
+      "log": "isolated-tree-build-result.log"
+    }
+  },
+  "http": {
+    "en": 200,
+    "ar": 200,
+    "legacy": 308,
+    "canonicalLegacyTarget": "/smarttools/hormonal-health/tool-066-estrogen-sensitivity-manager",
+    "log": "route-probe.json"
+  },
+  "browser": {
+    "base": "http://localhost:3103",
+    "snapshots": 14,
+    "screenshots": 14,
+    "consoleErrors": 0,
+    "networkRequests": 54,
+    "healthApiRequests": 0,
+    "healthExternalRequests": 0,
+    "overflow": false,
+    "failures": 0,
+    "log": "browser-evidence.json"
+  },
+  "executions": {
+    "total": 303,
+    "note": "44 focused + 36 shared + 223 historical; 62 exact-tree tests overlap and are an additional gate"
+  },
+  "overall": {
+    "passed": true
+  }
+}

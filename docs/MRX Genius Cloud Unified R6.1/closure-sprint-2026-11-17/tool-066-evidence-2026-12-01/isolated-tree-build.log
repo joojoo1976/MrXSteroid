@@ -1,0 +1,319 @@
+   ▲ Next.js 15.5.23
+   - Environments: .env.local, .env
+
+   Creating an optimized production build ...
+node.exe : Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Browserslist: b...ld. Please run::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled successfully in 72s
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/505) ...
+✅ Supabase configured: https://alghvtpkpspnqupbvodu.supabase.co
+✅ Supabase configured: https://alghvtpkpspnqupbvodu.supabase.co
+✅ Supabase configured: https://alghvtpkpspnqupbvodu.supabase.co
+   Generating static pages (126/505) 
+   Generating static pages (252/505) 
+   Generating static pages (378/505) 
+ ✓ Generating static pages (505/505)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                                      Size  First Load JS
+┌ ƒ /                                                                         25.7 kB         402 kB
+├ ƒ /_not-found                                                                 996 B         104 kB
+├ ƒ /about                                                                    2.95 kB         264 kB
+├ ƒ /accessibility                                                             2.9 kB         263 kB
+├ ƒ /admin                                                                    33.8 kB         406 kB
+├ ƒ /admin-analytics                                                          9.16 kB         277 kB
+├ ƒ /all-links                                                                4.04 kB         154 kB
+├ ƒ /api/admin/payment-receipts                                                 642 B         103 kB
+├ ƒ /api/admin/payment-receipts/[id]                                            642 B         103 kB
+├ ƒ /api/admin/payment-receipts/[id]/receipt                                    642 B         103 kB
+├ ƒ /api/admin/payouts                                                          642 B         103 kB
+├ ƒ /api/admin/payouts/approve                                                  642 B         103 kB
+├ ƒ /api/admin/payouts/gates                                                    642 B         103 kB
+├ ƒ /api/admin/refunds                                                          642 B         103 kB
+├ ƒ /api/admin/seo/audit-log                                                    642 B         103 kB
+├ ƒ /api/admin/seo/blocks                                                       642 B         103 kB
+├ ƒ /api/admin/seo/cannibalization                                              642 B         103 kB
+├ ƒ /api/admin/seo/cannibalization/[id]                                         642 B         103 kB
+├ ƒ /api/admin/seo/clusters                                                     642 B         103 kB
+├ ƒ /api/admin/seo/clusters/[id]                                                642 B         103 kB
+├ ƒ /api/admin/seo/competitors                                                  642 B         103 kB
+├ ƒ /api/admin/seo/keywords                                                     642 B         103 kB
+├ ƒ /api/admin/seo/keywords/[id]                                                642 B         103 kB
+├ ƒ /api/admin/seo/pins/[id]                                                    642 B         103 kB
+├ ƒ /api/admin/seo/reports/[report]                                             642 B         103 kB
+├ ƒ /api/admin/seo/seasonal                                                     642 B         103 kB
+├ ƒ /api/admin/seo/seasonal/[id]                                                642 B         103 kB
+├ ƒ /api/admin/seo/source-health                                                642 B         103 kB
+├ ƒ /api/admin/seo/sources                                                      642 B         103 kB
+├ ƒ /api/affiliate/create                                                       642 B         103 kB
+├ ƒ /api/affiliate/me                                                           642 B         103 kB
+├ ƒ /api/affiliate/referrals                                                    642 B         103 kB
+├ ƒ /api/affiliate/stats                                                        642 B         103 kB
+├ ƒ /api/auth/check-password                                                    642 B         103 kB
+├ ƒ /api/auth/resolve-phone                                                     642 B         103 kB
+├ ƒ /api/auth/welcome                                                           642 B         103 kB
+├ ƒ /api/calculate                                                              642 B         103 kB
+├ ƒ /api/checkout/instapay                                                      642 B         103 kB
+├ ƒ /api/checkout/kashier/session                                               642 B         103 kB
+├ ƒ /api/checkout/quote                                                         642 B         103 kB
+├ ƒ /api/contact                                                                642 B         103 kB
+├ ƒ /api/dashboard/metrics                                                      642 B         103 kB
+├ ƒ /api/dashboard/user                                                         642 B         103 kB
+├ ƒ /api/download                                                               642 B         103 kB
+├ ƒ /api/geo                                                                    642 B         103 kB
+├ ƒ /api/guest-claims/redeem                                                    642 B         103 kB
+├ ƒ /api/guest-claims/status                                                    642 B         103 kB
+├ ƒ /api/payments/callback                                                      642 B         103 kB
+├ ƒ /api/payments/create-invoice                                                642 B         103 kB
+├ ƒ /api/payments/create-session                                                642 B         103 kB
+├ ƒ /api/payments/evaluate-risk                                                 642 B         103 kB
+├ ƒ /api/payments/reconciliation                                                642 B         103 kB
+├ ƒ /api/payments/reconciliation/run                                            642 B         103 kB
+├ ƒ /api/payments/webhook                                                       642 B         103 kB
+├ ƒ /api/payouts/webhook                                                        642 B         103 kB
+├ ƒ /api/referral/track                                                         642 B         103 kB
+├ ƒ /api/seo/competitors                                                        642 B         103 kB
+├ ƒ /api/seo/keywords                                                           642 B         103 kB
+├ ƒ /api/seo/refresh                                                            642 B         103 kB
+├ ƒ /api/seo/report                                                             642 B         103 kB
+├ ƒ /api/seo/search-log                                                         642 B         103 kB
+├ ƒ /api/smarttools/ai/explain                                                  642 B         103 kB
+├ ƒ /api/smarttools/search                                                      642 B         103 kB
+├ ƒ /api/smarttools/tool-147                                                    642 B         103 kB
+├ ƒ /api/smarttools/tool-249                                                    642 B         103 kB
+├ ƒ /api/tools/logs                                                             642 B         103 kB
+├ ƒ /api/translate                                                              642 B         103 kB
+├ ƒ /api/webhooks/fourthwall                                                    642 B         103 kB
+├ ƒ /api/webhooks/kashier                                                       642 B         103 kB
+├ ƒ /api/webhooks/paymob                                                        642 B         103 kB
+├ ƒ /api/webhooks/spaceremit                                                    642 B         103 kB
+├ ƒ /api/webhooks/stripe                                                        642 B         103 kB
+├ ○ /apple-icon.png                                                               0 B            0 B
+├ ƒ /auth/callback                                                            4.45 kB         181 kB
+├ ƒ /blog                                                                     3.76 kB         264 kB
+├ ƒ /bodyfat                                                                    254 B         121 kB
+├ ƒ /cancel                                                                   4.86 kB         272 kB
+├ ƒ /careers                                                                  3.92 kB         265 kB
+├ ƒ /ccpa                                                                     2.85 kB         263 kB
+├ ƒ /checkout                                                                 53.5 kB         396 kB
+├ ƒ /claim-order                                                              9.16 kB         277 kB
+├ ƒ /contact                                                                  1.38 kB         354 kB
+├ ƒ /cookies                                                                  3.26 kB         264 kB
+├ ƒ /cycle                                                                    8.14 kB         273 kB
+├ ƒ /dashboard                                                                19.8 kB         281 kB
+├ ƒ /diagnostic                                                               6.11 kB         222 kB
+├ ƒ /disclaimer                                                               3.39 kB         264 kB
+├ ƒ /evaluate-risk                                                            1.62 kB         108 kB
+├ ƒ /faq                                                                      3.32 kB         264 kB
+├ ƒ /gdpr                                                                     2.88 kB         263 kB
+├ ƒ /genetic                                                                  5.52 kB         278 kB
+├ ƒ /halflife                                                                 5.75 kB         389 kB
+├ ○ /icon.png                                                                     0 B            0 B
+├ ƒ /injection                                                                4.62 kB         278 kB
+├ ƒ /lab                                                                      2.66 kB         307 kB
+├ ƒ /login                                                                    6.42 kB         321 kB
+├ ƒ /macro                                                                      263 B         158 kB
+├ ƒ /master-calculator                                                        3.21 kB         269 kB
+├ ƒ /medical-disclaimer                                                       2.52 kB         267 kB
+├ ƒ /payment-diagnostic                                                       7.43 kB         187 kB
+├ ƒ /payment-pending                                                          4.96 kB         310 kB
+├ ƒ /premium-resources                                                        3.62 kB         153 kB
+├ ƒ /privacy                                                                  2.07 kB         263 kB
+├ ƒ /profile                                                                  8.21 kB         269 kB
+├ ƒ /profile/affiliate                                                        6.03 kB         267 kB
+├ ƒ /refund                                                                   3.24 kB         264 kB
+├ ƒ /representative                                                           7.09 kB         274 kB
+├ ƒ /reset-password                                                           3.41 kB         318 kB
+├ ƒ /returns                                                                  3.09 kB         264 kB
+├ ƒ /shipping                                                                 3.18 kB         264 kB
+├ ƒ /signup                                                                   9.31 kB         324 kB
+├ ƒ /sitemap                                                                  3.46 kB         264 kB
+├ ƒ /smart-landing                                                            8.79 kB         293 kB
+├ ƒ /smarttools                                                                  3 kB         115 kB
+├ ● /smarttools/[category]                                                    1.09 kB         113 kB
+├   ├ /smarttools/nutrition
+├   ├ /smarttools/ai-nutrition-vision
+├   ├ /smarttools/body-composition
+├   └ [+12 more paths]
+├ ● /smarttools/[category]/[tool]                                             1.03 MB        1.63 MB
+├   ├ /smarttools/nutrition/macro
+├   ├ /smarttools/body-composition/bodyfat
+├   ├ /smarttools/injection-formulation/injection
+├   └ [+265 more paths]
+├ ƒ /smarttools/aromatization-risk                                              642 B         103 kB
+├ ƒ /smarttools/bmi                                                             642 B         103 kB
+├ ƒ /smarttools/bmr-tdee                                                        642 B         103 kB
+├ ƒ /smarttools/body-composition/body-fat                                     1.75 kB         104 kB
+├ ƒ /smarttools/body-composition/vision                                         642 B         103 kB
+├ ƒ /smarttools/genetic-potential                                             2.12 kB         105 kB
+├ ƒ /smarttools/hcg-serm-protocol                                               642 B         103 kB
+├ ƒ /smarttools/hpta-recovery                                                   642 B         103 kB
+├ ƒ /smarttools/injection-formulation/tool-144-homebrew-chemistry-calculator    642 B         103 kB
+├ ƒ /smarttools/multi-ester-pharmacokinetics                                    642 B         103 kB
+├ ƒ /smarttools/one-rep-max                                                     642 B         103 kB
+├ ƒ /smarttools/pct-timing                                                      642 B         103 kB
+├ ƒ /smarttools/protein-needs                                                   642 B         103 kB
+├ ƒ /smarttools/rest-timer                                                      642 B         103 kB
+├ ○ /smarttools/sitemap.xml                                                     642 B         103 kB
+├ ƒ /smarttools/strength-standards                                              642 B         103 kB
+├ ƒ /smarttools/timeline                                                        642 B         103 kB
+├ ƒ /smarttools/tool-006-estrogen-prolactin                                     642 B         103 kB
+├ ƒ /smarttools/tool-007-bloodwork-analyzer                                     642 B         103 kB
+├ ƒ /smarttools/tool-008-side-effect-tracker                                    642 B         103 kB
+├ ƒ /smarttools/tool-009-injection-site-rotator                                 642 B         103 kB
+├ ƒ /smarttools/tool-010-compound-stack-builder                                 642 B         103 kB
+├ ƒ /smarttools/tool-011-progress-tracker                                       642 B         103 kB
+├ ƒ /smarttools/tool-012-calorie-adjuster                                       642 B         103 kB
+├ ƒ /smarttools/tool-013-macro-optimizer                                        642 B         103 kB
+├ ƒ /smarttools/tool-014-water-retention                                        642 B         103 kB
+├ ƒ /smarttools/tool-015-shbg-modulator                                         642 B         103 kB
+├ ƒ /smarttools/tool-016-half-life-calculator                                   642 B         103 kB
+├ ƒ /smarttools/tool-016-libido-calculator                                      642 B         103 kB
+├ ƒ /smarttools/tool-017-drug-interaction                                       642 B         103 kB
+├ ƒ /smarttools/tool-017-injection-volume                                       642 B         103 kB
+├ ƒ /smarttools/tool-018-hpta-recovery                                          642 B         103 kB
+├ ƒ /smarttools/tool-019-cardio-monitor                                         642 B         103 kB
+├ ƒ /smarttools/tool-020-genetic-potential                                      642 B         103 kB
+├ ƒ /smarttools/tool-021-peptide-protocol                                       642 B         103 kB
+├ ƒ /smarttools/tool-022-half-life-stacker                                      642 B         103 kB
+├ ƒ /smarttools/tool-023-trt-optimization                                       642 B         103 kB
+├ ƒ /smarttools/tool-024-bloodwork-interpreter                                  642 B         103 kB
+├ ƒ /smarttools/tool-025-drug-interaction-pro                                   642 B         103 kB
+├ ƒ /smarttools/tool-026-injection-pain                                         642 B         103 kB
+├ ƒ /smarttools/tool-027-ester-conversion                                       642 B         103 kB
+├ ƒ /smarttools/tool-028-stacking-synergy                                       642 B         103 kB
+├ ƒ /smarttools/tool-029-side-effect-early-warning                              642 B         103 kB
+├ ƒ /smarttools/tool-030-cycle-cost-calculator                                  642 B         103 kB
+├ ƒ /smarttools/tool-031-cycle-length-optimizer                                 642 B         103 kB
+├ ƒ /smarttools/tool-032-advanced-pct-planner                                   642 B         103 kB
+├ ƒ /smarttools/tool-033-bloodwork-trend-analyzer                               642 B         103 kB
+├ ƒ /smarttools/tool-034-compound-clearance                                     642 B         103 kB
+├ ƒ /smarttools/tool-035-hormone-conversion                                     642 B         103 kB
+├ ƒ /smarttools/tool-036-injection-schedule                                     642 B         103 kB
+├ ƒ /smarttools/tool-037-side-effect-probability                                642 B         103 kB
+├ ƒ /smarttools/tool-038-stack-compatibility                                    642 B         103 kB
+├ ƒ /smarttools/tool-039-liver-enzyme-tracker                                   642 B         103 kB
+├ ƒ /smarttools/tool-040-lipid-profile-optimizer                                642 B         103 kB
+├ ƒ /smarttools/tool-041-hematocrit-monitor                                     642 B         103 kB
+├ ƒ /smarttools/tool-042-estrogen-management                                    642 B         103 kB
+├ ƒ /smarttools/tool-043-prolactin-management                                   642 B         103 kB
+├ ƒ /smarttools/tool-044-dht-side-effects                                       642 B         103 kB
+├ ƒ /smarttools/tool-045-cycle-break-planner                                    642 B         103 kB
+├ ƒ /smarttools/tool-046-trt-lifetime                                           642 B         103 kB
+├ ƒ /smarttools/tool-047-fertility-preservation                                 642 B         103 kB
+├ ƒ /smarttools/tool-048-cardiovascular-risk                                    642 B         103 kB
+├ ƒ /smarttools/tool-049-bone-density                                           642 B         103 kB
+├ ƒ /smarttools/tool-050-mental-health                                          642 B         103 kB
+├ ƒ /smarttools/tool-051-peptide-dosage-calculator                              642 B         103 kB
+├ ƒ /smarttools/tool-052-growth-hormone-protocol-planner                        642 B         103 kB
+├ ƒ /smarttools/tool-053-insulin-conversion-calculator                          642 B         103 kB
+├ ƒ /smarttools/tool-054-glucose-tracker                                        642 B         103 kB
+├ ƒ /smarttools/tool-055-insulin-sensitivity-optimizer                          642 B         103 kB
+├ ƒ /smarttools/tool-056-mini-pct-calculator                                    642 B         103 kB
+├ ƒ /smarttools/tool-057-free-testosterone-manager                              642 B         103 kB
+├ ƒ /smarttools/tool-058-androgenic-balance-calculator                          642 B         103 kB
+├ ƒ /smarttools/tool-059-androgen-receptor-optimizer                            642 B         103 kB
+├ ƒ /smarttools/tool-060-5-alpha-conversion-calculator                          642 B         103 kB
+├ ƒ /smarttools/tool-061-hair-loss-tracker                                      642 B         103 kB
+├ ƒ /smarttools/tool-062-prostate-health-manager                                642 B         103 kB
+├ ƒ /smarttools/tool-063-testicular-suppression-calculator                      642 B         103 kB
+├ ƒ /smarttools/tool-064-sperm-production-optimizer                             642 B         103 kB
+├ ƒ /smarttools/tool-065-aromatase-conversion-calculator                        642 B         103 kB
+├ ƒ /smarttools/tool-066-estrogen-sensitivity-manager                           642 B         103 kB
+├ ƒ /smarttools/tool-067-estrogen-balance-calculator                            642 B         103 kB
+├ ƒ /smarttools/tool-068-gynecomastia-tracker                                   642 B         103 kB
+├ ƒ /smarttools/tool-069-detoxification-optimizer                               642 B         103 kB
+├ ƒ /smarttools/tool-070-oxidative-stress-calculator                            642 B         103 kB
+├ ƒ /smarttools/tool-071-antioxidant-manager                                    642 B         103 kB
+├ ƒ /smarttools/tool-072-systemic-inflammation-calculator                       642 B         103 kB
+├ ƒ /smarttools/tool-073-immune-system-optimizer                                642 B         103 kB
+├ ƒ /smarttools/tool-074-blood-pressure-tracker                                 642 B         103 kB
+├ ƒ /smarttools/tool-075-arterial-health-manager                                642 B         103 kB
+├ ƒ /smarttools/tool-076-blood-viscosity-calculator                             642 B         103 kB
+├ ƒ /smarttools/tool-077-nitric-oxide-optimizer                                 642 B         103 kB
+├ ƒ /smarttools/tool-078-endothelial-health-manager                             642 B         103 kB
+├ ƒ /smarttools/tool-079-fat-metabolism-calculator                              642 B         103 kB
+├ ƒ /smarttools/tool-080-mitochondrial-optimizer                                642 B         103 kB
+├ ƒ /smarttools/tool-081-cellular-aging-calculator                              642 B         103 kB
+├ ƒ /smarttools/tool-082-telomere-manager                                       642 B         103 kB
+├ ƒ /smarttools/tool-083-anti-aging-inflammation-calculator                     642 B         103 kB
+├ ƒ /smarttools/tool-084-cognitive-enhancer                                     642 B         103 kB
+├ ƒ /smarttools/tool-085-sleep-quality-manager                                  642 B         103 kB
+├ ƒ /smarttools/tool-086-cortisol-stress-calculator                             642 B         103 kB
+├ ƒ /smarttools/tool-087-mood-optimizer                                         642 B         103 kB
+├ ƒ /smarttools/tool-088-dopamine-tracker                                       642 B         103 kB
+├ ƒ /smarttools/tool-089-serotonin-manager                                      642 B         103 kB
+├ ƒ /smarttools/tool-090-female-hormone-balance-calculator                      642 B         103 kB
+├ ƒ /smarttools/tool-091-female-health-optimizer                                642 B         103 kB
+├ ƒ /smarttools/tool-092-female-dosage-calculator                               642 B         103 kB
+├ ƒ /smarttools/tool-093-menstrual-cycle-manager                                642 B         103 kB
+├ ƒ /smarttools/tool-094-pregnancy-risk-calculator                              642 B         103 kB
+├ ƒ /smarttools/tool-095-skin-health-optimizer                                  642 B         103 kB
+├ ƒ /smarttools/tool-096-hair-nail-tracker                                      642 B         103 kB
+├ ƒ /smarttools/tool-097-hydration-balance-calculator                           642 B         103 kB
+├ ƒ /smarttools/tool-098-sodium-potassium-manager                               642 B         103 kB
+├ ƒ /smarttools/tool-099-digestive-health-optimizer                             642 B         103 kB
+├ ƒ /smarttools/tool-100-comprehensive-report-generator                         642 B         103 kB
+├ ƒ /smarttools/tool-101-sarm-to-aas-transition-bridge-predictor                642 B         103 kB
+├ ƒ /smarttools/tool-102-subcutaneous-vs-intramuscular-pk-modeler               642 B         103 kB
+├ ƒ /smarttools/tool-103-renal-function-hydration-index                         642 B         103 kB
+├ ƒ /smarttools/tool-104-thyroid-metabolic-rate-dynamics                        642 B         103 kB
+├ ƒ /smarttools/tool-105-ai-health-data-fusion-hub                              642 B         103 kB
+├ ƒ /smarttools/tool-106-glycogen-supercompensation-water-modeler               642 B         103 kB
+├ ƒ /smarttools/tool-107-contest-prep-peak-week-manipulator                     642 B         103 kB
+├ ƒ /smarttools/tool-108-ai-body-composition-vision-engine                      642 B         103 kB
+├ ƒ /smarttools/tool-109-competition-readiness-posing-os                        642 B         103 kB
+├ ƒ /smarttools/tool-110-ai-meal-vision-scanner                                 642 B         103 kB
+├ ƒ /smarttools/tool-111-smart-food-macro-substitution                          642 B         103 kB
+├ ƒ /smarttools/tool-126-neuromuscular-explosiveness-modeler                    642 B         103 kB
+├ ƒ /smarttools/tool-127-ai-daily-readiness-explainer                           642 B         103 kB
+├ ƒ /smarttools/tool-128-training-load-acute-chronic-ratio                      642 B         103 kB
+├ ƒ /smarttools/tool-129-ai-adaptive-training-planner                           642 B         103 kB
+├ ƒ /smarttools/tool-130-ai-plateau-detective                                   642 B         103 kB
+├ ƒ /smarttools/tool-131-transformation-forecast-trajectory-engine              642 B         103 kB
+├ ƒ /smarttools/tool-133-rep-tempo-velocity-loss-analyzer                       642 B         103 kB
+├ ƒ /smarttools/tool-134-mobility-movement-symmetry-screen                      642 B         103 kB
+├ ƒ /smarttools/tool-135-exercise-substitution-ai                               642 B         103 kB
+├ ƒ /smarttools/tool-136-physique-golden-ratio-score                            642 B         103 kB
+├ ƒ /smarttools/tool-140-dosage-unit-conversion-engine                          642 B         103 kB
+├ ƒ /smarttools/tool-141-carrier-oil-viscosity-syringe-pressure                 642 B         103 kB
+├ ƒ /smarttools/tool-142-compound-purity-active-yield-estimator                 642 B         103 kB
+├ ƒ /smarttools/tool-143-storage-stability-thermal-degradation-estimator        642 B         103 kB
+├ ƒ /smarttools/tool-144-homebrew-chemistry-calculator                          642 B         103 kB
+├ ƒ /smarttools/tool-145-habit-intelligence-consistency-coach                   642 B         103 kB
+├ ƒ /smarttools/tool-146-ai-safety-gate-emergency-protocol                      642 B         103 kB
+├ ƒ /smarttools/tool-148-personal-fitness-memory-layer                          642 B         103 kB
+├ ƒ /smarttools/tool-149-physique-trajectory-simulator                          642 B         103 kB
+├ ƒ /smarttools/tool-150-ai-performance-command-center                          642 B         103 kB
+├ ƒ /smarttools/water-intake                                                    642 B         103 kB
+├ ƒ /success                                                                  7.37 kB         275 kB
+├ ƒ /support                                                                    866 B         103 kB
+├ ƒ /terms                                                                    2.12 kB         263 kB
+├ ƒ /timeline                                                                   347 B         427 kB
+└ ƒ /TransformationTimeline                                                     347 B         427 kB
++ First Load JS shared by all                                                  103 kB
+  ├ chunks/3687-cbc24c27b26413bc.js                                           46.2 kB
+  ├ chunks/a380cbb5-83e5a71e08b751b0.js                                       54.2 kB
+  └ other shared chunks (total)                                               2.14 kB
+
+
+ƒ Middleware                                                                    35 kB
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

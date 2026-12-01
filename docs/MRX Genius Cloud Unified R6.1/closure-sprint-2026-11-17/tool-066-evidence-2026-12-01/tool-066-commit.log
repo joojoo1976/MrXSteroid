@@ -1,0 +1,45 @@
+commit 7dacdefe4d83fff5418e539667be7e1ad8c7f4fb
+Author:     George Mourice <foryoutalk@hotmail.com>
+AuthorDate: Tue Dec 1 06:25:33 2026 +0200
+Commit:     George Mourice <foryoutalk@hotmail.com>
+CommitDate: Tue Dec 1 06:25:33 2026 +0200
+
+    feat(tool-066): descriptive estrogen symptom-domain log (R6.1)
+    
+    Replace the legacy 0-20 estrogen-sensitivity score and E2 band with a
+    guarded descriptive record: five symptom inputs, a 0-4 affected-domain
+    count, and explicit N/A for pattern, score, E2 interpretation, band,
+    status, assessment, prediction, recommendation, range and confidence.
+    
+    - strict input/result schemas, deterministic engine and 17 suppressed claims
+    - descriptive contract, pipeline, GENIUS-12 UI with CORE-5 boxes
+    - EN/AR RTL parity (129/129), Excel-safe local CSV
+    - manifest, catalog, batch, AI-suppression and header regressions
+    - no AI transfer, persistence, dashboard snapshot, history or auto-save
+
+ .../smarttools/SmartToolsAIExperience.test.tsx     |   7 +
+ components/smarttools/SmartToolsAIExperience.tsx   |   5 +-
+ ...-estrogen-sensitivity-manager.degraded.test.tsx |  28 ++
+ ...ool-066-estrogen-sensitivity-manager.genius.tsx | 173 +++++++++
+ .../tool-066-estrogen-sensitivity-manager.test.tsx | 145 ++++++++
+ .../tool-066-estrogen-sensitivity-manager.tsx      | 410 ++++++++++++++-------
+ i18n/tool-066-estrogen-sensitivity-manager.json    | 296 ++++++++++++---
+ lib/tools/adapters/tool-066-070-batch.test.ts      |  18 +-
+ .../tool-066-estrogen-sensitivity-manager.ts       | 101 +----
+ .../tool-066-estrogen-sensitivity-manager.test.ts  |  86 +++--
+ .../tool-066-estrogen-sensitivity-manager.ts       |  86 ++---
+ lib/tools/r6/manifest.test.ts                      |   1 +
+ lib/tools/r6/manifest.ts                           |   3 +
+ ...6-estrogen-sensitivity-manager-contract.test.ts | 135 +++++++
+ ...ol-066-estrogen-sensitivity-manager-contract.ts | 409 ++++++++++++++++++++
+ ...6-estrogen-sensitivity-manager-pipeline.test.ts |  87 +++++
+ ...ol-066-estrogen-sensitivity-manager-pipeline.ts | 191 ++++++++++
+ .../tool-066-estrogen-sensitivity-manager.test.ts  | 148 ++++++++
+ .../tool-066-estrogen-sensitivity-manager.ts       | 142 +++++--
+ lib/tools/smartToolsCatalog7.ts                    |   2 +-
+ 20 files changed, 2088 insertions(+), 385 deletions(-)
+
+7dacdefe feat(tool-066): descriptive estrogen symptom-domain log (R6.1)
+52e036c9 docs(tool-065): reconcile 93.10% strict and 94.25% inclusive scores
+e8408c2e docs(tool-065): seal R6.1 evidence (94.25% E3-local)
+

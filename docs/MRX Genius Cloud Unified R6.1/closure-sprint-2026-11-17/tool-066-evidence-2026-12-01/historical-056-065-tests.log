@@ -1,0 +1,83 @@
+
+ RUN  v4.1.10 E:/mrx-hist-065
+
+ ✓ |jsdom| components/tools/tool-063-testicular-suppression-calculator.degraded.test.tsx (1 test) 1405ms
+     ✓ shows DEGRADED and no clinical value when the guarded pipeline fails  1401ms
+ ✓ |jsdom| components/tools/tool-064-sperm-production-optimizer.degraded.test.tsx (1 test) 1626ms
+     ✓ shows DEGRADED and no clinical value when the guarded pipeline fails  1622ms
+ ✓ |jsdom| components/tools/tool-063-testicular-suppression-calculator.test.tsx (8 tests) 4278ms
+     ✓ starts EMPTY with a blank week field, not a 12-week default  1055ms
+     ✓ shows PARTIAL when a label is selected without weeks  523ms
+     ✓ shows INVALID and a localized error for a fractional week  834ms
+     ✓ shows FULL with 2.8 months, one block and explicit unavailable clinical fields  385ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  370ms
+     ✓ keeps the export disabled until a valid entry, with no defaults  417ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the error  399ms
+ ✓ |jsdom| components/tools/tool-064-sperm-production-optimizer.test.tsx (8 tests) 4425ms
+     ✓ starts EMPTY with blank month and sleep fields, not a six-month default  1230ms
+     ✓ shows PARTIAL when sleep is entered without months  590ms
+     ✓ shows INVALID and a localized error for a negative month  787ms
+     ✓ shows FULL with 26.1 weeks, two blocks and explicit unavailable clinical fields  359ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  383ms
+     ✓ keeps the export disabled until a valid entry, with no defaults  455ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the precision error  404ms
+ ✓ |node| lib/tools/engines/tool-057-free-testosterone-manager.test.ts (3 tests) 12ms
+ ✓ |jsdom| components/tools/tool-065-aromatase-conversion-calculator.test.tsx (9 tests) 5240ms
+     ✓ starts EMPTY with blank fields, not the legacy 200 mg / 3 default  1140ms
+     ✓ shows PARTIAL when only the dose is entered  546ms
+     ✓ shows INVALID and a localized error for a negative dose  863ms
+     ✓ shows FULL with 600 mg/week and 85.7 mg/day, and no E2 or band  559ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  507ms
+     ✓ keeps the export disabled until both fields are valid  444ms
+     ✓ computes the descriptive what-if daily average without a clinical claim  350ms
+     ✓ does not read or write browser storage  307ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the precision error  518ms
+ ✓ |node| lib/tools/engines/tool-056-mini-pct-calculator.test.ts (3 tests) 15ms
+ ✓ |jsdom| components/tools/tool-062-prostate-health-manager.test.tsx (8 tests) 5797ms
+     ✓ starts EMPTY with blank fields and no value prefilled  1353ms
+     ✓ shows PARTIAL for a previous value without the current value  883ms
+     ✓ shows INVALID, aria-invalid and a localized error for malformed input  705ms
+     ✓ shows FULL arithmetic with a 2-decimal difference, percentage and explicit N/A panels  752ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  523ms
+     ✓ shows the current value as the primary result when no previous value exists  509ms
+     ✓ does not read or write browser storage  376ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the error  688ms
+ ✓ |node| lib/tools/schemas/tool-062-prostate-health-manager.test.ts (10 tests) 59ms
+ ✓ |node| lib/tools/r6/tool-063-testicular-suppression-calculator-pipeline.test.ts (4 tests) 79ms
+ ✓ |node| lib/tools/r6/tool-065-aromatase-conversion-calculator-pipeline.test.ts (5 tests) 83ms
+ ✓ |node| lib/tools/r6/tool-064-sperm-production-optimizer-pipeline.test.ts (5 tests) 42ms
+ ✓ |node| lib/tools/schemas/tool-064-sperm-production-optimizer.test.ts (10 tests) 37ms
+ ✓ |node| lib/tools/adapters/tool-056-060-batch.test.ts (5 tests) 37ms
+ ✓ |jsdom| components/tools/tool-065-aromatase-conversion-calculator.degraded.test.tsx (1 test) 1873ms
+     ✓ shows DEGRADED and no clinical value when the guarded pipeline fails  1867ms
+ ✓ |node| lib/tools/schemas/tool-065-aromatase-conversion-calculator.test.ts (10 tests) 47ms
+ ✓ |node| lib/tools/adapters/tool-061-065-batch.test.ts (5 tests) 49ms
+ ✓ |jsdom| components/tools/tool-062-prostate-health-manager.degraded.test.tsx (1 test) 1934ms
+     ✓ shows DEGRADED with no substitute value when the guarded pipeline fails  1915ms
+ ✓ |node| lib/tools/r6/tool-062-prostate-health-manager-pipeline.test.ts (4 tests) 73ms
+ ✓ |node| lib/tools/r6/tool-062-prostate-health-manager-contract.test.ts (15 tests) 30ms
+ ✓ |node| lib/tools/r6/tool-063-testicular-suppression-calculator-contract.test.ts (13 tests) 32ms
+ ✓ |node| lib/tools/schemas/tool-063-testicular-suppression-calculator.test.ts (10 tests) 31ms
+ ✓ |node| lib/tools/r6/tool-064-sperm-production-optimizer-contract.test.ts (13 tests) 27ms
+ ✓ |node| lib/tools/engines/tool-058-androgenic-balance-calculator.test.ts (3 tests) 13ms
+ ✓ |node| lib/tools/r6/tool-065-aromatase-conversion-calculator-contract.test.ts (13 tests) 28ms
+ ✓ |jsdom| components/tools/tool-061-080-header-preferences.test.tsx (18 tests) 6242ms
+     ✓ Tool 061 follows global locale while retaining domain units  1305ms
+     ✓ Tool 062 follows global locale while retaining domain units  1091ms
+     ✓ Tool 063 follows global locale while retaining domain units  530ms
+     ✓ Tool 064 follows global locale while retaining domain units  513ms
+     ✓ Tool 065 follows global locale while retaining domain units  429ms
+     ✓ Tool 076 follows global locale while retaining domain units  312ms
+ ✓ |node| lib/tools/engines/tool-065-aromatase-conversion-calculator.test.ts (7 tests) 15ms
+ ✓ |node| lib/tools/engines/tool-059-androgen-receptor-optimizer.test.ts (3 tests) 14ms
+ ✓ |node| lib/tools/engines/tool-061-hair-loss-tracker.test.ts (3 tests) 13ms
+ ✓ |node| lib/tools/engines/tool-063-testicular-suppression-calculator.test.ts (7 tests) 24ms
+ ✓ |node| lib/tools/engines/tool-062-prostate-health-manager.test.ts (7 tests) 18ms
+ ✓ |node| lib/tools/engines/tool-064-sperm-production-optimizer.test.ts (7 tests) 16ms
+ ✓ |node| lib/tools/engines/tool-060-5-alpha-conversion-calculator.test.ts (3 tests) 12ms
+
+ Test Files  33 passed (33)
+      Tests  223 passed (223)
+   Start at  06:04:20
+   Duration  16.15s (transform 11.60s, setup 3.41s, import 26.58s, tests 33.62s, environment 20.40s)
+

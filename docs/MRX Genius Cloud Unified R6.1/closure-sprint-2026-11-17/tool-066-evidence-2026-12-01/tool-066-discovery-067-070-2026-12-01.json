@@ -1,0 +1,134 @@
+{
+  "capturedAt": "2026-12-01T03:29:14.799Z",
+  "mode": "read-only",
+  "tools": {
+    "tool-067-estrogen-balance-calculator": [
+      {
+        "path": "components/tools/tool-067-estrogen-balance-calculator.tsx",
+        "bytes": 8617,
+        "sha256": "7CDF12DC233F344EAC4D6DADB0847F88F2DC0DA3468C9BD6ABB1445CF24ADFF2"
+      },
+      {
+        "path": "lib/tools/engines/tool-067-estrogen-balance-calculator.ts",
+        "bytes": 1623,
+        "sha256": "FD749F0D18DB2598D1B2D0D42C53331045E9554111B7D3F49C3ECB8A5B359B25"
+      },
+      {
+        "path": "lib/tools/engines/tool-067-estrogen-balance-calculator.test.ts",
+        "bytes": 1480,
+        "sha256": "5D0E09AC3CE1FDE2040094E9202216E5EBDD06736167634F33D7FC84CD01D80D"
+      },
+      {
+        "path": "lib/tools/schemas/tool-067-estrogen-balance-calculator.ts",
+        "bytes": 1027,
+        "sha256": "EF6270EFB09C848960E4107DD8B4A3BD29809E23190813D0B26FDF66DF8E08C5"
+      },
+      {
+        "path": "lib/tools/adapters/tool-067-estrogen-balance-calculator.ts",
+        "bytes": 2911,
+        "sha256": "163F11C25B20E247FD0ABDC57BD32AC6953AA14F59401529E5D8B6CC5E23556F"
+      },
+      {
+        "path": "i18n/tool-067-estrogen-balance-calculator.json",
+        "bytes": 1008,
+        "sha256": "E16602EFF23BB12F1899397628042EE76CFD7539C81FB20632B70D08067DBF38"
+      }
+    ],
+    "tool-068-gynecomastia-tracker": [
+      {
+        "path": "components/tools/tool-068-gynecomastia-tracker.tsx",
+        "bytes": 10391,
+        "sha256": "4291A3BFC3AD34EE50C39AF5CA8C0C72B25E5D5711C20E8CFFBF854206ED243A"
+      },
+      {
+        "path": "lib/tools/engines/tool-068-gynecomastia-tracker.ts",
+        "bytes": 2371,
+        "sha256": "CAD9370A13661B8D8C7B8E8D8463A58CC62EFCEA340AF0311BBBE3E9BA261AF8"
+      },
+      {
+        "path": "lib/tools/engines/tool-068-gynecomastia-tracker.test.ts",
+        "bytes": 1715,
+        "sha256": "400A1A31A57B6A19FFFD0DECAD95E10ED16CFBCC462F0C0BD7356B2CD43246C5"
+      },
+      {
+        "path": "lib/tools/schemas/tool-068-gynecomastia-tracker.ts",
+        "bytes": 1184,
+        "sha256": "EB50E87FF930F03E4164B33DA1FCB4BFEC85D3579E5AA58109B42FF88C666913"
+      },
+      {
+        "path": "lib/tools/adapters/tool-068-gynecomastia-tracker.ts",
+        "bytes": 3184,
+        "sha256": "99EE787DFA60E10AC6E95EEB38915A2E604D283E12FC5B7AF47A0C7B56CEC016"
+      },
+      {
+        "path": "i18n/tool-068-gynecomastia-tracker.json",
+        "bytes": 1772,
+        "sha256": "C3BDB8F6A2117FF16A298A02665E7C19409E369665ACB94EBC6FAC3E31571B9C"
+      }
+    ],
+    "tool-069-detoxification-optimizer": [
+      {
+        "path": "components/tools/tool-069-detoxification-optimizer.tsx",
+        "bytes": 11351,
+        "sha256": "D8CBBAC1F85CF1EA8BD6000FE9612ACD7DB9C8647E84FD55410CB096655C6154"
+      },
+      {
+        "path": "lib/tools/engines/tool-069-detoxification-optimizer.ts",
+        "bytes": 3322,
+        "sha256": "37A3DEC4021E5349DD87F72B614FAA13B6054B6683FA2C0641D8C8765D84F2D3"
+      },
+      {
+        "path": "lib/tools/engines/tool-069-detoxification-optimizer.test.ts",
+        "bytes": 2195,
+        "sha256": "EF921AA1D1F99E96A64AE546D82072A2B0DD9A9D24970ACBF8AF50420B458D0E"
+      },
+      {
+        "path": "lib/tools/schemas/tool-069-detoxification-optimizer.ts",
+        "bytes": 1277,
+        "sha256": "040ACD074DE27B7C04B9E32416A6DE736C343508D06833C346131F98528F52AC"
+      },
+      {
+        "path": "lib/tools/adapters/tool-069-detoxification-optimizer.ts",
+        "bytes": 3181,
+        "sha256": "4C103DCC0912C68CE524EA60AB3E0D73B83673D1AF5CEFC0D7113C29F0B8ED1C"
+      },
+      {
+        "path": "i18n/tool-069-detoxification-optimizer.json",
+        "bytes": 1987,
+        "sha256": "86AB2ABEDD1A6656CDBFFBD44BA24C168B8A78164B6799990D65C5203C8A12A3"
+      }
+    ],
+    "tool-070-oxidative-stress-calculator": [
+      {
+        "path": "components/tools/tool-070-oxidative-stress-calculator.tsx",
+        "bytes": 10881,
+        "sha256": "C549D5304F35A520DB6352C7528F0598DEAE18BCBEE5FCBAC4E7FBAA6CF7AB00"
+      },
+      {
+        "path": "lib/tools/engines/tool-070-oxidative-stress-calculator.ts",
+        "bytes": 3151,
+        "sha256": "4EC07FFD7C06F6F08D8C3C1BFFAF6B1A10097ACC12C09929B3808CBDC3F21CFE"
+      },
+      {
+        "path": "lib/tools/engines/tool-070-oxidative-stress-calculator.test.ts",
+        "bytes": 2239,
+        "sha256": "B265861D85A8CCB309B42272DA4E85977AC3575A212829F339A55CC977EF57F9"
+      },
+      {
+        "path": "lib/tools/schemas/tool-070-oxidative-stress-calculator.ts",
+        "bytes": 1295,
+        "sha256": "A9EA4BF90196DA6D8DCA8A7D744BE6302946B4991D1B17AC3E97E020ED4A43A6"
+      },
+      {
+        "path": "lib/tools/adapters/tool-070-oxidative-stress-calculator.ts",
+        "bytes": 3194,
+        "sha256": "593984316DF20D96B9A49AD3B6953F2C53BA83A739EF406DB03AF3E38EB19619"
+      },
+      {
+        "path": "i18n/tool-070-oxidative-stress-calculator.json",
+        "bytes": 1934,
+        "sha256": "66BA5EA509C7B8FDE75B28FBFC65A33486A1BDD068B033D56B2CF859965843A6"
+      }
+    ]
+  }
+}
