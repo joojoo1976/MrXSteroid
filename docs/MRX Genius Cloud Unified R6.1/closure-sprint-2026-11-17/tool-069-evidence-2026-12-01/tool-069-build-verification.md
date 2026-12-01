@@ -24,6 +24,6 @@ The hierarchical public URL `/smarttools/medical-monitoring/tool-069-detoxificat
 
 ## Expected environment warnings
 
-The shell logs four expected local-environment messages: missing `SUPABASE_URL`/`SUPABASE_ANON_KEY` for this production-start process, and a missing SpaceRemit public key. They are pre-existing project configuration warnings, not 069 build or runtime failures. The build still completed with exit 0.
+The shell logs two expected local-configuration messages covering three missing values: one Supabase validation object names `SUPABASE_URL` and `SUPABASE_ANON_KEY`, and one warning reports the missing SpaceRemit public key. They are pre-existing project configuration warnings, not 069 build or runtime failures. The build still completed with exit 0.
 
 No TypeScript, ESLint or page-generation error was reported for Tool 069.
