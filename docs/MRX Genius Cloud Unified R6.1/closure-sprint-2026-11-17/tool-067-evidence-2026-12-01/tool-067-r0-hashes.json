@@ -1,0 +1,44 @@
+{
+  "tool_id": "mrx.tool.067-estrogen-balance-calculator",
+  "baseline": "e8408c2e9c50b5fa00ab113ff119dc39e1b26812",
+  "source_commit": "622f3375259890fc6b0fa49c9ad8fb9ed41ff09d",
+  "prewrite_match": "6/6",
+  "files": [
+    {
+      "path": "components/tools/tool-067-estrogen-balance-calculator.tsx",
+      "sha256": "7CDF12DC233F344EAC4D6DADB0847F88F2DC0DA3468C9BD6ABB1445CF24ADFF2",
+      "bytes": 8617,
+      "prewrite_match": true
+    },
+    {
+      "path": "lib/tools/engines/tool-067-estrogen-balance-calculator.ts",
+      "sha256": "FD749F0D18DB2598D1B2D0D42C53331045E9554111B7D3F49C3ECB8A5B359B25",
+      "bytes": 1623,
+      "prewrite_match": true
+    },
+    {
+      "path": "lib/tools/engines/tool-067-estrogen-balance-calculator.test.ts",
+      "sha256": "5D0E09AC3CE1FDE2040094E9202216E5EBDD06736167634F33D7FC84CD01D80D",
+      "bytes": 1480,
+      "prewrite_match": true
+    },
+    {
+      "path": "lib/tools/schemas/tool-067-estrogen-balance-calculator.ts",
+      "sha256": "EF6270EFB09C848960E4107DD8B4A3BD29809E23190813D0B26FDF66DF8E08C5",
+      "bytes": 1027,
+      "prewrite_match": true
+    },
+    {
+      "path": "lib/tools/adapters/tool-067-estrogen-balance-calculator.ts",
+      "sha256": "163F11C25B20E247FD0ABDC57BD32AC6953AA14F59401529E5D8B6CC5E23556F",
+      "bytes": 2911,
+      "prewrite_match": true
+    },
+    {
+      "path": "i18n/tool-067-estrogen-balance-calculator.json",
+      "sha256": "E16602EFF23BB12F1899397628042EE76CFD7539C81FB20632B70D08067DBF38",
+      "bytes": 1008,
+      "prewrite_match": true
+    }
+  ]
+}

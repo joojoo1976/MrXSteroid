@@ -1,0 +1,66 @@
+SOURCE COMMIT VERIFICATION
+========================
+captured_at=2026-12-01T11:13:29.8783946+02:00
+worktree=E:/MrXSteroid-worktrees/tool067-verify
+branch=HEAD
+head=622f3375259890fc6b0fa49c9ad8fb9ed41ff09d
+
+git show -s --format=fuller
+commit 622f3375259890fc6b0fa49c9ad8fb9ed41ff09d
+Author:     George Mourice <foryoutalk@hotmail.com>
+AuthorDate: Tue Dec 1 10:31:56 2026 +0200
+Commit:     George Mourice <foryoutalk@hotmail.com>
+CommitDate: Tue Dec 1 10:31:56 2026 +0200
+
+    feat(tool-067): replace unsupported estrogen ratio with descriptive same-unit record
+    
+    Remove the 14:1-30:1 target, <15/>60 warnings and dominance bands. Show total T and E2 separately with an exact T ng/dL to pg/mL conversion and a dimensionless same-unit mass-concentration quotient. Add strict schema, descriptive engine, guarded pipeline, N/A extension, GENIUS-12 UI, i18n and tests. No model, warning, recommendation, persistence or AI transfer.
+
+git show --stat --oneline --no-renames
+622f3375 feat(tool-067): replace unsupported estrogen ratio with descriptive same-unit record
+ .../smarttools/SmartToolsAIExperience.test.tsx     |   7 +
+ components/smarttools/SmartToolsAIExperience.tsx   |   5 +-
+ ...7-estrogen-balance-calculator.degraded.test.tsx |  26 ++
+ ...tool-067-estrogen-balance-calculator.genius.tsx | 174 ++++++++++
+ .../tool-067-estrogen-balance-calculator.test.tsx  | 139 ++++++++
+ .../tools/tool-067-estrogen-balance-calculator.tsx | 363 +++++++++++++++------
+ i18n/tool-067-estrogen-balance-calculator.json     | 232 ++++++++++++-
+ lib/tools/adapters/tool-066-070-batch.test.ts      |   8 +-
+ .../tool-067-estrogen-balance-calculator.ts        |  94 +-----
+ .../tool-067-estrogen-balance-calculator.test.ts   |  77 +++--
+ .../tool-067-estrogen-balance-calculator.ts        |  66 ++--
+ lib/tools/r6/manifest.test.ts                      |   1 +
+ lib/tools/r6/manifest.ts                           |   3 +
+ ...67-estrogen-balance-calculator-contract.test.ts | 115 +++++++
+ ...ool-067-estrogen-balance-calculator-contract.ts | 339 +++++++++++++++++++
+ ...67-estrogen-balance-calculator-pipeline.test.ts | 112 +++++++
+ ...ool-067-estrogen-balance-calculator-pipeline.ts | 192 +++++++++++
+ .../tool-067-estrogen-balance-calculator.test.ts   | 119 +++++++
+ .../tool-067-estrogen-balance-calculator.ts        | 134 ++++++--
+ lib/tools/smartToolsCatalog7.ts                    |   2 +-
+ 20 files changed, 1917 insertions(+), 291 deletions(-)
+
+git show --name-status --format=
+M	components/smarttools/SmartToolsAIExperience.test.tsx
+M	components/smarttools/SmartToolsAIExperience.tsx
+A	components/tools/tool-067-estrogen-balance-calculator.degraded.test.tsx
+A	components/tools/tool-067-estrogen-balance-calculator.genius.tsx
+A	components/tools/tool-067-estrogen-balance-calculator.test.tsx
+M	components/tools/tool-067-estrogen-balance-calculator.tsx
+M	i18n/tool-067-estrogen-balance-calculator.json
+M	lib/tools/adapters/tool-066-070-batch.test.ts
+M	lib/tools/adapters/tool-067-estrogen-balance-calculator.ts
+M	lib/tools/engines/tool-067-estrogen-balance-calculator.test.ts
+M	lib/tools/engines/tool-067-estrogen-balance-calculator.ts
+M	lib/tools/r6/manifest.test.ts
+M	lib/tools/r6/manifest.ts
+A	lib/tools/r6/tool-067-estrogen-balance-calculator-contract.test.ts
+A	lib/tools/r6/tool-067-estrogen-balance-calculator-contract.ts
+A	lib/tools/r6/tool-067-estrogen-balance-calculator-pipeline.test.ts
+A	lib/tools/r6/tool-067-estrogen-balance-calculator-pipeline.ts
+A	lib/tools/schemas/tool-067-estrogen-balance-calculator.test.ts
+M	lib/tools/schemas/tool-067-estrogen-balance-calculator.ts
+M	lib/tools/smartToolsCatalog7.ts
+
+git status --porcelain (clean worktree)
+CLEAN
