@@ -73,6 +73,9 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   // Tool 067 displays descriptive same-unit quotient boxes with explicit
   // NOT_AVAILABLE balance/optimal/warning panels; the shell must not add them.
   'tool-067-estrogen-balance-calculator',
+  // Tool 068 displays descriptive self-report boxes with explicit
+  // NOT_AVAILABLE stage/fibrosis/escalation panels; the shell must not add them.
+  'tool-068-gynecomastia-tracker',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;

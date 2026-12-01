@@ -48,18 +48,25 @@ describe('tools 066-070 adapters — canonical envelope', () => {
     expect(out.provenance.unit).toBe('dimensionless');
   });
 
-  it('068 wraps gynecomastia tracking with registry identity', () => {
+  it('068 wraps the descriptive self-report record with registry identity', () => {
     const out = buildGynecomastiaOutput({
       has_tenderness_or_itching: true,
       has_palpable_lump: true,
       lump_size_cm: 1.0,
       duration_weeks: 4,
-      prolactin_involved: true,
+      has_visible_enlargement: false,
+      reports_galactorrhea: false,
+      reports_known_prolactin_disorder: false,
     }, OPTS);
     expect(out.toolId).toBe('mrx.tool.068-gynecomastia-tracker');
-    expect(out.result.progression_stage).toBe('early-budding');
-    expect(out.keyFindings.some((f) => f.code === 'PROGRESSION_STAGE')).toBe(true);
-    expect(out.provenance.unit).toBe('stage');
+    expect(out.result.has_palpable_lump).toBe(true);
+    expect(out.result.lump_size_cm).toBe(1);
+    expect(out.result.tissue_stage).toBe('NOT_AVAILABLE');
+    expect(out.result.fibrosis_status).toBe('NOT_AVAILABLE');
+    expect(out.result.escalation).toBe('NOT_AVAILABLE');
+    expect(out.keyFindings.some((f) => f.code === 'TISSUE_STAGE' && f.value === 'NOT_AVAILABLE')).toBe(true);
+    expect(out.provenance.unit).toBe('observation');
+    expect(out.provenance.confidence).toBeNull();
   });
 
   it('069 wraps detoxification support with registry identity', () => {
