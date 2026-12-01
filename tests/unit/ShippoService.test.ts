@@ -10,7 +10,7 @@ beforeEach(() => {
     vi.resetModules();
     process.env = {
         ...originalEnv,
-        SHIPPO_API_KEY: 'shippo_test_key_123',
+        SHIPPO_TOKEN: 'shippo_test_key_123',
         SHIPPO_WEBHOOK_SECRET: 'whsec_shippo_test',
         SHIPPO_ORIGIN_NAME: 'MrXSteroid Fulfillment',
         SHIPPO_ORIGIN_STREET1: '123 Warehouse St',
@@ -109,6 +109,16 @@ describe('ShippoService', () => {
             const result = svc.verifyWebhookSignature('{}', 'signature');
             expect(result).toBe(false);
         });
+    });
+
+    it('prefers SHIPPO_API_KEY and accepts SHIPPO_TOKEN for the credentials already provisioned', async () => {
+        process.env.SHIPPO_API_KEY = '';
+        process.env.SHIPPO_TOKEN = 'shippo-token-alias';
+        const svc = new ShippoService();
+        const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ results: [] }) });
+        vi.stubGlobal('fetch', fetchMock);
+        await svc.listCarrierAccounts();
+        expect(fetchMock.mock.calls[0][1].headers.Authorization).toBe('ShippoToken shippo-token-alias');
     });
 
     describe('singleton', () => {

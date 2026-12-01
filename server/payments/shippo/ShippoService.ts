@@ -37,6 +37,13 @@ export interface ShippoParcel {
     mass_unit: "lb" | "g";
 }
 
+export interface ShippoCarrierAccount {
+    object_id: string;
+    carrier: string;
+    active: boolean;
+    service_levels?: Array<{ token: string; name: string } | string>;
+}
+
 export interface ShippoRate {
     object_id: string;
     amount: string;
@@ -74,7 +81,7 @@ export class ShippoService {
 
     constructor() {
         this.config = {
-            apiKey: process.env.SHIPPO_API_KEY || "",
+            apiKey: process.env.SHIPPO_API_KEY || process.env.SHIPPO_TOKEN || "",
             webhookSecret: process.env.SHIPPO_WEBHOOK_SECRET || "",
             baseUrl: "https://api.goshippo.com",
         };
@@ -84,6 +91,23 @@ export class ShippoService {
         if (!this.config.apiKey) {
             throw new Error("[ShippoService] Missing SHIPPO_API_KEY");
         }
+    }
+
+    /** Read-only list of configured carrier accounts and their service levels. */
+    async listCarrierAccounts(): Promise<ShippoCarrierAccount[]> {
+        this.assertCredentials();
+        const response = await fetch(`${this.config.baseUrl}/carrier_accounts/?service_levels=true`, {
+            headers: {
+                Authorization: `ShippoToken ${this.config.apiKey}`,
+                Accept: 'application/json',
+            },
+            signal: AbortSignal.timeout(10_000),
+        });
+        if (!response.ok) {
+            throw new Error(`[ShippoService] Carrier accounts read failed (${response.status})`);
+        }
+        const payload = await response.json() as { results?: ShippoCarrierAccount[] };
+        return Array.isArray(payload.results) ? payload.results : [];
     }
 
     /**
