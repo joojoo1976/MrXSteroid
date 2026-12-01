@@ -1,0 +1,23 @@
+d7b59980efa19308a5ffcfdca79ea724465a096c550b7fadec7a3c46285431e8 *components/tools/tool-056-mini-pct-calculator.tsx
+c84ddd457400686b5ba45f520ed64700cab89c60f708050835f5f16a0870240a *components/tools/tool-056-mini-pct-calculator.genius.tsx
+b19c1e9cebfab694a37d839035e015cc783cc1df431f575b9bc87a65e69bbe36 *components/tools/tool-056-mini-pct-calculator.test.tsx
+3e11db857f5aab156e2390ca6488a937242c796c1aaa8652c615119e6f19e071 *lib/tools/engines/tool-056-mini-pct-calculator.ts
+a83ed900253eab114a6055803432fa589465489f928e562eb95a0dfefc43aea2 *lib/tools/engines/tool-056-mini-pct-calculator.test.ts
+c51ce66f14ae8f0e09120f1dda1a40dbe639114e62ccbd23769fa2b8a998e92d *lib/tools/schemas/tool-056-mini-pct-calculator.ts
+a1a87314f866863d370a5e07beaf8370728ba8f7ade00e928f1a6421e0107f92 *lib/tools/adapters/tool-056-mini-pct-calculator.ts
+5dd316daf853ac4199753ff471f5b33fe83fb0e9ff3369471df8f367e4d080c5 *lib/tools/r6/tool-056-mini-pct-calculator-contract.ts
+e1398d84b64336a0beff072365360980278f2dd2d647bde2c8c51014888fd9c2 *lib/tools/r6/tool-056-mini-pct-calculator-contract.test.ts
+4716387fac1d86a2b9d8ef2b73681b09399532fca953e35edde85edc3e2fa44c *lib/tools/r6/tool-056-mini-pct-calculator-pipeline.ts
+15f36e1f315f6b4aaf369bff60548e178770c5273e19aaa37f0ddc2195b956af *lib/tools/r6/tool-056-mini-pct-calculator-pipeline.test.ts
+a755a7d3c016ac5ea38c4c6d891ba294a6c7172ba11d6d3c8aa193442753ecca *lib/tools/r6/p03-runtime-negative-coverage.test.ts
+a34734edcd57f978a4393732ad96791bbbe63727c9034654fa74bb771cf14513 *lib/tools/adapters/tool-056-060-batch.test.ts
+97f108e62e47cd0e67b5c8d85cc8b406d25baff006b6dd3d258707aeabccd1fa *i18n/tool-056-mini-pct-calculator.json
+62c118f2c3c2bce4ccde84e55bd52155b7b939111479e3560e748ef4aad3013e *tests/unit/tool-056-i18n-evidence.test.ts
+1c346f0eb612d92068f50b743156c2d33db86ad0da1cea4ca429e752bdb52400 *docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/CYCLE-2026-11-25-TOOL-056.md
+b1b504591178c22eed9bfb88f40a064cdb7bac417a61c8d51aefab85bffecea1 *docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-atomic-ledger-2026-11-25.csv
+7421e31e52cfb1f43807600ed80cc7c48185278927f7f60c024700933c5719b5 *docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/SHA256SUMS.txt
+097b6757e0461c75c31ff5a1d4d0a9d35b1b7e1016da91446731dc05d3635917 *docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/forensic-before-2026-11-25.md
+960fb1980efe9c60106ac5c8af91034c475c41f5438a333530eac0887fcc5e38 *docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/tool-056-before-sha256.txt
+bd11576d59e207f88022bd521c3e58b1beeff0b3fd9e35e572015f4ab0ab9356 *docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/build-056-ledger.py
+96c1411d6fdae61f56fce94d348a9fcfc905a5c12a7890e60dcdbed93bf574a0 *docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/tool-056-verify.cjs
+e46458149853b81000c987e2726d84c3ae1a3f1ca52fbff72405414cd39b6e69 *docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/tool-056-fullpage.cjs

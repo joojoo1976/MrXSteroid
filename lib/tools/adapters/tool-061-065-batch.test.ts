@@ -18,13 +18,15 @@ const OPTS = {
 };
 
 describe('tools 061-065 adapters — canonical envelope', () => {
-  it('061 wraps hair-loss tracking with registry identity', () => {
-    const out = buildHairLossOutput({ norwood_stage: 2, weekly_shed_counts: [30, 40, 50], on_5ari: false, weeks_since_start: 8 }, OPTS);
+  it('061 wraps descriptive shed arithmetic with registry identity', () => {
+    const out = buildHairLossOutput({ norwood_stage: 2, weekly_shed_counts: [30, 40, 50] }, OPTS);
     expect(out.toolId).toBe('mrx.tool.061-hair-loss-tracker');
     expect(out.toolSlug).toBe('tool-061-hair-loss-tracker');
-    expect(out.result.avg_weekly_shed).toBe(40);
-    expect(out.keyFindings.some((f) => f.code === 'AVG_SHED')).toBe(true);
-    expect(out.provenance.unit).toBe('hairs/week');
+    expect(out.result.average_weekly_shed).toBe(40);
+    expect(out.result.trend_interpretation).toBe('NOT_AVAILABLE');
+    expect(out.keyFindings.some((f) => f.code === 'AVERAGE_WEEKLY_SHED')).toBe(true);
+    expect(out.provenance.unit).toBe('counts/week');
+    expect(out.provenance.confidence).toBeNull();
   });
 
   it('062 wraps prostate health with registry identity', () => {

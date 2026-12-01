@@ -1,118 +1,292 @@
 'use client';
-/** Tool #057 — Free Testosterone Manager (dynamic UI, GPT2 spec). useMemo
- * instant recompute, Zod validation, auto-draft, Bio-Dashboard save, AR/EN. */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+/**
+ * Tool #057 — Free Testosterone Manager (R6.1 calculated-estimate surface).
+ *
+ * - Starts EMPTY; no fabricated total testosterone, SHBG or albumin value.
+ * - Blank fields stay unanswered (never coerced to 0).
+ * - The estimate is computed only by the guarded pipeline; the UI never
+ *   performs free-T arithmetic and never rounds a number itself.
+ * - No band, no reference range, no confidence score, no invented status.
+ * - No persistence: no auto-save, no Local Storage, no Bio-Dashboard, no cloud.
+ */
+import React, { useEffect, useId, useMemo, useState } from 'react';
 import { useToolDisplayPreferences } from './useToolDisplayPreferences';
-import { estimateFreeTestosterone, type FreeTestosteroneResult } from '@/lib/tools/engines/tool-057-free-testosterone-manager';
-import { buildFreeTestosteroneOutput } from '@/lib/tools/adapters/tool-057-free-testosterone-manager';
-import { AUTO_DRAFT_DEBOUNCE_MS, buildAiContext, clearDraft, commitDashboardSnapshot, loadDraft, saveDraft } from '@/lib/tools/adapters/toolLogAdapter';
 import { getToolNeighbors, requireTool } from '@/lib/tools/registry';
-import { FreeTestosteroneInputSchema } from '@/lib/tools/schemas/tool-057-free-testosterone-manager';
+import {
+  runFreeTestosterone,
+  type FreeTestosteroneBuildOptions,
+} from '@/lib/tools/r6/tool-057-free-testosterone-manager-pipeline';
+import {
+  TOOL_057_DEBOUNCE_MS,
+  TOOL_057_EMPTY_DRAFT,
+  TOOL_057_FIELD_CONTRACT,
+  evaluateFreeTestosteroneDraft,
+  type Tool057Draft,
+  type Tool057FieldId,
+  type Tool057IssueCode,
+  type Tool057UiState,
+} from '@/lib/tools/r6/tool-057-free-testosterone-manager-contract';
+import Tool057Genius from './tool-057-free-testosterone-manager.genius';
 import i18nJson from '@/i18n/tool-057-free-testosterone-manager.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
 const TOOL_SLUG = 'tool-057-free-testosterone-manager';
-interface DraftInputs { total_test_ng_dl: number; shbg_nmol_l: number; albumin_g_dl: number }
 
-const num = (e: React.ChangeEvent<HTMLInputElement>) => e.target.value === '' ? 0 : Number(e.target.value);
-const BAND_COLOR: Record<string, string> = { 'low-free-fraction': 'text-red-400', 'normal-free-fraction': 'text-lime-400', 'high-free-fraction': 'text-amber-400' };
+const STATE_KEY: Record<Tool057UiState, string> = {
+  EMPTY: 'state_empty',
+  PARTIAL: 'state_partial',
+  FULL: 'state_full',
+  INVALID: 'state_invalid',
+  DEGRADED: 'state_degraded',
+};
+
+const HINT_KEY: Record<Tool057UiState, string> = {
+  EMPTY: 'state_hint_empty',
+  PARTIAL: 'state_hint_partial',
+  FULL: 'state_hint_full',
+  INVALID: 'state_hint_invalid',
+  DEGRADED: 'state_hint_degraded',
+};
+
+const ERROR_KEY: Record<Tool057IssueCode, string> = {
+  required: 'error_required',
+  invalid_number: 'error_invalid_number',
+  out_of_range: 'error_out_of_range',
+  schema_mismatch: 'error_schema_mismatch',
+};
+
+const NUMBER_FIELDS = TOOL_057_FIELD_CONTRACT;
 
 export default function Tool057FreeTestosteroneManager() {
   const tool = requireTool(TOOL_SLUG);
   const neighbors = getToolNeighbors(TOOL_SLUG);
   const { locale, unitSystem } = useToolDisplayPreferences();
-  const [inputs, setInputs] = useState<DraftInputs>({ total_test_ng_dl: 500, shbg_nmol_l: 30, albumin_g_dl: 4.2 });
-  const [isSaving, setIsSaving] = useState(false);
-  const [saveStatus, setSaveStatus] = useState('');
-  const [validationError, setValidationError] = useState<string | null>(null);
   const t = pickToolI18n(i18nJson, locale);
   const isRtl = locale === 'ar';
-  const prevDraftKey = useRef('');
+  const uid = useId();
+
+  const [draft, setDraft] = useState<Tool057Draft>(TOOL_057_EMPTY_DRAFT);
+
+  const options = useMemo<FreeTestosteroneBuildOptions>(() => {
+    const now = new Date();
+    return {
+      calculatedAt: now.toISOString(),
+      recordedAt: now.toISOString(),
+      locale,
+      unitSystem,
+      snapshotType: 'submitted_snapshot',
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
+      source: 'manual',
+    };
+  }, [locale, unitSystem]);
+
+  const evaluation = useMemo(() => evaluateFreeTestosteroneDraft(draft), [draft]);
+  const [settledInput, setSettledInput] = useState<typeof evaluation.input>(null);
 
   useEffect(() => {
-    const draft = loadDraft<DraftInputs>(TOOL_SLUG);
-    if (draft?.inputs) setInputs((prev) => ({ ...prev, ...draft.inputs }));
-  }, []);
-
-  const parsed = useMemo(() => FreeTestosteroneInputSchema.safeParse(inputs), [inputs]);
-  const result = useMemo<FreeTestosteroneResult | null>(() => (parsed.success ? estimateFreeTestosterone(parsed.data) : null), [parsed]);
-
-  const aiContext = useMemo(() => {
-    if (!result || !parsed.success) return null;
-    const now = '1970-01-01T00:00:00.000Z';
-    const output = buildFreeTestosteroneOutput(parsed.data, { locale, unitSystem, snapshotType: 'draft', calculatedAt: now, recordedAt: now, timezone: 'UTC' });
-    return buildAiContext({ ...output, result });
-  }, [result, parsed, locale, unitSystem]);
-
-  useEffect(() => { setValidationError(parsed.success ? null : parsed.error.issues[0]?.message ?? 'Invalid input'); }, [parsed]);
-
-  useEffect(() => {
-    const key = JSON.stringify(inputs) + locale + unitSystem;
-    if (prevDraftKey.current === key) return;
-    prevDraftKey.current = key;
-    const timer = setTimeout(() => { saveDraft(TOOL_SLUG, inputs, { locale, unitSystem, savedAt: new Date().toISOString() }); }, AUTO_DRAFT_DEBOUNCE_MS);
+    if (!evaluation.input) {
+      setSettledInput(null);
+      return;
+    }
+    const timer = setTimeout(() => setSettledInput(evaluation.input), TOOL_057_DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [inputs, locale, unitSystem]);
+  }, [evaluation.input]);
 
-  const handleSave = async () => {
-    if (!parsed.success || !result) { setSaveStatus(isRtl ? 'أصلح أخطاء الإدخال أولاً' : 'Fix input errors first'); return; }
-    setIsSaving(true);
-    try {
-      const now = new Date().toISOString();
-      const output = buildFreeTestosteroneOutput(parsed.data, { locale, unitSystem, snapshotType: 'dashboard_projection', calculatedAt: now, recordedAt: now, timezone: 'UTC' });
-      const { submitted, projection } = await commitDashboardSnapshot(output, parsed.data);
-      if (submitted.ok && projection.ok) { await clearDraft(TOOL_SLUG); setSaveStatus(isRtl ? 'تم الحفظ في لوحة القيادة الحيوية' : 'Saved to Bio-Dashboard'); }
-      else setSaveStatus(isRtl ? 'فشل الحفظ — سجل الدخول أولاً' : 'Save failed — sign in first');
-    } finally { setIsSaving(false); }
-  };
+  // Only a settled draft may display a result; a stale result stays hidden
+  // during the 120 ms window after an edit.
+  const activeInput =
+    settledInput !== null && settledInput === evaluation.input ? settledInput : null;
+  const run = activeInput ? runFreeTestosterone(activeInput, options) : null;
+  const result = run && run.ok ? run.output.result : null;
+
+  const uiState: Tool057UiState =
+    evaluation.state === 'READY'
+      ? activeInput
+        ? run && run.ok
+          ? 'FULL'
+          : 'DEGRADED'
+        : 'PARTIAL'
+      : evaluation.state;
+
+  const issueFor = (field: Tool057FieldId) =>
+    evaluation.issues.find((issue) => issue.field === field);
+  const issueMessage = (code: Tool057IssueCode): string => t[ERROR_KEY[code]] ?? t.error_required;
+
+  const setField = (field: Tool057FieldId, value: string) =>
+    setDraft((previous) => ({ ...previous, [field]: value }));
+
+  const clearAll = () => setDraft(TOOL_057_EMPTY_DRAFT);
+
+  const partialMessage = String(t.partial_status)
+    .replace('{done}', String(evaluation.completeCount))
+    .replace('{total}', String(TOOL_057_FIELD_CONTRACT.length));
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6" dir={isRtl ? 'rtl' : 'ltr'}>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-black text-zinc-900 dark:text-white">{t.tool_name}</h1>
-        <div className="flex gap-2">
-
-
+    <section
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="mx-auto max-w-5xl px-4 py-6"
+      aria-labelledby={`${uid}-title`}
+      data-r6-tool={TOOL_SLUG}
+      data-r6-persistence="none"
+    >
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+        <h1 id={`${uid}-title`} className="text-2xl font-black text-zinc-900 dark:text-white">
+          {t.tool_name}
+        </h1>
+        <div
+          data-r6-state={uiState}
+          aria-live="polite"
+          className="rounded-full border border-zinc-300 bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+        >
+          {t.state_label}: {t[STATE_KEY[uiState]]}
         </div>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-        <label className="text-[10px] font-bold text-zinc-500">{t.total_test_ng_dl}
-          <input data-r6-slider="true" type="number" min={10} max={3000} value={inputs.total_test_ng_dl} onChange={(e) => setInputs((p) => ({ ...p, total_test_ng_dl: num(e) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-        <label className="text-[10px] font-bold text-zinc-500">{t.shbg_nmol_l}
-          <input data-r6-slider="true" type="number" min={5} max={200} value={inputs.shbg_nmol_l} onChange={(e) => setInputs((p) => ({ ...p, shbg_nmol_l: num(e) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-        <label className="text-[10px] font-bold text-zinc-500">{t.albumin_g_dl}
-          <input data-r6-slider="true" type="number" min={3} max={6} step={0.1} value={inputs.albumin_g_dl} onChange={(e) => setInputs((p) => ({ ...p, albumin_g_dl: num(e) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
+      <p className="mb-2 text-xs text-zinc-500 dark:text-zinc-400">{t[HINT_KEY[uiState]]}</p>
+      <p
+        role="note"
+        className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-100"
+      >
+        {t.scope_note}
+      </p>
+
+      <h2 className="mb-2 text-sm font-black text-zinc-700 dark:text-zinc-200">{t.inputs_title}</h2>
+      <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+        {NUMBER_FIELDS.map((field) => {
+          const issue = issueFor(field.fieldId);
+          const messageId = `${uid}-${field.fieldId}-message`;
+          return (
+            <label key={field.fieldId} className="text-[10px] font-bold text-zinc-500">
+              {t[field.labelKey]}
+              <input
+                data-r6-field={field.fieldId}
+                type="number"
+                inputMode="decimal"
+                min={field.min}
+                max={field.max}
+                step={field.step}
+                value={draft[field.fieldId]}
+                onChange={(event) => setField(field.fieldId, event.target.value)}
+                aria-invalid={issue ? true : undefined}
+                aria-describedby={messageId}
+                placeholder={field.example}
+                className="mt-1 w-full rounded border border-zinc-300 bg-white px-2 py-1.5 font-mono text-sm text-zinc-900 focus:border-lime-500 focus:outline-none focus:ring-2 focus:ring-lime-400 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+              />
+              <span className="ms-1 font-mono text-[10px] font-normal text-zinc-500">{field.unit}</span>
+              <span
+                id={messageId}
+                className={`mt-1 block text-[10px] font-normal ${issue ? 'text-red-400' : 'text-zinc-500'}`}
+              >
+                {issue ? issueMessage(issue.code) : t[field.helpKey]}
+              </span>
+            </label>
+          );
+        })}
       </div>
-      {validationError && (<p className="mb-3 text-xs font-bold text-red-400">⚠ {validationError}</p>)}
-      {result && (
-        <div className="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-5 mb-4">
-          <div className="grid grid-cols-3 gap-3 text-center mb-4">
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.free_t}</span><span className={`text-2xl font-black font-mono ${BAND_COLOR[result.band] ?? 'text-white'}`}>{result.free_t_pg_ml}</span></div>
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.free_pct}</span><span className="text-2xl font-black font-mono text-white">{result.free_t_pct}%</span></div>
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.band}</span><span className={`text-lg font-bold font-mono ${BAND_COLOR[result.band] ?? 'text-white'}`}>{result.band}</span></div>
-          </div>
-          {result.warnings.length > 0 && (
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 mb-3">
-              <span className="text-[10px] font-bold text-amber-400 block mb-1">{t.warnings}</span>
-              <ul className="space-y-0.5 text-xs text-amber-300">{result.warnings.map((w, i) => (<li key={i}>• {w}</li>))}</ul>
+
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          data-r6-action="clear"
+          onClick={clearAll}
+          className="rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-bold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
+        >
+          {t.clear}
+        </button>
+        <p role="status" className="text-xs text-zinc-500">
+          {evaluation.state === 'PARTIAL' || evaluation.state === 'EMPTY' ? partialMessage : ''}
+        </p>
+      </div>
+
+      {uiState === 'FULL' && result && (
+        <div
+          data-r6-summary="full"
+          className="mb-4 rounded border border-emerald-300 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/30"
+        >
+          <h2 className="mb-2 text-sm font-black text-emerald-950 dark:text-emerald-100">
+            {t.result_title}
+          </h2>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+                {t.free_t_label}
+              </p>
+              <p dir="ltr" className="font-mono text-2xl font-black text-emerald-950 dark:text-emerald-50">
+                {result.free_t_pg_ml_display} {t.pg_ml_unit}
+              </p>
             </div>
-          )}
-          {aiContext && (<details className="mt-3 text-[11px] text-zinc-500"><summary className="cursor-pointer font-bold">AI context (structured values — no external model call)</summary><pre className="mt-2 overflow-auto rounded-lg bg-zinc-950 p-3 font-mono" dir="ltr">{JSON.stringify({ provenanceLine: aiContext.provenanceLine, findings: aiContext.findings }, null, 2)}</pre></details>)}
-          <p className="text-[10px] text-zinc-500">{t.disclaimer}</p>
-          <div className="flex flex-col md:flex-row justify-between items-center pt-3 mt-3 border-t border-zinc-800 gap-3">
-            <span className="text-xs text-zinc-500 font-mono">{saveStatus}</span>
-            <button type="button" onClick={handleSave} disabled={isSaving} className="w-full md:w-auto px-5 py-2 text-xs font-bold bg-lime-500 hover:bg-lime-400 text-slate-950 rounded-lg transition disabled:opacity-50">{isSaving ? (isRtl ? 'جاري الحفظ...' : 'Saving...') : (isRtl ? 'حفظ في لوحة القيادة الحيوية (Save Snapshot)' : 'Save to Bio-Dashboard')}</button>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+                {t.free_pct_label}
+              </p>
+              <p dir="ltr" className="font-mono text-2xl font-black text-emerald-950 dark:text-emerald-50">
+                {result.free_t_pct_display}{t.pct_unit}
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+                {t.result_formula}
+              </p>
+              <p dir="ltr" className="font-mono text-xs text-emerald-900 dark:text-emerald-200">
+                {result.formula_id}
+              </p>
+            </div>
           </div>
+          <p className="mt-2 text-[11px] text-emerald-900 dark:text-emerald-200">{t.result_estimate_note}</p>
+          <p className="mt-1 text-[11px] font-bold text-amber-800 dark:text-amber-300">
+            {t.clinical_not_available}
+          </p>
         </div>
       )}
-      <div className="mt-6 pt-4 border-t border-zinc-800 flex flex-col md:flex-row justify-between items-center text-xs gap-4">
-        <a href={requireTool(neighbors.prevTool.slug).href} rel="prev" className="flex items-center gap-2 text-zinc-400 hover:text-lime-400 transition"><span>←</span><span>{isRtl ? `الأداة السابقة: ${neighbors.prevTool.titleAr}` : `Prev Tool: ${neighbors.prevTool.titleEn}`}</span></a>
-        <a href={requireTool(neighbors.nextTool.slug).href} rel="next" className="flex items-center gap-2 text-zinc-400 hover:text-lime-400 transition"><span>{isRtl ? `الأداة التالية: ${neighbors.nextTool.titleAr}` : `Next Tool: ${neighbors.nextTool.titleEn}`}</span><span>→</span></a>
+
+      {uiState === 'DEGRADED' && (
+        <div
+          role="alert"
+          data-r6-degraded="true"
+          className="mb-4 rounded border border-red-300 bg-red-50 p-3 text-xs font-bold text-red-900 dark:border-red-800 dark:bg-red-950/30 dark:text-red-100"
+        >
+          {t.degraded_panel}
+        </div>
+      )}
+
+      <Tool057Genius
+        locale={locale}
+        state={uiState}
+        input={activeInput}
+        output={run && run.ok ? run.output : null}
+        options={options}
+        prevTool={neighbors.prevTool}
+        nextTool={neighbors.nextTool}
+      />
+
+      <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-zinc-200 pt-4 text-xs dark:border-zinc-800 md:flex-row">
+        <a
+          href={requireTool(neighbors.prevTool.slug).href}
+          rel="prev"
+          className="flex items-center gap-2 text-zinc-500 transition hover:text-lime-500"
+        >
+          <span>←</span>
+          <span>
+            {isRtl
+              ? `الأداة السابقة: ${neighbors.prevTool.titleAr}`
+              : `Prev Tool: ${neighbors.prevTool.titleEn}`}
+          </span>
+        </a>
+        <a
+          href={requireTool(neighbors.nextTool.slug).href}
+          rel="next"
+          className="flex items-center gap-2 text-zinc-500 transition hover:text-lime-500"
+        >
+          <span>
+            {isRtl
+              ? `الأداة التالية: ${neighbors.nextTool.titleAr}`
+              : `Next Tool: ${neighbors.nextTool.titleEn}`}
+          </span>
+          <span>→</span>
+        </a>
       </div>
-      <p className="mt-2 text-[10px] text-zinc-600">{tool.toolId} · v{tool.version}</p>
-    </div>
+      <p className="mt-2 text-[10px] text-zinc-500">
+        {tool.toolId} · v{tool.version}
+      </p>
+    </section>
   );
 }

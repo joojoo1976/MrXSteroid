@@ -1,0 +1,145 @@
+{
+  "toolId": "mrx.tool.057-free-testosterone-manager",
+  "slug": "tool-057-free-testosterone-manager",
+  "capturedAt": "2026-11-27T08:09:47.6664982Z",
+  "environment": {
+    "server": "next dev 15.5.23 on http://localhost:3057",
+    "workingTree": "isolated byte-identical copy at E:\\MrX057Preview (source of truth E:\\MrXSteroid-main)",
+    "whyCopy": "the shared dev server on port 3100 was wedged after its .next cache was invalidated; a second dev server cannot share .next",
+    "evidenceLevel": "E3-local (development server). NOT E4: no live URL, no Deployment ID, no production build served.",
+    "browser": "Chromium via DeepAI Code preview (default 1280x800); 390px measured in a same-origin iframe viewport"
+  },
+  "states": [
+    {
+      "state": "EMPTY",
+      "url": "/smarttools/hormonal-health/tool-057-free-testosterone-manager",
+      "routeLocale": "en",
+      "viewport": "1280x800",
+      "checks": {
+        "h1": "Free Testosterone Manager",
+        "stateLabel": "State: Empty",
+        "resultPresent": false,
+        "boxes": 12,
+        "persistence": "none"
+      },
+      "screenshot": "en-desktop-empty.png",
+      "consoleErrors": 0
+    },
+    {
+      "state": "PARTIAL",
+      "url": "/smarttools/hormonal-health/tool-057-free-testosterone-manager",
+      "routeLocale": "en",
+      "viewport": "1280x800",
+      "checks": {
+        "input": "total_test_ng_dl=500",
+        "stateLabel": "State: Incomplete",
+        "resultPresent": false
+      },
+      "screenshot": "en-desktop-partial.png",
+      "consoleErrors": 0
+    },
+    {
+      "state": "INVALID",
+      "url": "/smarttools/hormonal-health/tool-057-free-testosterone-manager",
+      "routeLocale": "en",
+      "viewport": "1280x800",
+      "checks": {
+        "input": "shbg_nmol_l=3 (below 5)",
+        "stateLabel": "State: Invalid",
+        "ariaInvalid": "true",
+        "ariaDescribedBy": "_R_...-shbgNmolL-message",
+        "resultPresent": false
+      },
+      "screenshot": "en-desktop-invalid.png",
+      "consoleErrors": 0
+    },
+    {
+      "state": "FULL",
+      "url": "/smarttools/hormonal-health/tool-057-free-testosterone-manager",
+      "routeLocale": "en",
+      "viewport": "1280x800",
+      "checks": {
+        "input": {
+          "total_test_ng_dl": 500,
+          "shbg_nmol_l": 30,
+          "albumin_g_dl": 4.2
+        },
+        "stateLabel": "State: Calculated",
+        "freeTPgMl": "112.4 pg/mL",
+        "freePct": "2.25%",
+        "formula": "vermeulen-albumin-binding",
+        "clinical": "NOT_AVAILABLE",
+        "boxes": 12,
+        "coreMarkers": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5"
+        ],
+        "whatIf": "700 ng/dL -> 167 pg/mL, +54.7 pg/mL"
+      },
+      "screenshot": "en-desktop-full.png",
+      "consoleErrors": 0
+    },
+    {
+      "state": "FULL-AR",
+      "url": "/ar/smarttools/hormonal-health/tool-057-free-testosterone-manager",
+      "routeLocale": "ar",
+      "viewport": "1280x800",
+      "checks": {
+        "h1": "مدير التستوستيرون الحر",
+        "dir": "rtl",
+        "stateLabel": "الحالة: محسوب",
+        "freeTPgMl": "112.4 pg/mL",
+        "freePct": "2.25%",
+        "clinicalLineArabic": "التقييم السريري: غير متاح",
+        "ltrSpans": 14
+      },
+      "screenshot": "ar-desktop-full.png",
+      "consoleErrors": 0
+    },
+    {
+      "state": "FULL-390",
+      "url": "/smarttools/hormonal-health/tool-057-free-testosterone-manager",
+      "routeLocale": "en",
+      "viewport": "390x2600 (iframe viewport emulation)",
+      "checks": {
+        "docScrollWidth": 390,
+        "clientWidth": 390,
+        "toolRectWidth": 361,
+        "overflowChildrenInsideTool": 0,
+        "stateLabel": "State: Calculated",
+        "freeTPgMl": "112.4 pg/mL"
+      },
+      "screenshot": "en-390-full.png",
+      "consoleErrors": 0
+    },
+    {
+      "state": "FULL-AR-390",
+      "url": "/ar/smarttools/hormonal-health/tool-057-free-testosterone-manager",
+      "routeLocale": "ar",
+      "viewport": "390x4200 (iframe viewport emulation)",
+      "checks": {
+        "docScrollWidth": 390,
+        "clientWidth": 390,
+        "toolRectWidth": 361,
+        "overflowChildrenInsideTool": 0,
+        "dir": "rtl",
+        "ltrSpans": 14,
+        "stateLabel": "الحالة: محسوب"
+      },
+      "screenshot": "ar-390-full.png",
+      "consoleErrors": 0
+    }
+  ],
+  "network": {
+    "interactionsObservedRequests": 0,
+    "note": "No request is made while typing or calculating; the only requests are the document and Next.js assets on load."
+  },
+  "limitations": [
+    "DEGRADED cannot be triggered through the UI by design: the component rejects the same values the pipeline rejects, so the only way to reach it is an injected pipeline fault. It is covered by the jsdom test 'shows DEGRADED when the guarded pipeline fails' and was NOT reproduced in the browser.",
+    "390px is a same-origin iframe viewport, not a physical device; document scrollWidth == clientWidth == 390 and no tool child crosses the viewport edge. The global header chips ('SMART LAB REFERENCE') overflow outside the tool and are pre-existing shared chrome.",
+    "No production build is served in this evidence set; the production build is reported separately in the test log."
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "en": {
+    "state": "FULL",
+    "summaryText": "Descriptive calendar resultStated interval end2026-01-29Stated duration end2026-02-26Total days56daysDates are calculated only from the values you entered.Clinical assessment: NOT_AVAILABLE. No PCT interpretation, start recommendation or treatment duration is provided.",
+    "boxCount": 12,
+    "dir": "ltr",
+    "scrollWidth": 390,
+    "baseline": {
+      "writes": 4,
+      "writeCount": 4,
+      "keys": [
+        "theme",
+        "advanced_localization_state",
+        "mrx_locale",
+        "mrx_ui_theme",
+        "mrx_currency",
+        "mrx_theme"
+      ],
+      "sessionKeys": []
+    },
+    "after": 7,
+    "partialWrites": 4,
+    "keysAfter": [
+      "theme",
+      "advanced_localization_state",
+      "mrx_locale",
+      "mrx_ui_theme",
+      "mrx_currency",
+      "mrx_theme"
+    ],
+    "newWrites": [
+      {
+        "key": "advanced_localization_state",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at P (http://localhost:3056/_next/static/chunks/8609-ca0a23a4a81ed853.js:1:6569)\n    at async http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:14933"
+      },
+      {
+        "key": "mrx_locale",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:15099"
+      },
+      {
+        "key": "mrx_currency",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:15141"
+      }
+    ],
+    "writeLog": [
+      {
+        "key": "lswt-0.76157500205646720.4514649950902838",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at h (http://localhost:3056/_next/static/chunks/6650-04e92920a538a821.js:24:3511)\n    at 27378 (http://localhost:3056/_next/static/chunks/6650-04e92920a538a821.js:1:25124)\n    at r (http://localhost:3056/_next/static/chunks/webpack-bd85f0efdb36fa07.js:1:143)\n    at 43995 (http://localhost:3056/_next/static/chunks/44530001-ccebb3bde0666775.js:1:183)\n    at r (http://localhost:3056/_next/static/chunks/webpack-bd85f0efdb36fa07.js:1:143)\n    at 40168 (http://localhost:3056/_next/static/chunks/6650-04e92920a538a821.js:11:37300)\n    at r (http://localhost:3056/_next/static/chunks/webpack-bd85f0efdb36fa07.js:1:143)\n    at 95761 (http://localhost:3056/_next/static/chunks/2510-eeb400d9f4574dba.js:1:7394)\n    at r (http://localhost:3056/_next/static/chunks/webpack-bd85f0efdb36fa07.js:1:143)"
+      },
+      {
+        "key": "mrx_theme",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:15964\n    at o1 (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:88957)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104849)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104829)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)"
+      },
+      {
+        "key": "mrx_ui_theme",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:16000\n    at o1 (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:88957)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104849)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104829)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)"
+      },
+      {
+        "key": "theme",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:16039\n    at o1 (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:88957)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104849)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104829)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)"
+      },
+      {
+        "key": "advanced_localization_state",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at P (http://localhost:3056/_next/static/chunks/8609-ca0a23a4a81ed853.js:1:6569)\n    at async http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:14933"
+      },
+      {
+        "key": "mrx_locale",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:15099"
+      },
+      {
+        "key": "mrx_currency",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:15141"
+      }
+    ],
+    "writesDelta": 3,
+    "partialDelta": 0,
+    "width": 390,
+    "height": 6570
+  },
+  "ar": {
+    "state": "FULL",
+    "summaryText": "النتيجة التقويمية الوصفيةنهاية الفترة المذكورة2026-01-29نهاية المدة المذكورة2026-02-26إجمالي الأيام56أيامتُحسب التواريخ فقط من القيم التي أدخلتها.التقييم السريري: غير متاح. لا يُقدَّم تفسير PCT ولا توصية ببداية ولا مدة علاج.",
+    "boxCount": 12,
+    "dir": "rtl",
+    "scrollWidth": 390,
+    "baseline": {
+      "writes": 7,
+      "writeCount": 7,
+      "keys": [
+        "theme",
+        "advanced_localization_state",
+        "mrx_locale",
+        "mrx_theme",
+        "mrx_ui_theme",
+        "mrx_currency"
+      ],
+      "sessionKeys": []
+    },
+    "after": 7,
+    "partialWrites": 7,
+    "keysAfter": [
+      "theme",
+      "advanced_localization_state",
+      "mrx_locale",
+      "mrx_theme",
+      "mrx_ui_theme",
+      "mrx_currency"
+    ],
+    "newWrites": [],
+    "writeLog": [
+      {
+        "key": "lswt-0.94871835417286110.2178242233534714",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at h (http://localhost:3056/_next/static/chunks/6650-04e92920a538a821.js:24:3511)\n    at 27378 (http://localhost:3056/_next/static/chunks/6650-04e92920a538a821.js:1:25124)\n    at r (http://localhost:3056/_next/static/chunks/webpack-bd85f0efdb36fa07.js:1:143)\n    at 43995 (http://localhost:3056/_next/static/chunks/44530001-ccebb3bde0666775.js:1:183)\n    at r (http://localhost:3056/_next/static/chunks/webpack-bd85f0efdb36fa07.js:1:143)\n    at 40168 (http://localhost:3056/_next/static/chunks/6650-04e92920a538a821.js:11:37300)\n    at r (http://localhost:3056/_next/static/chunks/webpack-bd85f0efdb36fa07.js:1:143)\n    at 95761 (http://localhost:3056/_next/static/chunks/2510-eeb400d9f4574dba.js:1:7394)\n    at r (http://localhost:3056/_next/static/chunks/webpack-bd85f0efdb36fa07.js:1:143)"
+      },
+      {
+        "key": "mrx_theme",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:15964\n    at o1 (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:88957)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104849)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104829)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)"
+      },
+      {
+        "key": "mrx_ui_theme",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:16000\n    at o1 (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:88957)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104849)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104829)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)"
+      },
+      {
+        "key": "theme",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:16039\n    at o1 (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:88957)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104849)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104829)\n    at ux (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104733)\n    at uE (http://localhost:3056/_next/static/chunks/4bd1b696-100b9d70ed4e49c1.js:1:104894)"
+      },
+      {
+        "key": "advanced_localization_state",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at P (http://localhost:3056/_next/static/chunks/8609-ca0a23a4a81ed853.js:1:6569)\n    at async http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:14933"
+      },
+      {
+        "key": "mrx_locale",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:15099"
+      },
+      {
+        "key": "mrx_currency",
+        "stack": "Error\n    at Storage.setItem (<anonymous>:6:62)\n    at http://localhost:3056/_next/static/chunks/app/layout-1586bdceedac5464.js:1:15141"
+      }
+    ],
+    "writesDelta": 0,
+    "partialDelta": 0,
+    "width": 390,
+    "height": 6133
+  }
+}

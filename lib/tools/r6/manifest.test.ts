@@ -36,6 +36,11 @@ describe('R6 manifest', () => {
     }
   });
 
+  it('freezes the recovered Tool 061 custom GENIUS boxes', () => {
+    expect(R6_EXEMPT_SLUGS).toContain('tool-061-hair-loss-tracker');
+    expect(getR6ManifestEntry('tool-061-hair-loss-tracker')?.hasOwnBoxes).toBe(true);
+  });
+
   it('returns null for an unknown slug', () => {
     expect(getR6ManifestEntry('not-a-real-tool')).toBeNull();
   });

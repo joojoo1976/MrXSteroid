@@ -1,86 +1,33 @@
 /**
  * Tool #058 — Androgenic Balance Calculator
- * Layer 3: canonical ToolOutput envelope.
+ * Layer 3 adapter: pure re-export of the guarded R6.1 pipeline plus the
+ * legacy (raw-input) entry point used by the shared 056–060 batch test.
  */
 import {
-  deriveDataQuality,
-  type DataProvenance,
-  type DataSource,
-  type KeyFinding,
-  type Locale,
-  type SnapshotType,
-  type ToolOutput,
-  type UnitSystem,
-} from '../contracts';
-import { buildToolOutput, requireTool, buildSeoLinks } from '../registry';
-import {
-  assessAndrogenicBalance,
-  type AndrogenicBalanceInput,
-  type AndrogenicBalanceResult,
-} from '../engines/tool-058-androgenic-balance-calculator';
+  runAndrogenicBalance,
+  type AndrogenicBalanceBuildOptions,
+} from '@/lib/tools/r6/tool-058-androgenic-balance-calculator-pipeline';
+import type { AndrogenicBalanceDescriptiveResult } from '@/lib/tools/schemas/tool-058-androgenic-balance-calculator';
+import type { ToolOutput } from '@/lib/tools/contracts';
 
-export interface AndrogenicBalanceOutputOptions {
-  locale: Locale;
-  unitSystem: UnitSystem;
-  snapshotType: SnapshotType;
-  calculatedAt: string;
-  recordedAt: string;
-  timezone?: string;
-  provenanceSource?: DataSource;
-}
+export {
+  androgenicBalanceInputSchema,
+  toDescriptiveResult,
+  buildAndrogenicBalanceOutputFromResult,
+  calculateAndrogenicBalanceOutput,
+  runAndrogenicBalance,
+  ANDROGENIC_BALANCE_RESULT_UNIT,
+} from '@/lib/tools/r6/tool-058-androgenic-balance-calculator-pipeline';
 
-export function buildAndrogenicBalanceProvenance(options: AndrogenicBalanceOutputOptions): DataProvenance {
-  const source: DataSource = options.provenanceSource ?? 'manual';
-  const confidence = source === 'manual' ? 0.85 : 0.75;
-  return {
-    source,
-    recordedAt: options.recordedAt,
-    timezone: options.timezone ?? 'UTC',
-    unit: 'ratio',
-    measurementMethod: 'documented DHT/T and E2/T ratio banding (deterministic)',
-    confidence,
-    dataQuality: deriveDataQuality(confidence),
-    referenceRange: { low: 10, high: 25, unit: '%', source: 'documented DHT/T balanced band (educational)' },
-  };
-}
+export type { AndrogenicBalanceBuildOptions };
 
-export function buildAndrogenicBalanceKeyFindings(result: AndrogenicBalanceResult): KeyFinding[] {
-  const findings: KeyFinding[] = [
-    {
-      code: 'DHT_T_RATIO',
-      labelAr: 'نسبة DHT/T',
-      labelEn: 'DHT/T ratio',
-      value: `${result.dht_t_ratio_pct}%`,
-      severity: result.dht_band === 'balanced' ? 'info' : 'monitor',
-    },
-    {
-      code: 'E2_T_RATIO',
-      labelAr: 'نسبة E2/T',
-      labelEn: 'E2/T ratio',
-      value: `${result.e2_t_ratio_pct}%`,
-      severity: result.e2_band === 'balanced' ? 'info' : 'important',
-    },
-  ];
-  for (const w of result.warnings) {
-    findings.push({ code: 'WARNING', labelAr: 'تنبيه', labelEn: 'Warning', value: w, severity: 'important' });
+export function buildAndrogenicBalanceOutput(
+  rawInput: unknown,
+  options: AndrogenicBalanceBuildOptions,
+): ToolOutput<AndrogenicBalanceDescriptiveResult> {
+  const run = runAndrogenicBalance(rawInput, options);
+  if (!run.ok) {
+    throw new Error('ANDROGENIC_BALANCE_INPUT_REJECTED');
   }
-  return findings;
-}
-
-export function buildAndrogenicBalanceOutput(rawInput: AndrogenicBalanceInput, options: AndrogenicBalanceOutputOptions): ToolOutput<AndrogenicBalanceResult> {
-  const tool = requireTool('tool-058-androgenic-balance-calculator');
-  const result = assessAndrogenicBalance(rawInput);
-  return buildToolOutput<AndrogenicBalanceResult>({
-    toolId: tool.toolId,
-    toolSlug: tool.slug,
-    calculatedAt: options.calculatedAt,
-    locale: options.locale,
-    unitSystem: options.unitSystem,
-    snapshotType: options.snapshotType,
-    accessTier: tool.accessTier,
-    result,
-    provenance: buildAndrogenicBalanceProvenance(options),
-    keyFindings: buildAndrogenicBalanceKeyFindings(result),
-    seoLinks: buildSeoLinks(tool),
-  });
+  return run.output;
 }

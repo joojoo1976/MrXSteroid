@@ -55,6 +55,22 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   'tool-049-bone-density',
   'tool-050-mental-health',
   'tool-051-peptide-dosage-calculator',
+  'tool-056-mini-pct-calculator',
+  // Tool 057 renders its own GENIUS-12 boxes with an explicit
+  // NOT_AVAILABLE clinical marker; the generic shell would duplicate it.
+  'tool-057-free-testosterone-manager',
+  // Tool 058 renders its own twelve ratio-only boxes; the clinical
+  // interpretation box is an explicit NOT_AVAILABLE, not shell filler.
+  'tool-058-androgenic-balance-calculator',
+  // Tool 059 describes context only; receptor activity is an explicit
+  // NOT_AVAILABLE, so the generic shell must not add boxes.
+  'tool-059-androgen-receptor-optimizer',
+  // Tool 060 renders measured-ratio boxes only; conversion and clinical
+  // interpretation are explicit NOT_AVAILABLE panels, not shell filler.
+  'tool-060-5-alpha-conversion-calculator',
+  // Tool 061 renders descriptive arithmetic boxes with explicit NOT_AVAILABLE
+  // clinical/DHT/trend panels; the generic shell would duplicate them.
+  'tool-061-hair-loss-tracker',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;

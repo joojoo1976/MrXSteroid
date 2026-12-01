@@ -1,0 +1,4 @@
+﻿tool-061 scoped ESLint
+command: npx eslint --max-warnings=0 <10 source files>
+timestamp: 2026-11-29T10:16:53.9726969+02:00
+exit_code: 0

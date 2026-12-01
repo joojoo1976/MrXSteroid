@@ -1,120 +1,217 @@
 'use client';
-/** Tool #060 — 5-Alpha Conversion Calculator (dynamic UI, GPT2 spec). useMemo
- * instant recompute, Zod validation, auto-draft, Bio-Dashboard save, AR/EN. */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+/**
+ * Tool #060 — 5-Alpha Conversion Calculator.
+ * Measured-ratio surface only. No conversion model, band, dose, persistence,
+ * AI context or automatic transfer.
+ */
+import React, { useMemo, useState } from 'react';
 import { useToolDisplayPreferences } from './useToolDisplayPreferences';
-import { estimateDhtConversion, type DhtConversionResult } from '@/lib/tools/engines/tool-060-5-alpha-conversion-calculator';
-import { buildDhtConversionOutput } from '@/lib/tools/adapters/tool-060-5-alpha-conversion-calculator';
-import { AUTO_DRAFT_DEBOUNCE_MS, buildAiContext, clearDraft, commitDashboardSnapshot, loadDraft, saveDraft } from '@/lib/tools/adapters/toolLogAdapter';
 import { getToolNeighbors, requireTool } from '@/lib/tools/registry';
-import { DhtConversionInputSchema } from '@/lib/tools/schemas/tool-060-5-alpha-conversion-calculator';
+import {
+  TOOL_060_EMPTY_DRAFT,
+  TOOL_060_FIELD_CONTRACT,
+  evaluateDhtRatioDraft,
+  type Tool060Draft,
+  type Tool060UiState,
+} from '@/lib/tools/r6/tool-060-5-alpha-conversion-calculator-contract';
+import {
+  runDhtRatio,
+  type DhtRatioBuildOptions,
+} from '@/lib/tools/r6/tool-060-5-alpha-conversion-calculator-pipeline';
+import Tool060Genius from './tool-060-5-alpha-conversion-calculator.genius';
 import i18nJson from '@/i18n/tool-060-5-alpha-conversion-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
 const TOOL_SLUG = 'tool-060-5-alpha-conversion-calculator';
-interface DraftInputs { testosterone_ng_dl: number; inhibitor: 'none' | 'finasteride_1mg' | 'finasteride_5mg' | 'dutasteride_0.5mg' }
 
-const num = (e: React.ChangeEvent<HTMLInputElement>) => e.target.value === '' ? 0 : Number(e.target.value);
-const BAND_COLOR: Record<string, string> = { 'suppressed-dht': 'text-amber-400', 'normal-range': 'text-lime-400', 'elevated-dht': 'text-red-400' };
+const ISSUE_KEY: Record<string, string> = {
+  required: 'error_required',
+  invalid_number: 'error_number',
+  out_of_range: 'error_range',
+  invalid_option: 'error_option',
+  schema_mismatch: 'error_schema',
+};
 
 export default function Tool060FiveAlphaConversionCalculator() {
   const tool = requireTool(TOOL_SLUG);
   const neighbors = getToolNeighbors(TOOL_SLUG);
   const { locale, unitSystem } = useToolDisplayPreferences();
-  const [inputs, setInputs] = useState<DraftInputs>({ testosterone_ng_dl: 800, inhibitor: 'none' });
-  const [isSaving, setIsSaving] = useState(false);
-  const [saveStatus, setSaveStatus] = useState('');
-  const [validationError, setValidationError] = useState<string | null>(null);
   const t = pickToolI18n(i18nJson, locale);
   const isRtl = locale === 'ar';
-  const prevDraftKey = useRef('');
+  const [draft, setDraft] = useState<Tool060Draft>(TOOL_060_EMPTY_DRAFT);
 
-  useEffect(() => {
-    const draft = loadDraft<DraftInputs>(TOOL_SLUG);
-    if (draft?.inputs) setInputs((prev) => ({ ...prev, ...draft.inputs }));
-  }, []);
+  const evaluation = useMemo(() => evaluateDhtRatioDraft(draft), [draft]);
+  const options = useMemo<DhtRatioBuildOptions>(() => {
+    const now = new Date().toISOString();
+    return {
+      calculatedAt: now,
+      recordedAt: now,
+      locale,
+      unitSystem,
+      snapshotType: 'draft',
+      timezone: 'UTC',
+    };
+  }, [locale, unitSystem]);
 
-  const parsed = useMemo(() => DhtConversionInputSchema.safeParse(inputs), [inputs]);
-  const result = useMemo(() => (parsed.success ? estimateDhtConversion(parsed.data) : null), [parsed]);
+  const run = useMemo(
+    () => (evaluation.input ? runDhtRatio(evaluation.input, options) : null),
+    [evaluation.input, options],
+  );
+  const output = run?.ok ? run.output : null;
+  const state: Tool060UiState =
+    evaluation.state === 'INVALID'
+      ? 'INVALID'
+      : evaluation.state === 'READY'
+        ? output
+          ? 'FULL'
+          : 'DEGRADED'
+        : evaluation.state;
 
-  const aiContext = useMemo(() => {
-    if (!result || !parsed.success) return null;
-    const now = '1970-01-01T00:00:00.000Z';
-    const output = buildDhtConversionOutput(parsed.data, { locale, unitSystem, snapshotType: 'draft', calculatedAt: now, recordedAt: now, timezone: 'UTC' });
-    return buildAiContext({ ...output, result });
-  }, [result, parsed, locale, unitSystem]);
+  const issueFor = (fieldId: string) => evaluation.issues.find((issue) => issue.field === fieldId);
+  const stateBody = String(t[`state_${state.toLowerCase()}_body`]);
+  const stateTitle = String(t[`state_${state.toLowerCase()}_title`]);
+  const result = output?.result ?? null;
 
-  useEffect(() => { setValidationError(parsed.success ? null : parsed.error.issues[0]?.message ?? 'Invalid input'); }, [parsed]);
-
-  useEffect(() => {
-    const key = JSON.stringify(inputs) + locale + unitSystem;
-    if (prevDraftKey.current === key) return;
-    prevDraftKey.current = key;
-    const timer = setTimeout(() => { saveDraft(TOOL_SLUG, inputs, { locale, unitSystem, savedAt: new Date().toISOString() }); }, AUTO_DRAFT_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [inputs, locale, unitSystem]);
-
-  const handleSave = async () => {
-    if (!parsed.success || !result) { setSaveStatus(isRtl ? 'أصلح أخطاء الإدخال أولاً' : 'Fix input errors first'); return; }
-    setIsSaving(true);
-    try {
-      const now = new Date().toISOString();
-      const output = buildDhtConversionOutput(parsed.data, { locale, unitSystem, snapshotType: 'dashboard_projection', calculatedAt: now, recordedAt: now, timezone: 'UTC' });
-      const { submitted, projection } = await commitDashboardSnapshot(output, parsed.data);
-      if (submitted.ok && projection.ok) { await clearDraft(TOOL_SLUG); setSaveStatus(isRtl ? 'تم الحفظ في لوحة القيادة الحيوية' : 'Saved to Bio-Dashboard'); }
-      else setSaveStatus(isRtl ? 'فشل الحفظ — سجل الدخول أولاً' : 'Save failed — sign in first');
-    } finally { setIsSaving(false); }
-  };
+  const setField = (field: keyof Tool060Draft, value: string) =>
+    setDraft((previous) => ({ ...previous, [field]: value }));
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6" dir={isRtl ? 'rtl' : 'ltr'}>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-black text-zinc-900 dark:text-white">{t.tool_name}</h1>
-        <div className="flex gap-2">
+    <main dir={isRtl ? 'rtl' : 'ltr'} className="mx-auto max-w-5xl px-4 py-6">
+      <header className="mb-4">
+        <h1 className="text-2xl font-black text-zinc-900 dark:text-white">{String(t.tool_name)}</h1>
+        <p className="mt-1 max-w-3xl text-xs text-zinc-500">{String(t.subtitle)}</p>
+      </header>
 
-
+      <section aria-labelledby="tool-060-inputs-title" className="mb-4">
+        <h2 id="tool-060-inputs-title" className="mb-2 text-sm font-semibold">
+          {String(t.inputs_title)}
+        </h2>
+        <p className="mb-3 text-[11px] text-zinc-500">{String(t.no_defaults)}</p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {TOOL_060_FIELD_CONTRACT.map((spec) => {
+            const issue = issueFor(spec.fieldId);
+            const errorId = `tool-060-${spec.fieldId}-error`;
+            const helpId = `tool-060-${spec.fieldId}-help`;
+            const describedBy = issue ? `${helpId} ${errorId}` : helpId;
+            return (
+              <label key={spec.fieldId} className="block text-start text-[11px] font-bold text-zinc-500">
+                {String(t[spec.labelKey])}
+                {spec.type === 'decimal' ? (
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    min={spec.min ?? undefined}
+                    max={spec.max ?? undefined}
+                    step={spec.step ?? undefined}
+                    value={draft[spec.fieldId]}
+                    onChange={(event) => setField(spec.fieldId, event.target.value)}
+                    aria-invalid={issue ? 'true' : 'false'}
+                    aria-describedby={describedBy}
+                    data-r6-slider="false"
+                    data-r6-field={spec.key}
+                    className="mt-1 w-full rounded-lg border border-zinc-700 bg-white px-2 py-1.5 font-mono text-xs text-zinc-900 dark:bg-zinc-950 dark:text-white"
+                  />
+                ) : (
+                  <select
+                    value={draft[spec.fieldId]}
+                    onChange={(event) => setField(spec.fieldId, event.target.value)}
+                    aria-invalid={issue ? 'true' : 'false'}
+                    aria-describedby={describedBy}
+                    data-r6-field={spec.key}
+                    className="mt-1 w-full rounded-lg border border-zinc-700 bg-white px-2 py-1.5 text-xs text-zinc-900 dark:bg-zinc-950 dark:text-white"
+                  >
+                    <option value="">{String(t.assay_placeholder)}</option>
+                    {spec.options?.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {String(t[option.labelKey])}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <span id={helpId} className="mt-0.5 block font-normal text-zinc-500">
+                  {String(t[spec.helpKey])}
+                  {spec.unitKey ? ` · ${String(t[spec.unitKey])}` : ''}
+                </span>
+                {issue ? (
+                  <span id={errorId} role="alert" className="mt-1 block font-bold text-red-500">
+                    {String(t[ISSUE_KEY[issue.code] ?? 'error_schema'])}
+                  </span>
+                ) : null}
+              </label>
+            );
+          })}
         </div>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-        <label className="text-[10px] font-bold text-zinc-500">{t.testosterone_ng_dl}
-          <input type="number" min={50} max={3000} value={inputs.testosterone_ng_dl} onChange={(e) => setInputs((p) => ({ ...p, testosterone_ng_dl: Number(e.target.value || 0) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-        <label className="text-[10px] font-bold text-zinc-500">{t.inhibitor}
-          <select value={inputs.inhibitor} onChange={(e) => setInputs((p) => ({ ...p, inhibitor: e.target.value as DraftInputs['inhibitor'] }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white">
-            <option value="none">{t.inh_none}</option>
-            <option value="finasteride_1mg">{t.inh_fin_1}</option>
-            <option value="finasteride_5mg">{t.inh_fin_5}</option>
-            <option value="dutasteride_0.5mg">{t.inh_dut}</option>
-          </select>
-        </label>
-      </div>
-      {validationError && (<p className="mb-3 text-xs font-bold text-red-400">⚠ {validationError}</p>)}
-      {result && (
-        <div className="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-5 mb-4">
-          <div className="grid grid-cols-3 gap-3 text-center mb-4">
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.dht_estimate}</span><span className={`text-2xl font-black font-mono ${BAND_COLOR[result.band] ?? 'text-white'}`}>{result.dht_estimate_ng_dl}</span></div>
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.conversion}</span><span className="text-2xl font-black font-mono text-white">{result.est_conversion_pct}%</span></div>
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.suppression}</span><span className="text-xl font-bold font-mono text-amber-400">{result.suppression_pct}%</span></div>
-          </div>
-          {result.warnings.length > 0 && (
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 mb-3">
-              <span className="text-[10px] font-bold text-amber-400 block mb-1">{t.warnings}</span>
-              <ul className="space-y-0.5 text-xs text-amber-300">{result.warnings.map((w, i) => (<li key={i}>• {w}</li>))}</ul>
+      </section>
+
+      <section
+        aria-labelledby="tool-060-state-title"
+        aria-live="polite"
+        data-r6-state={state}
+        className="mb-5 rounded-xl border border-zinc-800 bg-zinc-900/40 p-4"
+      >
+        <h2 id="tool-060-state-title" className="text-sm font-semibold">{stateTitle}</h2>
+        <p className="mt-1 text-xs text-zinc-400">{stateBody}</p>
+        {evaluation.state === 'PARTIAL' ? (
+          <p className="mt-1 text-xs text-zinc-500" data-r6-remaining>
+            {TOOL_060_FIELD_CONTRACT.length - evaluation.completeCount} {String(t.remaining)}
+          </p>
+        ) : null}
+        {result ? (
+          <div className="mt-3 grid gap-4 sm:grid-cols-2">
+            <div>
+              <p className="text-[11px] text-zinc-500">{String(t.ratio_label)}</p>
+              <p data-r6-primary="ratio" className="text-3xl font-semibold">
+                {result.dht_testosterone_ratio_pct.toFixed(2)}%
+              </p>
+              <p className="text-[11px] text-zinc-500">{String(t.ratio_note)}</p>
+              <p className="mt-1 text-[11px] text-zinc-400">
+                {String(t.comparability_label)}: {String(
+                  result.comparability_status === 'ESTABLISHED'
+                    ? t.comparability_established
+                    : t.comparability_not_established,
+                )}
+              </p>
             </div>
-          )}
-          {aiContext && (<details className="mt-3 text-[11px] text-zinc-500"><summary className="cursor-pointer font-bold">AI context (structured values — no external model call)</summary><pre className="mt-2 overflow-auto rounded-lg bg-zinc-950 p-3 font-mono" dir="ltr">{JSON.stringify({ provenanceLine: aiContext.provenanceLine, findings: aiContext.findings }, null, 2)}</pre></details>)}
-          <p className="text-[10px] text-zinc-500">{t.disclaimer}</p>
-          <div className="flex flex-col md:flex-row justify-between items-center pt-3 mt-3 border-t border-zinc-800 gap-3">
-            <span className="text-xs text-zinc-500 font-mono">{saveStatus}</span>
-            <button type="button" onClick={handleSave} disabled={isSaving} className="w-full md:w-auto px-5 py-2 text-xs font-bold bg-lime-500 hover:bg-lime-400 text-slate-950 rounded-lg transition disabled:opacity-50">{isSaving ? (isRtl ? 'جاري الحفظ...' : 'Saving...') : (isRtl ? 'حفظ في لوحة القيادة الحيوية (Save Snapshot)' : 'Save to Bio-Dashboard')}</button>
+            <div>
+              <p className="text-[11px] text-zinc-500">{String(t.conversion_na)}</p>
+              <p data-r6-conversion="NOT_AVAILABLE" className="text-sm font-semibold">
+                {String(t.value_not_available)}
+              </p>
+              <p className="text-[11px] text-zinc-500">{String(t.conversion_na_reason)}</p>
+              <p className="mt-2 text-[11px] text-zinc-500">{String(t.clinical_na)}</p>
+              <p data-r6-clinical="NOT_AVAILABLE" className="text-sm font-semibold">
+                {String(t.value_not_available)}
+              </p>
+              <p className="text-[11px] text-zinc-500">{String(t.clinical_na_reason)}</p>
+            </div>
           </div>
-        </div>
-      )}
-      <div className="mt-6 pt-4 border-t border-zinc-800 flex flex-col md:flex-row justify-between items-center text-xs gap-4">
-        <a href={requireTool(neighbors.prevTool.slug).href} rel="prev" className="flex items-center gap-2 text-zinc-400 hover:text-lime-400 transition"><span>←</span><span>{isRtl ? `الأداة السابقة: ${neighbors.prevTool.titleAr}` : `Prev Tool: ${neighbors.prevTool.titleEn}`}</span></a>
-        <a href={requireTool(neighbors.nextTool.slug).href} rel="next" className="flex items-center gap-2 text-zinc-400 hover:text-lime-400 transition"><span>{isRtl ? `الأداة التالية: ${neighbors.nextTool.titleAr}` : `Next Tool: ${neighbors.nextTool.titleEn}`}</span><span>→</span></a>
-      </div>
-      <p className="mt-2 text-[10px] text-zinc-600">{tool.toolId} · v{tool.version}</p>
-    </div>
+        ) : null}
+      </section>
+
+      <section aria-labelledby="tool-060-limits-title" className="mb-5">
+        <h2 id="tool-060-limits-title" className="text-sm font-semibold">{String(t.limitations_title)}</h2>
+        <ul className="ms-4 mt-1 list-disc space-y-0.5 text-xs text-zinc-400">
+          <li>{String(t.limitation_1)}</li>
+          <li>{String(t.limitation_2)}</li>
+          <li>{String(t.limitation_3)}</li>
+          <li>{String(t.limitation_4)}</li>
+          <li>{String(t.limitation_5)}</li>
+        </ul>
+      </section>
+
+      <Tool060Genius
+        locale={locale}
+        state={state}
+        input={evaluation.input}
+        output={output}
+        options={options}
+        prevTool={neighbors.prevTool}
+        nextTool={neighbors.nextTool}
+      />
+
+      <p className="mt-4 text-[10px] text-zinc-600">
+        {tool.toolId} · v{tool.version}
+      </p>
+    </main>
   );
 }

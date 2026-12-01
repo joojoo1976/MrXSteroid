@@ -1,71 +1,53 @@
 /**
  * Tool #059 — Androgen Receptor Optimizer
- * Androgen receptor upregulation guidance: a deterministic responsiveness
- * score (0–100) over documented modifiable factors (sleep, training density,
- * time off cycle). Educational guidance, not a lab measurement.
- * Pure engine, no I/O.
+ *
+ * Safe scope: the entered training/sleep/break/cycle values are DESCRIBED.
+ * Receptor activity, sensitivity and upregulation are NOT measurable from
+ * these inputs, so the engine deliberately produces no score, band,
+ * recommendation or receptor prediction. No I/O, no Date, no randomness.
  */
 
-export interface ReceptorResponsivenessInput {
-  training_days_per_week: number; // 0..7
-  sleep_hours: number; // 0..14
-  weeks_since_last_break: number; // 0..104
-  current_cycle_week: number; // 0..52
+export interface ReceptorContextInput {
+  training_days_per_week: number;
+  sleep_hours: number;
+  weeks_since_last_break: number;
+  current_cycle_week: number;
 }
 
-export interface ReceptorResponsivenessResult {
-  score: number; // 0..100
-  band: 'downregulated-context' | 'baseline' | 'responsive-context';
-  recommendations: string[]; // fixed machine codes, in documented order
-  warnings: string[];
+export interface ReceptorContextResult {
+  training_days_per_week: number;
+  sleep_hours: number;
+  weeks_since_last_break: number;
+  current_cycle_week: number;
+  sleep_debt_hours_per_week: number;
+  formula_id: 'context-descriptive-v1';
+  constants_id: 'sleep-reference-7h';
+  claims_suppressed: 7;
 }
 
-const BASE_SCORE = 60;
+export const SLEEP_REFERENCE_HOURS_PER_NIGHT = 7;
+export const DAYS_PER_WEEK = 7;
 
-export function scoreReceptorResponsiveness(input: ReceptorResponsivenessInput): ReceptorResponsivenessResult {
-  const { training_days_per_week, sleep_hours, weeks_since_last_break, current_cycle_week } = input;
-  const warnings: string[] = ['educational_guidance_not_lab'];
+const round1 = (value: number): number => Math.round(value * 10) / 10;
 
-  let score = BASE_SCORE;
-  const recommendations: string[] = [];
-
-  if (sleep_hours >= 7.5) {
-    score += 10;
-  } else {
-    recommendations.push('sleep_7_5h');
-  }
-
-  if (training_days_per_week >= 4 && training_days_per_week <= 5) {
-    score += 8;
-  } else if (training_days_per_week > 6) {
-    score -= 8;
-  }
-  if (!(training_days_per_week >= 4 && training_days_per_week <= 5)) {
-    recommendations.push('training_4_5_days');
-  }
-
-  if (weeks_since_last_break >= 8) {
-    score += 12;
-  } else if (weeks_since_last_break >= 4) {
-    score += 6;
-    recommendations.push('cycle_break_8_weeks');
-  } else {
-    recommendations.push('cycle_break_8_weeks');
-  }
-
-  if (current_cycle_week > 12) {
-    score -= 10;
-    recommendations.push('time_off_recommended');
-  }
-
-  score = Math.min(100, Math.max(0, score));
-  const band: ReceptorResponsivenessResult['band'] =
-    score < 50 ? 'downregulated-context' : score < 75 ? 'baseline' : 'responsive-context';
+/**
+ * Descriptive arithmetic only: weekly hours below the 7 h/night reference.
+ * The reference is an arithmetic baseline for a self-reported log, not a
+ * clinical sleep requirement and not a receptor measurement.
+ */
+export function describeReceptorContext(input: ReceptorContextInput): ReceptorContextResult {
+  const weeklyReference = SLEEP_REFERENCE_HOURS_PER_NIGHT * DAYS_PER_WEEK;
+  const weeklySleep = input.sleep_hours * DAYS_PER_WEEK;
+  const debt = Math.max(0, weeklyReference - weeklySleep);
 
   return {
-    score,
-    band,
-    recommendations,
-    warnings: [...new Set(warnings)],
+    training_days_per_week: input.training_days_per_week,
+    sleep_hours: input.sleep_hours,
+    weeks_since_last_break: input.weeks_since_last_break,
+    current_cycle_week: input.current_cycle_week,
+    sleep_debt_hours_per_week: round1(debt),
+    formula_id: 'context-descriptive-v1',
+    constants_id: 'sleep-reference-7h',
+    claims_suppressed: 7,
   };
 }

@@ -9,7 +9,10 @@ export default function SmartToolsAIExperience({ children }: { children: ReactNo
   const pathname = usePathname() ?? '';
   const finalSegment = pathname.split('/').filter(Boolean).at(-1) ?? '';
   const toolSlug = /^tool-\d{3}-[a-z0-9-]+$/.test(finalSegment) ? finalSegment : null;
-  const aiExplanationAllowed = toolSlug !== 'tool-150-ai-performance-command-center';
+  // Tool 150 is a manual command center. Tool 061 handles health data and has
+  // no approved AI transfer path or AI control in its R6.1 scope.
+  const aiExplanationAllowed = toolSlug !== 'tool-150-ai-performance-command-center'
+    && toolSlug !== 'tool-061-hair-loss-tracker';
 
   return (
     <AIInsightProvider>

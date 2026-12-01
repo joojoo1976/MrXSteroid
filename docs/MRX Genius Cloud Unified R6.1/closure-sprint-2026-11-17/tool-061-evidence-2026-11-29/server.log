@@ -1,0 +1,15 @@
+﻿   ▲ Next.js 15.5.23
+   - Local:        http://localhost:3102
+   - Network:      http://172.26.240.1:3102
+
+ ✓ Starting...
+ ✓ Ready in 1586ms
+✅ Supabase configured: https://alghvtpkpspnqupbvodu.supabase.co
+node.exe :  ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, 
+using "http://localhost:3102". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( ⚠ metadataBase...ta#metadatabase:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

@@ -1,42 +1,43 @@
 /**
  * Tool #061 — Hair Loss Tracker
- * DHT-linked hair-loss trend tracking: average weekly shed count over a
- * documented banding (stable <50, monitor ≤100, accelerated >100) plus a
- * Norwood stage band. Educational tracking, not a diagnosis.
- * Pure engine, no I/O.
+ * Pure descriptive arithmetic over self-reported weekly shed counts.
+ * No band, stage interpretation, referral, drug, prediction or DHT logic.
  */
+import type {
+  HairLossTrackerInput,
+  HairLossTrackerResult,
+} from '@/lib/tools/schemas/tool-061-hair-loss-tracker';
 
-export interface HairLossInput {
-  norwood_stage: number; // 1..7
-  weekly_shed_counts: number[]; // 3..12 weekly counts, 0..500 each
-  on_5ari: boolean;
-  weeks_since_start: number; // 0..260
-}
+export type { HairLossTrackerInput, HairLossTrackerResult };
 
-export interface HairLossResult {
-  avg_weekly_shed: number;
-  trend_band: 'stable' | 'monitor' | 'accelerated';
-  stage_band: 'minimal' | 'moderate' | 'advanced';
-  warnings: string[];
-}
+const round1 = (value: number): number => {
+  const rounded = Math.round(value * 10) / 10;
+  return rounded === 0 ? 0 : rounded;
+};
 
-export function trackHairLoss(input: HairLossInput): HairLossResult {
-  const { norwood_stage, weekly_shed_counts, on_5ari } = input;
-  const warnings: string[] = ['educational_tracking_not_diagnosis'];
+export function calculateHairLossTracker(input: HairLossTrackerInput): HairLossTrackerResult {
+  const counts = input.weekly_shed_counts;
+  if (counts.length === 0) {
+    throw new Error('weekly_shed_counts must contain at least one value');
+  }
 
-  const avg_weekly_shed = Math.round((weekly_shed_counts.reduce((a, b) => a + b, 0) / weekly_shed_counts.length) * 10) / 10;
-
-  if (avg_weekly_shed > 100) warnings.push('accelerated_shedding_see_dermatologist');
-  if (norwood_stage >= 5) warnings.push('advanced_stage_dermatology_referral');
-  if (on_5ari) warnings.push('5ari_shedding_can_be_transient');
-
-  const trend_band: HairLossResult['trend_band'] = avg_weekly_shed < 50 ? 'stable' : avg_weekly_shed <= 100 ? 'monitor' : 'accelerated';
-  const stage_band: HairLossResult['stage_band'] = norwood_stage <= 2 ? 'minimal' : norwood_stage <= 4 ? 'moderate' : 'advanced';
+  const total = counts.reduce((sum, value) => sum + value, 0);
+  const average = round1(total / counts.length);
+  const change = round1(counts[counts.length - 1] - counts[0]);
 
   return {
-    avg_weekly_shed,
-    trend_band,
-    stage_band,
-    warnings: [...new Set(warnings)],
+    weekly_shed_counts: [...counts],
+    entry_count: counts.length,
+    average_weekly_shed: average,
+    min_weekly_shed: Math.min(...counts),
+    max_weekly_shed: Math.max(...counts),
+    reported_change: change,
+    reported_direction: change > 0 ? 'increased' : change < 0 ? 'decreased' : 'unchanged',
+    self_reported_norwood_stage: input.norwood_stage,
+    formula_id: 'descriptive-shed-arithmetic-v1',
+    constants_id: 'none',
   };
 }
+
+/** Explicitly retired API: the old banding engine must not be reintroduced. */
+export const LEGACY_TREND_BANDING_RETIRED = true;
