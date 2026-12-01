@@ -1,0 +1,69 @@
+{
+  "capturedAt": "2026-12-01T03:29:14.797Z",
+  "branch": "feat/tool-066-estrogen-sensitivity-manager",
+  "parent": "9ff01064a7e93b2f635a0e7d9afc08598499c14e",
+  "sourceBaseline": "e8408c2e9c50b5fa00ab113ff119dc39e1b26812",
+  "fileCount": 12,
+  "files": [
+    {
+      "path": "components/tools/tool-066-estrogen-sensitivity-manager.tsx",
+      "bytes": 10722,
+      "sha256": "E3C8185FB84A2697297EA1A202E52F100D2D3AA5E40CD086DCEC70BC3C7FC3DD"
+    },
+    {
+      "path": "lib/tools/engines/tool-066-estrogen-sensitivity-manager.ts",
+      "bytes": 2454,
+      "sha256": "B401079B549AADDF53FF7283E4B7B696C54B75D7C202FBD18049096B6B7B136E"
+    },
+    {
+      "path": "lib/tools/engines/tool-066-estrogen-sensitivity-manager.test.ts",
+      "bytes": 1865,
+      "sha256": "E2FE81776F6C38770E51C7B802EC07C6D2818E02F985D3EA88F513AB02447FAE"
+    },
+    {
+      "path": "lib/tools/schemas/tool-066-estrogen-sensitivity-manager.ts",
+      "bytes": 1295,
+      "sha256": "CCF0D5136F55E83F135802AA58AF9139C259CCD9E67FB2C5791B79C2493D5228"
+    },
+    {
+      "path": "lib/tools/adapters/tool-066-estrogen-sensitivity-manager.ts",
+      "bytes": 3345,
+      "sha256": "A1F04C17F7630A9BC1367E3ABD050F039872F42B4A04ACC0CBD6768B9255C7D3"
+    },
+    {
+      "path": "lib/tools/adapters/tool-066-070-batch.test.ts",
+      "bytes": 3642,
+      "sha256": "7401477AB599E57BB6CBF6EDC707437D089B0340CCFE8BCE70AFBDA424B1BFE7"
+    },
+    {
+      "path": "i18n/tool-066-estrogen-sensitivity-manager.json",
+      "bytes": 2454,
+      "sha256": "A38A979E90A420B94AA9656D88A7C2455CA285114B6B64F06E4E0AEFFB53F4E0"
+    },
+    {
+      "path": "lib/tools/smartToolsCatalog7.ts",
+      "bytes": 17403,
+      "sha256": "44F45049E8F89003F6DD1FB090BF7996F148DB10AD02A5FC04F23A8984678353"
+    },
+    {
+      "path": "lib/tools/r6/manifest.ts",
+      "bytes": 5380,
+      "sha256": "4E1AFD1168382FB50956C04F89E4F762921E1B806B1CF0A66DDCDF131856D85A"
+    },
+    {
+      "path": "lib/tools/r6/manifest.test.ts",
+      "bytes": 2586,
+      "sha256": "BFD97758DE739E8E8B7F3F42A9CCF1D25021CF0D824FCCED146D17D2CDDAED2F"
+    },
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.tsx",
+      "bytes": 1255,
+      "sha256": "5A1417AC1F58FF5343A384FECDE3E30CA40EC3FEAC55BAF78CB0080AF07B3790"
+    },
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.test.tsx",
+      "bytes": 3072,
+      "sha256": "44CF169F47818E77C0E5909B72A1C09B61302DF18B886CA07802A0CC873579CE"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Tool 066 — evidence push record
+
+evidenceCommit=f14e0c38c314f4a90bc664c6a50114a8f199969b
+branch=feat/tool-066-estrogen-sensitivity-manager
+command=git push origin HEAD:refs/heads/feat/tool-066-estrogen-sensitivity-manager
+result=new branch created; HEAD -> feat/tool-066-estrogen-sensitivity-manager
+local=f14e0c38c314f4a90bc664c6a50114a8f199969b
+remote=f14e0c38c314f4a90bc664c6a50114a8f199969b
+match=true
+note=This records the first normal push of the source+evidence branch. A later documentation-only commit updates this file's index and SHA manifest; the final branch tip is reported in the cycle close-out and verified with git ls-remote. No force push, merge or deploy occurred.

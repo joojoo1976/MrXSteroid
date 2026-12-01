@@ -1,0 +1,18 @@
+
+ RUN  v4.1.10 E:/MrXSteroid-main
+
+ ✓ |node| lib/tools/engines/tool-066-estrogen-sensitivity-manager.test.ts (6 tests) 15ms
+ ✓ |node| lib/tools/schemas/tool-066-estrogen-sensitivity-manager.test.ts (9 tests) 110ms
+ ✓ |node| lib/tools/r6/tool-066-estrogen-sensitivity-manager-contract.test.ts (13 tests) 60ms
+ ✓ |node| lib/tools/r6/tool-066-estrogen-sensitivity-manager-pipeline.test.ts (5 tests) 149ms
+ ✓ |jsdom| components/tools/tool-066-estrogen-sensitivity-manager.degraded.test.tsx (1 test) 807ms
+     ✓ shows DEGRADED and no classification when the guarded pipeline fails  804ms
+ ✓ |jsdom| components/tools/tool-066-estrogen-sensitivity-manager.test.tsx (10 tests) 2614ms
+     ✓ starts EMPTY with blank fields, not the legacy 30 pg/mL / score defaults  577ms
+     ✓ shows INVALID and a localized error for a negative E2 value  362ms
+
+ Test Files  6 passed (6)
+      Tests  44 passed (44)
+   Start at  05:53:08
+   Duration  11.42s (transform 6.09s, setup 892ms, import 9.72s, tests 3.76s, environment 11.05s)
+

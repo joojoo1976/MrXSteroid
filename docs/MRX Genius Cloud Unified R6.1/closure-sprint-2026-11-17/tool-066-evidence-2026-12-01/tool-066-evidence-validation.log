@@ -1,0 +1,19 @@
+# Tool 066 evidence validation
+generatedAt=2026-12-01T05:09:22.290Z
+sourceCommit=7dacdefe4d83fff5418e539667be7e1ad8c7f4fb
+
+PASS | ledger row count | 87 rows
+PASS | ledger all PASS | 0 non-PASS
+PASS | ledger unique ids | 87 unique
+PASS | i18n EN/AR parity | 129/129
+PASS | claims 17 | 17 claim ids
+PASS | source files 20 | 20 files
+PASS | source status counts | {"added":8,"modified":12}
+PASS | browser snapshots 14 | 14 snapshots
+PASS | browser screenshots 14 | 14 screenshots
+PASS | browser console errors 0 | 0 errors
+PASS | browser health API 0 | 0 requests
+PASS | browser health external 0 | 0 requests
+PASS | browser failures 0 | 0 failures
+PASS | browser ok | true
+PASS | sha256 verified | 51/51

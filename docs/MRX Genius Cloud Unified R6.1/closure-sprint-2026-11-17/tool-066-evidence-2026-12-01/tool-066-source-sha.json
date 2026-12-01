@@ -1,0 +1,23 @@
+{
+  "toolId": "mrx.tool.066-estrogen-sensitivity-manager",
+  "branch": "feat/tool-066-estrogen-sensitivity-manager",
+  "baselineCommit": "e8408c2e9c50b5fa00ab113ff119dc39e1b26812",
+  "parentCommit": "52e036c9f05523251141fa7943da98aba4c0b6c0",
+  "sourceCommit": "7dacdefe4d83fff5418e539667be7e1ad8c7f4fb",
+  "tree": "9dab6e4fdf335c27ce972b0004a3681a3fea026e",
+  "sourceFileCount": 20,
+  "added": 8,
+  "modified": 12,
+  "keyHashes": {
+    "i18n": "1b07caea425f1b173a7280aecae826cbe3044729aa12d606a9545dc6780f2d36",
+    "contract": "f6c00368e90faeb3188f874c546c36c00a41c38d996c37078ef09cc9ecfdcbf1",
+    "schema": "f09fdc37ef4d5cf95b0c414bcbf4c862e861042eb4f86a3da5d6f434efb82d21",
+    "engine": "7753dbd80c4b0deb35c8f20180237d44aca6d716421620b2b9b52a79f53161cc",
+    "pipeline": "d90d0662c66d511cae49a7d1b3420f72431ac67a202dd3dd392ab185818fa4ea",
+    "ui": "c0e131180aed1bace144dc3d237152a7558ba327d07704f9a45bd1bea1702b5f",
+    "genius": "eb3b90f42a30ad398f3a985da331b51c93a937e65ab4414705fc7d04fe7b49f3"
+  },
+  "manifest": "tool-066-source-manifest.json",
+  "beforeAfter": "tool-066-before-after-sha.csv",
+  "note": "Authoritative per-file SHA-256 values are in tool-066-source-manifest.json; these key hashes are copied from that manifest."
+}

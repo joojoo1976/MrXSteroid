@@ -1,0 +1,122 @@
+[
+  {
+    "path": "components/tools/tool-062-prostate-health-manager.tsx",
+    "before": "466DDA7298B7F8D88DA06DE7A46E7D333FC4F53D2EDB9124802C7644D725772A",
+    "after": "1D3FDABC0122884310D790DA7F173EA30A382B398F46721BFD844F1AA1037EF0",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "components/tools/tool-062-prostate-health-manager.genius.tsx",
+    "before": "ABSENT",
+    "after": "C1DB18684F4B052B3421F083AE7578CA095FC10DAE5FF554839211F154BF5230",
+    "status": "CREATED"
+  },
+  {
+    "path": "lib/tools/engines/tool-062-prostate-health-manager.ts",
+    "before": "37B9508C1F1883CC323200AF361B88CF9727A35CC032F94E06174E541A45690C",
+    "after": "999ED8F777E7A05D103AA6716439EFC30AE455C59C076334CD4EB94F3230D01E",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "lib/tools/engines/tool-062-prostate-health-manager.test.ts",
+    "before": "A85D2E6E6FAB69CD6B8A9107BD9DCEA489ACBECFFD3A05FD19EF7B0895401F47",
+    "after": "BB070DE75D6F8312E1B9010DD76E463C559BF750B3E2EF8D66B729AAA2D28731",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "lib/tools/schemas/tool-062-prostate-health-manager.ts",
+    "before": "1048ADC46AA8499EA8FD7DDFBB55FA494179134DAD4E0AEE34DCC907B7BB883F",
+    "after": "84C5FCE403871147BE6CB3DA4E2D0E2750C8E03A14CBA846EBB2397AFB582D2A",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "lib/tools/schemas/tool-062-prostate-health-manager.test.ts",
+    "before": "ABSENT",
+    "after": "C81C401320C17AF618BC377BCAB4B0C0EE84C83617E5314CDBA78F8309C22463",
+    "status": "CREATED"
+  },
+  {
+    "path": "lib/tools/r6/tool-062-prostate-health-manager-contract.ts",
+    "before": "ABSENT",
+    "after": "526B3EECC725D2BD1C77F7CDABE325D48C82488F5F817E393D126BEBCE43A53B",
+    "status": "CREATED"
+  },
+  {
+    "path": "lib/tools/r6/tool-062-prostate-health-manager-contract.test.ts",
+    "before": "ABSENT",
+    "after": "1FCEED225B5E9D69C301EBAA32CC396C8B396E0CA146F8094F9E6832DB745200",
+    "status": "CREATED"
+  },
+  {
+    "path": "lib/tools/r6/tool-062-prostate-health-manager-pipeline.ts",
+    "before": "ABSENT",
+    "after": "2CAD03B90C22E4FB1C949006025AD337A2B8AF22EE248D397B9C8F13083632A8",
+    "status": "CREATED"
+  },
+  {
+    "path": "lib/tools/r6/tool-062-prostate-health-manager-pipeline.test.ts",
+    "before": "ABSENT",
+    "after": "81A25B516D003DB7389A02487F449A1279F3C2B978F35DEDC69A841BDB5F92CA",
+    "status": "CREATED"
+  },
+  {
+    "path": "lib/tools/adapters/tool-062-prostate-health-manager.ts",
+    "before": "87D94E33FCF4A0DEE4C817961F7BCE18970AAAEB5BD8CC1AA0AF669DEF9DC2A1",
+    "after": "DB6C2CE78F402AF07EDE4C0B2C142C593130A064F096644F5DAE0282EC5A3F56",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "i18n/tool-062-prostate-health-manager.json",
+    "before": "25127736510AC2993EF7B204A995210E13EB87876F6C7A14C73221110751FD01",
+    "after": "08FCCFD03871E74428E4E600577B5F232348AA2D9AE2419BC40A54979C2E6422",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "components/tools/tool-062-prostate-health-manager.test.tsx",
+    "before": "ABSENT",
+    "after": "5029BF4CB4E0D3ED29C999DFBF0055A0B068CC0BBD997942B0BDD914B2949300",
+    "status": "CREATED"
+  },
+  {
+    "path": "components/tools/tool-062-prostate-health-manager.degraded.test.tsx",
+    "before": "ABSENT",
+    "after": "19E015DDB892C4AA791B1128796CE93B8B455B2CDB1B2B01D97A2F9875BE2BA0",
+    "status": "CREATED"
+  },
+  {
+    "path": "components/smarttools/SmartToolsAIExperience.tsx",
+    "before": "401A393D71D72E7D54FE0F0553DB515D8E6B2D7ED987D5996BFBF5CB56F2D621",
+    "after": "816DC752296C1A3F2DDF9B871007399681098BD42F3031E3C2D00C2877051C17",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "components/smarttools/SmartToolsAIExperience.test.tsx",
+    "before": "9940D825DEAA652C22C35BE827C184365BF7443478A8D0D69D4D7D5E5DBB1783",
+    "after": "3B89F0570E22E5EE34FDE1691860D97B7030FF917F0B18716BB0F430C7E24820",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "lib/tools/adapters/tool-061-065-batch.test.ts",
+    "before": "F89432BEB8015899863E3180D8BF4F24C24533BE5AF8074A8A35C1C30D399D51",
+    "after": "9A6ACA8964996C8F146C06A19FA7B266B8CB8E860A4925739921DD2F064D4A97",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "lib/tools/r6/manifest.ts",
+    "before": "4AF80EA997096017990DD97D4DD2E966AF546B77D4CF818473B1412FFDD86963",
+    "after": "DFFEB25C2ECEB94DB254C89FB3D50BA037EB4A9DB8CBE6F2AE7017804F25C2DA",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "lib/tools/r6/manifest.test.ts",
+    "before": "BC7D18B0A8A531FFB882F549A054314976AF4F5124B0A937C3D70FE5EE39AC1F",
+    "after": "3D0C3088F53137EBF62BFD4177EEF4408AB5BE8CD380F5570E1A70BDD49A0B0A",
+    "status": "MODIFIED"
+  },
+  {
+    "path": "lib/tools/smartToolsCatalog7.ts",
+    "before": "0450EA118E0CABD553852E7B30146F1FDDBD9574EBB88E79E6A309D995EA5747",
+    "after": "EBF95B8A88DAD86EBFC4766D7C111B46C1DA575830A843C0DB32204EF66C02C0",
+    "status": "MODIFIED"
+  }
+]

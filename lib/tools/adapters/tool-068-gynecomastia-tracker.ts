@@ -1,95 +1,26 @@
 /**
  * Tool #068 — Gynecomastia Tracker
- * Layer 3: canonical ToolOutput envelope.
+ * Layer 3: canonical ToolOutput envelope (thin wrapper over the guarded pipeline).
  */
+import type { ToolOutput } from '../contracts';
+import type {
+  GynecomastiaDescriptiveResult,
+  GynecomastiaInput,
+} from '@/lib/tools/schemas/tool-068-gynecomastia-tracker';
 import {
-  deriveDataQuality,
-  type DataProvenance,
-  type DataSource,
-  type KeyFinding,
-  type Locale,
-  type SnapshotType,
-  type ToolOutput,
-  type UnitSystem,
-} from '../contracts';
-import { buildToolOutput, requireTool, buildSeoLinks } from '../registry';
-import {
-  trackGynecomastia,
-  type GynecomastiaInput,
-  type GynecomastiaResult,
-} from '../engines/tool-068-gynecomastia-tracker';
+  calculateGynecomastiaOutput,
+  type GynecomastiaBuildOptions,
+} from '@/lib/tools/r6/tool-068-gynecomastia-tracker-pipeline';
 
-export interface GynecomastiaOutputOptions {
-  locale: Locale;
-  unitSystem: UnitSystem;
-  snapshotType: SnapshotType;
-  calculatedAt: string;
-  recordedAt: string;
-  timezone?: string;
-  provenanceSource?: DataSource;
-}
+export type GynecomastiaOutputOptions = GynecomastiaBuildOptions;
 
-export function buildGynecomastiaProvenance(options: GynecomastiaOutputOptions): DataProvenance {
-  const source: DataSource = options.provenanceSource ?? 'manual';
-  const confidence = source === 'manual' ? 0.8 : 0.7;
-  return {
-    source,
-    recordedAt: options.recordedAt,
-    timezone: options.timezone ?? 'UTC',
-    unit: 'stage',
-    measurementMethod: 'subareolar clinical symptom and timeline staging assessment (deterministic)',
-    confidence,
-    dataQuality: deriveDataQuality(confidence),
-    referenceRange: { low: 0, high: 3, unit: 'stage', source: 'subareolar tissue progression categories' },
-  };
-}
-
-export function buildGynecomastiaKeyFindings(result: GynecomastiaResult): KeyFinding[] {
-  const findings: KeyFinding[] = [
-    {
-      code: 'PROGRESSION_STAGE',
-      labelAr: 'مرحلة تطور النسيج',
-      labelEn: 'Tissue progression stage',
-      value: result.progression_stage,
-      severity: result.progression_stage === 'progressive-glandular' ? 'important' : result.progression_stage === 'early-budding' ? 'monitor' : 'info',
-    },
-    {
-      code: 'FIBROSIS_RISK',
-      labelAr: 'احتمالية التليف الثابت',
-      labelEn: 'Fibrosis status risk',
-      value: result.fibrosis_risk,
-      severity: result.fibrosis_risk === 'established-fibrotic' ? 'important' : 'info',
-    },
-  ];
-  if (result.escalation_needed) {
-    findings.push({
-      code: 'ESCALATION',
-      labelAr: 'توصية الفحص الطبي',
-      labelEn: 'Clinical examination recommended',
-      value: 'clinical_evaluation_advised',
-      severity: 'important',
-    });
+export function buildGynecomastiaOutput(
+  rawInput: GynecomastiaInput,
+  options: GynecomastiaOutputOptions,
+): ToolOutput<GynecomastiaDescriptiveResult> {
+  const run = calculateGynecomastiaOutput(rawInput, options);
+  if (!run.ok) {
+    throw run.error instanceof Error ? run.error : new Error('gynecomastia output failed validation');
   }
-  for (const w of result.warnings) {
-    findings.push({ code: 'WARNING', labelAr: 'تنبيه', labelEn: 'Warning', value: w, severity: 'important' });
-  }
-  return findings;
-}
-
-export function buildGynecomastiaOutput(rawInput: GynecomastiaInput, options: GynecomastiaOutputOptions): ToolOutput<GynecomastiaResult> {
-  const tool = requireTool('tool-068-gynecomastia-tracker');
-  const result = trackGynecomastia(rawInput);
-  return buildToolOutput<GynecomastiaResult>({
-    toolId: tool.toolId,
-    toolSlug: tool.slug,
-    calculatedAt: options.calculatedAt,
-    locale: options.locale,
-    unitSystem: options.unitSystem,
-    snapshotType: options.snapshotType,
-    accessTier: tool.accessTier,
-    result,
-    provenance: buildGynecomastiaProvenance(options),
-    keyFindings: buildGynecomastiaKeyFindings(result),
-    seoLinks: buildSeoLinks(tool),
-  });
+  return run.output;
 }

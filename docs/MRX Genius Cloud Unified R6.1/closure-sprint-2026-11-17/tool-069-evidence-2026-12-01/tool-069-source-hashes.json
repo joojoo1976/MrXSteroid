@@ -1,0 +1,123 @@
+{
+  "toolId": "mrx.tool.069-detoxification-optimizer",
+  "sourceCommit": "a974054786af5b21954fb68a0a72fbf994c07370",
+  "sourceTree": "d21d37b1a435d7af7f2b98a424b17a9bd476a53b",
+  "parent": "89e0fcc8a34153e32defa563a8879411710dab34",
+  "capturedAt": "2026-12-01T11:28:59.033Z",
+  "files": [
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.test.tsx",
+      "sha256": "FD8299EBFCCAE15D8221FE3608C4230743DEBDB9A67DE5280F7491DAAF6080AC",
+      "bytes": 4773,
+      "lines": 84
+    },
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.tsx",
+      "sha256": "D81AEB7ABCEAA70070C9353F121DBF42294BF3BFD3A4DCA954ED4052BA11EF40",
+      "bytes": 1482,
+      "lines": 35
+    },
+    {
+      "path": "components/tools/tool-069-detoxification-optimizer.tsx",
+      "sha256": "7EC8BA5BCA0AD32E9618ECD82F882A6645613A15E739591DA836C3F9C9642064",
+      "bytes": 16006,
+      "lines": 377
+    },
+    {
+      "path": "components/tools/tool-069-detoxification-optimizer.genius.tsx",
+      "sha256": "6BFA54202F28B3437B4AD3A737D8A13F0A9F0AC5446AA9F92005778FF2EE5946",
+      "bytes": 5822,
+      "lines": 145
+    },
+    {
+      "path": "components/tools/tool-069-detoxification-optimizer.test.tsx",
+      "sha256": "1B719106E907DEE1602B959777178B7D9FC1CBD5F7AF47550B8CD16260E16496",
+      "bytes": 6576,
+      "lines": 126
+    },
+    {
+      "path": "i18n/tool-069-detoxification-optimizer.json",
+      "sha256": "A85DEE968F5C1CF8CEA497F8C614111353436621D6035B2DF98E1693B08B683E",
+      "bytes": 17946,
+      "lines": 279
+    },
+    {
+      "path": "lib/tools/adapters/tool-066-070-batch.test.ts",
+      "sha256": "80E266BE27408842F718F175000742CD2234800AE18D926A858719C98E76B585",
+      "bytes": 4691,
+      "lines": 106
+    },
+    {
+      "path": "lib/tools/adapters/tool-069-detoxification-optimizer.ts",
+      "sha256": "79A6E594761133FE4C317F5415CF8DADCAA819571B1B15508D3619C36800F8DF",
+      "bytes": 913,
+      "lines": 27
+    },
+    {
+      "path": "lib/tools/engines/tool-069-detoxification-optimizer.test.ts",
+      "sha256": "125697970387B1827E4108A0F519286466770097541F497D904B74AF98A8D13D",
+      "bytes": 3441,
+      "lines": 62
+    },
+    {
+      "path": "lib/tools/engines/tool-069-detoxification-optimizer.ts",
+      "sha256": "A0D7714480C965B74E363DBE148EDF559B87422CA6149EDAB5B0D49AEA7C7BC3",
+      "bytes": 1145,
+      "lines": 30
+    },
+    {
+      "path": "lib/tools/r6/manifest.test.ts",
+      "sha256": "76429F28DEA32048BBB25E860C98514807D2608FDA0770B61C2230B3C2DDEBB3",
+      "bytes": 2893,
+      "lines": 65
+    },
+    {
+      "path": "lib/tools/r6/manifest.ts",
+      "sha256": "F681D74759922F960FE34CC0CE986A5A86D669C916664BA40368835DCA148602",
+      "bytes": 6154,
+      "lines": 165
+    },
+    {
+      "path": "lib/tools/r6/tool-069-detoxification-optimizer-contract.test.ts",
+      "sha256": "9E2557B45E229A5AEDED89EAA8FED227C92260FA62458F289745707E3EC553F4",
+      "bytes": 6709,
+      "lines": 158
+    },
+    {
+      "path": "lib/tools/r6/tool-069-detoxification-optimizer-contract.ts",
+      "sha256": "CB91C3274D2ABE6FF0D59008E5F3F236FCBAA8FB3864423C5B667868A3B21BBF",
+      "bytes": 15399,
+      "lines": 325
+    },
+    {
+      "path": "lib/tools/r6/tool-069-detoxification-optimizer-pipeline.test.ts",
+      "sha256": "2CD629F24AC547521329365A63D3B0BD8A821B8D3069B71DBFA124135C318BBB",
+      "bytes": 5448,
+      "lines": 120
+    },
+    {
+      "path": "lib/tools/r6/tool-069-detoxification-optimizer-pipeline.ts",
+      "sha256": "94B9F0F08DB8B0F2E93A4E773620B1B737543AFF2D22925E664F2ABBC2665AC4",
+      "bytes": 6926,
+      "lines": 140
+    },
+    {
+      "path": "lib/tools/schemas/tool-069-detoxification-optimizer.test.ts",
+      "sha256": "EF0A47AF3BFCEE50AA43B55BA07C26AE6AB15158A542EAC36F94F129A9CB43FB",
+      "bytes": 6380,
+      "lines": 135
+    },
+    {
+      "path": "lib/tools/schemas/tool-069-detoxification-optimizer.ts",
+      "sha256": "BE1175879FBF00BA63D791A5384CBC065D0E9302BA7CA9C331D27F306CBF7A91",
+      "bytes": 4963,
+      "lines": 121
+    },
+    {
+      "path": "lib/tools/smartToolsCatalog7.ts",
+      "sha256": "64A08AE094B60FC89FACFEF6B89984DDAA3EA566D1AA91C7E9E59A33DE2B4CDB",
+      "bytes": 18015,
+      "lines": 36
+    }
+  ]
+}

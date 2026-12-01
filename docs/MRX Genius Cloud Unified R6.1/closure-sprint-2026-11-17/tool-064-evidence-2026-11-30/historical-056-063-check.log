@@ -1,0 +1,18 @@
+Tool 064 historical preservation check
+base 7b58e6fcad66fd753bd0f4dbc0ab1f4e4045019b
+head fb13c81bdd5bbdde406df72aa9f9f6a8e243b34e
+changed files 20 (all 064-owned or 064-only shared hunks: true)
+
+tool-056-evidence-2026-11-25: tracked 0, worktree 18, changed 0
+tool-057-evidence-2026-11-27: tracked 0, worktree 36, changed 0
+tool-058-evidence-2026-11-28: tracked 0, worktree 24, changed 0
+tool-059-evidence-2026-11-28: tracked 0, worktree 28, changed 0
+tool-060-evidence-2026-11-29: tracked 0, worktree 40, changed 0
+tool-061-evidence-2026-11-29: tracked 0, worktree 45, changed 0
+tool-062-evidence-2026-11-29: tracked 54, worktree 54, changed 0
+tool-063-evidence-2026-11-29: tracked 44, worktree 53, changed 0
+
+historical tracked evidence changed: 0
+056-061 are untracked historical dirs; 063 addendum verified 202 manifest / 185 evidence / 0 bad evidence.
+064 commit touches no 056-063 source, manifest or evidence file.
+056 73.68%, 057-059 94.87%, 060 95.06%, 061 96.05%, 062 94.51%, 063 94.25%

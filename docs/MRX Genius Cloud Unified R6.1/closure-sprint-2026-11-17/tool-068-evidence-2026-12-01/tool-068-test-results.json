@@ -1,0 +1,40 @@
+{
+  "tool": "068",
+  "source_commit": "d04a0de593f9c75a66fa4ffb3632a48321406f77",
+  "generated_at": "2026-12-01T10:22:32.259Z",
+  "focused": {
+    "command": "npx vitest run <6 tool-068 test files>",
+    "files": 6,
+    "tests": 45,
+    "passed": 45,
+    "failed": 0,
+    "log": "tests-focused.log"
+  },
+  "shared": {
+    "command": "npx vitest run tool-066-070-batch.test.ts manifest.test.ts SmartToolsAIExperience.test.tsx tool-061-080-header-preferences.test.tsx",
+    "files": 4,
+    "tests": 38,
+    "passed": 38,
+    "failed": 0,
+    "log": "tests-shared.log"
+  },
+  "total": {
+    "files": 10,
+    "tests": 83,
+    "passed": 83,
+    "failed": 0
+  },
+  "tsc": {
+    "exit_code": 0,
+    "log": "tsc.log"
+  },
+  "eslint": {
+    "exit_code": 0,
+    "log": "eslint.log"
+  },
+  "build": {
+    "exit_code": 0,
+    "build_id": "WZXfgROOD5k_r0OyM7wGy",
+    "log": "next-build.log"
+  }
+}

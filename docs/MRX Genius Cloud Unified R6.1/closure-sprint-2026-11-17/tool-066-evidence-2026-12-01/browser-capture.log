@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-01T04:53:29.163Z",
+  "base": "http://localhost:3103",
+  "consoleErrors": [],
+  "networkRequests": 54,
+  "healthApiRequests": 0,
+  "healthExternalRequests": 0,
+  "snapshots": 14,
+  "screenshots": 14,
+  "failures": [],
+  "ok": true
+}

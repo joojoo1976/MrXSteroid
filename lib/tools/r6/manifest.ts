@@ -71,6 +71,30 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   // Tool 061 renders descriptive arithmetic boxes with explicit NOT_AVAILABLE
   // clinical/DHT/trend panels; the generic shell would duplicate them.
   'tool-061-hair-loss-tracker',
+  // Tool 062 renders descriptive PSA boxes with explicit NOT_AVAILABLE
+  // clinical/risk/screening/velocity panels; the shell must not duplicate them.
+  'tool-062-prostate-health-manager',
+  // Tool 063 renders descriptive cycle-timeline boxes with explicit
+  // NOT_AVAILABLE suppression/recovery/tier panels; the shell must not add them.
+  'tool-063-testicular-suppression-calculator',
+  // Tool 064 displays a descriptive cycle-free timeline with explicit
+  // NOT_AVAILABLE fertility/recovery panels; the shell must not add them.
+  'tool-064-sperm-production-optimizer',
+  // Tool 065 displays descriptive exposure arithmetic with explicit
+  // NOT_AVAILABLE E2/rate/band/inhibitor panels; the shell must not add them.
+  'tool-065-aromatase-conversion-calculator',
+  // Tool 066 displays a descriptive symptom-domain count with explicit
+  // NOT_AVAILABLE pattern/score/band/recommendation panels; the shell must not add them.
+  'tool-066-estrogen-sensitivity-manager',
+  // Tool 067 displays descriptive same-unit quotient boxes with explicit
+  // NOT_AVAILABLE balance/optimal/warning panels; the shell must not add them.
+  'tool-067-estrogen-balance-calculator',
+  // Tool 068 displays descriptive self-report boxes with explicit
+  // NOT_AVAILABLE stage/fibrosis/escalation panels; the shell must not add them.
+  'tool-068-gynecomastia-tracker',
+  // Tool 069 displays descriptive self-report boxes with explicit
+  // NOT_AVAILABLE score/tier/burden/clinical panels; the shell must not add them.
+  'tool-069-detoxification-optimizer',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;

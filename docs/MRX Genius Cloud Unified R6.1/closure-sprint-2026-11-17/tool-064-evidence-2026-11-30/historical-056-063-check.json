@@ -1,0 +1,78 @@
+{
+  "base": "7b58e6fcad66fd753bd0f4dbc0ab1f4e4045019b",
+  "head": "fb13c81bdd5bbdde406df72aa9f9f6a8e243b34e",
+  "changedFiles": 20,
+  "changedAllTool064OwnedOrSharedHunks": true,
+  "historicalEvidence": [
+    {
+      "dir": "tool-056-evidence-2026-11-25",
+      "trackedFiles": 0,
+      "worktreeFiles": 18,
+      "changed": []
+    },
+    {
+      "dir": "tool-057-evidence-2026-11-27",
+      "trackedFiles": 0,
+      "worktreeFiles": 36,
+      "changed": []
+    },
+    {
+      "dir": "tool-058-evidence-2026-11-28",
+      "trackedFiles": 0,
+      "worktreeFiles": 24,
+      "changed": []
+    },
+    {
+      "dir": "tool-059-evidence-2026-11-28",
+      "trackedFiles": 0,
+      "worktreeFiles": 28,
+      "changed": []
+    },
+    {
+      "dir": "tool-060-evidence-2026-11-29",
+      "trackedFiles": 0,
+      "worktreeFiles": 40,
+      "changed": []
+    },
+    {
+      "dir": "tool-061-evidence-2026-11-29",
+      "trackedFiles": 0,
+      "worktreeFiles": 45,
+      "changed": []
+    },
+    {
+      "dir": "tool-062-evidence-2026-11-29",
+      "trackedFiles": 54,
+      "worktreeFiles": 54,
+      "changed": []
+    },
+    {
+      "dir": "tool-063-evidence-2026-11-29",
+      "trackedFiles": 44,
+      "worktreeFiles": 53,
+      "changed": []
+    }
+  ],
+  "historicalEvidenceChanged": 0,
+  "untrackedHistoricalEvidence": {
+    "note": "056-061 evidence dirs are untracked in this worktree; 063 addendum verified 185/185 evidence entries with 0 bad. 064 commit touches none of them.",
+    "manifestEntries": 202,
+    "evidenceEntries": 185,
+    "badEvidence": 0
+  },
+  "sealedCommits": {
+    "tool063Source": "a071bbd8dc14bbe38f0422d117193484635e3a00",
+    "tool063Evidence": "bec7097fae5c73a48912140923f8a230e280502b",
+    "tool063Preservation": "7b58e6fcad66fd753bd0f4dbc0ab1f4e4045019b"
+  },
+  "scores": {
+    "056": "73.68%",
+    "057": "94.87%",
+    "058": "94.87%",
+    "059": "94.87%",
+    "060": "95.06%",
+    "061": "96.05%",
+    "062": "94.51%",
+    "063": "94.25%"
+  }
+}

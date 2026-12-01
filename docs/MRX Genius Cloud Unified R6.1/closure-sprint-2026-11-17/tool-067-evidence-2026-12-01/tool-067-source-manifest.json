@@ -1,0 +1,248 @@
+{
+  "tool_id": "mrx.tool.067-estrogen-balance-calculator",
+  "slug": "tool-067-estrogen-balance-calculator",
+  "commit": "622f3375259890fc6b0fa49c9ad8fb9ed41ff09d",
+  "branch": "feat/tool-067-estrogen-balance-calculator",
+  "tree": "38d51edc8f328face99e0a53437cf1dae80adf0f",
+  "parent": "f47188ea8b3e885abda6a07f42967ae3d8fb5e98",
+  "subject": "feat(tool-067): replace unsupported estrogen ratio with descriptive same-unit record",
+  "authoredAt": "2026-12-01T10:31:56+02:00",
+  "baseline": "e8408c2e9c50b5fa00ab113ff119dc39e1b26812",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.test.tsx",
+      "status": "M",
+      "role": "Shared AI suppression test (067 case)",
+      "sha256": "74E9EF9566C62167130CB8D08C83DA95F7E8966E77B9D34B76F94B06ABE0A3E1",
+      "bytes": 3913,
+      "before_sha256": "44CF169F47818E77C0E5909B72A1C09B61302DF18B886CA07802A0CC873579CE",
+      "before_bytes": 3072
+    },
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.tsx",
+      "status": "M",
+      "role": "Shared AI panel suppression guard",
+      "sha256": "67F01A42F9CC89AD647C55A37F34ACC93A5D7E0D3AD6284450A54006B1CAFE16",
+      "bytes": 1374,
+      "before_sha256": "5A1417AC1F58FF5343A384FECDE3E30CA40EC3FEAC55BAF78CB0080AF07B3790",
+      "before_bytes": 1255
+    },
+    {
+      "path": "components/tools/tool-067-estrogen-balance-calculator.degraded.test.tsx",
+      "status": "A",
+      "role": "DEGRADED UI test",
+      "sha256": "79B31F1B98B7F05DABC3E1020AEB3B1F80FF1FC01F6A47312BB4991E79BF93F7",
+      "bytes": 1439,
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "path": "components/tools/tool-067-estrogen-balance-calculator.genius.tsx",
+      "status": "A",
+      "role": "GENIUS-12 UI",
+      "sha256": "13147DEAF828A26453AA530FBE9BB41A0C7635D2C9170D244F0677BD5F8CC01A",
+      "bytes": 7119,
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "path": "components/tools/tool-067-estrogen-balance-calculator.test.tsx",
+      "status": "A",
+      "role": "UI tests (EMPTY/PARTIAL/INVALID/FULL/storage/AR/what-if)",
+      "sha256": "EA02C9BB808E83938A1A0153033501F7452722B35AE2BC19FB6E7CA619046E50",
+      "bytes": 7471,
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "path": "components/tools/tool-067-estrogen-balance-calculator.tsx",
+      "status": "M",
+      "role": "Tool UI",
+      "sha256": "9F01A3839F91F4AA61C840EBC8D518E7EFFE25A0281C8B6A71E6D5DA97FDB658",
+      "bytes": 13171,
+      "before_sha256": "7CDF12DC233F344EAC4D6DADB0847F88F2DC0DA3468C9BD6ABB1445CF24ADFF2",
+      "before_bytes": 8617
+    },
+    {
+      "path": "i18n/tool-067-estrogen-balance-calculator.json",
+      "status": "M",
+      "role": "EN/AR i18n",
+      "sha256": "F3A21F91AFE24F598F494ED951CD94199FF0BF21441FC0EFBBCC4D3EC4C8496F",
+      "bytes": 17297,
+      "before_sha256": "E16602EFF23BB12F1899397628042EE76CFD7539C81FB20632B70D08067DBF38",
+      "before_bytes": 1008
+    },
+    {
+      "path": "lib/tools/adapters/tool-066-070-batch.test.ts",
+      "status": "M",
+      "role": "Shared batch regression test",
+      "sha256": "F0385A7B0548EAF918401E44E387329DCEA4B98D2FDCFFD2E1BE8CF518A4E671",
+      "bytes": 4005,
+      "before_sha256": "7401477AB599E57BB6CBF6EDC707437D089B0340CCFE8BCE70AFBDA424B1BFE7",
+      "before_bytes": 3642
+    },
+    {
+      "path": "lib/tools/adapters/tool-067-estrogen-balance-calculator.ts",
+      "status": "M",
+      "role": "Adapter wrapper",
+      "sha256": "5291C211993BB19B3EEDE9B372A710C2084E4EEB603E7E7294123A9B008B518A",
+      "bytes": 805,
+      "before_sha256": "163F11C25B20E247FD0ABDC57BD32AC6953AA14F59401529E5D8B6CC5E23556F",
+      "before_bytes": 2911
+    },
+    {
+      "path": "lib/tools/engines/tool-067-estrogen-balance-calculator.test.ts",
+      "status": "M",
+      "role": "Engine tests",
+      "sha256": "544D5D24C03F5F3A32947DE35E11AC6F53229B26D351191DEAAD6D3A6151A8D4",
+      "bytes": 2915,
+      "before_sha256": "5D0E09AC3CE1FDE2040094E9202216E5EBDD06736167634F33D7FC84CD01D80D",
+      "before_bytes": 1480
+    },
+    {
+      "path": "lib/tools/engines/tool-067-estrogen-balance-calculator.ts",
+      "status": "M",
+      "role": "Descriptive engine",
+      "sha256": "02F08E75827877714446CEBBBCBB2EA14763DDA99AE44FB56DD4AA9F23734C70",
+      "bytes": 1594,
+      "before_sha256": "FD749F0D18DB2598D1B2D0D42C53331045E9554111B7D3F49C3ECB8A5B359B25",
+      "before_bytes": 1623
+    },
+    {
+      "path": "lib/tools/r6/manifest.test.ts",
+      "status": "M",
+      "role": "Shared manifest test",
+      "sha256": "E9E458971878489DCF2C4A75D098C261178D6A6D5033F646B88ED70139D0E146",
+      "bytes": 2745,
+      "before_sha256": "BFD97758DE739E8E8B7F3F42A9CCF1D25021CF0D824FCCED146D17D2CDDAED2F",
+      "before_bytes": 2586
+    },
+    {
+      "path": "lib/tools/r6/manifest.ts",
+      "status": "M",
+      "role": "Shared shell exemption",
+      "sha256": "B1C4E9BE187EDC39CAC77952BD5B70722A8D50DE99EF65D2D4BCC52AA0612C2F",
+      "bytes": 5781,
+      "before_sha256": "4E1AFD1168382FB50956C04F89E4F762921E1B806B1CF0A66DDCDF131856D85A",
+      "before_bytes": 5380
+    },
+    {
+      "path": "lib/tools/r6/tool-067-estrogen-balance-calculator-contract.test.ts",
+      "status": "A",
+      "role": "Contract tests",
+      "sha256": "46A1484992C83F8B4CCF57415F633FE86E43B81F74413CC395BA9451BDA56BB7",
+      "bytes": 5876,
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "path": "lib/tools/r6/tool-067-estrogen-balance-calculator-contract.ts",
+      "status": "A",
+      "role": "Field contract, claims, CSV, capability",
+      "sha256": "8569A15D81038519812B215A6F31E3D4A2DBA9AFB9978CC17B462055D1821D37",
+      "bytes": 14803,
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "path": "lib/tools/r6/tool-067-estrogen-balance-calculator-pipeline.test.ts",
+      "status": "A",
+      "role": "Pipeline tests",
+      "sha256": "166C330F2C2E6FC6C04406F08913A9F1C2200356D5039C38FCE35B4107C4EEB5",
+      "bytes": 5684,
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "path": "lib/tools/r6/tool-067-estrogen-balance-calculator-pipeline.ts",
+      "status": "A",
+      "role": "Guarded pipeline",
+      "sha256": "723A0A892EA81DFA90A56154E898E462F30BA33D167FF1309418441F08E07A48",
+      "bytes": 6889,
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "path": "lib/tools/schemas/tool-067-estrogen-balance-calculator.test.ts",
+      "status": "A",
+      "role": "Schema tests",
+      "sha256": "9EBCC7998D029FED534717638C784A672517ED64E280C88E3FF973ABA5F7D624",
+      "bytes": 6599,
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "path": "lib/tools/schemas/tool-067-estrogen-balance-calculator.ts",
+      "status": "M",
+      "role": "Strict schemas",
+      "sha256": "70CCD3CC014388B1E2117C389C7E6B22CEC7328E7EB8F5B59C3FFB9AE462F94E",
+      "bytes": 4786,
+      "before_sha256": "EF6270EFB09C848960E4107DD8B4A3BD29809E23190813D0B26FDF66DF8E08C5",
+      "before_bytes": 1027
+    },
+    {
+      "path": "lib/tools/smartToolsCatalog7.ts",
+      "status": "M",
+      "role": "Shared catalog descriptions",
+      "sha256": "B261E5038E0762D49CA8313C591E7DEEEA307A336EF7539EA97BB36EFD45ECCB",
+      "bytes": 17674,
+      "before_sha256": "44F45049E8F89003F6DD1FB090BF7996F148DB10AD02A5FC04F23A8984678353",
+      "before_bytes": 17403
+    }
+  ],
+  "related_paths": [
+    {
+      "path": "app/smarttools/tool-067-estrogen-balance-calculator/page.tsx",
+      "role": "Legacy flat-route permanent redirect (unchanged by source commit)"
+    }
+  ],
+  "preserved_066": {
+    "commit": "f47188ea8b3e885abda6a07f42967ae3d8fb5e98",
+    "unchanged_at_head": true,
+    "files": [
+      {
+        "path": "lib/tools/schemas/tool-066-estrogen-sensitivity-manager.ts",
+        "commit_sha256": "F09FDC37EF4D5CF95B0C414BCBF4C862E861042EB4F86A3DA5D6F434EFB82D21",
+        "head_sha256": "F09FDC37EF4D5CF95B0C414BCBF4C862E861042EB4F86A3DA5D6F434EFB82D21",
+        "preserved": true,
+        "bytes": 5037
+      },
+      {
+        "path": "lib/tools/engines/tool-066-estrogen-sensitivity-manager.ts",
+        "commit_sha256": "7753DBD80C4B0DEB35C8F20180237D44ACA6D716421620B2B9B52A79F53161CC",
+        "head_sha256": "7753DBD80C4B0DEB35C8F20180237D44ACA6D716421620B2B9B52A79F53161CC",
+        "preserved": true,
+        "bytes": 1865
+      },
+      {
+        "path": "lib/tools/r6/tool-066-estrogen-sensitivity-manager-contract.ts",
+        "commit_sha256": "F6C00368E90FAEB3188F874C546C36C00A41C38D996C37078EF09CC9ECFDCBF1",
+        "head_sha256": "F6C00368E90FAEB3188F874C546C36C00A41C38D996C37078EF09CC9ECFDCBF1",
+        "preserved": true,
+        "bytes": 16315
+      },
+      {
+        "path": "lib/tools/r6/tool-066-estrogen-sensitivity-manager-pipeline.ts",
+        "commit_sha256": "D90D0662C66D511CAE49A7D1B3420F72431AC67A202DD3DD392AB185818FA4EA",
+        "head_sha256": "D90D0662C66D511CAE49A7D1B3420F72431AC67A202DD3DD392AB185818FA4EA",
+        "preserved": true,
+        "bytes": 6878
+      },
+      {
+        "path": "lib/tools/adapters/tool-066-estrogen-sensitivity-manager.ts",
+        "commit_sha256": "48BC71486D698ACCE4FCBAFA9B782D8BD378676CF1C96F4FF134DE360E185FCD",
+        "head_sha256": "48BC71486D698ACCE4FCBAFA9B782D8BD378676CF1C96F4FF134DE360E185FCD",
+        "preserved": true,
+        "bytes": 872
+      },
+      {
+        "path": "components/tools/tool-066-estrogen-sensitivity-manager.tsx",
+        "commit_sha256": "C0E131180AED1BACE144DC3D237152A7558BA327D07704F9A45BD1BEA1702B5F",
+        "head_sha256": "C0E131180AED1BACE144DC3D237152A7558BA327D07704F9A45BD1BEA1702B5F",
+        "preserved": true,
+        "bytes": 14781
+      }
+    ]
+  }
+}

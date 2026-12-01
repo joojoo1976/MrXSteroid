@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "phases": 20,
+  "screenshots": 20,
+  "failures": [],
+  "consoleErrors": [
+    "❌ Invalid environment configuration: Object",
+    "❌ Invalid environment configuration: Object",
+    "❌ Invalid environment configuration: Object",
+    "❌ Invalid environment configuration: Object"
+  ],
+  "pageExceptions": []
+}

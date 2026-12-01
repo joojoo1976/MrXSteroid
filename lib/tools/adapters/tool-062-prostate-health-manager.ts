@@ -1,95 +1,45 @@
 /**
  * Tool #062 — Prostate Health Manager
- * Layer 3: canonical ToolOutput envelope.
+ * Layer 3 compatibility adapter. The guarded pipeline is the only builder;
+ * this module never assigns clinical confidence or a reference range.
  */
+import type { ToolOutput } from '../contracts';
 import {
-  deriveDataQuality,
-  type DataProvenance,
-  type DataSource,
-  type KeyFinding,
-  type Locale,
-  type SnapshotType,
-  type ToolOutput,
-  type UnitSystem,
-} from '../contracts';
-import { buildToolOutput, requireTool, buildSeoLinks } from '../registry';
-import {
-  assessProstateHealth,
-  type ProstateHealthInput,
-  type ProstateHealthResult,
-} from '../engines/tool-062-prostate-health-manager';
+  buildProstateHealthOutputFromResult,
+  calculateProstateHealthOutput,
+  toDescriptiveResult,
+  type ProstateHealthBuildOptions,
+} from '../r6/tool-062-prostate-health-manager-pipeline';
+import type {
+  ProstateHealthDescriptiveResult,
+  ProstateHealthInput,
+} from '../schemas/tool-062-prostate-health-manager';
 
-export interface ProstateHealthOutputOptions {
-  locale: Locale;
-  unitSystem: UnitSystem;
-  snapshotType: SnapshotType;
-  calculatedAt: string;
-  recordedAt: string;
-  timezone?: string;
-  provenanceSource?: DataSource;
-}
+export type ProstateHealthOutputOptions = ProstateHealthBuildOptions;
 
-export function buildProstateHealthProvenance(options: ProstateHealthOutputOptions): DataProvenance {
-  const source: DataSource = options.provenanceSource ?? 'manual';
-  const confidence = source === 'manual' ? 0.85 : 0.75;
+/** @deprecated Use the guarded pipeline result. Kept for import compatibility. */
+export function buildProstateHealthProvenance(options: ProstateHealthOutputOptions) {
   return {
-    source,
+    source: 'manual' as const,
     recordedAt: options.recordedAt,
     timezone: options.timezone ?? 'UTC',
-    unit: 'ng/mL',
-    measurementMethod: 'age-specific PSA ceiling banding with 1-year rise check (deterministic)',
-    confidence,
-    dataQuality: deriveDataQuality(confidence),
-    referenceRange: { low: 0, high: 2.5, unit: 'ng/mL', source: 'published age-specific PSA ceilings (educational)' },
+    unit: 'ng/mL' as const,
+    originalUnit: 'ng/mL' as const,
+    measurementMethod:
+      'User-entered PSA values; descriptive arithmetic only, not a clinical measurement or interpretation.',
+    confidence: null,
+    dataQuality: 'not_assessed' as const,
   };
 }
 
-export function buildProstateHealthKeyFindings(result: ProstateHealthResult): KeyFinding[] {
-  const findings: KeyFinding[] = [
-    {
-      code: 'PSA_CEILING',
-      labelAr: 'حدد العمرية المرجعية',
-      labelEn: 'Age-specific ceiling',
-      value: `${result.psa_ceiling} ng/mL`,
-      severity: 'info',
-    },
-    {
-      code: 'PSA_BAND',
-      labelAr: 'تصنيف PSA',
-      labelEn: 'PSA band',
-      value: result.band,
-      severity: result.band === 'age-normal' ? 'info' : 'important',
-    },
-  ];
-  if (result.psa_delta_1y !== null) {
-    findings.push({
-      code: 'PSA_DELTA',
-      labelAr: 'التغير السنوي',
-      labelEn: '1-year rise',
-      value: `+${result.psa_delta_1y} ng/mL`,
-      severity: result.psa_delta_1y > 0.75 ? 'important' : 'info',
-    });
-  }
-  for (const w of result.warnings) {
-    findings.push({ code: 'WARNING', labelAr: 'تنبيه', labelEn: 'Warning', value: w, severity: 'important' });
-  }
-  return findings;
+export function buildProstateHealthOutput(
+  input: ProstateHealthInput,
+  options: ProstateHealthOutputOptions,
+): ToolOutput<ProstateHealthDescriptiveResult> {
+  return calculateProstateHealthOutput(input, options);
 }
 
-export function buildProstateHealthOutput(rawInput: ProstateHealthInput, options: ProstateHealthOutputOptions): ToolOutput<ProstateHealthResult> {
-  const tool = requireTool('tool-062-prostate-health-manager');
-  const result = assessProstateHealth(rawInput);
-  return buildToolOutput<ProstateHealthResult>({
-    toolId: tool.toolId,
-    toolSlug: tool.slug,
-    calculatedAt: options.calculatedAt,
-    locale: options.locale,
-    unitSystem: options.unitSystem,
-    snapshotType: options.snapshotType,
-    accessTier: tool.accessTier,
-    result,
-    provenance: buildProstateHealthProvenance(options),
-    keyFindings: buildProstateHealthKeyFindings(result),
-    seoLinks: buildSeoLinks(tool),
-  });
-}
+export {
+  buildProstateHealthOutputFromResult,
+  toDescriptiveResult,
+};

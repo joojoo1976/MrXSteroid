@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-01T10:20:16.622Z",
+  "baseUrl": "http://127.0.0.1:3104",
+  "results": [
+    {
+      "id": "en-hierarchical",
+      "url": "/smarttools/medical-monitoring/tool-068-gynecomastia-tracker",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "bodyBytes": 93191,
+      "hasTitle": true,
+      "hasArabic": false,
+      "hasNoStageClaim": true,
+      "ok": true
+    },
+    {
+      "id": "ar-hierarchical",
+      "url": "/ar/smarttools/medical-monitoring/tool-068-gynecomastia-tracker",
+      "status": 200,
+      "expected": 200,
+      "location": null,
+      "bodyBytes": 92172,
+      "hasTitle": true,
+      "hasArabic": true,
+      "hasNoStageClaim": true,
+      "ok": true
+    },
+    {
+      "id": "en-legacy",
+      "url": "/smarttools/tool-068-gynecomastia-tracker",
+      "status": 308,
+      "expected": 308,
+      "location": "/smarttools/medical-monitoring/tool-068-gynecomastia-tracker",
+      "bodyBytes": 16212,
+      "hasTitle": false,
+      "hasArabic": false,
+      "hasNoStageClaim": true,
+      "ok": true
+    },
+    {
+      "id": "ar-legacy",
+      "url": "/ar/smarttools/tool-068-gynecomastia-tracker",
+      "status": 308,
+      "expected": 308,
+      "location": "/smarttools/medical-monitoring/tool-068-gynecomastia-tracker",
+      "bodyBytes": 16217,
+      "hasTitle": false,
+      "hasArabic": false,
+      "hasNoStageClaim": true,
+      "ok": true
+    }
+  ],
+  "ok": true
+}

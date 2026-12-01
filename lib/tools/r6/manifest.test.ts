@@ -30,7 +30,15 @@ describe('R6 manifest', () => {
     expect(new Set(indexes).size).toBe(268);
   });
 
-  it('freezes the five already-upgraded tools', () => {
+  it('freezes the already-upgraded tools with custom GENIUS boxes', () => {
+    expect(R6_EXEMPT_SLUGS).toContain('tool-062-prostate-health-manager');
+    expect(R6_EXEMPT_SLUGS).toContain('tool-063-testicular-suppression-calculator');
+    expect(R6_EXEMPT_SLUGS).toContain('tool-064-sperm-production-optimizer');
+    expect(R6_EXEMPT_SLUGS).toContain('tool-065-aromatase-conversion-calculator');
+    expect(R6_EXEMPT_SLUGS).toContain('tool-066-estrogen-sensitivity-manager');
+    expect(R6_EXEMPT_SLUGS).toContain('tool-067-estrogen-balance-calculator');
+    expect(R6_EXEMPT_SLUGS).toContain('tool-068-gynecomastia-tracker');
+    expect(R6_EXEMPT_SLUGS).toContain('tool-069-detoxification-optimizer');
     for (const slug of R6_EXEMPT_SLUGS) {
       expect(getR6ManifestEntry(slug)?.hasOwnBoxes).toBe(true);
     }
