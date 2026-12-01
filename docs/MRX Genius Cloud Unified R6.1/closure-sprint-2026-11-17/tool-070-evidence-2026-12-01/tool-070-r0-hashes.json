@@ -1,0 +1,51 @@
+{
+  "toolId": "mrx.tool.070-oxidative-stress-calculator",
+  "baselineCommit": "c8063bceeaf226aca8ea7b59325eb1d5c36d0938",
+  "baselineTree": "5a1ae757038067ba78967c956e6f0500ac5014a7",
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": "components/tools/tool-070-oxidative-stress-calculator.tsx",
+      "bytes": 10881,
+      "lines": 152,
+      "sha256": "C549D5304F35A520DB6352C7528F0598DEAE18BCBEE5FCBAC4E7FBAA6CF7AB00"
+    },
+    {
+      "path": "lib/tools/engines/tool-070-oxidative-stress-calculator.ts",
+      "bytes": 3151,
+      "lines": 103,
+      "sha256": "4EC07FFD7C06F6F08D8C3C1BFFAF6B1A10097ACC12C09929B3808CBDC3F21CFE"
+    },
+    {
+      "path": "lib/tools/engines/tool-070-oxidative-stress-calculator.test.ts",
+      "bytes": 2239,
+      "lines": 51,
+      "sha256": "B265861D85A8CCB309B42272DA4E85977AC3575A212829F339A55CC977EF57F9"
+    },
+    {
+      "path": "lib/tools/schemas/tool-070-oxidative-stress-calculator.ts",
+      "bytes": 1295,
+      "lines": 39,
+      "sha256": "A9EA4BF90196DA6D8DCA8A7D744BE6302946B4991D1B17AC3E97E020ED4A43A6"
+    },
+    {
+      "path": "lib/tools/adapters/tool-070-oxidative-stress-calculator.ts",
+      "bytes": 3194,
+      "lines": 89,
+      "sha256": "593984316DF20D96B9A49AD3B6953F2C53BA83A739EF406DB03AF3E38EB19619"
+    },
+    {
+      "path": "i18n/tool-070-oxidative-stress-calculator.json",
+      "bytes": 1934,
+      "lines": 30,
+      "sha256": "66BA5EA509C7B8FDE75B28FBFC65A33486A1BDD068B033D56B2CF859965843A6"
+    },
+    {
+      "path": "app/smarttools/tool-070-oxidative-stress-calculator/page.tsx",
+      "bytes": 379,
+      "lines": 9,
+      "sha256": "49E042FBA7B6B4AACBF22293C712C45166452AF1350B92CDB2F2ADF38C8A4589",
+      "modified": false
+    }
+  ]
+}

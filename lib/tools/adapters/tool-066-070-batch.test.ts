@@ -88,18 +88,22 @@ describe('tools 066-070 adapters — canonical envelope', () => {
     expect(out.provenance.confidence).toBeNull();
   });
 
-  it('070 wraps oxidative stress with registry identity', () => {
+  it('070 wraps the descriptive self-report record with registry identity', () => {
     const out = buildOxidativeStressOutput({
-      sleep_hours_per_night: 8,
-      hard_training_hours_week: 5,
+      sleep_hours_night: 7.5,
+      hard_training_hours_week: 6,
+      androgen_dose_mg_week: 0,
+      antioxidant_rich_servings_day: 4,
       smoker_or_vaper: false,
       high_sugar_ultraprocessed_diet: false,
-      androgen_dose_weekly_mg: 0,
-      antioxidant_support_adequate: true,
     }, OPTS);
     expect(out.toolId).toBe('mrx.tool.070-oxidative-stress-calculator');
-    expect(out.result.oxidative_burden_score).toBe(0);
-    expect(out.keyFindings.some((f) => f.code === 'BURDEN_SCORE')).toBe(true);
-    expect(out.provenance.unit).toBe('score');
+    expect(out.result.sleep_hours_night).toBe(7.5);
+    expect(out.result.oxidative_burden_score).toBe('NOT_AVAILABLE');
+    expect(out.result.burden_tier).toBe('NOT_AVAILABLE');
+    expect(out.result.redox_balance_assessment).toBe('NOT_AVAILABLE');
+    expect(out.keyFindings.some((f) => f.code === 'OXIDATIVE_BURDEN_SCORE' && f.value === 'NOT_AVAILABLE')).toBe(true);
+    expect(out.provenance.unit).toBe('observation');
+    expect(out.provenance.confidence).toBeNull();
   });
 });

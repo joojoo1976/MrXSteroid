@@ -1,0 +1,9 @@
+Tool 070 evidence integrity verification
+Generated: 2026-12-01T14:35:01.342Z
+Algorithm: SHA-256
+Manifest: SHA256SUMS
+Files checked: 39
+Result: 39 / 39 OK
+Mismatches: 0
+Missing files: 0
+Status: PASS

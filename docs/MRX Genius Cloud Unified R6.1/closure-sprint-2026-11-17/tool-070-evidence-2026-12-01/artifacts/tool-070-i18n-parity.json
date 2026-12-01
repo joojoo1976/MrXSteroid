@@ -1,0 +1,25 @@
+{
+  "toolId": "mrx.tool.070-oxidative-stress-calculator",
+  "dictionary": "i18n/tool-070-oxidative-stress-calculator.json",
+  "locales": {
+    "en": {
+      "keys": 134,
+      "empty": 0
+    },
+    "ar": {
+      "keys": 134,
+      "empty": 0
+    }
+  },
+  "missingInAr": [],
+  "missingInEn": [],
+  "title": {
+    "en": "Oxidative Stress Calculator",
+    "ar": "حاسبة الإجهاد التأكسدي"
+  },
+  "direction": {
+    "en": "ltr",
+    "ar": "rtl"
+  },
+  "test": "lib/tools/r6/tool-070-i18n.test.ts"
+}

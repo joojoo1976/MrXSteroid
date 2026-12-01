@@ -1,0 +1,157 @@
+{
+  "toolId": "mrx.tool.070-oxidative-stress-calculator",
+  "claimsSuppressed": 15,
+  "policy": "E0 claims are recorded and never evaluated or displayed as clinical guidance.",
+  "claims": [
+    {
+      "id": "C-070-01",
+      "claim": "A 10-point baseline plus sleep, training, smoking, diet, androgen and antioxidant points measures oxidative stress burden.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-02",
+      "claim": "A score of 0 to 30 means low oxidative stress and 61 or more means high oxidative stress.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-03",
+      "claim": "Seven or more hours of sleep lower oxidative stress.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-04",
+      "claim": "More than twelve hours of hard training weekly raise oxidative stress.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-05",
+      "claim": "Smoking or vaping is the primary oxidative driver and adds 25 points.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-06",
+      "claim": "A high-sugar ultraprocessed diet adds 15 points to oxidative burden.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-07",
+      "claim": "An androgen dose of 750 mg weekly or more adds 20 points, and 300 mg or more adds 10.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-08",
+      "claim": "Adequate antioxidant support subtracts 15 points from oxidative burden.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-09",
+      "claim": "Polyphenol-rich whole foods improve redox balance.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-10",
+      "claim": "The score can guide mitigation priorities.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-11",
+      "claim": "A confidence of 0.8 or 0.7 can be attached to the score.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-12",
+      "claim": "A 0-to-100 score is a valid reference range for oxidative stress.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-13",
+      "claim": "A high score means endothelial risk.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-14",
+      "claim": "Supplement doses can be recommended from the score.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-070-15",
+      "claim": "Auto-saved drafts, a Bio-Dashboard snapshot, AI analysis or cloud transfer may be used for these health values.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    }
+  ]
+}

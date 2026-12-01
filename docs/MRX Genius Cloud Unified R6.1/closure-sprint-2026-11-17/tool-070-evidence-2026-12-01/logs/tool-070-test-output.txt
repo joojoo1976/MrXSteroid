@@ -1,0 +1,29 @@
+﻿
+ RUN  v4.1.10 E:/MrXSteroid-worktrees/tool070-build
+
+ ✓ |node| lib/tools/schemas/tool-070-oxidative-stress-calculator.test.ts (10 tests) 33ms
+ ✓ |node| lib/tools/engines/tool-070-oxidative-stress-calculator.test.ts (10 tests) 59ms
+ ✓ |node| lib/tools/r6/tool-070-oxidative-stress-calculator-pipeline.test.ts (8 tests) 121ms
+ ✓ |node| lib/tools/r6/tool-070-i18n.test.ts (5 tests) 30ms
+ ✓ |node| lib/tools/adapters/tool-066-070-batch.test.ts (5 tests) 71ms
+ ✓ |node| lib/tools/r6/tool-070-oxidative-stress-calculator-contract.test.ts (12 tests) 28ms
+ ✓ |jsdom| components/smarttools/SmartToolsAIExperience.test.tsx (12 tests) 125ms
+ ✓ |jsdom| components/tools/tool-070-oxidative-stress-calculator.test.tsx (7 tests) 1434ms
+     ✓ starts EMPTY with no defaults and no result  369ms
+     ✓ shows FULL with the six echoed observations and every clinical output N/A  321ms
+     ✓ keeps export disabled until the record is complete  309ms
+ ✓ |node| lib/tools/r6/manifest.test.ts (7 tests) 5769ms
+     ✓ uses the published catalog total of 268  1108ms
+     ✓ uses the published catalog position for the progress index  852ms
+     ✓ gives every published tool a unique 1..268 progress index  787ms
+     ✓ freezes the already-upgraded tools with custom GENIUS boxes  741ms
+     ✓ freezes the recovered Tool 061 custom GENIUS boxes  723ms
+     ✓ returns null for an unknown slug  719ms
+     ✓ builds all twelve boxes in fixed order with honest sources  834ms
+
+ Test Files  9 passed (9)
+      Tests  76 passed (76)
+   Start at  16:24:32
+   Duration  7.87s (transform 3.54s, setup 283ms, import 5.89s, tests 7.67s, environment 3.90s)
+
+TEST_EXIT=0

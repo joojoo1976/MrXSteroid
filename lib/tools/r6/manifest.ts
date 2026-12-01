@@ -95,6 +95,9 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   // Tool 069 displays descriptive self-report boxes with explicit
   // NOT_AVAILABLE score/tier/burden/clinical panels; the shell must not add them.
   'tool-069-detoxification-optimizer',
+  // Tool 070 displays descriptive self-report boxes with explicit
+  // NOT_AVAILABLE score/tier/redox/clinical panels; the shell must not add them.
+  'tool-070-oxidative-stress-calculator',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;
