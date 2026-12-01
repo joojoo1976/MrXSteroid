@@ -17,7 +17,7 @@
 | 13 | Original R6.1 prompt conformance | `tool-066-original-prompt-conformance.md` |
 | 14 | R1–R8 crosswalk and gate status | `tool-066-r1-r8-crosswalk.md`, `tool-066-gate-status.md` |
 | 15 | Source manifest, SHA before/after, commit | `tool-066-source-manifest.json`, `tool-066-source-sha.json`, `tool-066-before-after-sha.csv`, `tool-066-commit.log` |
-| 16 | Evidence integrity | `SHA256SUMS`, `SHA256SUMS.verify.log`, `tool-066-push.log`, `tool-066-remote-tip.log` |
+| 16 | Evidence integrity and push record | `SHA256SUMS`, `SHA256SUMS.verify.log`, `tool-066-push.log` |
 
 ## Package rules
 
