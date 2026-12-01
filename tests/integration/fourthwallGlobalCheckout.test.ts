@@ -49,11 +49,9 @@ beforeEach(() => {
         FOURTHWALL_WEBHOOK_SECRET: 'whsec_test',
         FOURTHWALL_STOREFRONT_TOKEN: 'ptkn_test',
         FOURTHWALL_SHOP_DOMAIN: 'mrxsteroid.fourthwall.com',
-        FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID: '11111111-1111-4111-8111-111111111111',
-        FOURTHWALL_PRODUCT_PAPERBACK_ID: '22222222-2222-4222-8222-222222222222',
-        FOURTHWALL_PRODUCT_HARDCOVER_ID: '33333333-3333-4333-8333-333333333333',
-        FOURTHWALL_PRODUCT_COACHING_ID: '44444444-4444-4444-8444-444444444444',
-        FOURTHWALL_PRODUCT_CONSULTATION_ID: '55555555-5555-4555-8555-555555555555',
+        FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
+        FOURTHWALL_PRODUCT_TACTICAL_BUNDLE: '884e3b03-d051-4b2f-9152-8d6c8d2bb8cf',
+        FOURTHWALL_PRODUCT_SMART_PROFESSIONAL: '0e52d077-84a1-43b2-aa5f-e555cfed23a6',
         NEXT_PUBLIC_SITE_URL: 'https://www.mrxsteroid.com',
         NEXT_PUBLIC_SUPABASE_URL: 'https://test.supabase.co',
         SUPABASE_SERVICE_ROLE_KEY: 'test_service_role_key',
@@ -127,15 +125,16 @@ describe('FourthwallGateway', () => {
 
     it('maps all eligible tier IDs to Fourthwall product IDs', () => {
         // @ts-expect-error testing private method
-        expect(gateway['resolveProductMapping']('digital')?.fourthwallProductId).toBe('11111111-1111-4111-8111-111111111111');
+        expect(gateway['resolveProductMapping']('digital')?.fourthwallProductId).toBe('93c56112-fb8e-41bd-b5f0-fa63ba276c8d');
         // @ts-expect-error
-        expect(gateway['resolveProductMapping']('bundle')?.fourthwallProductId).toBe('22222222-2222-4222-8222-222222222222');
+        expect(gateway['resolveProductMapping']('bundle')?.fourthwallProductId).toBe('884e3b03-d051-4b2f-9152-8d6c8d2bb8cf');
         // @ts-expect-error
-        expect(gateway['resolveProductMapping']('coaching')?.fourthwallProductId).toBe('33333333-3333-4333-8333-333333333333');
+        expect(gateway['resolveProductMapping']('coaching')?.fourthwallProductId).toBe('0e52d077-84a1-43b2-aa5f-e555cfed23a6');
+        // These service IDs intentionally have no mapping: services are blocked.
         // @ts-expect-error
-        expect(gateway['resolveProductMapping']('coaching_addon')?.fourthwallProductId).toBe('44444444-4444-4444-8444-444444444444');
+        expect(gateway['resolveProductMapping']('coaching_addon')).toBeNull();
         // @ts-expect-error
-        expect(gateway['resolveProductMapping']('consultation')?.fourthwallProductId).toBe('55555555-5555-4555-8555-555555555555');
+        expect(gateway['resolveProductMapping']('consultation')).toBeNull();
     });
 
     it('returns null for unknown tier', () => {
@@ -144,7 +143,7 @@ describe('FourthwallGateway', () => {
     });
 
     it('returns null when the product ID env var is missing (fail closed)', () => {
-        delete process.env.FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID;
+        delete process.env.FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL;
         const gw = new FourthwallGateway();
         // @ts-expect-error
         expect(gw['resolveProductMapping']('digital')).toBeNull();
@@ -257,18 +256,17 @@ describe('Product Price Assertions (owner-approved USD prices)', () => {
 });
 
 describe('Fourthwall Product ID Resolution', () => {
-    it('resolves the digital-protocol mapping from env', () => {
-        expect(resolveFourthwallProductId('MRX-PROTOCOL')).toBe('11111111-1111-4111-8111-111111111111');
-    });
-
-    it('resolves coaching and consultation mappings from env', () => {
-        expect(resolveFourthwallProductId('MRX-COACHING-ADDON')).toBe('44444444-4444-4444-8444-444444444444');
-        expect(resolveFourthwallProductId('MRX-CONSULTATION')).toBe('55555555-5555-4555-8555-555555555555');
+    it('resolves the three approved product mappings from their explicit environment variables', () => {
+        expect(resolveFourthwallProductId('MRX-PROTOCOL')).toBe('93c56112-fb8e-41bd-b5f0-fa63ba276c8d');
+        expect(resolveFourthwallProductId('MRX-TACTICAL')).toBe('884e3b03-d051-4b2f-9152-8d6c8d2bb8cf');
+        expect(resolveFourthwallProductId('MRX-SMART-PRO')).toBe('0e52d077-84a1-43b2-aa5f-e555cfed23a6');
+        expect(resolveFourthwallProductId('MRX-COACHING-ADDON')).toBeNull();
+        expect(resolveFourthwallProductId('MRX-CONSULTATION')).toBeNull();
     });
 
     it('returns null when env var missing (fail closed)', () => {
         // MRX-SMART-PRO maps to the hardcover Fourthwall product.
-        delete process.env.FOURTHWALL_PRODUCT_HARDCOVER_ID;
+        delete process.env.FOURTHWALL_PRODUCT_SMART_PROFESSIONAL;
         expect(resolveFourthwallProductId('MRX-SMART-PRO')).toBeNull();
     });
 });

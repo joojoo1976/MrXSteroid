@@ -58,10 +58,14 @@ export class FourthwallCheckoutAdapter implements CombinedCheckoutGateway {
                     `[FourthwallCheckoutAdapter] BLOCKED: Missing verified Fourthwall variant UUID for product tier "${line.tierId}". Refusing to checkout with unverified/placeholder ID.`
                 );
             }
-            items.push({
-                variantId: mapping.fourthwallVariantId || mapping.fourthwallProductId,
-                quantity: line.quantity || 1,
-            });
+            const unitPrice = this.gateway.getCanonicalGlobalPrice(line.tierId);
+            if (typeof unitPrice !== 'number' || Math.abs(line.unitAmount - unitPrice) > 0.001) {
+                throw new CheckoutValidationError(
+                    `[FourthwallCheckoutAdapter] Line price does not match the canonical USD price for tier "${line.tierId}".`
+                );
+            }
+            const variantId = await this.gateway.resolveVerifiedVariantId(mapping.fourthwallProductId, unitPrice);
+            items.push({ variantId, quantity: line.quantity || 1 });
         }
 
         // 4. Create multi-item Storefront cart

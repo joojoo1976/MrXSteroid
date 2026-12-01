@@ -38,11 +38,9 @@ beforeEach(() => {
         FOURTHWALL_WEBHOOK_SECRET: 'whsec_test_secret_123',
         FOURTHWALL_STOREFRONT_TOKEN: 'ptkn_test',
         FOURTHWALL_SHOP_DOMAIN: 'mrxsteroid.fourthwall.com',
-        FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID: '11111111-1111-4111-8111-111111111111',
-        FOURTHWALL_PRODUCT_PAPERBACK_ID: '22222222-2222-4222-8222-222222222222',
-        FOURTHWALL_PRODUCT_HARDCOVER_ID: '33333333-3333-4333-8333-333333333333',
-        FOURTHWALL_PRODUCT_COACHING_ID: '44444444-4444-4444-8444-444444444444',
-        FOURTHWALL_PRODUCT_CONSULTATION_ID: '55555555-5555-4555-8555-555555555555',
+        FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
+        FOURTHWALL_PRODUCT_TACTICAL_BUNDLE: '884e3b03-d051-4b2f-9152-8d6c8d2bb8cf',
+        FOURTHWALL_PRODUCT_SMART_PROFESSIONAL: '0e52d077-84a1-43b2-aa5f-e555cfed23a6',
     };
 });
 
@@ -154,46 +152,52 @@ describe('FourthwallCheckoutAdapter — GAP-01, GAP-02, GAP-03', () => {
         ).rejects.toThrow(/AUP §13/i);
     });
 
-    it('GAP-03: fails closed with BLOCKED status if real Fourthwall variant UUID is missing or placeholder', async () => {
+    it('GAP-03: fails closed when the live product variant is missing or a placeholder', async () => {
         // Unset product ID env var to simulate unconfigured variant
-        delete process.env.FOURTHWALL_PRODUCT_PAPERBACK_ID;
+        delete process.env.FOURTHWALL_PRODUCT_TACTICAL_BUNDLE;
 
+        const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ variants: [] }) });
+        vi.stubGlobal('fetch', fetchMock);
         const adapter = new FourthwallCheckoutAdapter();
         await expect(adapter.createPaymentSession(baseParams)).rejects.toThrow(
-            /BLOCKED: Missing verified Fourthwall variant UUID/i
+            /Could not verify a USD variant|BLOCKED: Missing verified Fourthwall variant UUID/i
         );
 
         // Set placeholder ID to simulate test placeholder
-        process.env.FOURTHWALL_PRODUCT_PAPERBACK_ID = 'fw_placeholder_paperback_123';
+        process.env.FOURTHWALL_PRODUCT_TACTICAL_BUNDLE = 'fw_placeholder_paperback_123';
         const adapterWithPlaceholder = new FourthwallCheckoutAdapter();
         await expect(adapterWithPlaceholder.createPaymentSession(baseParams)).rejects.toThrow(
-            /BLOCKED: Missing verified Fourthwall variant UUID/i
+            /Could not verify a USD variant|BLOCKED: Missing verified Fourthwall variant UUID/i
         );
     });
 
     it('GAP-01: successfully creates a multi-item Storefront cart and returns redirect URL', async () => {
-        const fetchMock = vi.fn().mockResolvedValue({
-            ok: true,
-            status: 200,
-            json: async () => ({ id: 'cart_multi_item_999' }),
+        const fetchMock = vi.fn().mockImplementation(async (url: string) => {
+            if (String(url).includes('/products/93c56112-fb8e-41bd-b5f0-fa63ba276c8d')) {
+                return { ok: true, json: async () => ({ variants: [{ id: '57d6d1bc-4f39-4410-afa8-78ac62bf8541', unitPrice: { value: 49.99, currency: 'USD' } }] }) };
+            }
+            if (String(url).includes('/products/884e3b03-d051-4b2f-9152-8d6c8d2bb8cf')) {
+                return { ok: true, json: async () => ({ variants: [{ id: '7c9ae139-b68b-4b5b-8532-7bace82b5d6f', unitPrice: { value: 72, currency: 'USD' } }] }) };
+            }
+            return { ok: true, status: 200, json: async () => ({ id: 'cart_multi_item_999' }) };
         });
         vi.stubGlobal('fetch', fetchMock);
 
         const adapter = new FourthwallCheckoutAdapter();
         const result = await adapter.createPaymentSession(baseParams);
 
-        expect(fetchMock).toHaveBeenCalledTimes(1);
-        const [url, init] = fetchMock.mock.calls[0];
+        expect(fetchMock).toHaveBeenCalledTimes(3);
+        const [url, init] = fetchMock.mock.calls[2];
         expect(String(url)).toContain('/v1/carts?storefront_token=ptkn_test&currency=USD');
 
         const body = JSON.parse(init.body);
         expect(body.items).toHaveLength(2);
         expect(body.items[0]).toEqual({
-            variantId: '11111111-1111-4111-8111-111111111111',
+            variantId: '57d6d1bc-4f39-4410-afa8-78ac62bf8541',
             quantity: 1,
         });
         expect(body.items[1]).toEqual({
-            variantId: '22222222-2222-4222-8222-222222222222',
+            variantId: '7c9ae139-b68b-4b5b-8532-7bace82b5d6f',
             quantity: 1,
         });
         expect(body.metadata.invoiceId).toBe('inv_global_test_01');

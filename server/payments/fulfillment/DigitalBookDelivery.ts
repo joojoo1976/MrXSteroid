@@ -23,6 +23,7 @@
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import crypto from "crypto";
+import { FourthwallGateway } from "../gateways/FourthwallGateway";
 
 export interface DigitalBookConfig {
     fileName: string;
@@ -37,6 +38,7 @@ export interface DigitalBookConfig {
 export interface DigitalDeliveryResult {
     success: boolean;
     method: "fourthwall_native" | "signed_url" | "manual_queue";
+    emailDeliveryVerified?: boolean;
     downloadUrl?: string;
     expiresAt?: string;
     errorMessage?: string;
@@ -53,6 +55,8 @@ const DIGITAL_BOOK_CONFIG: DigitalBookConfig = {
 };
 
 export type DigitalBookLanguage = 'ar' | 'en';
+
+const FOURTHWALL_ENGLISH_BOOK_FILENAME = 'MrXSteroid_English.pdf';
 
 /**
  * Resolve the asset for the language stored on the invoice line.
@@ -86,9 +90,16 @@ export class DigitalBookDelivery {
     private readonly supabase: SupabaseClient;
     private readonly config: DigitalBookConfig;
 
-    constructor(supabase: SupabaseClient, config: Partial<DigitalBookConfig> = {}) {
+    private readonly fourthwall: Pick<FourthwallGateway, 'verifyProductDigitalAttachment' | 'verifyDigitalDelivery'>;
+
+    constructor(
+        supabase: SupabaseClient,
+        config: Partial<DigitalBookConfig> = {},
+        fourthwall?: Pick<FourthwallGateway, 'verifyProductDigitalAttachment' | 'verifyDigitalDelivery'>,
+    ) {
         this.supabase = supabase;
         this.config = { ...DIGITAL_BOOK_CONFIG, ...config };
+        this.fourthwall = fourthwall ?? new FourthwallGateway();
     }
 
     /**
@@ -105,21 +116,21 @@ export class DigitalBookDelivery {
             "MRX-CONSULTATION",
         ];
 
-        console.log('[DEBUG] checkEligibility called with:', productId);
-        console.log('[DEBUG] eligibleProducts:', eligibleProducts);
-        console.log('[DEBUG] includes check:', eligibleProducts.includes(productId));
-
         const isEligible = eligibleProducts.includes(productId);
-        const fourthwallProductId = isEligible
-            ? process.env[`FOURTHWALL_PRODUCT_${productId.replace("MRX-", "").replace("-", "_")}_ID`]
-            : undefined;
+        const productEnv: Record<string, string> = {
+            'MRX-PROTOCOL': 'FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL',
+            'MRX-TACTICAL': 'FOURTHWALL_PRODUCT_TACTICAL_BUNDLE',
+            'MRX-SMART-PRO': 'FOURTHWALL_PRODUCT_SMART_PROFESSIONAL',
+        };
+        const envKey = productEnv[productId];
+        const fourthwallProductId = isEligible && envKey ? process.env[envKey] : undefined;
 
         // Native digital attachment is ONLY claimed for MRX-PROTOCOL (the digital
         // product itself). Fourthwall has NO verified "free digital file bundled
         // with a physical product" rule, so physical purchases (Tactical Bundle,
         // Smart Professional) must use the secure signed-download mechanism —
         // we never assume a native cross-product download exists.
-        const hasNativeDigitalAttachment = productId === "MRX-PROTOCOL";
+        const hasNativeDigitalAttachment = productId === "MRX-PROTOCOL" && Boolean(fourthwallProductId);
 
         const result = {
             productId,
@@ -128,13 +139,12 @@ export class DigitalBookDelivery {
             hasNativeDigitalAttachment,
         };
         
-        console.log('[DEBUG] checkEligibility returning:', result);
         return result;
     }
 
     /**
      * Delivers the Digital Book to a customer after successful purchase.
-     * Tries Fourthwall native first, then signed URL, then manual queue.
+     * Verifies Fourthwall download evidence first, otherwise queues manual delivery.
      */
     async deliverAfterPurchase(input: {
         invoiceId: string;
@@ -149,53 +159,56 @@ export class DigitalBookDelivery {
             return { success: false, method: "manual_queue", errorMessage: "Product not eligible for Digital Book" };
         }
 
-        // Method 1: Fourthwall Native Digital Attachment
-        // If Fourthwall has the digital file attached to the product, it will
-        // automatically email the customer upon purchase completion.
-        // We just need to verify the delivery happened.
+        // Method 1: Fourthwall Native Digital Attachment. Attachment and order
+        // download evidence are checked read-only; neither proves email receipt.
         if (eligibility.hasNativeDigitalAttachment && eligibility.fourthwallProductId && input.fourthwallOrderId) {
             const nativeDelivered = await this.verifyFourthwallNativeDelivery(
                 eligibility.fourthwallProductId,
-                input.fourthwallOrderId
+                input.fourthwallOrderId,
+                input.language || 'en',
             );
             if (nativeDelivered) {
                 await this.logDelivery(input.invoiceId, "fourthwall_native", null);
-                return { success: true, method: "fourthwall_native" };
+                return { success: true, method: "fourthwall_native", emailDeliveryVerified: false };
             }
         }
 
-        // Method 2: Generate Secure Signed URL
-        const signedUrlResult = await this.generateSignedDownloadUrl(
-            input.invoiceId,
-            input.customerEmail,
-            input.language || 'en'
-        );
-        if (signedUrlResult.success) {
-            // In production, send email with the signed URL
-            await this.sendDownloadEmail(input.customerEmail, signedUrlResult.downloadUrl!);
-            await this.logDelivery(input.invoiceId, "signed_url", signedUrlResult.downloadUrl);
-            return { success: true, method: "signed_url", downloadUrl: signedUrlResult.downloadUrl, expiresAt: signedUrlResult.expiresAt };
-        }
-
-        // Method 3: Manual Fulfillment Queue
+        // Signed URL creation is not useful without a configured transactional
+        // email provider: creating an undelivered token would leave an orphaned
+        // credential and falsely suggest customer fulfillment. Queue manually.
         await this.queueManualDelivery(input.invoiceId, input.customerEmail);
-        return { success: true, method: "manual_queue" };
+        return {
+            success: false,
+            method: "manual_queue",
+            emailDeliveryVerified: false,
+            errorMessage: "No verified Fourthwall delivery and transactional email delivery is not configured.",
+        };
     }
 
     /**
-     * Verifies Fourthwall native digital delivery by checking the order's
-     * digital_delivery array for the Digital Book file.
-     *
-     * Honest behavior: native delivery is only true when PROVEN against the
-     * provider's order. This method has no verified network path, so it returns
-     * false and lets delivery fall back to the secure signed-download mechanism.
-     * We never claim native delivery happened without evidence.
+     * Read-only verification: first confirm the configured Fourthwall product
+     * has this PDF attached, then confirm the order exposes an accessed file.
+     * This is not evidence that an email was sent or received.
      */
-    private async verifyFourthwallNativeDelivery(fourthwallProductId: string, fourthwallOrderId: string): Promise<boolean> {
-        console.log(
-            `[DigitalBookDelivery] Native delivery NOT asserted for product ${fourthwallProductId}, order ${fourthwallOrderId} (unverified; falling back to signed URL)`
-        );
-        return false;
+    private async verifyFourthwallNativeDelivery(
+        fourthwallProductId: string,
+        fourthwallOrderId: string,
+        language: DigitalBookLanguage,
+    ): Promise<boolean> {
+        // The verified Fourthwall catalog attachment is English-only. Never use
+        // its download evidence to fulfill an Arabic-language entitlement.
+        if (language === 'ar') return false;
+        try {
+            const isAttached = await this.fourthwall.verifyProductDigitalAttachment(
+                fourthwallProductId,
+                FOURTHWALL_ENGLISH_BOOK_FILENAME,
+            );
+            if (!isAttached) return false;
+            return this.fourthwall.verifyDigitalDelivery(fourthwallOrderId, FOURTHWALL_ENGLISH_BOOK_FILENAME);
+        } catch (error) {
+            console.warn('[DigitalBookDelivery] Fourthwall read-only verification unavailable; manual fulfillment is queued.');
+            return false;
+        }
     }
 
     /**
@@ -299,20 +312,6 @@ export class DigitalBookDelivery {
             fileName: delivery.file_name,
             mimeType: this.config.mimeType,
         };
-    }
-
-    /**
-     * Sends the download email to the customer.
-     * In production, this would use a transactional email service (SendGrid, etc.).
-     */
-    private async sendDownloadEmail(email: string, downloadUrl: string): Promise<void> {
-        // Implementation would integrate with email service
-        console.log(`[DigitalBookDelivery] Sending download email to ${email}: ${downloadUrl}`);
-        // await sendTransactionalEmail({
-        //     to: email,
-        //     template: "digital_book_delivery",
-        //     data: { downloadUrl, expiresInHours: DIGITAL_BOOK_CONFIG.urlExpiryHours }
-        // });
     }
 
     /**

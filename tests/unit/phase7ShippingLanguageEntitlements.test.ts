@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { FlatRateProvider, FLAT_RATE_SERVICE_CODE } from '../../server/shipping/FlatRateProvider';
 import { buildQuote, QuoteValidationError } from '../../server/payments/quote';
 import { buildInvoiceLinePayload } from '../../server/payments/invoice/invoiceCreationService';
-import { DigitalBookDelivery } from '../../server/payments/fulfillment/DigitalBookDelivery';
+import { DigitalBookDelivery, resolveDigitalBookAsset } from '../../server/payments/fulfillment/DigitalBookDelivery';
 import {
     grantEntitlementsFromInvoice,
     canonicalProductIdForInvoiceLine,
@@ -117,7 +117,7 @@ describe('Phase 7 — book language', () => {
         }
     });
 
-    it('delivers the Arabic asset, never the English one, when language=ar', async () => {
+    it('resolves the Arabic asset and queues manual fulfillment when email delivery is unavailable', async () => {
         const inserted: any[] = [];
         const mockSupabase = {
             from: vi.fn((table: string) => {
@@ -133,6 +133,7 @@ describe('Phase 7 — book language', () => {
             }),
         };
         const delivery = new DigitalBookDelivery(mockSupabase as any);
+        const asset = resolveDigitalBookAsset('ar');
         const result = await delivery.deliverAfterPurchase({
             invoiceId: 'inv-ar',
             customerEmail: 'ar@example.com',
@@ -140,8 +141,10 @@ describe('Phase 7 — book language', () => {
             language: 'ar',
         });
 
-        expect(result.success).toBe(true);
-        expect(inserted[0].file_name).toBe('MrXSteroid_Digital_Protocol_ar.pdf');
+        expect(asset.fileName).toBe('MrXSteroid_Digital_Protocol_ar.pdf');
+        expect(asset.storagePath).toBe('books/MrXSteroid_Digital_Protocol_ar.pdf');
+        expect(result).toMatchObject({ success: false, method: 'manual_queue', emailDeliveryVerified: false });
+        expect(inserted).toHaveLength(0);
     });
 });
 

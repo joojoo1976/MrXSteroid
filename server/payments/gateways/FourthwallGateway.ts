@@ -12,6 +12,7 @@ import { CANONICAL_PRODUCTS, type CanonicalProductId } from "../merchantResolver
 
 export interface FourthwallConfig {
     shopId: string;
+    apiUser: string;
     apiKey: string;
     webhookSecret: string;
     storefrontToken: string;
@@ -34,7 +35,8 @@ export interface FourthwallProduct {
 export interface FourthwallVariant {
     id: string;
     name: string;
-    price: number;
+    price?: number;
+    unitPrice?: { value: number; currency: string };
     sku?: string;
 }
 
@@ -62,12 +64,14 @@ export interface FourthwallCheckoutSession {
 
 export interface FourthwallOrder {
     id: string;
-    checkoutId: string;
+    checkoutId?: string;
+    checkout_id?: string;
     status: string;
     email?: string;
     amounts?: { total: number; currency: string };
     metadata?: Record<string, unknown>;
     digitalDelivery?: Array<{ fileName: string; downloadCount: number }>;
+    digital_delivery?: Array<{ fileName?: string; file_name?: string; downloadCount?: number; download_count?: number }>;
 }
 
 /**
@@ -94,7 +98,8 @@ export class FourthwallGateway implements IPaymentGateway {
     constructor() {
         this.config = {
             shopId: process.env.FOURTHWALL_SHOP_ID || "",
-            apiKey: process.env.FOURTHWALL_API_KEY || "",
+            apiUser: process.env.FOURTHWALL_API_USER || process.env.FOURTHWALL_SHOP_ID || "",
+            apiKey: process.env.FOURTHWALL_API_PASSWORD || process.env.FOURTHWALL_API_KEY || "",
             webhookSecret: process.env.FOURTHWALL_WEBHOOK_SECRET || "",
             storefrontToken: process.env.FOURTHWALL_STOREFRONT_TOKEN || "",
             shopDomain: process.env.FOURTHWALL_SHOP_DOMAIN || "",
@@ -156,8 +161,9 @@ export class FourthwallGateway implements IPaymentGateway {
 
         // Create the Storefront cart. metadata is propagated to the order and
         // carries the invoice id + region for idempotency / affiliate attribution.
+        const variantId = await this.resolveVerifiedVariantId(productMapping.fourthwallProductId, expected);
         const cartId = await this.createStorefrontCart({
-            variantId: productMapping.fourthwallVariantId || productMapping.fourthwallProductId,
+            variantId,
             metadata: {
                 invoiceId: params.invoiceId,
                 tierId: params.tierId,
@@ -304,13 +310,27 @@ export class FourthwallGateway implements IPaymentGateway {
      */
     async createPaymentSession(input: {
         productId: string;
-        variantId?: string;
+        tierId: string;
+        amount: number;
         customerEmail: string;
         customerName?: string;
         locale?: string;
         metadata?: Record<string, unknown>;
     }): Promise<{ sessionId: string; sessionUrl: string; url: string }> {
-        const variantId = input.variantId || input.productId;
+        this.assertCredentials();
+        if (this.isBlockedServiceTier(input.tierId)) {
+            throw new Error(`[FourthwallGateway] Tier "${input.tierId}" is blocked for Fourthwall checkout.`);
+        }
+        const mapping = this.resolveProductMapping(input.tierId);
+        const canonical = this.resolveCanonicalProduct(input.tierId);
+        const expectedPrice = canonical ? CANONICAL_PRODUCTS[canonical].globalAmount : undefined;
+        if (!mapping || mapping.fourthwallProductId !== input.productId || typeof expectedPrice !== 'number') {
+            throw new Error(`[FourthwallGateway] Product/tier mapping is not verified for tier: ${input.tierId}.`);
+        }
+        if (Math.abs(input.amount - expectedPrice) > 0.001) {
+            throw new Error(`[FourthwallGateway] Amount ${input.amount} does not match the canonical USD price (${expectedPrice}) for tier ${input.tierId}.`);
+        }
+        const variantId = await this.resolveVerifiedVariantId(input.productId, expectedPrice);
         const cartId = await this.createStorefrontCart({
             variantId,
             metadata: {
@@ -398,7 +418,6 @@ export class FourthwallGateway implements IPaymentGateway {
      */
     public resolveProductMapping(tierId: string): {
         fourthwallProductId: string;
-        fourthwallVariantId?: string;
     } | null {
         const mapping: Record<string, CanonicalProductId> = {
             digital: "MRX-PROTOCOL",
@@ -447,6 +466,28 @@ export class FourthwallGateway implements IPaymentGateway {
         return mapping[tierId] ?? null;
     }
 
+    /** Canonical global catalog price for a supported Fourthwall merchandise tier. */
+    getCanonicalGlobalPrice(tierId: string): number | null {
+        const canonical = this.resolveCanonicalProduct(tierId);
+        return canonical ? (CANONICAL_PRODUCTS[canonical].globalAmount ?? null) : null;
+    }
+
+    /** Resolve a product's live variant only when the official USD price agrees with the catalog. */
+    async resolveVerifiedVariantId(productId: string, expectedUsdPrice: number): Promise<string> {
+        const product = await this.fetchProduct(productId);
+        const matchingVariant = product?.variants?.find((variant) => {
+            const price = variant.unitPrice?.value ?? variant.price;
+            const currency = variant.unitPrice?.currency ?? product.currency;
+            return Number(price) === expectedUsdPrice && String(currency).toUpperCase() === 'USD';
+        });
+        if (!matchingVariant?.id || !this.isUuid(matchingVariant.id)) {
+            throw new Error(
+                `[FourthwallGateway] Could not verify a USD variant at ${expectedUsdPrice} for product ${productId}; refusing checkout.`
+            );
+        }
+        return matchingVariant.id;
+    }
+
     /** AUP-blocked service tiers must never be exposed through Fourthwall. */
     public isBlockedServiceTier(tierId: string): boolean {
         return (
@@ -459,12 +500,10 @@ export class FourthwallGateway implements IPaymentGateway {
     }
 
     private resolveFourthwallProductId(canonical: CanonicalProductId): string | null {
-        const envMap: Record<CanonicalProductId, string> = {
-            "MRX-PROTOCOL": "FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID",
-            "MRX-TACTICAL": "FOURTHWALL_PRODUCT_PAPERBACK_ID",
-            "MRX-SMART-PRO": "FOURTHWALL_PRODUCT_HARDCOVER_ID",
-            "MRX-COACHING-ADDON": "FOURTHWALL_PRODUCT_COACHING_ID",
-            "MRX-CONSULTATION": "FOURTHWALL_PRODUCT_CONSULTATION_ID",
+        const envMap: Partial<Record<CanonicalProductId, string>> = {
+            "MRX-PROTOCOL": "FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL",
+            "MRX-TACTICAL": "FOURTHWALL_PRODUCT_TACTICAL_BUNDLE",
+            "MRX-SMART-PRO": "FOURTHWALL_PRODUCT_SMART_PROFESSIONAL",
         };
         const envKey = envMap[canonical];
         return envKey ? process.env[envKey] || null : null;
@@ -481,9 +520,9 @@ export class FourthwallGateway implements IPaymentGateway {
     }
 
     private assertCredentials(): void {
-        if (!this.config.shopId || !this.config.apiKey || !this.config.webhookSecret) {
+        if (!this.config.shopId || !this.config.apiUser || !this.config.apiKey || !this.config.webhookSecret) {
             throw new Error(
-                "[FourthwallGateway] Missing credentials. Set FOURTHWALL_SHOP_ID, FOURTHWALL_API_KEY, FOURTHWALL_WEBHOOK_SECRET"
+                "[FourthwallGateway] Missing credentials. Set FOURTHWALL_SHOP_ID, FOURTHWALL_API_USER, FOURTHWALL_API_PASSWORD, FOURTHWALL_WEBHOOK_SECRET"
             );
         }
         if (!this.config.storefrontToken || !this.config.shopDomain) {
@@ -511,7 +550,7 @@ export class FourthwallGateway implements IPaymentGateway {
      * Fetches a product from the Fourthwall Platform API (official path + Basic auth).
      */
     async fetchProduct(productId: string): Promise<FourthwallProduct | null> {
-        this.assertCredentials();
+        this.assertPlatformCredentials();
         try {
             const response = await fetch(`${this.config.baseUrl}/open-api/v1.0/products/${productId}`, {
                 headers: this.platformAuthHeaders(),
@@ -529,7 +568,7 @@ export class FourthwallGateway implements IPaymentGateway {
      * Official endpoint: GET /open-api/v1.0/order/{orderId} using Basic Auth.
      */
     async fetchOrder(orderId: string): Promise<FourthwallOrder | null> {
-        this.assertCredentials();
+        this.assertPlatformCredentials();
         try {
             const response = await fetch(`${this.config.baseUrl}/open-api/v1.0/order/${orderId}`, {
                 headers: this.platformAuthHeaders(),
@@ -542,22 +581,47 @@ export class FourthwallGateway implements IPaymentGateway {
         }
     }
 
+    /** Read-only lookup of the first PDF attached to the configured product. */
+    async getDigitalAttachmentFileName(productId: string): Promise<string | null> {
+        const product = await this.fetchProduct(productId);
+        return product?.digitalFiles?.find((file) => /\.pdf$/i.test(file.name))?.name ?? null;
+    }
+
+    /** Read-only check that the configured product has the expected PDF attached. */
+    async verifyProductDigitalAttachment(productId: string, fileName: string): Promise<boolean> {
+        return (await this.getDigitalAttachmentFileName(productId)) === fileName;
+    }
+
     /**
-     * Verifies digital delivery is present for an order (audit trail only).
-     * OrderV1 carries a `digital_delivery` array when a downloadable file exists.
+     * Read-only evidence that the order exposes a downloadable file and it has
+     * been accessed. This does not prove an email was sent or received.
      */
     async verifyDigitalDelivery(orderId: string, fileName: string): Promise<boolean> {
         const order = await this.fetchOrder(orderId);
-        if (!order?.digitalDelivery) return false;
-        return order.digitalDelivery.some(
-            (d) => d.fileName === fileName && d.downloadCount > 0
+        const deliveries = (order?.digitalDelivery ?? order?.digital_delivery) as Array<{
+            fileName?: string;
+            file_name?: string;
+            downloadCount?: number;
+            download_count?: number;
+        }> | undefined;
+        if (!deliveries) return false;
+        return deliveries.some((delivery) =>
+            (delivery.fileName ?? delivery.file_name) === fileName &&
+            Number(delivery.downloadCount ?? delivery.download_count ?? 0) > 0
         );
+    }
+
+    private assertPlatformCredentials(): void {
+        if (!this.config.apiUser || !this.config.apiKey) {
+            throw new Error(
+                "[FourthwallGateway] Missing Platform API credentials. Set FOURTHWALL_API_USER and FOURTHWALL_API_PASSWORD."
+            );
+        }
     }
 
     private platformAuthHeaders(): Record<string, string> {
         // Official Platform API auth: HTTP Basic with the Open API user credentials.
-        const username = this.config.shopId;
-        const token = Buffer.from(`${username}:${this.config.apiKey}`).toString("base64");
+        const token = Buffer.from(`${this.config.apiUser}:${this.config.apiKey}`).toString("base64");
         return {
             Authorization: `Basic ${token}`,
             "Content-Type": "application/json",

@@ -170,9 +170,9 @@ describe('POST /api/webhooks/fourthwall (official contract)', () => {
             FOURTHWALL_WEBHOOK_SECRET: WEBHOOK_SECRET,
             FOURTHWALL_STOREFRONT_TOKEN: 'ptkn_test',
             FOURTHWALL_SHOP_DOMAIN: 'mrxsteroid.fourthwall.com',
-            FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID: '11111111-1111-4111-8111-111111111111',
-            FOURTHWALL_PRODUCT_PAPERBACK_ID: '22222222-2222-4222-8222-222222222222',
-            FOURTHWALL_PRODUCT_HARDCOVER_ID: '33333333-3333-4333-8333-333333333333',
+            FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
+            FOURTHWALL_PRODUCT_TACTICAL_BUNDLE: '884e3b03-d051-4b2f-9152-8d6c8d2bb8cf',
+            FOURTHWALL_PRODUCT_SMART_PROFESSIONAL: '0e52d077-84a1-43b2-aa5f-e555cfed23a6',
             SUPABASE_URL: 'https://project.supabase.co',
             SUPABASE_SERVICE_ROLE_KEY: 'sb_service_role_test',
         };

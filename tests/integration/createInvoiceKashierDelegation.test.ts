@@ -114,7 +114,12 @@ const KASHIER_ENV = {
     KASHIER_GLOBAL_MERCHANT_ID: "MID_GLOBAL_ROUTE",
     KASHIER_GLOBAL_PAYMENT_API_KEY: "KEY_GLOBAL_ROUTE",
     KASHIER_GLOBAL_SECRET_KEY: "SEC_GLOBAL_ROUTE",
-    FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID: "3f1a5c62-7d8e-4b9a-9c1d-2e3f4a5b6c7d",
+    FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL: "93c56112-fb8e-41bd-b5f0-fa63ba276c8d",
+    FOURTHWALL_SHOP_ID: "shop-route-test",
+    FOURTHWALL_API_USER: "api-route-test",
+    FOURTHWALL_API_PASSWORD: "password-route-test",
+    FOURTHWALL_API_KEY: "password-route-test",
+    FOURTHWALL_WEBHOOK_SECRET: "webhook-route-test",
     FOURTHWALL_SHOP_DOMAIN: "mrxsteroid.fourthwall.com",
     FOURTHWALL_STOREFRONT_TOKEN: "storefront-token-route-test",
 };
@@ -125,13 +130,20 @@ const FH = vi.hoisted(() => {
         calls,
         mock: vi.fn(async (url: unknown, init?: RequestInit) => {
             calls.push({ url: String(url), init });
+            if (String(url).includes('/products/')) {
+                return {
+                    ok: true,
+                    json: async () => ({
+                        variants: [{ id: '57d6d1bc-4f39-4410-afa8-78ac62bf8541', unitPrice: { value: 49.99, currency: 'USD' } }],
+                    }),
+                };
+            }
             return {
                 ok: true,
                 json: async () => ({
                     sessionId: "sess-route-deleg",
                     sessionUrl: "https://checkout.kashier.io/payment/sess-route-deleg",
                     status: "ACTIVE",
-                    // Fourthwall Storefront cart id (GLOBAL checkout)
                     id: "cart-route-deleg",
                 }),
             };
@@ -281,12 +293,13 @@ describe("create-invoice Kashier delegation (Phase 4)", () => {
         expect(invoice.kashier_session_id).toBe("cart-route-deleg");
         expect(invoice.kashier_session_url).toContain("mrxsteroid.fourthwall.com/cart/checkout");
 
-        expect(FH.calls.length).toBe(1);
-        expect(FH.calls[0].url).toContain("storefront-api.fourthwall.com/v1/carts");
-        expect(FH.calls[0].url).toContain("storefront_token=storefront-token-route-test");
-        const body = JSON.parse(String(FH.calls[0].init?.body || "{}"));
+        expect(FH.calls.length).toBe(2);
+        expect(FH.calls[0].url).toContain("/open-api/v1.0/products/93c56112-fb8e-41bd-b5f0-fa63ba276c8d");
+        expect(FH.calls[1].url).toContain("storefront-api.fourthwall.com/v1/carts");
+        expect(FH.calls[1].url).toContain("storefront_token=storefront-token-route-test");
+        const body = JSON.parse(String(FH.calls[1].init?.body || "{}"));
         expect(body.items).toEqual([
-            { variantId: "3f1a5c62-7d8e-4b9a-9c1d-2e3f4a5b6c7d", quantity: 1 },
+            { variantId: "57d6d1bc-4f39-4410-afa8-78ac62bf8541", quantity: 1 },
         ]);
         expect(body.metadata).toMatchObject({ region: "GLOBAL", tierId: "digital" });
     });

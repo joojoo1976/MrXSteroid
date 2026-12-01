@@ -15,6 +15,7 @@ beforeEach(() => {
         NEXT_PUBLIC_SITE_URL: 'https://www.mrxsteroid.com',
         SUPABASE_URL: 'https://test.supabase.co',
         SUPABASE_SERVICE_ROLE_KEY: 'test_service_role_key',
+        FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
     };
 });
 
@@ -58,7 +59,10 @@ describe('DigitalBookDelivery', () => {
 
     beforeEach(() => {
         mockSupabase = createMockSupabase();
-        delivery = new DigitalBookDelivery(mockSupabase as any);
+        delivery = new DigitalBookDelivery(mockSupabase as any, {}, {
+            verifyProductDigitalAttachment: vi.fn().mockResolvedValue(false),
+            verifyDigitalDelivery: vi.fn().mockResolvedValue(false),
+        });
     });
 
     describe('checkEligibility', () => {
@@ -228,7 +232,7 @@ describe('DigitalBookDelivery', () => {
             expect(result.method).toBe('manual_queue');
         });
 
-        it('returns success for eligible product', async () => {
+        it('queues manual fulfillment when verified provider delivery is unavailable', async () => {
             mockSupabase.from.mockReturnValueOnce({
                 insert: vi.fn().mockResolvedValue({ data: null, error: null }),
             });
@@ -238,7 +242,10 @@ describe('DigitalBookDelivery', () => {
                 customerEmail: 'test@example.com',
                 productId: 'MRX-PROTOCOL',
             });
-            expect(result.success).toBe(true);
+            expect(result.success).toBe(false);
+            expect(result.method).toBe('manual_queue');
+            expect(result.emailDeliveryVerified).toBe(false);
+            expect(result.errorMessage).toContain('transactional email delivery is not configured');
         });
 
         it('delivers an eligible physical purchase via the secure signed URL (not claimed native)', async () => {
@@ -251,13 +258,12 @@ describe('DigitalBookDelivery', () => {
                 customerEmail: 'test@example.com',
                 productId: 'MRX-TACTICAL',
             });
-            // Physical product: native cross-product attachment is NOT claimed.
-            // The Digital Book is delivered via the time-limited, single-use
-            // signed URL, never a permanent public URL.
-            expect(result.success).toBe(true);
-            expect(result.method).toBe('signed_url');
-            expect(result.downloadUrl).toContain('/digital-book/download?token=');
-            expect(result.expiresAt).toBeDefined();
+            // Physical products do not claim a cross-product attachment, and
+            // without transactional email they are queued instead of returning
+            // an unusable signed URL.
+            expect(result.success).toBe(false);
+            expect(result.method).toBe('manual_queue');
+            expect(result.emailDeliveryVerified).toBe(false);
         });
 
         it('never claims native method (no permanent public URL) even for the digital product without a verified order', async () => {
@@ -272,9 +278,51 @@ describe('DigitalBookDelivery', () => {
                 fourthwallOrderId: '00aa4abd-5778-4199-8161-0b49b2f212e5',
             });
             // Native delivery is only true when proven; without evidence the
-            // delivery falls back to the signed URL.
-            expect(result.success).toBe(true);
-            expect(result.method).toBe('signed_url');
+            // customer is queued because email delivery is not configured.
+            expect(result.success).toBe(false);
+            expect(result.method).toBe('manual_queue');
+            expect(result.emailDeliveryVerified).toBe(false);
+        });
+
+        it('verifies product attachment and accessed order file read-only without claiming email receipt', async () => {
+            const verifyProductDigitalAttachment = vi.fn().mockResolvedValue(true);
+            const verifyDigitalDelivery = vi.fn().mockResolvedValue(true);
+            const readOnlyDelivery = new DigitalBookDelivery(mockSupabase as any, {}, {
+                verifyProductDigitalAttachment,
+                verifyDigitalDelivery,
+            });
+
+            const result = await readOnlyDelivery.deliverAfterPurchase({
+                invoiceId: 'inv_123',
+                customerEmail: 'test@example.com',
+                productId: 'MRX-PROTOCOL',
+                fourthwallOrderId: 'order-read-only-1',
+            });
+
+            expect(verifyProductDigitalAttachment).toHaveBeenCalledWith('93c56112-fb8e-41bd-b5f0-fa63ba276c8d', 'MrXSteroid_English.pdf');
+            expect(verifyDigitalDelivery).toHaveBeenCalledWith('order-read-only-1', 'MrXSteroid_English.pdf');
+            expect(result).toMatchObject({ success: true, method: 'fourthwall_native', emailDeliveryVerified: false });
+        });
+
+        it('does not use the English Fourthwall attachment to fulfill an Arabic entitlement', async () => {
+            const verifyProductDigitalAttachment = vi.fn().mockResolvedValue(true);
+            const verifyDigitalDelivery = vi.fn().mockResolvedValue(true);
+            const readOnlyDelivery = new DigitalBookDelivery(mockSupabase as any, {}, {
+                verifyProductDigitalAttachment,
+                verifyDigitalDelivery,
+            });
+
+            const result = await readOnlyDelivery.deliverAfterPurchase({
+                invoiceId: 'inv_ar',
+                customerEmail: 'test@example.com',
+                productId: 'MRX-PROTOCOL',
+                language: 'ar',
+                fourthwallOrderId: 'order-english-only',
+            });
+
+            expect(verifyProductDigitalAttachment).not.toHaveBeenCalled();
+            expect(verifyDigitalDelivery).not.toHaveBeenCalled();
+            expect(result).toMatchObject({ success: false, method: 'manual_queue', emailDeliveryVerified: false });
         });
     });
 });

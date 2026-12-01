@@ -33,11 +33,9 @@ beforeEach(() => {
         FOURTHWALL_API_KEY: 'fw_test_key',
         FOURTHWALL_API_KEY_SECONDARY: 'fw_test_key_2',
         FOURTHWALL_WEBHOOK_SECRET: 'whsec_test',
-        FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID: 'fw_digital_book_123',
-        FOURTHWALL_PRODUCT_PAPERBACK_ID: 'fw_paperback_123',
-        FOURTHWALL_PRODUCT_HARDCOVER_ID: 'fw_hardcover_123',
-        FOURTHWALL_PRODUCT_COACHING_ID: 'fw_coaching_123',
-        FOURTHWALL_PRODUCT_CONSULTATION_ID: 'fw_consultation_123',
+        FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
+        FOURTHWALL_PRODUCT_TACTICAL_BUNDLE: '884e3b03-d051-4b2f-9152-8d6c8d2bb8cf',
+        FOURTHWALL_PRODUCT_SMART_PROFESSIONAL: '0e52d077-84a1-43b2-aa5f-e555cfed23a6',
         // Price overrides for coaching addon and consultation
         PRICING_GLOBAL_MRX_COACHING_ADDON_USD: '349.99',
         PRICING_GLOBAL_MRX_CONSULTATION_USD: '30.00',
@@ -217,15 +215,15 @@ describe('resolveKashierSku', () => {
 
 describe('resolveFourthwallProductId', () => {
     it('returns Fourthwall product ID for each canonical product', () => {
-        expect(resolveFourthwallProductId('MRX-PROTOCOL')).toBe('fw_digital_book_123');
-        expect(resolveFourthwallProductId('MRX-TACTICAL')).toBe('fw_paperback_123');
-        expect(resolveFourthwallProductId('MRX-SMART-PRO')).toBe('fw_hardcover_123');
-        expect(resolveFourthwallProductId('MRX-COACHING-ADDON')).toBe('fw_coaching_123');
-        expect(resolveFourthwallProductId('MRX-CONSULTATION')).toBe('fw_consultation_123');
+        expect(resolveFourthwallProductId('MRX-PROTOCOL')).toBe('93c56112-fb8e-41bd-b5f0-fa63ba276c8d');
+        expect(resolveFourthwallProductId('MRX-TACTICAL')).toBe('884e3b03-d051-4b2f-9152-8d6c8d2bb8cf');
+        expect(resolveFourthwallProductId('MRX-SMART-PRO')).toBe('0e52d077-84a1-43b2-aa5f-e555cfed23a6');
+        expect(resolveFourthwallProductId('MRX-COACHING-ADDON')).toBeNull();
+        expect(resolveFourthwallProductId('MRX-CONSULTATION')).toBeNull();
     });
 
     it('returns null when env var not set', () => {
-        delete process.env.FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID;
+        delete process.env.FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL;
         expect(resolveFourthwallProductId('MRX-PROTOCOL')).toBeNull();
     });
 });
@@ -235,11 +233,9 @@ describe('Fourthwall environment variables', () => {
         expect(process.env.FOURTHWALL_SHOP_ID).toBeDefined();
         expect(process.env.FOURTHWALL_API_KEY).toBeDefined();
         expect(process.env.FOURTHWALL_WEBHOOK_SECRET).toBeDefined();
-        expect(process.env.FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID).toBeDefined();
-        expect(process.env.FOURTHWALL_PRODUCT_PAPERBACK_ID).toBeDefined();
-        expect(process.env.FOURTHWALL_PRODUCT_HARDCOVER_ID).toBeDefined();
-        expect(process.env.FOURTHWALL_PRODUCT_COACHING_ID).toBeDefined();
-        expect(process.env.FOURTHWALL_PRODUCT_CONSULTATION_ID).toBeDefined();
+        expect(process.env.FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL).toBeDefined();
+        expect(process.env.FOURTHWALL_PRODUCT_TACTICAL_BUNDLE).toBeDefined();
+        expect(process.env.FOURTHWALL_PRODUCT_SMART_PROFESSIONAL).toBeDefined();
     });
 });
 

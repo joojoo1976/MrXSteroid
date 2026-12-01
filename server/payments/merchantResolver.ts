@@ -397,12 +397,10 @@ export function resolveKashierSku(productId: CanonicalProductId, region: Merchan
  * Maps canonical products to Fourthwall product IDs (from environment).
  */
 export function resolveFourthwallProductId(productId: CanonicalProductId): string | null {
-    const envMap: Record<CanonicalProductId, string> = {
-        'MRX-PROTOCOL': 'FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID',
-        'MRX-TACTICAL': 'FOURTHWALL_PRODUCT_PAPERBACK_ID',
-        'MRX-SMART-PRO': 'FOURTHWALL_PRODUCT_HARDCOVER_ID',
-        'MRX-COACHING-ADDON': 'FOURTHWALL_PRODUCT_COACHING_ID',
-        'MRX-CONSULTATION': 'FOURTHWALL_PRODUCT_CONSULTATION_ID',
+    const envMap: Partial<Record<CanonicalProductId, string>> = {
+        'MRX-PROTOCOL': 'FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL',
+        'MRX-TACTICAL': 'FOURTHWALL_PRODUCT_TACTICAL_BUNDLE',
+        'MRX-SMART-PRO': 'FOURTHWALL_PRODUCT_SMART_PROFESSIONAL',
     };
     const envKey = envMap[productId];
     return envKey ? process.env[envKey] || null : null;

@@ -452,13 +452,14 @@ export async function createCheckoutSession(
         } else {
             // Fourthwall checkout session creation
             const fourthwallGateway = gateway as FourthwallGateway;
-            const productMapping = fourthwallGateway['resolveProductMapping'](input.tierId);
+            const productMapping = fourthwallGateway.resolveProductMapping(input.tierId);
             if (!productMapping) {
                 throw new Error(`[CheckoutSession] No Fourthwall product mapping for tier: ${input.tierId}`);
             }
             session = await fourthwallGateway.createPaymentSession({
                 productId: productMapping.fourthwallProductId,
-                variantId: productMapping.fourthwallVariantId,
+                tierId: input.tierId,
+                amount,
                 customerEmail: input.email,
                 customerName: input.fullName,
                 locale: input.locale || 'en',
@@ -712,13 +713,14 @@ export async function createSessionFromInvoice(
             });
         } else {
             const fourthwallGateway = gateway as FourthwallGateway;
-            const productMapping = fourthwallGateway['resolveProductMapping'](invoice.tier_id);
+            const productMapping = fourthwallGateway.resolveProductMapping(invoice.tier_id);
             if (!productMapping) {
                 throw new Error(`[CreateSession] No Fourthwall product mapping for tier: ${invoice.tier_id}`);
             }
             session = await fourthwallGateway.createPaymentSession({
                 productId: productMapping.fourthwallProductId,
-                variantId: productMapping.fourthwallVariantId,
+                tierId: invoice.tier_id,
+                amount,
                 customerEmail: email,
                 customerName: fullName,
                 locale: input.locale || 'en',

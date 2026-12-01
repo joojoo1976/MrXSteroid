@@ -34,11 +34,9 @@ beforeEach(() => {
         FOURTHWALL_WEBHOOK_SECRET: 'whsec_test_secret_123',
         FOURTHWALL_STOREFRONT_TOKEN: 'ptkn_test',
         FOURTHWALL_SHOP_DOMAIN: 'mrxsteroid.fourthwall.com',
-        FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID: '11111111-1111-4111-8111-111111111111',
-        FOURTHWALL_PRODUCT_PAPERBACK_ID: '22222222-2222-4222-8222-222222222222',
-        FOURTHWALL_PRODUCT_HARDCOVER_ID: '33333333-3333-4333-8333-333333333333',
-        FOURTHWALL_PRODUCT_COACHING_ID: '44444444-4444-4444-8444-444444444444',
-        FOURTHWALL_PRODUCT_CONSULTATION_ID: '55555555-5555-4555-8555-555555555555',
+        FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
+        FOURTHWALL_PRODUCT_TACTICAL_BUNDLE: '884e3b03-d051-4b2f-9152-8d6c8d2bb8cf',
+        FOURTHWALL_PRODUCT_SMART_PROFESSIONAL: '0e52d077-84a1-43b2-aa5f-e555cfed23a6',
         NEXT_PUBLIC_SITE_URL: 'https://www.mrxsteroid.com',
     };
 });
@@ -125,8 +123,7 @@ describe('FourthwallGateway', () => {
             const gw = new FourthwallGateway();
             // @ts-expect-error
             expect(gw['resolveProductMapping']('digital')).toEqual({
-                fourthwallProductId: '11111111-1111-4111-8111-111111111111',
-                fourthwallVariantId: undefined,
+                fourthwallProductId: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
             });
         });
 
@@ -134,8 +131,7 @@ describe('FourthwallGateway', () => {
             const gw = new FourthwallGateway();
             // @ts-expect-error
             expect(gw['resolveProductMapping']('bundle')).toEqual({
-                fourthwallProductId: '22222222-2222-4222-8222-222222222222',
-                fourthwallVariantId: undefined,
+                fourthwallProductId: '884e3b03-d051-4b2f-9152-8d6c8d2bb8cf',
             });
         });
 
@@ -143,9 +139,44 @@ describe('FourthwallGateway', () => {
             const gw = new FourthwallGateway();
             // @ts-expect-error
             expect(gw['resolveProductMapping']('coaching')).toEqual({
-                fourthwallProductId: '33333333-3333-4333-8333-333333333333',
-                fourthwallVariantId: undefined,
+                fourthwallProductId: '0e52d077-84a1-43b2-aa5f-e555cfed23a6',
             });
+        });
+
+        it('routes official products at catalog prices and refuses missing configured IDs', async () => {
+            const products = [
+                { tierId: 'digital', amount: 49.99, id: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d' },
+                { tierId: 'bundle', amount: 72.00, id: '884e3b03-d051-4b2f-9152-8d6c8d2bb8cf' },
+                { tierId: 'coaching', amount: 82.00, id: '0e52d077-84a1-43b2-aa5f-e555cfed23a6' },
+            ] as const;
+            const productResponses = [
+                { id: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d', variants: [{ id: '57d6d1bc-4f39-4410-afa8-78ac62bf8541', unitPrice: { value: 49.99, currency: 'USD' } }] },
+                { id: '884e3b03-d051-4b2f-9152-8d6c8d2bb8cf', variants: [{ id: '7c9ae139-b68b-4b5b-8532-7bace82b5d6f', unitPrice: { value: 72, currency: 'USD' } }] },
+                { id: '0e52d077-84a1-43b2-aa5f-e555cfed23a6', variants: [{ id: '46533840-4dd3-4d07-931c-afec1dea6102', unitPrice: { value: 82, currency: 'USD' } }] },
+            ];
+            let productIndex = 0;
+            const fetchMock = vi.fn().mockImplementation(async (url: string) =>
+                String(url).includes('/products/')
+                    ? { ok: true, json: async () => productResponses[productIndex++] }
+                    : { ok: true, status: 200, json: async () => ({ id: 'cart-official' }) }
+            );
+            vi.stubGlobal('fetch', fetchMock);
+
+            for (const product of products) {
+                const mapping = gateway.resolveProductMapping(product.tierId);
+                expect(mapping?.fourthwallProductId).toBe(product.id);
+                await gateway.createInvoice({
+                    userId: null,
+                    invoiceId: `inv-${product.tierId}`,
+                    tierId: product.tierId,
+                    amount: product.amount,
+                    currency: 'USD',
+                    metadata: { email: 'test@example.com', fullName: 'Test User' },
+                });
+                const body = JSON.parse(fetchMock.mock.calls.at(-1)![1].body);
+                const verifiedVariant = productResponses.find((row) => row.id === product.id)!.variants[0].id;
+                expect(body.items).toEqual([{ variantId: verifiedVariant, quantity: 1 }]);
+            }
         });
 
         it('returns null for unknown tier', () => {
@@ -155,7 +186,7 @@ describe('FourthwallGateway', () => {
         });
 
         it('returns null when product ID env var is missing (fail closed)', () => {
-            delete process.env.FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID;
+            delete process.env.FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL;
             const gw = new FourthwallGateway();
             // @ts-expect-error
             expect(gw['resolveProductMapping']('digital')).toBeNull();
@@ -309,16 +340,21 @@ describe('FourthwallGateway', () => {
                 status: 200,
                 json: async () => ({ id: 'cart_0001', items: [], metadata: {} }),
             });
+            fetchMock.mockResolvedValueOnce({
+                ok: true,
+                json: async () => ({ variants: [{ id: '57d6d1bc-4f39-4410-afa8-78ac62bf8541', unitPrice: { value: 49.99, currency: 'USD' } }] }),
+            });
             vi.stubGlobal('fetch', fetchMock);
 
             const result = await gateway.createInvoice(baseParams);
 
             // Storefront cart creation with storefront_token query param
-            const [url, init] = fetchMock.mock.calls[0];
+            const [url, init] = fetchMock.mock.calls[1];
             expect(String(url)).toContain('https://storefront-api.fourthwall.com/v1/carts');
             expect(String(url)).toContain('storefront_token=ptkn_test');
 
             const body = JSON.parse(init.body);
+            expect(body.items[0].variantId).toBe('57d6d1bc-4f39-4410-afa8-78ac62bf8541');
             // Metadata carries the invoice id + region for idempotency/affiliate
             expect(body.metadata.invoiceId).toBe('inv_123');
             expect(body.metadata.region).toBe('GLOBAL');
@@ -330,13 +366,28 @@ describe('FourthwallGateway', () => {
         });
 
         it('throws when the Storefront cart API fails (non-2xx)', async () => {
-            const fetchMock = vi.fn().mockResolvedValue({
-                ok: false,
-                status: 400,
-                text: async () => 'bad request',
-            });
+            const fetchMock = vi.fn()
+                .mockResolvedValueOnce({
+                    ok: true,
+                    json: async () => ({ variants: [{ id: '57d6d1bc-4f39-4410-afa8-78ac62bf8541', unitPrice: { value: 49.99, currency: 'USD' } }] }),
+                })
+                .mockResolvedValueOnce({ ok: false, status: 400, text: async () => 'bad request' });
             vi.stubGlobal('fetch', fetchMock);
             await expect(gateway.createInvoice(baseParams)).rejects.toThrow(/failed|400/);
+        });
+    });
+
+    describe('read-only product and order digital delivery checks', () => {
+        it('verifies the Digital Protocol PDF attachment from the product and order GETs', async () => {
+            const fetchMock = vi.fn()
+                .mockResolvedValueOnce({ ok: true, json: async () => ({ id: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d', digitalFiles: [{ name: 'MrXSteroid_English.pdf' }] }) })
+                .mockResolvedValueOnce({ ok: true, json: async () => ({ id: 'order-read-only', digital_delivery: [{ file_name: 'MrXSteroid_English.pdf', download_count: 1 }] }) });
+            vi.stubGlobal('fetch', fetchMock);
+
+            expect(await gateway.getDigitalAttachmentFileName('93c56112-fb8e-41bd-b5f0-fa63ba276c8d')).toBe('MrXSteroid_English.pdf');
+            expect(await gateway.verifyDigitalDelivery('order-read-only', 'MrXSteroid_English.pdf')).toBe(true);
+            expect(fetchMock).toHaveBeenCalledTimes(2);
+            expect(fetchMock.mock.calls.every(([, init]) => !init || init.method === undefined || init.method === 'GET')).toBe(true);
         });
     });
 

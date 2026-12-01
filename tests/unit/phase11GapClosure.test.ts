@@ -259,12 +259,12 @@ describe('P2 — Fourthwall, shipping capability and strict settlement migration
     });
 
     it('Fourthwall refuses non-UUID product mappings before a session is requested', () => {
-        process.env.FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID = 'not-a-uuid';
+        process.env.FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL = 'not-a-uuid';
         expect(new FourthwallGateway().resolveProductMapping('digital')).toBeNull();
 
-        process.env.FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID = '3f1a5c62-7d8e-4b9a-9c1d-2e3f4a5b6c7d';
+        process.env.FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL = '93c56112-fb8e-41bd-b5f0-fa63ba276c8d';
         expect(new FourthwallGateway().resolveProductMapping('digital')).toEqual({
-            fourthwallProductId: '3f1a5c62-7d8e-4b9a-9c1d-2e3f4a5b6c7d',
+            fourthwallProductId: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
         });
     });
 

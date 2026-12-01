@@ -104,21 +104,25 @@ const FETCH = vi.hoisted(() => ({
     calls: [] as Array<{ url: string; init?: RequestInit }>,
     mock: vi.fn(async (url: unknown, init?: RequestInit) => {
         FETCH.calls.push({ url: String(url), init });
+        if (String(url).includes('/products/')) {
             return {
                 ok: true,
-                status: 200,
                 json: async () => ({
-                    // Kashier payment session (used by the kashier gateway)
-                    sessionId: 'sess-country-routing',
-                    sessionUrl: 'https://checkout.kashier.io/payment/sess-country-routing',
-                    status: 'ACTIVE',
-                    // Fourthwall Storefront cart (used for GLOBAL)
-                    id: 'cart-country-routing',
-                    // gateway-invoice shapes (paymob / instapay)
-                    id: `pi_${Math.random().toString(36).slice(2, 10)}`,
-                    transaction_url: 'https://pay.test/pay',
+                    variants: [{ id: '57d6d1bc-4f39-4410-afa8-78ac62bf8541', unitPrice: { value: 49.99, currency: 'USD' } }],
                 }),
             };
+        }
+        return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+                sessionId: 'sess-country-routing',
+                sessionUrl: 'https://checkout.kashier.io/payment/sess-country-routing',
+                status: 'ACTIVE',
+                id: 'cart-country-routing',
+                transaction_url: 'https://pay.test/pay',
+            }),
+        };
     }),
 }));
 
@@ -149,7 +153,12 @@ const ENV = {
     KASHIER_GLOBAL_SECRET_KEY: 'SEC_GLOBAL_ROUTE',
     // GLOBAL checkout is Fourthwall now; the route resolves this real (non-placeholder)
     // product mapping and posts a Storefront cart. The fixture must model that.
-    FOURTHWALL_PRODUCT_DIGITAL_BOOK_ID: '3f1a5c62-7d8e-4b9a-9c1d-2e3f4a5b6c7d',
+    FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
+    FOURTHWALL_SHOP_ID: 'shop-country-test',
+    FOURTHWALL_API_USER: 'api-country-test',
+    FOURTHWALL_API_PASSWORD: 'password-country-test',
+    FOURTHWALL_API_KEY: 'password-country-test',
+    FOURTHWALL_WEBHOOK_SECRET: 'webhook-country-test',
     FOURTHWALL_SHOP_DOMAIN: 'mrxsteroid.fourthwall.com',
     FOURTHWALL_STOREFRONT_TOKEN: 'storefront-token-route-test',
 };
