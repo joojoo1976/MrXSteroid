@@ -41,9 +41,11 @@ describe('tools 066-070 adapters — canonical envelope', () => {
       estradiol_pg_ml: 30,
     }, OPTS);
     expect(out.toolId).toBe('mrx.tool.067-estrogen-balance-calculator');
-    expect(out.result.t_to_e2_ratio).toBe(20);
-    expect(out.keyFindings.some((f) => f.code === 'TE2_RATIO')).toBe(true);
-    expect(out.provenance.unit).toBe('ratio');
+    expect(out.result.total_testosterone_pg_ml).toBe(6000);
+    expect(out.result.same_unit_mass_concentration_quotient).toBe(200);
+    expect(out.result.balance_classification).toBe('NOT_AVAILABLE');
+    expect(out.keyFindings.some((f) => f.code === 'SAME_UNIT_QUOTIENT' && f.value === 200)).toBe(true);
+    expect(out.provenance.unit).toBe('dimensionless');
   });
 
   it('068 wraps gynecomastia tracking with registry identity', () => {
