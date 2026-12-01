@@ -1,0 +1,3 @@
+command: npx eslint <195 changed .ts/.tsx paths, 7 batches of at most 30>
+LINT_FILES=195
+LINT_EXIT=0
