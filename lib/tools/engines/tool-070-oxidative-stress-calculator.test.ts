@@ -1,51 +1,68 @@
-import { describe, it, expect } from 'vitest';
-import { calculateOxidativeStress } from './tool-070-oxidative-stress-calculator';
+import { describe, expect, it } from 'vitest';
+import { calculateOxidativeStress, recordOxidativeStressObservations } from './tool-070-oxidative-stress-calculator';
 
-describe('Tool #070 — Oxidative Stress Calculator Engine', () => {
-  it('calculates low oxidative burden for healthy lifestyle with antioxidant support', () => {
-    const res = calculateOxidativeStress({
-      sleep_hours_per_night: 8,
-      hard_training_hours_week: 5,
-      smoker_or_vaper: false,
-      high_sugar_ultraprocessed_diet: false,
-      androgen_dose_weekly_mg: 0,
-      antioxidant_support_adequate: true,
-    });
-    // 10 baseline - 15 antioxidant = 0 (clamped)
-    expect(res.oxidative_burden_score).toBe(0);
-    expect(res.burden_tier).toBe('low-oxidative-stress');
-    expect(res.mitigating_priorities.length).toBe(0);
+const input = {
+  sleep_hours_night: 7.5,
+  hard_training_hours_week: 6,
+  androgen_dose_mg_week: 0,
+  antioxidant_rich_servings_day: 4,
+  smoker_or_vaper: false,
+  high_sugar_ultraprocessed_diet: false,
+};
+
+describe('Tool #070 descriptive engine', () => {
+  it('echoes all six observations without deriving a score', () => {
+    const result = recordOxidativeStressObservations(input);
+    expect(result).toEqual({ ...input, record_id: 'oxidative-stress-observation-record-v1' });
+    expect(result).not.toHaveProperty('oxidative_burden_score');
+    expect(result).not.toHaveProperty('burden_tier');
+    expect(result).not.toHaveProperty('recommendations');
   });
 
-  it('detects high oxidative burden when multiple lifestyle & pharmacological drivers co-exist', () => {
-    const res = calculateOxidativeStress({
-      sleep_hours_per_night: 5, // +20
-      hard_training_hours_week: 14, // +20
-      smoker_or_vaper: true, // +25
-      high_sugar_ultraprocessed_diet: true, // +15
-      androgen_dose_weekly_mg: 1000, // +20
-      antioxidant_support_adequate: false, // 0
-    });
-    // 10 + 20 + 20 + 25 + 15 + 20 = 110 -> clamped 100
-    expect(res.oxidative_burden_score).toBe(100);
-    expect(res.burden_tier).toBe('high-oxidative-stress');
-    expect(res.warnings).toContain('smoking_vaping_primary_oxidative_driver');
-    expect(res.warnings).toContain('supraphysiological_androgen_redox_strain');
-    expect(res.warnings).toContain('high_oxidative_strain_endothelial_risk');
+  it('keeps the legacy calculate alias wired to the same pure function', () => {
+    expect(calculateOxidativeStress(input)).toEqual(recordOxidativeStressObservations(input));
   });
 
-  it('provides actionable priorities in moderate burden category', () => {
-    const res = calculateOxidativeStress({
-      sleep_hours_per_night: 6.5, // +10
-      hard_training_hours_week: 6, // 0
-      smoker_or_vaper: false,
-      high_sugar_ultraprocessed_diet: false,
-      androgen_dose_weekly_mg: 400, // +10
-      antioxidant_support_adequate: false, // priority added
-    });
-    // 10 + 10 + 0 + 0 + 0 + 10 = 30
-    expect(res.oxidative_burden_score).toBe(30);
-    expect(res.burden_tier).toBe('low-oxidative-stress');
-    expect(res.mitigating_priorities).toContain('incorporate_polyphenol_rich_whole_foods');
+  it('accepts the documented lower and upper bounds', () => {
+    expect(recordOxidativeStressObservations({ ...input, sleep_hours_night: 3, hard_training_hours_week: 0, androgen_dose_mg_week: 0, antioxidant_rich_servings_day: 0 }).sleep_hours_night).toBe(3);
+    expect(recordOxidativeStressObservations({ ...input, sleep_hours_night: 12, hard_training_hours_week: 25, androgen_dose_mg_week: 3000, antioxidant_rich_servings_day: 12 }).antioxidant_rich_servings_day).toBe(12);
+  });
+
+  it('rejects sleep outside 3 to 12 hours', () => {
+    expect(() => recordOxidativeStressObservations({ ...input, sleep_hours_night: 2.9 })).toThrow();
+    expect(() => recordOxidativeStressObservations({ ...input, sleep_hours_night: 12.1 })).toThrow();
+  });
+
+  it('rejects training outside 0 to 25 hours', () => {
+    expect(() => recordOxidativeStressObservations({ ...input, hard_training_hours_week: -0.1 })).toThrow();
+    expect(() => recordOxidativeStressObservations({ ...input, hard_training_hours_week: 25.1 })).toThrow();
+  });
+
+  it('rejects androgen dose outside 0 to 3000 mg', () => {
+    expect(() => recordOxidativeStressObservations({ ...input, androgen_dose_mg_week: -1 })).toThrow();
+    expect(() => recordOxidativeStressObservations({ ...input, androgen_dose_mg_week: 3000.1 })).toThrow();
+  });
+
+  it('rejects antioxidant servings outside 0 to 12', () => {
+    expect(() => recordOxidativeStressObservations({ ...input, antioxidant_rich_servings_day: -1 })).toThrow();
+    expect(() => recordOxidativeStressObservations({ ...input, antioxidant_rich_servings_day: 12.1 })).toThrow();
+  });
+
+  it('rejects non-finite numeric values', () => {
+    expect(() => recordOxidativeStressObservations({ ...input, sleep_hours_night: Number.NaN })).toThrow();
+    expect(() => recordOxidativeStressObservations({ ...input, hard_training_hours_week: Number.POSITIVE_INFINITY })).toThrow();
+    expect(() => recordOxidativeStressObservations({ ...input, androgen_dose_mg_week: Number.NEGATIVE_INFINITY })).toThrow();
+  });
+
+  it('rejects extra score, tier, confidence and recommendation fields', () => {
+    expect(() => recordOxidativeStressObservations({ ...input, oxidative_burden_score: 10 } as never)).toThrow();
+    expect(() => recordOxidativeStressObservations({ ...input, burden_tier: 'low-oxidative-stress' } as never)).toThrow();
+    expect(() => recordOxidativeStressObservations({ ...input, confidence: 0.8 } as never)).toThrow();
+    expect(() => recordOxidativeStressObservations({ ...input, recommendations: ['sleep'] } as never)).toThrow();
+  });
+
+  it('rejects the retired input names', () => {
+    expect(() => recordOxidativeStressObservations({ ...input, sleep_hours_per_night: 8 } as never)).toThrow();
+    expect(() => recordOxidativeStressObservations({ ...input, antioxidant_support_adequate: true } as never)).toThrow();
   });
 });

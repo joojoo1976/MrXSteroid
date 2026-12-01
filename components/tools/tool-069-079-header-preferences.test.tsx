@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import Tool069DetoxificationOptimizer from './tool-069-detoxification-optimizer';
 import Tool079FatMetabolismCalculator from './tool-079-fat-metabolism-calculator';
 import { withToolPreferences } from './tool-preferences.test-utils';
@@ -11,20 +11,24 @@ vi.mock('@/lib/tools/adapters/toolLogAdapter', async (importOriginal) => {
 
 afterEach(() => cleanup());
 
-describe('Tools 069 and 079 global measurement preferences', () => {
-  it('converts daily water L/fl oz and preserves the canonical detoxification result', () => {
+describe('Tools 069 and 079 measurement-preference integration', () => {
+  it('keeps the Tool 069 descriptive record stable across metric, imperial and Arabic shells', () => {
     const view = render(withToolPreferences(<Tool069DetoxificationOptimizer />, 'en', 'metric'));
-    const water = screen.getByRole('spinbutton', { name: 'Daily Water Intake (L)' });
-    fireEvent.change(water, { target: { value: '2.5' } });
-    const score = screen.getByText('Hepatic Support Score').nextElementSibling?.textContent;
+    fireEvent.change(screen.getByRole('textbox', { name: 'Daily water' }), { target: { value: '2.5' } });
+    expect(document.querySelector('[data-r6-state="PARTIAL"]')).not.toBeNull();
+    expect(document.querySelector('[data-r6-water]')).toBeNull();
 
     view.rerender(withToolPreferences(<Tool069DetoxificationOptimizer />, 'en', 'imperial'));
-    expect(screen.getByRole('spinbutton', { name: 'Daily Water Intake (fl oz)' })).toHaveValue(84.5);
-    expect(screen.getByText('Hepatic Support Score').nextElementSibling?.textContent).toBe(score);
+    expect(screen.getByRole('textbox', { name: 'Daily water' })).toHaveValue('2.5');
 
-    fireEvent.change(screen.getByRole('spinbutton', { name: 'Daily Water Intake (fl oz)' }), { target: { value: '64' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Daily fiber' }), { target: { value: '35' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Cruciferous servings per week' }), { target: { value: '6' } });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Alcoholic drinks per week' }), { target: { value: '0' } });
+    fireEvent.click(within(screen.getByRole('group', { name: 'NAC or glutathione support' })).getByRole('button', { name: 'Yes' }));
+    fireEvent.click(within(screen.getByRole('group', { name: 'Oral compounds' })).getByRole('button', { name: 'No' }));
+    expect(document.querySelector('[data-r6-score]')?.getAttribute('data-r6-score')).toBe('NOT_AVAILABLE');
+
     view.rerender(withToolPreferences(<Tool069DetoxificationOptimizer />, 'ar', 'metric'));
-    expect(Number((screen.getByRole('spinbutton', { name: /تناول الماء اليومي/ }) as HTMLInputElement).value)).toBeCloseTo(1.893, 2);
     expect(screen.getByRole('heading', { name: 'محسّن إزالة السموم' }).closest('[dir]')).toHaveAttribute('dir', 'rtl');
   });
 
