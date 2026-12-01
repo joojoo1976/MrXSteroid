@@ -1,0 +1,17 @@
+tool_id,mrx.tool.071-antioxidant-manager
+calculated_at,2026-12-01T21:08:13.926Z
+daily_fruit_veg_servings,6
+takes_coq10,yes
+takes_vitamin_c_e,no
+takes_zinc_selenium,yes
+high_oxidative_lifestyle,yes
+record_id,antioxidant-intake-observation-record-v1
+antioxidant_defense_score,NOT_AVAILABLE
+defense_tier,NOT_AVAILABLE
+key_recommendations,NOT_AVAILABLE
+warnings,NOT_AVAILABLE
+clinical_assessment,NOT_AVAILABLE
+reference_range,NOT_AVAILABLE
+confidence,NOT_ASSESSED
+data_quality,not_assessed
+claims_suppressed,15

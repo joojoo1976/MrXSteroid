@@ -1,0 +1,277 @@
+﻿
+ RUN  v4.1.10 E:/MrXSteroid-worktrees/tool071-build
+
+ ✓ |jsdom| components/tools/tool-061-hair-loss-tracker.test.tsx (11 tests) 3745ms
+     ✓ starts EMPTY with blank fields and no result  910ms
+     ✓ shows PARTIAL for fewer than three counts without producing a result  350ms
+     ✓ shows INVALID, aria-invalid and a localized error for a malformed token  350ms
+     ✓ keeps feedback local and states history is NOT_AVAILABLE  312ms
+     ✓ does not render save, draft, dashboard, sync or AI-context controls  400ms
+ ✓ |jsdom| components/tools/tool-070-oxidative-stress-calculator.test.tsx (7 tests) 4062ms
+     ✓ starts EMPTY with no defaults and no result  926ms
+     ✓ shows PARTIAL until all six observations are answered  371ms
+     ✓ shows INVALID with a localized error for malformed sleep  368ms
+     ✓ rejects excessive decimals and out-of-range values without clamping  368ms
+     ✓ shows FULL with the six echoed observations and every clinical output N/A  824ms
+     ✓ keeps export disabled until the record is complete  1004ms
+ ✓ |jsdom| components/tools/tool-057-free-testosterone-manager.test.tsx (12 tests) 3919ms
+     ✓ stays PARTIAL with an explicit count until all three values are supplied  1067ms
+     ✓ never writes to Local Storage or any browser store  329ms
+     ✓ maps a rejected pipeline result to DEGRADED instead of showing a number  322ms
+     ✓ renders Arabic RTL with the Arabic tool name, state and clinical marker  334ms
+ ✓ |jsdom| components/tools/tool-069-detoxification-optimizer.test.tsx (9 tests) 6205ms
+     ✓ starts EMPTY with no defaults and no result  1001ms
+     ✓ shows PARTIAL until all six observations are answered  422ms
+     ✓ shows INVALID with a localized error for malformed water  325ms
+     ✓ rejects excessive decimals and out-of-range values without clamping  384ms
+     ✓ shows FULL with the six echoed observations and every clinical output N/A  888ms
+     ✓ renders all 12 GENIUS boxes with CORE-5 marked  795ms
+     ✓ enables local CSV export only after a complete record  1047ms
+     ✓ renders Arabic labels and RTL without changing the numeric contract  502ms
+     ✓ does not write to localStorage or sessionStorage  833ms
+ ✓ |jsdom| components/tools/tool-056-mini-pct-calculator.test.tsx (17 tests) 6057ms
+     ✓ remains PARTIAL until all three values are supplied  965ms
+     ✓ clears all values back to EMPTY  312ms
+     ✓ shows DEGRADED when the guarded pipeline fails  457ms
+     ✓ hides the previous result while a new value is settling  431ms
+     ✓ renders twelve boxes in order and keeps the CORE-5 compact set  393ms
+     ✓ suppresses the historical washout, duration, band and warning codes  352ms
+     ✓ shows no approved source pack, no history and the seven-part capability contract  520ms
+     ✓ does not write to Local Storage, Session Storage or the network  481ms
+     ✓ localizes Arabic, keeps RTL and never shows a protocol recommendation  409ms
+     ✓ builds the CSV in the browser only, with CRLF rows and no protocol claim  413ms
+ ✓ |jsdom| components/tools/tool-066-estrogen-sensitivity-manager.test.tsx (10 tests) 6585ms
+     ✓ starts EMPTY with blank fields, not the legacy 30 pg/mL / score defaults  964ms
+     ✓ shows PARTIAL until all four symptom items are selected  463ms
+     ✓ shows INVALID and a localized error for a negative E2 value  694ms
+     ✓ shows FULL with three domains and explicit N/A classification  532ms
+     ✓ records E2 as optional context and can complete without it  505ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  437ms
+     ✓ keeps export disabled until all four symptom items are valid  580ms
+     ✓ recounts domains for a hypothetical water score without a sensitivity claim  812ms
+     ✓ does not read or write browser storage  778ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the precision error  816ms
+ ✓ |jsdom| components/tools/tool-068-gynecomastia-tracker.test.tsx (9 tests) 8798ms
+     ✓ starts EMPTY with no default answers, no default size and no result  1085ms
+     ✓ shows PARTIAL until every required observation is answered  496ms
+     ✓ rejects a lump size when the lump answer is no  348ms
+     ✓ shows FULL with the raw observations and no clinical stage  1184ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  1219ms
+     ✓ keeps export disabled until the record is complete  1815ms
+     ✓ does not read or write browser storage  978ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the integer error  1448ms
+ ✓ |jsdom| components/tools/tool-069-079-header-preferences.test.tsx (2 tests) 2960ms
+     ✓ keeps the Tool 069 descriptive record stable across metric, imperial and Arabic shells  2405ms
+     ✓ converts body weight kg/lb and keeps fat oxidation outputs stable  551ms
+ ✓ |jsdom| components/tools/tool-062-prostate-health-manager.test.tsx (8 tests) 3831ms
+     ✓ starts EMPTY with blank fields and no value prefilled  1144ms
+     ✓ shows PARTIAL for a previous value without the current value  370ms
+     ✓ shows INVALID, aria-invalid and a localized error for malformed input  435ms
+     ✓ shows FULL arithmetic with a 2-decimal difference, percentage and explicit N/A panels  439ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  346ms
+     ✓ does not read or write browser storage  333ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the error  471ms
+ ✓ |jsdom| components/tools/tool-058-androgenic-balance-calculator.test.tsx (10 tests) 4105ms
+     ✓ starts EMPTY with three blank fields and no result  433ms
+     ✓ stays PARTIAL with an explicit count and no ratio  1040ms
+     ✓ computes both ratios and marks clinical assessment NOT_AVAILABLE  377ms
+     ✓ shows no low/normal/balanced/high band and no reference number  307ms
+     ✓ clears back to EMPTY and discards the result  404ms
+     ✓ never reads or writes a browser store  395ms
+     ✓ renders Arabic RTL with the Arabic name and clinical marker  578ms
+ ✓ |jsdom| components/tools/tool-068-gynecomastia-tracker.degraded.test.tsx (1 test) 2700ms
+     ✓ shows DEGRADED and no record when the guarded pipeline fails  2691ms
+ ✓ |jsdom| components/tools/tool-067-estrogen-balance-calculator.test.tsx (9 tests) 4837ms
+     ✓ starts EMPTY with blank fields, no 600/30 defaults and no result  944ms
+     ✓ shows PARTIAL until both measurements are present  373ms
+     ✓ shows INVALID with a localized error for malformed input  396ms
+     ✓ shows FULL with the same-unit quotient and no clinical outputs  682ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  900ms
+     ✓ keeps export disabled until both measurements are valid  539ms
+     ✓ recomputes only the same arithmetic for a hypothetical total T  375ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the precision error  398ms
+ ✓ |jsdom| components/tools/tool-071-antioxidant-manager.test.tsx (8 tests) 6212ms
+     ✓ starts EMPTY with no defaults and no result  1225ms
+     ✓ shows PARTIAL until all five observations are answered  381ms
+     ✓ shows INVALID with a localized error for malformed servings  663ms
+     ✓ rejects excessive decimals and out-of-range values without clamping  960ms
+     ✓ shows FULL with the five echoed observations and every clinical output N/A  918ms
+     ✓ keeps export disabled until the record is complete  644ms
+     ✓ does not persist, fetch or auto-save a completed record  1279ms
+ ✓ |jsdom| components/tools/tool-058-androgenic-balance-calculator.genius.test.tsx (6 tests) 5117ms
+     ✓ renders twelve functional boxes in the governed order  1703ms
+     ✓ maps CORE-5 onto boxes 2, 3, 7, 9 and 12 exactly once  447ms
+     ✓ keeps every unavailable box visible with an explicit reason  310ms
+     ✓ recomputes a DHT what-if scenario without changing the other inputs  301ms
+     ✓ exports a CSV with the NOT_AVAILABLE marker and no band  343ms
+     ✓ renders the GENIUS surface in Arabic with RTL  2005ms
+ ✓ |jsdom| components/tools/tool-057-free-testosterone-manager.genius.test.tsx (12 tests) 3846ms
+     ✓ renders twelve ordered boxes with unique ids in the empty state  344ms
+     ✓ switches to the compact view showing exactly the five core boxes  908ms
+     ✓ shows the calculated estimate, equation, constants and NOT_AVAILABLE marker  437ms
+     ✓ states safety limits without a protocol, dose or reference range  429ms
+     ✓ computes a what-if scenario through the same engine without touching the other inputs  339ms
+     ✓ rejects a what-if value outside the declared bounds  353ms
+ ✓ |jsdom| components/tools/tool-063-testicular-suppression-calculator.test.tsx (8 tests) 3175ms
+     ✓ starts EMPTY with a blank week field, not a 12-week default  1044ms
+     ✓ shows INVALID and a localized error for a fractional week  372ms
+     ✓ shows FULL with 2.8 months, one block and explicit unavailable clinical fields  330ms
+     ✓ keeps the export disabled until a valid entry, with no defaults  328ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the error  417ms
+ ✓ |jsdom| components/tools/tool-065-aromatase-conversion-calculator.test.tsx (9 tests) 4442ms
+     ✓ starts EMPTY with blank fields, not the legacy 200 mg / 3 default  1250ms
+     ✓ shows PARTIAL when only the dose is entered  305ms
+     ✓ shows INVALID and a localized error for a negative dose  305ms
+     ✓ shows FULL with 600 mg/week and 85.7 mg/day, and no E2 or band  441ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  551ms
+     ✓ keeps the export disabled until both fields are valid  363ms
+     ✓ computes the descriptive what-if daily average without a clinical claim  437ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the precision error  489ms
+ ✓ |jsdom| components/tools/tool-060-5-alpha-conversion-calculator.test.tsx (7 tests) 1770ms
+     ✓ starts EMPTY with blank fields and no result  389ms
+     ✓ shows FULL with the arithmetic ratio and explicit NOT_AVAILABLE outputs  470ms
+ ✓ |jsdom| components/tools/tool-059-androgen-receptor-optimizer.test.tsx (6 tests) 1621ms
+     ✓ starts EMPTY with four blank fields and no result  363ms
+     ✓ shows INVALID with aria-invalid and no result  374ms
+ ✓ |jsdom| components/tools/tool-064-sperm-production-optimizer.test.tsx (8 tests) 3648ms
+     ✓ starts EMPTY with blank month and sleep fields, not a six-month default  1127ms
+     ✓ shows PARTIAL when sleep is entered without months  390ms
+     ✓ shows INVALID and a localized error for a negative month  531ms
+     ✓ shows FULL with 26.1 weeks, two blocks and explicit unavailable clinical fields  408ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  301ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the precision error  361ms
+ ✓ |jsdom| components/tools/tool-066-estrogen-sensitivity-manager.degraded.test.tsx (1 test) 1793ms
+     ✓ shows DEGRADED and no classification when the guarded pipeline fails  1783ms
+ ✓ |jsdom| components/tools/tool-065-aromatase-conversion-calculator.degraded.test.tsx (1 test) 1471ms
+     ✓ shows DEGRADED and no clinical value when the guarded pipeline fails  1459ms
+ ✓ |jsdom| components/tools/tool-063-testicular-suppression-calculator.degraded.test.tsx (1 test) 1413ms
+     ✓ shows DEGRADED and no clinical value when the guarded pipeline fails  1409ms
+ ✓ |jsdom| components/tools/tool-061-080-header-preferences.test.tsx (18 tests) 7077ms
+     ✓ Tool 061 follows global locale while retaining domain units  1866ms
+     ✓ Tool 062 follows global locale while retaining domain units  787ms
+     ✓ Tool 063 follows global locale while retaining domain units  377ms
+     ✓ Tool 064 follows global locale while retaining domain units  432ms
+     ✓ Tool 067 follows global locale while retaining domain units  343ms
+     ✓ Tool 068 follows global locale while retaining domain units  652ms
+     ✓ Tool 070 follows global locale while retaining domain units  416ms
+     ✓ Tool 071 follows global locale while retaining domain units  454ms
+ ✓ |jsdom| components/tools/tool-060-5-alpha-conversion-calculator.genius.test.tsx (5 tests) 1663ms
+     ✓ renders twelve boxes with CORE-5 on 2,3,7,9,12  674ms
+     ✓ keeps conversion unavailable with a reason and zero clinical sources  376ms
+     ✓ recomputes a DHT-only arithmetic scenario without changing testosterone  347ms
+ ✓ |jsdom| components/tools/tool-062-prostate-health-manager.degraded.test.tsx (1 test) 2260ms
+     ✓ shows DEGRADED with no substitute value when the guarded pipeline fails  2256ms
+ ✓ |jsdom| components/tools/tool-059-androgen-receptor-optimizer.genius.test.tsx (5 tests) 2055ms
+     ✓ renders twelve boxes with CORE-5 on 2,3,7,9,12  844ms
+     ✓ keeps receptor activity unavailable with a reason  329ms
+     ✓ recomputes the sleep scenario without changing other values  671ms
+ ✓ |jsdom| components/tools/tool-067-estrogen-balance-calculator.degraded.test.tsx (1 test) 1342ms
+     ✓ shows DEGRADED and no quotient when the guarded pipeline fails  1333ms
+ ✓ |jsdom| components/tools/tool-064-sperm-production-optimizer.degraded.test.tsx (1 test) 1509ms
+     ✓ shows DEGRADED and no clinical value when the guarded pipeline fails  1502ms
+ ✓ |node| lib/tools/r6/p03-result-schema-validation.test.ts (5 tests) 1021ms
+     ✓ tool-041 (standard run): valid result produces envelope; invalid/missing result fails safely with no envelope  421ms
+ ✓ |jsdom| components/tools/tool-060-5-alpha-conversion-calculator.degraded.test.tsx (1 test) 626ms
+     ✓ never substitutes an estimate when the guarded pipeline fails  615ms
+ ✓ |jsdom| components/smarttools/SmartToolsAIExperience.test.tsx (13 tests) 555ms
+     ✓ does not render AI explainer for the manual-only Tool 150  337ms
+ ✓ |node| lib/tools/r6/__p03-control.test.ts (1 test) 455ms
+     ✓ tool-007 (no P-03 gate) accepts a mismatched engine result - control must fail if read as a gate test  452ms
+ ✓ |jsdom| components/tools/tool-061-hair-loss-tracker.degraded.test.tsx (1 test) 2111ms
+     ✓ shows DEGRADED with no substitute value when the guarded pipeline fails  2098ms
+ ✓ |node| lib/tools/r6/tool-071-antioxidant-manager-pipeline.test.ts (8 tests) 105ms
+ ✓ |node| lib/tools/r6/tool-069-detoxification-optimizer-pipeline.test.ts (8 tests) 168ms
+ ✓ |node| lib/tools/r6/tool-070-oxidative-stress-calculator-pipeline.test.ts (8 tests) 106ms
+ ✓ |node| lib/tools/r6/tool-068-gynecomastia-tracker-pipeline.test.ts (7 tests) 84ms
+ ✓ |node| lib/tools/engines/tool-057-free-testosterone-manager.test.ts (10 tests) 85ms
+ ✓ |node| lib/tools/r6/tool-056-mini-pct-calculator-contract.test.ts (26 tests) 65ms
+ ✓ |node| lib/tools/adapters/tool-066-070-batch.test.ts (5 tests) 82ms
+ ✓ |node| lib/tools/schemas/tool-071-antioxidant-manager.test.ts (10 tests) 70ms
+ ✓ |node| lib/tools/schemas/tool-070-oxidative-stress-calculator.test.ts (10 tests) 48ms
+ ✓ |node| lib/tools/adapters/tool-071-075-batch.test.ts (5 tests) 48ms
+ ✓ |node| lib/tools/r6/p03-runtime-negative-coverage.test.ts (31 tests) 6469ms
+     ✓ tool-006: calculateAromatizationRisk result is rejected before the envelope  898ms
+     ✓ tool-026: buildInjectionExperienceSessionV7 result is rejected before the envelope  363ms
+     ✓ tool-029: summarizeMeasurementReadingsV7 result is rejected before the envelope  415ms
+     ✓ tool-035: calculateHormoneConversion result is rejected before the envelope  401ms
+ ✓ |node| lib/tools/r6/tool-063-testicular-suppression-calculator-pipeline.test.ts (4 tests) 51ms
+ ✓ |node| lib/tools/r6/tool-057-i18n.test.ts (7 tests) 96ms
+ ✓ |node| lib/tools/r6/tool-056-mini-pct-calculator-pipeline.test.ts (10 tests) 86ms
+ ✓ |node| lib/tools/engines/tool-070-oxidative-stress-calculator.test.ts (10 tests) 65ms
+ ✓ |node| lib/tools/r6/tool-061-hair-loss-tracker-pipeline.test.ts (6 tests) 83ms
+ ✓ |node| lib/tools/engines/tool-056-mini-pct-calculator.test.ts (7 tests) 34ms
+ ✓ |node| lib/tools/r6/tool-057-free-testosterone-manager-pipeline.test.ts (9 tests) 104ms
+ ✓ |node| lib/tools/schemas/tool-066-estrogen-sensitivity-manager.test.ts (9 tests) 69ms
+ ✓ |node| lib/tools/r6/tool-058-androgenic-balance-calculator-pipeline.test.ts (8 tests) 58ms
+ ✓ |node| lib/tools/r6/p03-gate-structural.test.ts (31 tests) 65ms
+ ✓ |node| lib/tools/schemas/tool-069-detoxification-optimizer.test.ts (7 tests) 61ms
+ ✓ |node| lib/tools/r6/tool-067-estrogen-balance-calculator-pipeline.test.ts (7 tests) 107ms
+ ✓ |node| lib/tools/r6/tool-065-aromatase-conversion-calculator-pipeline.test.ts (5 tests) 59ms
+ ✓ |node| lib/tools/engines/tool-069-detoxification-optimizer.test.ts (7 tests) 39ms
+ ✓ |node| lib/tools/schemas/tool-067-estrogen-balance-calculator.test.ts (7 tests) 74ms
+ ✓ |node| lib/tools/r6/tool-058-androgenic-balance-calculator-contract.test.ts (15 tests) 45ms
+ ✓ |node| lib/tools/r6/tool-058-i18n.test.ts (6 tests) 54ms
+ ✓ |node| lib/tools/adapters/tool-056-060-batch.test.ts (5 tests) 55ms
+ ✓ |node| lib/tools/r6/tool-060-5-alpha-conversion-calculator-pipeline.test.ts (4 tests) 98ms
+ ✓ |node| lib/tools/r6/tool-066-estrogen-sensitivity-manager-pipeline.test.ts (5 tests) 62ms
+ ✓ |node| lib/tools/adapters/tool-061-065-batch.test.ts (5 tests) 60ms
+ ✓ |node| lib/tools/r6/tool-057-negative-coverage.test.ts (7 tests) 45ms
+ ✓ |node| lib/tools/engines/tool-071-antioxidant-manager.test.ts (6 tests) 36ms
+ ✓ |node| lib/tools/engines/tool-068-gynecomastia-tracker.test.ts (8 tests) 43ms
+ ✓ |node| lib/tools/r6/tool-057-free-testosterone-manager-contract.test.ts (17 tests) 41ms
+ ✓ |node| lib/tools/r6/tool-063-testicular-suppression-calculator-contract.test.ts (13 tests) 28ms
+ ✓ |node| lib/tools/schemas/tool-068-gynecomastia-tracker.test.ts (8 tests) 45ms
+ ✓ |node| lib/tools/r6/tool-064-sperm-production-optimizer-pipeline.test.ts (5 tests) 59ms
+ ✓ |node| lib/tools/r6/tool-062-prostate-health-manager-pipeline.test.ts (4 tests) 85ms
+ ✓ |node| lib/tools/r6/tool-070-i18n.test.ts (5 tests) 35ms
+ ✓ |node| lib/tools/r6/tool-059-androgen-receptor-optimizer-pipeline.test.ts (4 tests) 44ms
+ ✓ |node| lib/tools/r6/tool-071-antioxidant-manager-contract.test.ts (13 tests) 36ms
+ ✓ |node| lib/tools/r6/tool-068-gynecomastia-tracker-contract.test.ts (12 tests) 34ms
+ ✓ |node| lib/tools/schemas/tool-063-testicular-suppression-calculator.test.ts (10 tests) 36ms
+ ✓ |node| lib/tools/schemas/tool-062-prostate-health-manager.test.ts (10 tests) 36ms
+ ✓ |node| lib/tools/r6/tool-071-i18n.test.ts (5 tests) 31ms
+ ✓ |node| lib/tools/r6/tool-069-detoxification-optimizer-contract.test.ts (11 tests) 36ms
+ ✓ |node| lib/tools/engines/tool-067-estrogen-balance-calculator.test.ts (7 tests) 21ms
+ ✓ |node| lib/tools/r6/tool-070-oxidative-stress-calculator-contract.test.ts (12 tests) 29ms
+ ✓ |node| lib/tools/r6/tool-062-prostate-health-manager-contract.test.ts (15 tests) 31ms
+ ✓ |node| lib/tools/engines/tool-058-androgenic-balance-calculator.test.ts (10 tests) 27ms
+ ✓ |node| lib/tools/r6/tool-067-estrogen-balance-calculator-contract.test.ts (11 tests) 31ms
+ ✓ |node| lib/tools/schemas/tool-064-sperm-production-optimizer.test.ts (10 tests) 66ms
+ ✓ |node| lib/tools/r6/tool-066-estrogen-sensitivity-manager-contract.test.ts (13 tests) 29ms
+ ✓ |node| lib/tools/schemas/tool-065-aromatase-conversion-calculator.test.ts (10 tests) 62ms
+ ✓ |node| lib/tools/r6/tool-061-hair-loss-tracker-contract.test.ts (10 tests) 50ms
+ ✓ |node| lib/tools/r6/tool-064-sperm-production-optimizer-contract.test.ts (13 tests) 33ms
+ ✓ |node| lib/tools/r6/tool-065-aromatase-conversion-calculator-contract.test.ts (13 tests) 28ms
+ ✓ |node| lib/tools/r6/tool-061-hair-loss-tracker-i18n.test.ts (3 tests) 31ms
+ ✓ |node| lib/tools/engines/tool-063-testicular-suppression-calculator.test.ts (7 tests) 29ms
+ ✓ |node| lib/tools/engines/tool-062-prostate-health-manager.test.ts (7 tests) 16ms
+ ✓ |node| lib/tools/r6/tool-061-hair-loss-tracker-runtime-negative.test.ts (9 tests) 29ms
+ ✓ |node| lib/tools/r6/tool-060-5-alpha-conversion-calculator-contract.test.ts (5 tests) 22ms
+ ✓ |node| lib/tools/engines/tool-061-hair-loss-tracker.test.ts (5 tests) 15ms
+ ✓ |node| lib/tools/r6/tool-059-androgen-receptor-optimizer-contract.test.ts (5 tests) 22ms
+ ✓ |node| lib/tools/engines/tool-060-5-alpha-conversion-calculator.test.ts (5 tests) 15ms
+ ✓ |node| lib/tools/engines/tool-059-androgen-receptor-optimizer.test.ts (6 tests) 19ms
+ ✓ |node| lib/tools/r6/tool-059-i18n.test.ts (4 tests) 14ms
+ ✓ |node| lib/tools/r6/tool-059-runtime-negative-coverage.test.ts (5 tests) 16ms
+ ✓ |node| lib/tools/r6/tool-058-runtime-negative-coverage.test.ts (5 tests) 30ms
+ ✓ |node| lib/tools/engines/tool-066-estrogen-sensitivity-manager.test.ts (6 tests) 17ms
+ ✓ |node| lib/tools/r6/tool-060-i18n.test.ts (4 tests) 17ms
+ ✓ |node| lib/tools/r6/tool-060-runtime-negative-coverage.test.ts (6 tests) 15ms
+ ✓ |node| lib/tools/engines/tool-065-aromatase-conversion-calculator.test.ts (7 tests) 14ms
+ ✓ |node| lib/tools/r6/phase2-manifest.test.ts (4 tests) 15ms
+ ✓ |node| lib/tools/engines/tool-064-sperm-production-optimizer.test.ts (7 tests) 16ms
+ ✓ |node| lib/tools/r6/manifest.test.ts (7 tests) 18486ms
+     ✓ uses the published catalog total of 268  2915ms
+     ✓ uses the published catalog position for the progress index  2943ms
+     ✓ gives every published tool a unique 1..268 progress index  2672ms
+     ✓ freezes the already-upgraded tools with custom GENIUS boxes  2586ms
+     ✓ freezes the recovered Tool 061 custom GENIUS boxes  2632ms
+     ✓ returns null for an unknown slug  2749ms
+     ✓ builds all twelve boxes in fixed order with honest sources  1981ms
+
+ Test Files  112 passed (112)
+      Tests  895 passed (895)
+   Start at  22:57:02
+   Duration  54.71s (transform 28.21s, setup 8.06s, import 73.61s, tests 141.66s, environment 65.42s)
+
+TEST_EXIT=0

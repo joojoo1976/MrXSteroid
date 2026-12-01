@@ -1,0 +1,27 @@
+Tool 071 — Evidence Integrity Verification
+
+Generated: 2026-12-01T21:44:19.554Z
+Algorithm: SHA-256
+Manifest: `SHA256SUMS`
+Entries checked: 45
+Verified: 45
+Failed: 0
+Result: **PASS**
+
+Screenshot checks:
+
+- `tool-071-ar-empty.png`: 1280×3640, PNG signature valid, 330209 bytes
+- `tool-071-ar-full.png`: 1280×3757, PNG signature valid, 337180 bytes
+- `tool-071-ar-mobile-full.png`: 390×7345, PNG signature valid, 351509 bytes
+- `tool-071-en-empty.png`: 1280×3711, PNG signature valid, 342896 bytes
+- `tool-071-en-full.png`: 1280×3829, PNG signature valid, 347070 bytes
+- `tool-071-en-mobile-full.png`: 390×7507, PNG signature valid, 365754 bytes
+
+Scope checks:
+
+- 20 committed source files match `tool-071-source-hashes.json`.
+- 7 R0 snapshot copies match `tool-071-r0-hashes.json`.
+- 45 evidence files match `SHA256SUMS`.
+- `SHA256SUMS` and `VERIFY-LOG.txt` are excluded from their own manifest.
+
+This log records a local byte-integrity check only. It is not E4 or E5 evidence.

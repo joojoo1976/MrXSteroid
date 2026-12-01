@@ -1,0 +1,51 @@
+{
+  "toolId": "mrx.tool.071-antioxidant-manager",
+  "baselineCommit": "358922c249a2601b3c1e216559d764b6e5456fba",
+  "baselineTree": "016d5feefe6ac54a6eab619932366d07f0b02bdd",
+  "generatedAt": "2026-12-01T20:52:11.191Z",
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "file": "components/tools/tool-071-antioxidant-manager.tsx",
+      "bytes": 10014,
+      "sha256": "A6AAC881CF97AEDA285A5E04763AD45CF726071B92F0B6BC6A7DDE1B6A682FB8",
+      "r0_copy": "artifacts/tool-071-r0-source/components/tools/tool-071-antioxidant-manager.tsx"
+    },
+    {
+      "file": "i18n/tool-071-antioxidant-manager.json",
+      "bytes": 1870,
+      "sha256": "21017DAFE9997C281A99BB2FD9EE41C04971850A19473E3AF6B4DCFC485ABE18",
+      "r0_copy": "artifacts/tool-071-r0-source/i18n/tool-071-antioxidant-manager.json"
+    },
+    {
+      "file": "lib/tools/adapters/tool-071-antioxidant-manager.ts",
+      "bytes": 3116,
+      "sha256": "AEF5D7E55B189A60630004AC3E3502825747A1E55515811CF3AD4A38EDFEDA9D",
+      "r0_copy": "artifacts/tool-071-r0-source/lib/tools/adapters/tool-071-antioxidant-manager.ts"
+    },
+    {
+      "file": "lib/tools/engines/tool-071-antioxidant-manager.test.ts",
+      "bytes": 1807,
+      "sha256": "C07C154A07A5F24219950DEB3F22927C310FDC08FDA5E980C287ABD9307A1443",
+      "r0_copy": "artifacts/tool-071-r0-source/lib/tools/engines/tool-071-antioxidant-manager.test.ts"
+    },
+    {
+      "file": "lib/tools/engines/tool-071-antioxidant-manager.ts",
+      "bytes": 2569,
+      "sha256": "3DD011C406AC5EC03BD6098B8B2024D7E1DE7FDF2E735E14B3FE272B901182E1",
+      "r0_copy": "artifacts/tool-071-r0-source/lib/tools/engines/tool-071-antioxidant-manager.ts"
+    },
+    {
+      "file": "lib/tools/schemas/tool-071-antioxidant-manager.ts",
+      "bytes": 1134,
+      "sha256": "707B5525F4E599CEC645B706475103E20842554EDCB96722336EA389D9E1087C",
+      "r0_copy": "artifacts/tool-071-r0-source/lib/tools/schemas/tool-071-antioxidant-manager.ts"
+    },
+    {
+      "file": "app/smarttools/tool-071-antioxidant-manager/page.tsx",
+      "bytes": 371,
+      "sha256": "0869BF7DCD88C53E1DC6964926D4ED45A43A0933C8B3AAD3F25D587777A17D77",
+      "r0_copy": "artifacts/tool-071-r0-source/app/smarttools/tool-071-antioxidant-manager/page.tsx"
+    }
+  ]
+}

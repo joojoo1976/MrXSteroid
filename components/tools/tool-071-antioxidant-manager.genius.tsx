@@ -1,0 +1,144 @@
+'use client';
+/** Tool #071 GENIUS-12 shell: descriptive antioxidant-intake record, no defense model. */
+import React from 'react';
+import { TOOL_071_CROSS_TOOL_LINKS } from '@/lib/tools/r6/tool-071-antioxidant-manager-contract';
+import { requireTool } from '@/lib/tools/registry';
+import type { AntioxidantDescriptiveResult } from '@/lib/tools/schemas/tool-071-antioxidant-manager';
+
+interface Props {
+  result: AntioxidantDescriptiveResult | null;
+  state: string;
+  completeCount: number;
+  t: Record<string, unknown>;
+  isRtl: boolean;
+  canExport: boolean;
+  onExport: () => void;
+}
+
+export default function Tool071Genius({
+  result,
+  state,
+  completeCount,
+  t,
+  isRtl,
+  canExport,
+  onExport,
+}: Props) {
+  const related = TOOL_071_CROSS_TOOL_LINKS.map((link) => ({
+    slug: link.targetSlug,
+    href: requireTool(link.targetSlug).href,
+    label: String(t[link.labelKey]),
+    reason: String(t[link.reasonKey]),
+  }));
+
+  const boxes = [
+    <div key="kpi">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_kpi)}</p>
+      <p className="text-sm font-semibold">{String(t.not_available)}</p>
+      <p className="text-[10px] text-zinc-500">{String(t.kpi_caption)}</p>
+    </div>,
+    <div key="primary">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_primary)}</p>
+      <p className="text-sm font-semibold">{String(t.primary_label)}</p>
+      <p className="mt-1 text-[11px]">{result ? String(t.primary_recorded) : String(t.primary_missing)}</p>
+      <p className="mt-1 text-[10px] text-zinc-500">{String(t.primary_caption)}</p>
+    </div>,
+    <div key="formula">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_formula)}</p>
+      <p className="font-mono text-[10px]">{String(t.formula_body)}</p>
+      <p className="mt-1 text-[10px] text-zinc-500">{String(t.formula_note)}</p>
+    </div>,
+    <div key="inputs">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_inputs)}</p>
+      <p className="text-xs">{String(t.inputs_count)}: {completeCount}/5</p>
+      <p className="text-[10px] text-zinc-500">{String(t.inputs_note)}</p>
+    </div>,
+    <div key="whatif">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_whatif)}</p>
+      <p className="text-sm font-semibold">{String(t.not_available)}</p>
+      <p className="mt-1 text-[10px] text-zinc-500">{String(t.whatif_note)}</p>
+    </div>,
+    <div key="defense">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_defense)}</p>
+      <p className="text-[11px]">{String(t.defense_body)}</p>
+      <p className="mt-1 font-mono text-[10px] text-zinc-500">{String(t.defense_reason)}</p>
+    </div>,
+    <div key="safety">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_safety)}</p>
+      <ul className="list-disc ps-4 text-[10px]">
+        <li>{String(t.safety_1)}</li>
+        <li>{String(t.safety_2)}</li>
+        <li>{String(t.safety_3)}</li>
+        <li>{String(t.safety_4)}</li>
+      </ul>
+    </div>,
+    <div key="cross">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_cross)}</p>
+      <ul className="space-y-1 text-[10px]">
+        {related.map((link) => (
+          <li key={link.slug}>
+            <a className="underline" href={link.href}>{link.label}</a>
+            <span className="block text-zinc-500">{link.reason}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 text-[10px] text-zinc-500">{String(t.cross_note)}</p>
+    </div>,
+    <div key="evidence">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_evidence)}</p>
+      <p className="text-[10px]">{String(t.evidence_body)}</p>
+      <p className="mt-1 font-mono text-[10px] text-amber-600 dark:text-amber-400">{String(t.source_status)}</p>
+    </div>,
+    <div key="export">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_export)}</p>
+      <button
+        type="button"
+        onClick={onExport}
+        disabled={!canExport}
+        className="mt-1 rounded border border-zinc-300 px-2 py-1 text-[10px] disabled:opacity-40 dark:border-zinc-700"
+      >
+        {String(t.export_box_button)}
+      </button>
+      <p className="mt-1 text-[10px] text-zinc-500">{String(t.export_box_note)}</p>
+    </div>,
+    <div key="history">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_history)}</p>
+      <p className="text-[10px]">{String(t.history_body)}</p>
+    </div>,
+    <div key="next">
+      <p className="text-[10px] uppercase text-zinc-500">{String(t.box_next)}</p>
+      <p className="text-[10px] font-medium">{String(t.state_label)}: {state}</p>
+      <ul className="mt-1 list-disc ps-4 text-[10px]">
+        <li>{String(t.next_1)}</li>
+        <li>{String(t.next_2)}</li>
+        <li>{String(t.next_3)}</li>
+      </ul>
+    </div>,
+  ];
+
+  return (
+    <section aria-label={String(t.aria_genius)} data-r6-genius="12" className="space-y-3" dir={isRtl ? 'rtl' : 'ltr'}>
+      <header className="space-y-1">
+        <h2 className="text-lg font-semibold">{String(t.genius_title)}</h2>
+        <p className="text-xs text-zinc-500">{String(t.genius_subtitle)}</p>
+      </header>
+      <div className="grid gap-3 md:grid-cols-2">
+        {boxes.map((box, index) => {
+          const boxNumber = index + 1;
+          const core =
+            boxNumber === 2 ? 'c1' : boxNumber === 3 ? 'c2' : boxNumber === 7 ? 'c3' : boxNumber === 9 ? 'c4' : boxNumber === 12 ? 'c5' : undefined;
+          return (
+            <div
+              key={box.key}
+              data-r6-box={boxNumber}
+              data-core={core}
+              className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700"
+            >
+              {box}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

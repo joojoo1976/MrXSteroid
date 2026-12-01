@@ -1,0 +1,157 @@
+{
+  "toolId": "mrx.tool.071-antioxidant-manager",
+  "claimsSuppressed": 15,
+  "policy": "E0 claims are recorded and never evaluated or displayed as clinical guidance.",
+  "claims": [
+    {
+      "id": "C-071-01",
+      "claim": "A 15-point baseline plus fruit/vegetable, CoQ10, vitamin C/E and zinc/selenium points measures antioxidant defense.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-02",
+      "claim": "A score below 40 means depleted defense, 40 to 74 adequate defense and 75 or more robust defense.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-03",
+      "claim": "Seven or more daily fruit and vegetable servings add 40 defense points.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-04",
+      "claim": "Four to six daily servings add 25 defense points.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-05",
+      "claim": "CoQ10 supplementation adds 15 points and supports mitochondrial antioxidant defense.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-06",
+      "claim": "Vitamin C and E supplementation add 15 points and protect aqueous and lipid compartments.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-07",
+      "claim": "Zinc and selenium supplementation add 15 points and raise SOD and glutathione peroxidase activity.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-08",
+      "claim": "A high-oxidative lifestyle with fewer than four servings subtracts 15 points.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-09",
+      "claim": "A minimum of five colourful plant servings is the correct recommendation.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-10",
+      "claim": "CoQ10 or ubiquinol should be considered when oxidative lifestyle is high.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-11",
+      "claim": "The score can guide antioxidant supplement priorities.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-12",
+      "claim": "A confidence of 0.8 or 0.7 can be attached to the score.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-13",
+      "claim": "A 0-to-100 score is a valid reference range for antioxidant defense.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-14",
+      "claim": "A low score proves depleted antioxidant status or predicts clinical risk.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    },
+    {
+      "id": "C-071-15",
+      "claim": "Auto-saved drafts, a Bio-Dashboard snapshot, AI analysis or cloud transfer may be used for these health values.",
+      "evidenceLevel": "E0",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "status": "PENDING_SPECIALIST_APPROVAL",
+      "suppressed": true
+    }
+  ]
+}

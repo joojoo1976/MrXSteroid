@@ -18,7 +18,7 @@ const OPTS = {
 };
 
 describe('tools 071-075 adapters — canonical envelope', () => {
-  it('071 wraps antioxidant manager with registry identity', () => {
+  it('071 wraps the descriptive antioxidant record with registry identity', () => {
     const out = buildAntioxidantOutput({
       daily_fruit_veg_servings: 8,
       takes_coq10: true,
@@ -27,9 +27,11 @@ describe('tools 071-075 adapters — canonical envelope', () => {
       high_oxidative_lifestyle: false,
     }, OPTS);
     expect(out.toolId).toBe('mrx.tool.071-antioxidant-manager');
-    expect(out.result.antioxidant_defense_score).toBe(100);
-    expect(out.keyFindings.some((f) => f.code === 'DEFENSE_SCORE')).toBe(true);
-    expect(out.provenance.unit).toBe('score');
+    expect(out.result.antioxidant_defense_score).toBe('NOT_AVAILABLE');
+    expect(out.result.daily_fruit_veg_servings).toBe(8);
+    expect(out.keyFindings).toHaveLength(10);
+    expect(out.keyFindings.some((f) => f.code === 'ANTIOXIDANT_DEFENSE_SCORE')).toBe(true);
+    expect(out.provenance.unit).toBe('observation');
   });
 
   it('072 wraps systemic inflammation calculator with registry identity', () => {
