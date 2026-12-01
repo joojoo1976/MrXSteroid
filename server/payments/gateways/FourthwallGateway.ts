@@ -98,8 +98,8 @@ export class FourthwallGateway implements IPaymentGateway {
     constructor() {
         this.config = {
             shopId: process.env.FOURTHWALL_SHOP_ID || "",
-            apiUser: process.env.FOURTHWALL_API_USER || process.env.FOURTHWALL_SHOP_ID || "",
-            apiKey: process.env.FOURTHWALL_API_PASSWORD || process.env.FOURTHWALL_API_KEY || "",
+            apiUser: process.env.FOURTHWALL_API_USER || "",
+            apiKey: process.env.FOURTHWALL_API_PASSWORD || "",
             webhookSecret: process.env.FOURTHWALL_WEBHOOK_SECRET || "",
             storefrontToken: process.env.FOURTHWALL_STOREFRONT_TOKEN || "",
             shopDomain: process.env.FOURTHWALL_SHOP_DOMAIN || "",

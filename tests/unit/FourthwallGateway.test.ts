@@ -121,6 +121,8 @@ describe('FourthwallGateway', () => {
 
         it.each([
             ['FOURTHWALL_SHOP_ID', '[FourthwallGateway] Missing credentials'],
+            ['FOURTHWALL_API_USER', '[FourthwallGateway] Missing credentials'],
+            ['FOURTHWALL_API_PASSWORD', '[FourthwallGateway] Missing credentials'],
             ['FOURTHWALL_WEBHOOK_SECRET', '[FourthwallGateway] Missing credentials'],
             ['FOURTHWALL_STOREFRONT_TOKEN', '[FourthwallGateway] Missing Storefront config'],
             ['FOURTHWALL_SHOP_DOMAIN', '[FourthwallGateway] Missing Storefront config'],
@@ -136,6 +138,22 @@ describe('FourthwallGateway', () => {
                 amount: 49.99,
                 customerEmail: 'test@example.com',
             })).rejects.toThrow(message);
+            expect(fetchMock).not.toHaveBeenCalled();
+        });
+
+        it('fails closed when only legacy FOURTHWALL_API_KEY is set (API_PASSWORD required)', async () => {
+            delete process.env.FOURTHWALL_API_PASSWORD;
+            process.env.FOURTHWALL_API_KEY = 'legacy_key_should_not_be_used';
+            const fetchMock = vi.fn();
+            vi.stubGlobal('fetch', fetchMock);
+            const gw = new FourthwallGateway();
+
+            await expect(gw.createPaymentSession({
+                productId: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
+                tierId: 'digital',
+                amount: 49.99,
+                customerEmail: 'test@example.com',
+            })).rejects.toThrow('[FourthwallGateway] Missing credentials');
             expect(fetchMock).not.toHaveBeenCalled();
         });
     });

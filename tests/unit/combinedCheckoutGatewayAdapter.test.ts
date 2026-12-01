@@ -34,7 +34,8 @@ beforeEach(() => {
     process.env = {
         ...originalEnv,
         FOURTHWALL_SHOP_ID: 'shop_test_123',
-        FOURTHWALL_API_KEY: 'fw_test_key_123',
+        FOURTHWALL_API_USER: 'api_user_test',
+        FOURTHWALL_API_PASSWORD: 'api_password_test',
         FOURTHWALL_WEBHOOK_SECRET: 'whsec_test_secret_123',
         FOURTHWALL_STOREFRONT_TOKEN: 'ptkn_test',
         FOURTHWALL_SHOP_DOMAIN: 'mrxsteroid.fourthwall.com',

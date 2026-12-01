@@ -214,7 +214,8 @@ describe('Multi-Leg Payment Integration & Enforcement (GAP-A, GAP-B, GAP-C, GAP-
 
         // Fourthwall test credentials & product IDs
         process.env.FOURTHWALL_SHOP_ID = 'shop_test_123';
-        process.env.FOURTHWALL_API_KEY = 'fw_test_key_123';
+        process.env.FOURTHWALL_API_USER = 'api_user_test';
+        process.env.FOURTHWALL_API_PASSWORD = 'api_password_test';
         process.env.FOURTHWALL_WEBHOOK_SECRET = 'whsec_test_secret_123';
         process.env.FOURTHWALL_STOREFRONT_TOKEN = 'ptkn_test';
         process.env.FOURTHWALL_SHOP_DOMAIN = 'mrxsteroid.fourthwall.com';
