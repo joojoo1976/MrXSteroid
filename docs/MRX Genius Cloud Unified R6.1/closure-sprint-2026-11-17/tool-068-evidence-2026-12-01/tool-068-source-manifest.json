@@ -1,0 +1,211 @@
+{
+  "tool_id": "mrx.tool.068-gynecomastia-tracker",
+  "slug": "tool-068-gynecomastia-tracker",
+  "branch": "feat/tool-068-gynecomastia-tracker",
+  "source_commit": "d04a0de593f9c75a66fa4ffb3632a48321406f77",
+  "source_tree": "043db4d47bb9005a57f03786d39a4927de70664a",
+  "parent_commit": "fac04ca5a8dd6663c7bce8fce07e65e8d568cb40",
+  "generated_at": "2026-12-01T10:22:32.257Z",
+  "files": [
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.test.tsx",
+      "status": "modified",
+      "before_sha256": "74E9EF9566C62167130CB8D08C83DA95F7E8966E77B9D34B76F94B06ABE0A3E1",
+      "after_sha256": "26DBCB940FB969B6C2DC0BE4E2810267C948AC13F8CC0CD4C95EB6EF155C0A0A",
+      "before_bytes": 3913,
+      "after_bytes": 4339,
+      "before_lines": 70,
+      "after_lines": 77
+    },
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.tsx",
+      "status": "modified",
+      "before_sha256": "67F01A42F9CC89AD647C55A37F34ACC93A5D7E0D3AD6284450A54006B1CAFE16",
+      "after_sha256": "A145ECDF65AF1DDB4A142C2FD9F796A2308F7482C3EF6161FA93DC7D74095D3A",
+      "before_bytes": 1374,
+      "after_bytes": 1426,
+      "before_lines": 33,
+      "after_lines": 34
+    },
+    {
+      "path": "components/tools/tool-068-gynecomastia-tracker.tsx",
+      "status": "modified",
+      "before_sha256": "4291A3BFC3AD34EE50C39AF5CA8C0C72B25E5D5711C20E8CFFBF854206ED243A",
+      "after_sha256": "2A8DD9E313D1E0C7389DF19791E9897E5EB84A9798E69AB8DD50210E2A045C04",
+      "before_bytes": 10391,
+      "after_bytes": 16737,
+      "before_lines": 158,
+      "after_lines": 357
+    },
+    {
+      "path": "components/tools/tool-068-gynecomastia-tracker.genius.tsx",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "F666431C46AAC609D88F57993825051E162F085F84AB3C13BC043A8B22DFB401",
+      "before_bytes": 0,
+      "after_bytes": 5804,
+      "before_lines": 0,
+      "after_lines": 145
+    },
+    {
+      "path": "components/tools/tool-068-gynecomastia-tracker.test.tsx",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "573A3A03CD3ADEA73D452FFF8FBFFB878EC124663B0FE26D7BE468499176840A",
+      "before_bytes": 0,
+      "after_bytes": 8106,
+      "before_lines": 0,
+      "after_lines": 147
+    },
+    {
+      "path": "components/tools/tool-068-gynecomastia-tracker.degraded.test.tsx",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "348D43D2D66BA4E852F1DE2B8D566BF1067DAEF3AF4ECC00C654AF57E6B27FF3",
+      "before_bytes": 0,
+      "after_bytes": 1678,
+      "before_lines": 0,
+      "after_lines": 33
+    },
+    {
+      "path": "i18n/tool-068-gynecomastia-tracker.json",
+      "status": "modified",
+      "before_sha256": "C3BDB8F6A2117FF16A298A02665E7C19409E369665ACB94EBC6FAC3E31571B9C",
+      "after_sha256": "FA1B18DF1185009223310695BD818A4D64BA72701DA731C712112878CDC30349",
+      "before_bytes": 1772,
+      "after_bytes": 18367,
+      "before_lines": 29,
+      "after_lines": 249
+    },
+    {
+      "path": "lib/tools/adapters/tool-066-070-batch.test.ts",
+      "status": "modified",
+      "before_sha256": "F0385A7B0548EAF918401E44E387329DCEA4B98D2FDCFFD2E1BE8CF518A4E671",
+      "after_sha256": "C51FCCF1D32A79C82ABAD86C9BAF4F958CC1BF9B873E3342318BDC93D3D0E893",
+      "before_bytes": 4005,
+      "after_bytes": 4400,
+      "before_lines": 95,
+      "after_lines": 102
+    },
+    {
+      "path": "lib/tools/adapters/tool-068-gynecomastia-tracker.ts",
+      "status": "modified",
+      "before_sha256": "99EE787DFA60E10AC6E95EEB38915A2E604D283E12FC5B7AF47A0C7B56CEC016",
+      "after_sha256": "DF62969956E50C3B8FA09B90312DB1D603726A9259284E737AD8C04E7208420C",
+      "before_bytes": 3184,
+      "after_bytes": 877,
+      "before_lines": 96,
+      "after_lines": 27
+    },
+    {
+      "path": "lib/tools/engines/tool-068-gynecomastia-tracker.ts",
+      "status": "modified",
+      "before_sha256": "CAD9370A13661B8D8C7B8E8D8463A58CC62EFCEA340AF0311BBBE3E9BA261AF8",
+      "after_sha256": "96B20A6A741089732A55AE4750969A68066A1ADE3EA4189B6E8AA0C7C788C344",
+      "before_bytes": 2371,
+      "after_bytes": 1249,
+      "before_lines": 65,
+      "after_lines": 32
+    },
+    {
+      "path": "lib/tools/engines/tool-068-gynecomastia-tracker.test.ts",
+      "status": "modified",
+      "before_sha256": "400A1A31A57B6A19FFFD0DECAD95E10ED16CFBCC462F0C0BD7356B2CD43246C5",
+      "after_sha256": "584493E204B9AC9A24C4908FC9F0581EC4C112F1AC77000B58A814A950B2F145",
+      "before_bytes": 1715,
+      "after_bytes": 2611,
+      "before_lines": 46,
+      "after_lines": 59
+    },
+    {
+      "path": "lib/tools/r6/manifest.ts",
+      "status": "modified",
+      "before_sha256": "B1C4E9BE187EDC39CAC77952BD5B70722A8D50DE99EF65D2D4BCC52AA0612C2F",
+      "after_sha256": "8EC7DFBBD75F109ECC251CE34EB8588379D63D883314EB9C50585F91621A76BE",
+      "before_bytes": 5781,
+      "after_bytes": 5965,
+      "before_lines": 159,
+      "after_lines": 162
+    },
+    {
+      "path": "lib/tools/r6/manifest.test.ts",
+      "status": "modified",
+      "before_sha256": "E9E458971878489DCF2C4A75D098C261178D6A6D5033F646B88ED70139D0E146",
+      "after_sha256": "24A5E04A1586C1F08E142A7E7380FB7CCC1C93AFCE729AE77349D03863AB7A6E",
+      "before_bytes": 2745,
+      "after_bytes": 2817,
+      "before_lines": 63,
+      "after_lines": 64
+    },
+    {
+      "path": "lib/tools/r6/tool-068-gynecomastia-tracker-contract.ts",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "7956C3B1B915B81C2BFAB573A6F6EFB4ADBFB4A000FCD95E8F36AA42ACADE7B6",
+      "before_bytes": 0,
+      "after_bytes": 15984,
+      "before_lines": 0,
+      "after_lines": 355
+    },
+    {
+      "path": "lib/tools/r6/tool-068-gynecomastia-tracker-contract.test.ts",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "4AEB409DFCDDCC938FD6CCE7B0829B66233E33841A8522FDB5BD5B5F4D4A8329",
+      "before_bytes": 0,
+      "after_bytes": 7084,
+      "before_lines": 0,
+      "after_lines": 155
+    },
+    {
+      "path": "lib/tools/r6/tool-068-gynecomastia-tracker-pipeline.ts",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "03772B61B20CB69F6A624427219F305ABE7718C0D15F95A236735802F2866FD2",
+      "before_bytes": 0,
+      "after_bytes": 6859,
+      "before_lines": 0,
+      "after_lines": 141
+    },
+    {
+      "path": "lib/tools/r6/tool-068-gynecomastia-tracker-pipeline.test.ts",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "AFD93F7B61EA1125E6207FEF401CD8DA83827CF99EB06F6A997E0F8E8155E39E",
+      "before_bytes": 0,
+      "after_bytes": 5664,
+      "before_lines": 0,
+      "after_lines": 127
+    },
+    {
+      "path": "lib/tools/schemas/tool-068-gynecomastia-tracker.ts",
+      "status": "modified",
+      "before_sha256": "EB50E87FF930F03E4164B33DA1FCB4BFEC85D3579E5AA58109B42FF88C666913",
+      "after_sha256": "80F740A86831643FF04452A6B6B7C0420C12DBA9CEEDEB61E33279C1B4968584",
+      "before_bytes": 1184,
+      "after_bytes": 5091,
+      "before_lines": 39,
+      "after_lines": 132
+    },
+    {
+      "path": "lib/tools/schemas/tool-068-gynecomastia-tracker.test.ts",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "26370B9848595D68610B2DE32638B2B85576D0262998A34765DF1A84E54DFC90",
+      "before_bytes": 0,
+      "after_bytes": 6925,
+      "before_lines": 0,
+      "after_lines": 131
+    },
+    {
+      "path": "lib/tools/smartToolsCatalog7.ts",
+      "status": "modified",
+      "before_sha256": "B261E5038E0762D49CA8313C591E7DEEEA307A336EF7539EA97BB36EFD45ECCB",
+      "after_sha256": "235C91B1524417011350A49905215F4A5BBA7E7EEC8DC78D54D4BB6E2C4110A2",
+      "before_bytes": 17674,
+      "after_bytes": 17819,
+      "before_lines": 36,
+      "after_lines": 36
+    }
+  ]
+}

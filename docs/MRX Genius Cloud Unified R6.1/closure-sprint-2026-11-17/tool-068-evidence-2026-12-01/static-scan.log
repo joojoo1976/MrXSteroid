@@ -1,0 +1,59 @@
+# Tool 068 — static gates
+
+## Scanned implementation files
+
+- components/tools/tool-068-gynecomastia-tracker.tsx
+- components/tools/tool-068-gynecomastia-tracker.genius.tsx
+- lib/tools/adapters/tool-068-gynecomastia-tracker.ts
+- lib/tools/engines/tool-068-gynecomastia-tracker.ts
+- lib/tools/r6/tool-068-gynecomastia-tracker-contract.ts
+- lib/tools/r6/tool-068-gynecomastia-tracker-pipeline.ts
+- lib/tools/schemas/tool-068-gynecomastia-tracker.ts
+- lib/tools/smartToolsCatalog7.ts
+- lib/tools/r6/manifest.ts
+- components/smarttools/SmartToolsAIExperience.tsx
+
+## Prohibited implementation patterns
+
+- localStorage
+- sessionStorage
+- saveDraft
+- loadDraft
+- clearDraft
+- commitDashboardSnapshot
+- buildAiContext
+- toolLogAdapter
+- prolactin_involved
+- progression_stage
+- fibrosis_risk
+- escalation_needed
+- clinical_evaluation_advised
+- confidence 0.x
+- z.any
+- fetch(
+- XMLHttpRequest
+- /api/ai
+- 1970 timestamp
+- AUTO_DRAFT
+
+## Result
+
+PASS: 0 prohibited implementation hits.
+
+## Whitespace check
+
+PASS: git diff --check fac04ca..HEAD is empty.
+
+## Notes
+
+- Test files and the suppressed-claim register are intentionally excluded from token scan because they assert that the removed tokens are rejected.
+- The claim register records the legacy tokens as suppressed E0 claims; it does not evaluate or emit them.
+- No storage, network, AI, dashboard or clinical-model implementation was found in the scanned source.
+
+## Commands verified elsewhere
+
+- npx tsc --noEmit: exit 0 (tsc.log).
+- npx eslint <10 source files>: exit 0 (eslint.log).
+- npx next build: compiled successfully (next-build.log).
+
+E3-local only. No E4 or E5 claim.
