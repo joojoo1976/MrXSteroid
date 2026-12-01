@@ -166,7 +166,8 @@ describe('POST /api/webhooks/fourthwall (official contract)', () => {
         process.env = {
             ...originalEnv,
             FOURTHWALL_SHOP_ID: SHOP_ID,
-            FOURTHWALL_API_KEY: 'fw_key_test',
+            FOURTHWALL_API_USER: 'api_user_test',
+            FOURTHWALL_API_PASSWORD: 'api_password_test',
             FOURTHWALL_WEBHOOK_SECRET: WEBHOOK_SECRET,
             FOURTHWALL_STOREFRONT_TOKEN: 'ptkn_test',
             FOURTHWALL_SHOP_DOMAIN: 'mrxsteroid.fourthwall.com',

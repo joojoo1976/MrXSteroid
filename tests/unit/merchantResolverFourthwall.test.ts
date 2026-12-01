@@ -30,6 +30,8 @@ beforeEach(() => {
         KASHIER_LIVE_SECRET_KEY: 'sk_live_egypt',
         // GLOBAL has NO Kashier credentials (fail-closed)
         FOURTHWALL_SHOP_ID: 'shop_test_123',
+        FOURTHWALL_API_USER: 'api_user_test',
+        FOURTHWALL_API_PASSWORD: 'api_password_test',
         FOURTHWALL_API_KEY: 'fw_test_key',
         FOURTHWALL_API_KEY_SECONDARY: 'fw_test_key_2',
         FOURTHWALL_WEBHOOK_SECRET: 'whsec_test',
@@ -231,7 +233,8 @@ describe('resolveFourthwallProductId', () => {
 describe('Fourthwall environment variables', () => {
     it('has all required Fourthwall env vars defined in test setup', () => {
         expect(process.env.FOURTHWALL_SHOP_ID).toBeDefined();
-        expect(process.env.FOURTHWALL_API_KEY).toBeDefined();
+        expect(process.env.FOURTHWALL_API_USER).toBeDefined();
+        expect(process.env.FOURTHWALL_API_PASSWORD).toBeDefined();
         expect(process.env.FOURTHWALL_WEBHOOK_SECRET).toBeDefined();
         expect(process.env.FOURTHWALL_PRODUCT_DIGITAL_PROTOCOL).toBeDefined();
         expect(process.env.FOURTHWALL_PRODUCT_TACTICAL_BUNDLE).toBeDefined();
