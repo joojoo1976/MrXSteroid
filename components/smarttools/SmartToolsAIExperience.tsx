@@ -21,7 +21,8 @@ export default function SmartToolsAIExperience({ children }: { children: ReactNo
     && toolSlug !== 'tool-067-estrogen-balance-calculator'
     && toolSlug !== 'tool-068-gynecomastia-tracker'
     && toolSlug !== 'tool-069-detoxification-optimizer'
-    && toolSlug !== 'tool-070-oxidative-stress-calculator';
+    && toolSlug !== 'tool-070-oxidative-stress-calculator'
+    && toolSlug !== 'tool-071-antioxidant-manager';
 
   return (
     <AIInsightProvider>
