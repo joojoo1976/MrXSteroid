@@ -1,0 +1,21 @@
+# Merge review — added / modified / deleted
+
+Base: `80fac5f9` (`origin/main` at capture). Recovery: `acabe8fa`. Merge: `a958f8ab` (parents `acabe8fa`, `549b4e5d`).
+
+## Integration vs latest main
+
+- Added: 747
+- Modified: 93
+- Deleted: 0
+
+Full path list: `name-status-vs-main.txt`.
+
+## Integration vs Tool 069 branch tip
+
+- Added: 256
+- Modified: 63
+- Deleted: 0
+
+Full path list: `name-status-vs-069.txt`.
+
+No deletion appears in either comparison. The extra modified files versus 069 are the four commits already on `main` after the PR #14 merge base (checkout/Shippo/invoice/Fourthwall), preserved unchanged.

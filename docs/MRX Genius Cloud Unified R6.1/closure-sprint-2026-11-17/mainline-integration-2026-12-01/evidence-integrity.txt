@@ -1,0 +1,18 @@
+# Evidence integrity after integration
+
+Verified from the merged tree with each pack's own SHA256SUMS (root-relative paths resolved from the repository root).
+
+| Pack | OK | Bad |
+|---|---:|---:|
+| tool-056-evidence-2026-11-25 | 17 | 0 |
+| tool-057-evidence-2026-11-27 | 35 | 0 |
+| tool-058-evidence-2026-11-28 | 23 | 0 |
+| tool-059-evidence-2026-11-28 | 42 | 2 |
+| tool-060-evidence-2026-11-29 | 39 | 0 |
+| tool-061-evidence-2026-11-29 | 43 | 0 |
+| tool-068-evidence-2026-12-01 | 55 | 0 |
+| tool-069-evidence-2026-12-01 | 46 | 0 |
+
+The only two 059 mismatches are the documented shared files `lib/tools/adapters/tool-056-060-batch.test.ts` and `lib/tools/r6/manifest.ts`. They are later shared files superseded by the 060/061 recovery and the 062–069 chain; the 059 evidence reports themselves are unmodified.
+
+All evidence files were staged and committed byte-for-byte. A scoped `.gitattributes` (`* -text`) in `closure-sprint-2026-11-17/` prevents Git from normalizing CRLF in the historical packs.

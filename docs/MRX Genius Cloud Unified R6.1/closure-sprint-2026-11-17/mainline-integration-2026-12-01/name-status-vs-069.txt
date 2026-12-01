@@ -1,0 +1,319 @@
+M	.env.example
+M	components/smarttools/SmartToolsAIExperience.test.tsx
+M	components/smarttools/SmartToolsAIExperience.tsx
+A	components/tools/tool-056-mini-pct-calculator.genius.tsx
+A	components/tools/tool-056-mini-pct-calculator.test.tsx
+M	components/tools/tool-056-mini-pct-calculator.tsx
+A	components/tools/tool-057-free-testosterone-manager.genius.test.tsx
+A	components/tools/tool-057-free-testosterone-manager.genius.tsx
+A	components/tools/tool-057-free-testosterone-manager.test.tsx
+M	components/tools/tool-057-free-testosterone-manager.tsx
+A	components/tools/tool-058-androgenic-balance-calculator.genius.test.tsx
+A	components/tools/tool-058-androgenic-balance-calculator.genius.tsx
+A	components/tools/tool-058-androgenic-balance-calculator.test.tsx
+M	components/tools/tool-058-androgenic-balance-calculator.tsx
+A	components/tools/tool-059-androgen-receptor-optimizer.genius.test.tsx
+A	components/tools/tool-059-androgen-receptor-optimizer.genius.tsx
+A	components/tools/tool-059-androgen-receptor-optimizer.test.tsx
+M	components/tools/tool-059-androgen-receptor-optimizer.tsx
+A	components/tools/tool-060-5-alpha-conversion-calculator.degraded.test.tsx
+A	components/tools/tool-060-5-alpha-conversion-calculator.genius.test.tsx
+A	components/tools/tool-060-5-alpha-conversion-calculator.genius.tsx
+A	components/tools/tool-060-5-alpha-conversion-calculator.test.tsx
+M	components/tools/tool-060-5-alpha-conversion-calculator.tsx
+A	components/tools/tool-061-hair-loss-tracker.degraded.test.tsx
+A	components/tools/tool-061-hair-loss-tracker.genius.tsx
+A	components/tools/tool-061-hair-loss-tracker.test.tsx
+M	components/tools/tool-061-hair-loss-tracker.tsx
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/.gitattributes
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/CYCLE-2026-11-25-TOOL-056.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-atomic-ledger-2026-11-25.csv
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/git-baseline.txt
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/git-staged-stat.txt
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/git-status-full.txt
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/git-unstaged-stat.txt
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/git-untracked.txt
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/tool-055-core-sha256.txt
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/tool-056-before-sha256.txt
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-deliverable-2026-11-25.sha256
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/SHA256SUMS.txt
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/ar-compact-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/ar-full-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/ar-full-page-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/browser-full-report.json
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/browser-report.json
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/build-056-ledger.py
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/en-compact-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/en-empty-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/en-full-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/en-full-desktop.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/en-full-page-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/en-invalid-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/en-partial-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/forensic-before-2026-11-25.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/tool-056-before-sha256.txt
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/tool-056-fullpage.cjs
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-evidence-2026-11-25/tool-056-verify.cjs
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/SHA256SUMS
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/browser-evidence-2026-11-27/ar-390-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/browser-evidence-2026-11-27/ar-desktop-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/browser-evidence-2026-11-27/browser-report.json
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/browser-evidence-2026-11-27/en-390-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/browser-evidence-2026-11-27/en-desktop-empty.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/browser-evidence-2026-11-27/en-desktop-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/browser-evidence-2026-11-27/en-desktop-invalid.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/browser-evidence-2026-11-27/en-desktop-partial.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/forensic-before-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/build-blocker-before-external-fix.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/devserver-3057.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/tool-057-debug-3100.html
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/tool-057-tmp-build.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/tool-057-tmp-components.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/tool-057-tmp-dump.py
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/tool-057-tmp-focused.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/tool-057-tmp-ledger.py
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/tool-057-tmp-r6.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/tool-057-tmp-sha.py
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/tool-057-tmp-sums.py
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/raw-logs/tool-057-tmp-wider-tests.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-atomic-ledger-2026-11-27.csv
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-before-after-sha256-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-before-sha256.txt
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-closure-report-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-deliverable-manifest-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-formula-constants-register-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-genius12-core5-crosswalk-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-math-validation-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-original-to-r61-crosswalk-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-privacy-evidence-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-r5-proposal-reconciliation-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-shared-change-impact-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-strict-contract-pipeline-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-057-evidence-2026-11-27/tool-057-test-log-2026-11-27.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/CHANGE-IMPACT-MATRIX-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/D-C4-RECONCILIATION-ADDENDUM-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/OWNER-DECISION-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/R0-FORENSIC-BASELINE-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/R5-DOSSIER-CONSUMPTION-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/SHA256SUMS
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/TOOL-057-STATE-SUPPLEMENT-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/browser-evidence-2026-11-28/BROWSER-EVIDENCE-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/browser-evidence-2026-11-28/ar-390-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/browser-evidence-2026-11-28/ar-desktop-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/browser-evidence-2026-11-28/browser-report.json
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/browser-evidence-2026-11-28/en-390-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/browser-evidence-2026-11-28/en-desktop-empty.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/browser-evidence-2026-11-28/en-desktop-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/browser-evidence-2026-11-28/en-desktop-invalid.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/browser-evidence-2026-11-28/en-desktop-partial.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/raw-logs-eslint-sources.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/raw-logs-eslint.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/raw-logs-focused-71.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/raw-logs-next-build.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/raw-logs-wider-tests-final.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/tool-058-atomic-ledger-2026-11-28.csv
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/tool-058-closure-report-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-058-evidence-2026-11-28/tool-058-test-log-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/SHA256SUMS
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/build.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/dev-server.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/eslint-059.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/test-run.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-ar-1280.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-ar-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-atomic-requirements-ledger-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-before-after-sha256-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-browser-evidence-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-closure-report-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-core5-genius12-mapping-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-crosswalk-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-design-contracts-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-en-1280.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-en-390.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-engine-math-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-open-gates-owner-decisions-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-pipeline-contract-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-privacy-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-r0-forensic-baseline-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-r5-reconciliation-crosswalk-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-safety-blocked-claims-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-shared-impact-matrix-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-test-log-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-ts-eslint-build-log-2026-11-28.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tsc-full.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tsc-scoped-059.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/SHA256SUMS
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/browser-capture.cjs
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/browser-evidence.json
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/build.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/crop-ar-result.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/crop-en-inputs.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/eslint-060.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/route-ar.html
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/route-en.html
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/route-probe.cjs
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/route-probe.json
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/server.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/shared-test.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/test-run.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-adapter-pipeline-report-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-ar-1280-empty.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-ar-1280-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-ar-393-empty.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-atomic-requirements-ledger-2026-11-29.csv
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-atomic-requirements-ledger-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-before-after-sha256-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-browser-evidence-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-closure-report-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-core5-genius12-crosswalk-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-design-contracts-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-en-1280-empty.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-en-1280-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-en-393-empty.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-engine-report-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-focused-test-log-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-formula-math-report-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-full-test-context-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-open-gates-owner-decisions-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-original-requirements-crosswalk-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-privacy-data-flow-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-r0-forensic-baseline-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-r5-history-reconciliation-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-safety-blocked-claims-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-shared-change-impact-matrix-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-060-evidence-2026-11-29/tool-060-ts-eslint-build-report-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/SHA256SUMS
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/browser-capture.cjs
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/browser-capture.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/browser-capture2.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/browser-checks.json
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/browser-evidence.json
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/build.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/eslint.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/focused-tests.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/historical-056-060-check.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/historical-057-060-check.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/route-ar.html
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/route-en.html
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/route-probe.cjs
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/route-probe.json
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/server.log
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-adapter-pipeline-evidence-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-after-sha256-2026-11-29.csv
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-ar-1280-empty.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-ar-1280-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-ar-1280-whatif.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-ar-393-empty.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-atomic-ledger-2026-11-29.csv
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-atomic-ledger-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-before-after-sha-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-browser-evidence-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-build-summary-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-change-impact-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-closure-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-core5-genius12-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-crosswalk-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-design-contracts-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-en-1280-empty.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-en-1280-full.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-en-1280-whatif.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-en-393-empty.png
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-engine-evidence-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-open-gates-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-privacy-dataflow-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-r0-forensic-baseline-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-r5-reconciliation-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-safety-claims-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-test-log-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tool-061-ts-eslint-build-2026-11-29.md
+A	docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-061-evidence-2026-11-29/tsc.log
+M	i18n/tool-056-mini-pct-calculator.json
+M	i18n/tool-057-free-testosterone-manager.json
+M	i18n/tool-058-androgenic-balance-calculator.json
+M	i18n/tool-059-androgen-receptor-optimizer.json
+M	i18n/tool-060-5-alpha-conversion-calculator.json
+M	i18n/tool-061-hair-loss-tracker.json
+M	lib/tools/adapters/tool-056-060-batch.test.ts
+M	lib/tools/adapters/tool-056-mini-pct-calculator.ts
+M	lib/tools/adapters/tool-057-free-testosterone-manager.ts
+M	lib/tools/adapters/tool-058-androgenic-balance-calculator.ts
+M	lib/tools/adapters/tool-059-androgen-receptor-optimizer.ts
+M	lib/tools/adapters/tool-060-5-alpha-conversion-calculator.ts
+M	lib/tools/adapters/tool-061-065-batch.test.ts
+M	lib/tools/adapters/tool-061-hair-loss-tracker.ts
+M	lib/tools/engines/tool-056-mini-pct-calculator.test.ts
+M	lib/tools/engines/tool-056-mini-pct-calculator.ts
+M	lib/tools/engines/tool-057-free-testosterone-manager.test.ts
+M	lib/tools/engines/tool-057-free-testosterone-manager.ts
+M	lib/tools/engines/tool-058-androgenic-balance-calculator.test.ts
+M	lib/tools/engines/tool-058-androgenic-balance-calculator.ts
+M	lib/tools/engines/tool-059-androgen-receptor-optimizer.test.ts
+M	lib/tools/engines/tool-059-androgen-receptor-optimizer.ts
+M	lib/tools/engines/tool-060-5-alpha-conversion-calculator.test.ts
+M	lib/tools/engines/tool-060-5-alpha-conversion-calculator.ts
+M	lib/tools/engines/tool-061-hair-loss-tracker.test.ts
+M	lib/tools/engines/tool-061-hair-loss-tracker.ts
+M	lib/tools/r6/manifest.test.ts
+M	lib/tools/r6/manifest.ts
+M	lib/tools/r6/p03-runtime-negative-coverage.test.ts
+A	lib/tools/r6/tool-056-mini-pct-calculator-contract.test.ts
+A	lib/tools/r6/tool-056-mini-pct-calculator-contract.ts
+A	lib/tools/r6/tool-056-mini-pct-calculator-pipeline.test.ts
+A	lib/tools/r6/tool-056-mini-pct-calculator-pipeline.ts
+A	lib/tools/r6/tool-057-free-testosterone-manager-contract.test.ts
+A	lib/tools/r6/tool-057-free-testosterone-manager-contract.ts
+A	lib/tools/r6/tool-057-free-testosterone-manager-pipeline.test.ts
+A	lib/tools/r6/tool-057-free-testosterone-manager-pipeline.ts
+A	lib/tools/r6/tool-057-i18n.test.ts
+A	lib/tools/r6/tool-057-negative-coverage.test.ts
+A	lib/tools/r6/tool-058-androgenic-balance-calculator-contract.test.ts
+A	lib/tools/r6/tool-058-androgenic-balance-calculator-contract.ts
+A	lib/tools/r6/tool-058-androgenic-balance-calculator-pipeline.test.ts
+A	lib/tools/r6/tool-058-androgenic-balance-calculator-pipeline.ts
+A	lib/tools/r6/tool-058-i18n.test.ts
+A	lib/tools/r6/tool-058-runtime-negative-coverage.test.ts
+A	lib/tools/r6/tool-059-androgen-receptor-optimizer-contract.test.ts
+A	lib/tools/r6/tool-059-androgen-receptor-optimizer-contract.ts
+A	lib/tools/r6/tool-059-androgen-receptor-optimizer-pipeline.test.ts
+A	lib/tools/r6/tool-059-androgen-receptor-optimizer-pipeline.ts
+A	lib/tools/r6/tool-059-i18n.test.ts
+A	lib/tools/r6/tool-059-runtime-negative-coverage.test.ts
+A	lib/tools/r6/tool-060-5-alpha-conversion-calculator-contract.test.ts
+A	lib/tools/r6/tool-060-5-alpha-conversion-calculator-contract.ts
+A	lib/tools/r6/tool-060-5-alpha-conversion-calculator-pipeline.test.ts
+A	lib/tools/r6/tool-060-5-alpha-conversion-calculator-pipeline.ts
+A	lib/tools/r6/tool-060-i18n.test.ts
+A	lib/tools/r6/tool-060-runtime-negative-coverage.test.ts
+A	lib/tools/r6/tool-061-hair-loss-tracker-contract.test.ts
+A	lib/tools/r6/tool-061-hair-loss-tracker-contract.ts
+A	lib/tools/r6/tool-061-hair-loss-tracker-i18n.test.ts
+A	lib/tools/r6/tool-061-hair-loss-tracker-pipeline.test.ts
+A	lib/tools/r6/tool-061-hair-loss-tracker-pipeline.ts
+A	lib/tools/r6/tool-061-hair-loss-tracker-runtime-negative.test.ts
+M	lib/tools/schemas/tool-056-mini-pct-calculator.ts
+M	lib/tools/schemas/tool-057-free-testosterone-manager.ts
+M	lib/tools/schemas/tool-058-androgenic-balance-calculator.ts
+M	lib/tools/schemas/tool-059-androgen-receptor-optimizer.ts
+M	lib/tools/schemas/tool-060-5-alpha-conversion-calculator.ts
+M	lib/tools/schemas/tool-061-hair-loss-tracker.ts
+M	lib/tools/smartToolsCatalog7.ts
+A	scripts/preview-invoice-lines-backfill.ts
+M	server/payments/checkout/checkoutSessionService.ts
+M	server/payments/fulfillment/DigitalBookDelivery.ts
+M	server/payments/gateways/FourthwallCheckoutAdapter.ts
+M	server/payments/gateways/FourthwallGateway.ts
+M	server/payments/merchantResolver.ts
+M	server/payments/shippo/ShippoService.ts
+M	tests/integration/checkoutCountryRouting.test.ts
+M	tests/integration/createInvoiceKashierDelegation.test.ts
+M	tests/integration/fourthwallGlobalCheckout.test.ts
+M	tests/integration/fourthwallWebhookRoute.test.ts
+M	tests/unit/DigitalBookDelivery.test.ts
+M	tests/unit/FourthwallGateway.test.ts
+M	tests/unit/ShippoService.test.ts
+M	tests/unit/combinedCheckoutGatewayAdapter.test.ts
+M	tests/unit/merchantResolverFourthwall.test.ts
+M	tests/unit/multiLegCheckoutIntegration.test.ts
+M	tests/unit/phase11GapClosure.test.ts
+M	tests/unit/phase7ShippingLanguageEntitlements.test.ts
+A	tests/unit/tool-056-i18n-evidence.test.ts
