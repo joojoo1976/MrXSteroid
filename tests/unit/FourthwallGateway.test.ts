@@ -29,7 +29,9 @@ beforeEach(() => {
     vi.unstubAllGlobals();
     process.env = {
         ...originalEnv,
-        FOURTHWALL_SHOP_ID: 'shop_test_123',
+        FOURTHWALL_SHOP_ID: 'sh_7ad0c438-beda-4779-a885-0dc325a755c1',
+        FOURTHWALL_API_USER: 'api_user_test',
+        FOURTHWALL_API_PASSWORD: 'api_password_test',
         FOURTHWALL_API_KEY: 'fw_test_key_123',
         FOURTHWALL_WEBHOOK_SECRET: 'whsec_test_secret_123',
         FOURTHWALL_STOREFRONT_TOKEN: 'ptkn_test',
@@ -116,6 +118,26 @@ describe('FourthwallGateway', () => {
                 gw.assertCredentials();
             }).toThrow('[FourthwallGateway] Missing credentials');
         });
+
+        it.each([
+            ['FOURTHWALL_SHOP_ID', '[FourthwallGateway] Missing credentials'],
+            ['FOURTHWALL_WEBHOOK_SECRET', '[FourthwallGateway] Missing credentials'],
+            ['FOURTHWALL_STOREFRONT_TOKEN', '[FourthwallGateway] Missing Storefront config'],
+            ['FOURTHWALL_SHOP_DOMAIN', '[FourthwallGateway] Missing Storefront config'],
+        ])('fails closed when %s is missing', async (variable, message) => {
+            delete process.env[variable];
+            const fetchMock = vi.fn();
+            vi.stubGlobal('fetch', fetchMock);
+            const gw = new FourthwallGateway();
+
+            await expect(gw.createPaymentSession({
+                productId: '93c56112-fb8e-41bd-b5f0-fa63ba276c8d',
+                tierId: 'digital',
+                amount: 49.99,
+                customerEmail: 'test@example.com',
+            })).rejects.toThrow(message);
+            expect(fetchMock).not.toHaveBeenCalled();
+        });
     });
 
     describe('resolveProductMapping', () => {
@@ -194,6 +216,30 @@ describe('FourthwallGateway', () => {
     });
 
     describe('verifyWebhook — official contract', () => {
+        it('rejects webhook verification when shop ID or signing secret is missing', async () => {
+            const rawBody = JSON.stringify(makeOrderEvent());
+            delete process.env.FOURTHWALL_WEBHOOK_SECRET;
+            const withoutSecret = await new FourthwallGateway().verifyWebhook(
+                makeSignedReq(rawBody, ''),
+                rawBody,
+            );
+            expect(withoutSecret).toMatchObject({
+                valid: false,
+                errorMessage: expect.stringContaining('FOURTHWALL_WEBHOOK_SECRET'),
+            });
+
+            process.env.FOURTHWALL_WEBHOOK_SECRET = 'whsec_test_secret_123';
+            delete process.env.FOURTHWALL_SHOP_ID;
+            const withoutShopId = await new FourthwallGateway().verifyWebhook(
+                makeSignedReq(rawBody, 'whsec_test_secret_123'),
+                rawBody,
+            );
+            expect(withoutShopId).toMatchObject({
+                valid: false,
+                errorMessage: expect.stringContaining('FOURTHWALL_SHOP_ID'),
+            });
+        });
+
         it('rejects empty body', async () => {
             const result = await gateway.verifyWebhook(makeSignedReq('', 'whsec_test_secret_123'), '');
             expect(result.valid).toBe(false);

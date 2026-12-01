@@ -189,6 +189,12 @@ export class FourthwallGateway implements IPaymentGateway {
      * not-yet-settled states fail closed. Exposes the event `id` as the dedup key.
      */
     async verifyWebhook(req: VercelRequest, rawBody: string): Promise<WebhookVerificationResult> {
+        if (!this.config.shopId || !this.config.webhookSecret) {
+            return {
+                valid: false,
+                errorMessage: "[FourthwallGateway] Missing webhook configuration. Set FOURTHWALL_SHOP_ID and FOURTHWALL_WEBHOOK_SECRET.",
+            };
+        }
         if (!rawBody || rawBody.trim() === "") {
             return { valid: false, errorMessage: "[FourthwallGateway] Empty webhook body" };
         }
