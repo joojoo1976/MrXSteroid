@@ -69,7 +69,7 @@ describe('tools 066-070 adapters — canonical envelope', () => {
     expect(out.provenance.confidence).toBeNull();
   });
 
-  it('069 wraps detoxification support with registry identity', () => {
+  it('069 wraps the descriptive self-report record with registry identity', () => {
     const out = buildDetoxificationOutput({
       daily_water_liters: 3.5,
       daily_fiber_grams: 35,
@@ -79,9 +79,13 @@ describe('tools 066-070 adapters — canonical envelope', () => {
       oral_compounds_present: false,
     }, OPTS);
     expect(out.toolId).toBe('mrx.tool.069-detoxification-optimizer');
-    expect(out.result.hepatic_support_score).toBe(90);
-    expect(out.keyFindings.some((f) => f.code === 'HEPATIC_SCORE')).toBe(true);
-    expect(out.provenance.unit).toBe('score');
+    expect(out.result.daily_water_liters).toBe(3.5);
+    expect(out.result.hepatic_support_score).toBe('NOT_AVAILABLE');
+    expect(out.result.support_tier).toBe('NOT_AVAILABLE');
+    expect(out.result.detox_burden).toBe('NOT_AVAILABLE');
+    expect(out.keyFindings.some((f) => f.code === 'HEPATIC_SUPPORT_SCORE' && f.value === 'NOT_AVAILABLE')).toBe(true);
+    expect(out.provenance.unit).toBe('observation');
+    expect(out.provenance.confidence).toBeNull();
   });
 
   it('070 wraps oxidative stress with registry identity', () => {

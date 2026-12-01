@@ -1,156 +1,376 @@
 'use client';
-/** Tool #069 — Detoxification Optimizer (dynamic UI, GPT2 spec).
- * useMemo instant recompute, Zod validation, auto-draft, Bio-Dashboard save, AR/EN. */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+/**
+ * Tool #069 — Detoxification Optimizer.
+ * Descriptive self-report record. No score, tier, burden, recommendation,
+ * warning, reference range, confidence, persistence or AI.
+ */
+import React, { useMemo, useState } from 'react';
 import { useToolDisplayPreferences } from './useToolDisplayPreferences';
-import { optimizeDetoxification, type DetoxificationResult } from '@/lib/tools/engines/tool-069-detoxification-optimizer';
-import { buildDetoxificationOutput } from '@/lib/tools/adapters/tool-069-detoxification-optimizer';
-import { AUTO_DRAFT_DEBOUNCE_MS, buildAiContext, clearDraft, commitDashboardSnapshot, loadDraft, saveDraft } from '@/lib/tools/adapters/toolLogAdapter';
-import { getToolNeighbors, requireTool } from '@/lib/tools/registry';
-import { DetoxificationInputSchema } from '@/lib/tools/schemas/tool-069-detoxification-optimizer';
+import {
+  TOOL_069_BOOLEAN_FIELDS,
+  TOOL_069_CSV_FILENAME,
+  TOOL_069_EMPTY_DRAFT,
+  TOOL_069_NUMBER_FIELDS,
+  buildDetoxificationCsv,
+  evaluateDetoxificationDraft,
+  toTool069UiState,
+  type Tool069Draft,
+  type Tool069TriState,
+} from '@/lib/tools/r6/tool-069-detoxification-optimizer-contract';
+import {
+  runDetoxificationOptimizer,
+  type DetoxificationBuildOptions,
+} from '@/lib/tools/r6/tool-069-detoxification-optimizer-pipeline';
+import Tool069Genius from './tool-069-detoxification-optimizer.genius';
 import i18nJson from '@/i18n/tool-069-detoxification-optimizer.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
-const TOOL_SLUG = 'tool-069-detoxification-optimizer';
-interface DraftInputs {
-  daily_water_liters: number;
-  daily_fiber_grams: number;
-  cruciferous_servings_week: number;
-  alcohol_drinks_week: number;
-  takes_nac_or_glutathione_support: boolean;
-  oral_compounds_present: boolean;
-}
-
-const TIER_COLOR: Record<string, string> = {
-  'suboptimal-support': 'text-red-400',
-  'moderate-support': 'text-amber-400',
-  'optimal-support': 'text-lime-400',
+const ISSUE_KEY: Record<string, string> = {
+  invalid_number: 'error_number',
+  invalid_integer: 'error_integer',
+  too_many_decimals: 'error_decimals',
+  out_of_range: 'error_range',
+  schema_mismatch: 'error_schema',
 };
 
+const N_A_FIELDS = [
+  ['hepatic_support_score', 'hepatic_support_score'],
+  ['support_tier', 'support_tier'],
+  ['detox_burden', 'detox_burden'],
+  ['clinical_assessment', 'clinical_assessment'],
+  ['recommendations', 'recommendations'],
+  ['clinical_warnings', 'clinical_warnings'],
+  ['reference_range', 'reference_range'],
+] as const;
+
+const N_A_REASONS = [
+  'reason_hepatic',
+  'reason_tier',
+  'reason_burden',
+  'reason_clinical',
+  'reason_recommendations',
+  'reason_warnings',
+  'reason_reference',
+] as const;
+
+function yesNoLabel(value: boolean, t: Record<string, unknown>): string {
+  return value ? String(t.answer_yes) : String(t.answer_no);
+}
+
+function TriField({
+  fieldId,
+  label,
+  help,
+  value,
+  t,
+  onChange,
+}: {
+  fieldId: string;
+  label: string;
+  help: string;
+  value: Tool069TriState;
+  t: Record<string, unknown>;
+  onChange: (value: Tool069TriState) => void;
+}) {
+  const options: Array<[Tool069TriState, string]> = [
+    ['yes', String(t.answer_yes)],
+    ['no', String(t.answer_no)],
+    ['unanswered', String(t.answer_unanswered)],
+  ];
+  return (
+    <fieldset data-r6-field={fieldId} className="rounded border border-zinc-200 p-3 dark:border-zinc-800">
+      <legend className="px-1 text-xs font-semibold">{label}</legend>
+      <p className="mb-2 text-[10px] text-zinc-500">{help}</p>
+      <div className="flex flex-wrap gap-1">
+        {options.map(([option, text]) => (
+          <button
+            key={option}
+            type="button"
+            data-r6-value={option}
+            aria-pressed={value === option}
+            onClick={() => onChange(option)}
+            className={
+              'rounded border px-2 py-1 text-[11px] ' +
+              (value === option
+                ? 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-900'
+                : 'border-zinc-300 dark:border-zinc-700')
+            }
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+function NumericField({
+  fieldId,
+  label,
+  help,
+  unit,
+  min,
+  max,
+  value,
+  issue,
+  t,
+  onChange,
+}: {
+  fieldId: string;
+  label: string;
+  help: string;
+  unit: string;
+  min: number;
+  max: number;
+  value: string;
+  issue?: string;
+  t: Record<string, unknown>;
+  onChange: (value: string) => void;
+}) {
+  const helpId = 'tool-069-' + fieldId + '-help';
+  return (
+    <div data-r6-field={fieldId} className="rounded border border-zinc-200 p-3 dark:border-zinc-800">
+      <label htmlFor={'tool-069-' + fieldId} className="text-xs font-semibold">{label}</label>
+      <p className="mb-2 text-[10px] text-zinc-500">{help}</p>
+      <div className="flex items-center gap-2">
+        <input
+          id={'tool-069-' + fieldId}
+          type="text"
+          inputMode={fieldId === 'cruciferousServings' || fieldId === 'alcoholDrinks' ? 'numeric' : 'decimal'}
+          dir="ltr"
+          data-r6-input={fieldId}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          aria-invalid={Boolean(issue)}
+          aria-describedby={helpId}
+          placeholder={String(t['placeholder_' + fieldId.replace('Liters', 'Water').replace('Grams', 'Fiber').replace('Servings', 'Cruciferous').replace('Drinks', 'Alcohol')] ?? '')}
+          className="w-full rounded border border-zinc-300 bg-transparent p-1.5 text-xs dark:border-zinc-700"
+        />
+        <span className="text-[10px] text-zinc-500">{unit}</span>
+      </div>
+      <p id={helpId} className="mt-1 text-[10px] text-zinc-500">{String(t['range_' + fieldId.replace('Liters', 'Water').replace('Grams', 'Fiber').replace('Servings', 'Cruciferous').replace('Drinks', 'Alcohol')] ?? '')} {min}–{max}</p>
+      {issue ? <p role="alert" className="mt-1 text-[10px] text-red-600">{issue}</p> : null}
+    </div>
+  );
+}
+
 export default function Tool069DetoxificationOptimizer() {
-  const tool = requireTool(TOOL_SLUG);
-  const neighbors = getToolNeighbors(TOOL_SLUG);
   const { locale, unitSystem } = useToolDisplayPreferences();
-  const [inputs, setInputs] = useState<DraftInputs>({
-    daily_water_liters: 3.0,
-    daily_fiber_grams: 30,
-    cruciferous_servings_week: 5,
-    alcohol_drinks_week: 0,
-    takes_nac_or_glutathione_support: true,
-    oral_compounds_present: false,
-  });
-  const [isSaving, setIsSaving] = useState(false);
-  const [saveStatus, setSaveStatus] = useState('');
-  const [validationError, setValidationError] = useState<string | null>(null);
   const t = pickToolI18n(i18nJson, locale);
   const isRtl = locale === 'ar';
-  const prevDraftKey = useRef('');
+  const [draft, setDraft] = useState<Tool069Draft>(TOOL_069_EMPTY_DRAFT);
 
-  useEffect(() => {
-    const draft = loadDraft<DraftInputs>(TOOL_SLUG);
-    if (draft?.inputs) setInputs((prev) => ({ ...prev, ...draft.inputs }));
-  }, []);
+  const evaluation = useMemo(() => evaluateDetoxificationDraft(draft), [draft]);
+  const options = useMemo<DetoxificationBuildOptions>(() => {
+    const now = new Date().toISOString();
+    return {
+      calculatedAt: now,
+      recordedAt: now,
+      locale,
+      unitSystem,
+      snapshotType: 'draft',
+      timezone: 'UTC',
+    };
+  }, [locale, unitSystem]);
 
-  const parsedInput = useMemo(() => DetoxificationInputSchema.safeParse(inputs), [inputs]);
-  const result = useMemo<DetoxificationResult | null>(() => (parsedInput.success ? optimizeDetoxification(parsedInput.data) : null), [parsedInput]);
+  const run = useMemo(
+    () => (evaluation.input ? runDetoxificationOptimizer(evaluation.input, options) : null),
+    [evaluation.input, options],
+  );
+  const output = run?.ok ? run.output : null;
+  const state = toTool069UiState(evaluation.state, Boolean(output));
+  const result = output?.result ?? null;
 
-  const aiContext = useMemo(() => {
-    if (!result || !parsedInput.success) return null;
-    const now = '1970-01-01T00:00:00.000Z';
-    const output = buildDetoxificationOutput(parsedInput.data, { locale, unitSystem, snapshotType: 'draft', calculatedAt: now, recordedAt: now, timezone: 'UTC' });
-    return buildAiContext({ ...output, result });
-  }, [result, parsedInput, locale, unitSystem]);
+  const issueFor = (fieldId: keyof Tool069Draft) => {
+    const issue = evaluation.issues.find((item) => item.field === fieldId);
+    return issue ? String(t[ISSUE_KEY[issue.code] ?? 'error_schema']) : undefined;
+  };
+  const stateTitle = String(t['state_' + state.toLowerCase() + '_title']);
+  const stateBody = String(t['state_' + state.toLowerCase() + '_body']);
 
-  useEffect(() => { setValidationError(parsedInput.success ? null : parsedInput.error.issues[0]?.message ?? 'Invalid input'); }, [parsedInput]);
+  const setField = (field: keyof Tool069Draft, value: string) =>
+    setDraft((previous) => ({ ...previous, [field]: value }));
 
-  useEffect(() => {
-    const key = JSON.stringify(inputs) + locale + unitSystem;
-    if (prevDraftKey.current === key) return;
-    prevDraftKey.current = key;
-    const timer = setTimeout(() => { saveDraft(TOOL_SLUG, inputs, { locale, unitSystem, savedAt: new Date().toISOString() }); }, AUTO_DRAFT_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [inputs, locale, unitSystem]);
-
-  const isImperial = unitSystem === 'imperial';
-  const displayWater = (liters: number) => isImperial ? Number((liters * 33.8140227).toFixed(1)) : liters;
-  const canonicalWater = (value: number) => isImperial ? value / 33.8140227 : value;
-  const waterUnit = isImperial ? 'fl oz' : 'L';
-
-  const handleSave = async () => {
-    if (!parsedInput.success || !result) { setSaveStatus(isRtl ? 'أصلح أخطاء الإدخال أولاً' : 'Fix input errors first'); return; }
-    setIsSaving(true);
-    try {
-      const now = new Date().toISOString();
-      const output = buildDetoxificationOutput(parsedInput.data, { locale, unitSystem, snapshotType: 'dashboard_projection', calculatedAt: now, recordedAt: now, timezone: 'UTC' });
-      const { submitted, projection } = await commitDashboardSnapshot(output, parsedInput.data);
-      if (submitted.ok && projection.ok) { await clearDraft(TOOL_SLUG); setSaveStatus(isRtl ? 'تم الحفظ في لوحة القيادة الحيوية' : 'Saved to Bio-Dashboard'); }
-      else setSaveStatus(isRtl ? 'فشل الحفظ — سجل الدخول أولاً' : 'Save failed — sign in first');
-    } finally { setIsSaving(false); }
+  const canExport = Boolean(result && evaluation.input);
+  const exportCsv = () => {
+    if (!result || !evaluation.input) return;
+    const csv = buildDetoxificationCsv(evaluation.input, result, options.calculatedAt);
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = TOOL_069_CSV_FILENAME;
+    anchor.click();
+    URL.revokeObjectURL(url);
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6" dir={isRtl ? 'rtl' : 'ltr'}>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-black text-zinc-900 dark:text-white">{t.tool_name}</h1>
-        <div className="flex gap-2">
-
-
+    <main dir={isRtl ? 'rtl' : 'ltr'} className="mx-auto max-w-5xl px-4 py-6 text-start">
+      <header className="mb-4">
+        <h1 style={{ textAlign: 'start' }} className="text-start text-2xl font-black text-zinc-900 dark:text-white">{String(t.title)}</h1>
+        <p className="mt-1 text-xs text-zinc-500">{String(t.subtitle)}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span data-r6-state={state} className="rounded border border-zinc-300 px-2 py-0.5 text-[10px] font-semibold dark:border-zinc-700">{state}</span>
+          <span className="text-[10px] text-zinc-500">{String(t.privacy_badge)}</span>
         </div>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-        <label className="text-[10px] font-bold text-zinc-500">{t.daily_water.replace(/\s*\([^)]*\)\s*$/, '')} ({waterUnit})
-          <input data-r6-slider="true" type="number" min={isImperial ? 16.9 : 0.5} max={isImperial ? 202.9 : 6.0} step={isImperial ? 0.1 : 0.25} value={displayWater(inputs.daily_water_liters)} onChange={(e) => setInputs((p) => ({ ...p, daily_water_liters: canonicalWater(Number(e.target.value || (isImperial ? 101.4 : 3.0))) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-        <label className="text-[10px] font-bold text-zinc-500">{t.daily_fiber}
-          <input data-r6-slider="true" type="number" min={5} max={60} step={1} value={inputs.daily_fiber_grams} onChange={(e) => setInputs((p) => ({ ...p, daily_fiber_grams: Number(e.target.value || 0) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-        <label className="text-[10px] font-bold text-zinc-500">{t.cruciferous_servings}
-          <input data-r6-slider="true" type="number" min={0} max={21} step={1} value={inputs.cruciferous_servings_week} onChange={(e) => setInputs((p) => ({ ...p, cruciferous_servings_week: Number(e.target.value || 0) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-        <label className="text-[10px] font-bold text-zinc-500">{t.alcohol_drinks}
-          <input data-r6-slider="true" type="number" min={0} max={50} step={1} value={inputs.alcohol_drinks_week} onChange={(e) => setInputs((p) => ({ ...p, alcohol_drinks_week: Number(e.target.value || 0) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-        <label className="flex items-center gap-2 text-[10px] font-bold text-zinc-500 md:col-span-2">
-          <input type="checkbox" checked={inputs.takes_nac_or_glutathione_support} onChange={(e) => setInputs((p) => ({ ...p, takes_nac_or_glutathione_support: e.target.checked }))} className="rounded" />
-          {t.nac_support}
-        </label>
-        <label className="flex items-center gap-2 text-[10px] font-bold text-zinc-500 md:col-span-2">
-          <input type="checkbox" checked={inputs.oral_compounds_present} onChange={(e) => setInputs((p) => ({ ...p, oral_compounds_present: e.target.checked }))} className="rounded" />
-          {t.oral_compounds}
-        </label>
-      </div>
-      {validationError && (<p className="mb-3 text-xs font-bold text-red-400">⚠ {validationError}</p>)}
-      {result && (
-        <div className="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-5 mb-4">
-          <div className="grid grid-cols-2 gap-3 text-center mb-4">
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.hepatic_score}</span><span className="text-3xl font-black font-mono text-white">{result.hepatic_support_score}</span><span className="text-[10px] text-zinc-400 block">/100</span></div>
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.support_tier}</span><span className={`text-base font-bold font-mono ${TIER_COLOR[result.support_tier] ?? 'text-white'}`}>{result.support_tier}</span></div>
-          </div>
-          {result.key_recommendations.length > 0 && (
-            <div className="rounded-lg border border-zinc-700 bg-zinc-950 p-3 mb-3">
-              <span className="text-[10px] font-bold text-zinc-400 block mb-1">{t.recommendations}</span>
-              <ul className="space-y-0.5 text-xs text-zinc-300">{result.key_recommendations.map((r, i) => (<li key={i}>• {r}</li>))}</ul>
-            </div>
-          )}
-          {result.warnings.length > 0 && (
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 mb-3">
-              <span className="text-[10px] font-bold text-amber-400 block mb-1">{t.warnings}</span>
-              <ul className="space-y-0.5 text-xs text-amber-300">{result.warnings.map((w, i) => (<li key={i}>• {w}</li>))}</ul>
-            </div>
-          )}
-          {aiContext && (<details className="mt-3 text-[11px] text-zinc-500"><summary className="cursor-pointer font-bold">AI context (structured values — no external model call)</summary><pre className="mt-2 overflow-auto rounded-lg bg-zinc-950 p-3 font-mono" dir="ltr">{JSON.stringify({ provenanceLine: aiContext.provenanceLine, findings: aiContext.findings }, null, 2)}</pre></details>)}
-          <p className="text-[10px] text-zinc-500">{t.disclaimer}</p>
-          <div className="flex flex-col md:flex-row justify-between items-center pt-3 mt-3 border-t border-zinc-800 gap-3">
-            <span className="text-xs text-zinc-500 font-mono">{saveStatus}</span>
-            <button type="button" onClick={handleSave} disabled={isSaving} className="w-full md:w-auto px-5 py-2 text-xs font-bold bg-lime-500 hover:bg-lime-400 text-slate-950 rounded-lg transition disabled:opacity-50">{isSaving ? (isRtl ? 'جاري الحفظ...' : 'Saving...') : (isRtl ? 'حفظ في لوحة القيادة الحيوية (Save Snapshot)' : 'Save to Bio-Dashboard')}</button>
-          </div>
+      </header>
+
+      <section data-r6-state-panel={state} className="mb-4 rounded border border-zinc-300 p-3 dark:border-zinc-700">
+        <h2 className="text-sm font-semibold">{stateTitle}</h2>
+        <p className="mt-1 text-xs text-zinc-500">{stateBody}</p>
+        <p className="mt-1 text-[10px] text-zinc-500">{String(t.complete_count)}: {evaluation.completeCount}/6</p>
+      </section>
+
+      <section aria-labelledby="tool-069-input-title" className="mb-4">
+        <h2 id="tool-069-input-title" className="mb-2 text-sm font-semibold">{String(t.input_title)}</h2>
+        <p className="mb-3 text-[11px] text-zinc-500">{String(t.input_body)}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {TOOL_069_NUMBER_FIELDS.map((field) => (
+            <NumericField
+              key={field.fieldId}
+              fieldId={field.fieldId}
+              label={String(t[field.labelKey])}
+              help={String(t[field.helpKey])}
+              unit={String(t[field.unitKey])}
+              min={field.min}
+              max={field.max}
+              value={draft[field.fieldId]}
+              issue={issueFor(field.fieldId)}
+              t={t}
+              onChange={(value) => setField(field.fieldId, value)}
+            />
+          ))}
+          {TOOL_069_BOOLEAN_FIELDS.map((field) => (
+            <TriField
+              key={field.fieldId}
+              fieldId={field.fieldId}
+              label={String(t[field.labelKey])}
+              help={String(t[field.helpKey])}
+              value={draft[field.fieldId]}
+              t={t}
+              onChange={(value) => setField(field.fieldId, value)}
+            />
+          ))}
         </div>
-      )}
-      <div className="mt-6 pt-4 border-t border-zinc-800 flex flex-col md:flex-row justify-between items-center text-xs gap-4">
-        <a href={requireTool(neighbors.prevTool.slug).href} rel="prev" className="flex items-center gap-2 text-zinc-400 hover:text-lime-400 transition"><span>←</span><span>{isRtl ? `الأداة السابقة: ${neighbors.prevTool.titleAr}` : `Prev Tool: ${neighbors.prevTool.titleEn}`}</span></a>
-        <a href={requireTool(neighbors.nextTool.slug).href} rel="next" className="flex items-center gap-2 text-zinc-400 hover:text-lime-400 transition"><span>{isRtl ? `الأداة التالية: ${neighbors.nextTool.titleAr}` : `Next Tool: ${neighbors.nextTool.titleEn}`}</span><span>→</span></a>
+      </section>
+
+      <section aria-labelledby="tool-069-result-title" className="mb-4">
+        <h2 id="tool-069-result-title" className="mb-2 text-sm font-semibold">{String(t.result_title)}</h2>
+        {result ? (
+          <>
+            <div className="grid gap-2 sm:grid-cols-3">
+              <div className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+                <p className="text-[10px] uppercase text-zinc-500">{String(t.result_water)}</p>
+                <p data-r6-water={result.daily_water_liters} className="text-sm font-semibold">{result.daily_water_liters} {String(t.unit_liters)}</p>
+              </div>
+              <div className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+                <p className="text-[10px] uppercase text-zinc-500">{String(t.result_fiber)}</p>
+                <p data-r6-fiber={result.daily_fiber_grams} className="text-sm font-semibold">{result.daily_fiber_grams} {String(t.unit_grams)}</p>
+              </div>
+              <div className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+                <p className="text-[10px] uppercase text-zinc-500">{String(t.result_cruciferous)}</p>
+                <p data-r6-cruciferous={result.cruciferous_servings_week} className="text-sm font-semibold">{result.cruciferous_servings_week} {String(t.unit_servings)}</p>
+              </div>
+              <div className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+                <p className="text-[10px] uppercase text-zinc-500">{String(t.result_alcohol)}</p>
+                <p data-r6-alcohol={result.alcohol_drinks_week} className="text-sm font-semibold">{result.alcohol_drinks_week} {String(t.unit_drinks)}</p>
+              </div>
+              <div className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+                <p className="text-[10px] uppercase text-zinc-500">{String(t.field_nac)}</p>
+                <p data-r6-nac={result.takes_nac_or_glutathione_support ? 'yes' : 'no'} className="text-sm font-semibold">{yesNoLabel(result.takes_nac_or_glutathione_support, t)}</p>
+              </div>
+              <div className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+                <p className="text-[10px] uppercase text-zinc-500">{String(t.field_oral)}</p>
+                <p data-r6-oral={result.oral_compounds_present ? 'yes' : 'no'} className="text-sm font-semibold">{yesNoLabel(result.oral_compounds_present, t)}</p>
+              </div>
+            </div>
+            <p className="mt-2 rounded border border-zinc-200 p-2 text-[11px] text-zinc-500 dark:border-zinc-800">{String(t.record_note)}</p>
+          </>
+        ) : (
+          <p className="rounded border border-dashed border-zinc-300 p-3 text-xs text-zinc-500 dark:border-zinc-700">{String(t.no_result)}</p>
+        )}
+      </section>
+
+      <section
+        data-r6-score={result?.hepatic_support_score ?? 'NOT_AVAILABLE'}
+        data-r6-tier={result?.support_tier ?? 'NOT_AVAILABLE'}
+        data-r6-burden={result?.detox_burden ?? 'NOT_AVAILABLE'}
+        data-r6-clinical={result?.clinical_assessment ?? 'NOT_AVAILABLE'}
+        data-r6-recommendations={result?.recommendations ?? 'NOT_AVAILABLE'}
+        data-r6-warnings={result?.clinical_warnings ?? 'NOT_AVAILABLE'}
+        data-r6-reference={result?.reference_range === null || !result ? 'NOT_AVAILABLE' : 'INVALID'}
+        data-r6-confidence={result?.confidence === null || !result ? 'NOT_ASSESSED' : 'INVALID'}
+        aria-labelledby="tool-069-na-title"
+        className="mb-4"
+      >
+        <h2 id="tool-069-na-title" className="mb-2 text-sm font-semibold">{String(t.clinical_title)}</h2>
+        <p className="mb-2 text-xs text-zinc-500">{String(t.clinical_body)}</p>
+        <dl className="grid gap-2 text-xs sm:grid-cols-2">
+          {N_A_FIELDS.map(([key, label]) => (
+            <div key={key} className="flex justify-between gap-3 rounded border border-zinc-200 p-2 dark:border-zinc-800">
+              <dt>{String(t[label])}</dt>
+              <dd className="font-mono text-zinc-500">{String(t.not_available)}</dd>
+            </div>
+          ))}
+          <div className="flex justify-between gap-3 rounded border border-zinc-200 p-2 dark:border-zinc-800">
+            <dt>{String(t.confidence)}</dt>
+            <dd className="font-mono text-zinc-500">{String(t.not_assessed)}</dd>
+          </div>
+          <div className="flex justify-between gap-3 rounded border border-zinc-200 p-2 dark:border-zinc-800">
+            <dt>{String(t.data_quality)}</dt>
+            <dd className="font-mono text-zinc-500">{String(t.not_assessed)}</dd>
+          </div>
+        </dl>
+        <ul className="mt-2 list-disc space-y-0.5 ps-5 text-[10px] text-zinc-500">
+          {N_A_REASONS.map((key) => <li key={key}>{String(t[key])}</li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="tool-069-safety-title" className="mb-4">
+        <h2 id="tool-069-safety-title" className="mb-2 text-sm font-semibold">{String(t.safety_title)}</h2>
+        <ul className="list-disc space-y-1 ps-5 text-xs text-zinc-600 dark:text-zinc-300">
+          <li>{String(t.safety_1)}</li>
+          <li>{String(t.safety_2)}</li>
+          <li>{String(t.safety_3)}</li>
+          <li>{String(t.safety_4)}</li>
+          <li>{String(t.safety_5)}</li>
+          <li>{String(t.safety_6)}</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="tool-069-limits-title" className="mb-4">
+        <h2 id="tool-069-limits-title" className="mb-2 text-sm font-semibold">{String(t.limits_title)}</h2>
+        <ul className="list-disc space-y-1 ps-5 text-xs text-zinc-600 dark:text-zinc-300">
+          <li>{String(t.limits_1)}</li>
+          <li>{String(t.limits_2)}</li>
+          <li>{String(t.limits_3)}</li>
+          <li>{String(t.limits_4)}</li>
+          <li>{String(t.limits_5)}</li>
+        </ul>
+      </section>
+
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          data-r6-action="export"
+          onClick={exportCsv}
+          disabled={!canExport}
+          className="rounded bg-zinc-900 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-40 dark:bg-white dark:text-zinc-900"
+        >
+          {String(t.export_button)}
+        </button>
+        <span className="text-[10px] text-zinc-500">{canExport ? String(t.export_note) : String(t.export_disabled)}</span>
       </div>
-      <p className="mt-2 text-[10px] text-zinc-600">{tool.toolId} · v{tool.version}</p>
-    </div>
+
+      <Tool069Genius
+        result={result}
+        state={state}
+        completeCount={evaluation.completeCount}
+        t={t}
+        isRtl={isRtl}
+        canExport={canExport}
+        onExport={exportCsv}
+      />
+    </main>
   );
 }

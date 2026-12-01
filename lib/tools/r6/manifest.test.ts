@@ -38,6 +38,7 @@ describe('R6 manifest', () => {
     expect(R6_EXEMPT_SLUGS).toContain('tool-066-estrogen-sensitivity-manager');
     expect(R6_EXEMPT_SLUGS).toContain('tool-067-estrogen-balance-calculator');
     expect(R6_EXEMPT_SLUGS).toContain('tool-068-gynecomastia-tracker');
+    expect(R6_EXEMPT_SLUGS).toContain('tool-069-detoxification-optimizer');
     for (const slug of R6_EXEMPT_SLUGS) {
       expect(getR6ManifestEntry(slug)?.hasOwnBoxes).toBe(true);
     }

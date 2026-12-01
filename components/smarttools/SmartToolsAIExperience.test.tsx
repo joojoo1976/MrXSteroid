@@ -40,6 +40,13 @@ describe('SmartToolsAIExperience tool-specific availability', () => {
     expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
   });
 
+  it('does not render AI explainer for the descriptive Tool 069', () => {
+    pathname.value = '/smarttools/medical-monitoring/tool-069-detoxification-optimizer';
+    render(<SmartToolsAIExperience><p>Descriptive detoxification tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive detoxification tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
   it('does not render AI explainer for the descriptive Tool 067', () => {
     pathname.value = '/smarttools/hormonal-health/tool-067-estrogen-balance-calculator';
     render(<SmartToolsAIExperience><p>Descriptive balance tool</p></SmartToolsAIExperience>);

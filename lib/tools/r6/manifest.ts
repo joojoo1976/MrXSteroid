@@ -76,6 +76,9 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   // Tool 068 displays descriptive self-report boxes with explicit
   // NOT_AVAILABLE stage/fibrosis/escalation panels; the shell must not add them.
   'tool-068-gynecomastia-tracker',
+  // Tool 069 displays descriptive self-report boxes with explicit
+  // NOT_AVAILABLE score/tier/burden/clinical panels; the shell must not add them.
+  'tool-069-detoxification-optimizer',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;

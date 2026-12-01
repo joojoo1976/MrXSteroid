@@ -9,7 +9,7 @@ export default function SmartToolsAIExperience({ children }: { children: ReactNo
   const pathname = usePathname() ?? '';
   const finalSegment = pathname.split('/').filter(Boolean).at(-1) ?? '';
   const toolSlug = /^tool-\d{3}-[a-z0-9-]+$/.test(finalSegment) ? finalSegment : null;
-  // Tools 062–068 handle health data and have no approved AI transfer path or
+  // Tools 062–069 handle health data and have no approved AI transfer path or
   // AI control in their R6.1 scope.
   const aiExplanationAllowed = toolSlug !== 'tool-150-ai-performance-command-center'
     && toolSlug !== 'tool-062-prostate-health-manager'
@@ -18,7 +18,8 @@ export default function SmartToolsAIExperience({ children }: { children: ReactNo
     && toolSlug !== 'tool-065-aromatase-conversion-calculator'
     && toolSlug !== 'tool-066-estrogen-sensitivity-manager'
     && toolSlug !== 'tool-067-estrogen-balance-calculator'
-    && toolSlug !== 'tool-068-gynecomastia-tracker';
+    && toolSlug !== 'tool-068-gynecomastia-tracker'
+    && toolSlug !== 'tool-069-detoxification-optimizer';
 
   return (
     <AIInsightProvider>
