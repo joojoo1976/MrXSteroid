@@ -1,48 +1,107 @@
 /**
- * Tool #058 — Androgenic Balance Calculator
- * Androgenic/anabolic balance screen via two documented ratios: DHT/T (%
- * androgenic skew, 10–25% balanced) and E2/T (% estrogenic skew, ≤0.6%
- * balanced). Educational screening only. Pure engine, no I/O.
+ * Tool #058 — Androgenic Balance Calculator (R6.1 engine)
+ *
+ * Two unit-consistent ratio facts:
+ *   DHT/T %  = dht_ng_dl / testosterone_ng_dl * 100
+ *   E2/T  %  = (estradiol_pg_ml * 0.1) / testosterone_ng_dl * 100
+ *
+ * The engine deliberately emits NO clinical band, no reference range, no
+ * confidence and no recommendation. Bands that existed before R6.1 are
+ * recorded in the contract as historical and are not applied.
+ *
+ * PURE MODULE — no Date, random, storage, network or UI.
  */
 
+export const ANDROGENIC_BALANCE_FORMULA_ID = 'dht-e2-ratio-percent-v2' as const;
+export const ANDROGENIC_BALANCE_CONSTANTS_ID = 'ANDROGENIC_BALANCE_CONSTANTS_V1' as const;
+
+export const ANDROGENIC_BALANCE_CONSTANTS = {
+  /** 1 pg/mL = 0.1 ng/dL. */
+  PG_ML_TO_NG_DL: 0.1,
+  PERCENT: 100,
+} as const;
+
+export const ANDROGENIC_BALANCE_DOMAIN = {
+  dht_ng_dl: { min: 5, max: 500 },
+  testosterone_ng_dl: { min: 50, max: 3000 },
+  estradiol_pg_ml: { min: 2, max: 500 },
+} as const;
+
 export interface AndrogenicBalanceInput {
-  dht_ng_dl: number; // 5..500
-  testosterone_ng_dl: number; // 50..3000
-  estradiol_pg_ml: number; // 2..500
+  dht_ng_dl: number;
+  testosterone_ng_dl: number;
+  estradiol_pg_ml: number;
 }
 
 export interface AndrogenicBalanceResult {
+  dht_ng_dl: number;
+  testosterone_ng_dl: number;
+  estradiol_pg_ml: number;
   dht_t_ratio_pct: number;
   e2_t_ratio_pct: number;
-  dht_band: 'dht-low' | 'balanced' | 'androgenic-dominant';
-  e2_band: 'low-e2-context' | 'balanced' | 'e2-dominant';
-  warnings: string[];
+  dht_t_ratio_pct_display: number;
+  e2_t_ratio_pct_display: number;
+  unit: '%';
+  formula_id: typeof ANDROGENIC_BALANCE_FORMULA_ID;
+  constants_id: typeof ANDROGENIC_BALANCE_CONSTANTS_ID;
+  limitations: string[];
 }
 
-export function assessAndrogenicBalance(input: AndrogenicBalanceInput): AndrogenicBalanceResult {
-  const { dht_ng_dl, testosterone_ng_dl, estradiol_pg_ml } = input;
-  const warnings: string[] = ['educational_screening_ratio_only'];
+export class AndrogenicBalanceDomainError extends Error {
+  readonly code: 'ANDROGENIC_BALANCE_INPUT_OUT_OF_DOMAIN';
+  readonly field: keyof AndrogenicBalanceInput;
 
-  const dht_t_ratio_pct = round1((dht_ng_dl / testosterone_ng_dl) * 100);
-  const e2_t_ratio_pct = round1((estradiol_pg_ml * 10) / testosterone_ng_dl);
+  constructor(field: keyof AndrogenicBalanceInput) {
+    super(`ANDROGENIC_BALANCE_INPUT_OUT_OF_DOMAIN:${field}`);
+    this.name = 'AndrogenicBalanceDomainError';
+    this.code = 'ANDROGENIC_BALANCE_INPUT_OUT_OF_DOMAIN';
+    this.field = field;
+  }
+}
 
-  if (dht_t_ratio_pct > 25) warnings.push('androgenic_dominance_flag');
-  if (e2_t_ratio_pct > 0.6) warnings.push('e2_dominant_context');
+function roundTo(value: number, digits: number): number {
+  const factor = 10 ** digits;
+  return Math.round(value * factor) / factor;
+}
 
-  const dht_band: AndrogenicBalanceResult['dht_band'] =
-    dht_t_ratio_pct < 10 ? 'dht-low' : dht_t_ratio_pct <= 25 ? 'balanced' : 'androgenic-dominant';
-  const e2_band: AndrogenicBalanceResult['e2_band'] =
-    e2_t_ratio_pct < 0.2 ? 'low-e2-context' : e2_t_ratio_pct <= 0.6 ? 'balanced' : 'e2-dominant';
+function assertInDomain(input: AndrogenicBalanceInput): void {
+  for (const field of Object.keys(ANDROGENIC_BALANCE_DOMAIN) as (keyof AndrogenicBalanceInput)[]) {
+    const value = input[field];
+    const { min, max } = ANDROGENIC_BALANCE_DOMAIN[field];
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) {
+      throw new AndrogenicBalanceDomainError(field);
+    }
+  }
+}
+
+export function calculateAndrogenicBalance(input: AndrogenicBalanceInput): AndrogenicBalanceResult {
+  assertInDomain(input);
+
+  const dhtT = (input.dht_ng_dl / input.testosterone_ng_dl) * ANDROGENIC_BALANCE_CONSTANTS.PERCENT;
+  const e2T =
+    ((input.estradiol_pg_ml * ANDROGENIC_BALANCE_CONSTANTS.PG_ML_TO_NG_DL) / input.testosterone_ng_dl) *
+    ANDROGENIC_BALANCE_CONSTANTS.PERCENT;
 
   return {
-    dht_t_ratio_pct,
-    e2_t_ratio_pct,
-    dht_band,
-    e2_band,
-    warnings: [...new Set(warnings)],
+    dht_ng_dl: input.dht_ng_dl,
+    testosterone_ng_dl: input.testosterone_ng_dl,
+    estradiol_pg_ml: input.estradiol_pg_ml,
+    dht_t_ratio_pct: roundTo(dhtT, 8),
+    e2_t_ratio_pct: roundTo(e2T, 8),
+    dht_t_ratio_pct_display: roundTo(dhtT, 1),
+    e2_t_ratio_pct_display: roundTo(e2T, 2),
+    unit: '%',
+    formula_id: ANDROGENIC_BALANCE_FORMULA_ID,
+    constants_id: ANDROGENIC_BALANCE_CONSTANTS_ID,
+    limitations: [
+      'RATIO_FACTS_ONLY',
+      'NO_APPROVED_CLINICAL_RANGE',
+      'NOT_A_DIAGNOSIS',
+    ],
   };
 }
 
-function round1(v: number): number {
-  return Math.round(v * 10) / 10;
+/** @deprecated use calculateAndrogenicBalance — kept for the pre-R6.1 call site. */
+export function assessAndrogenicBalance(input: AndrogenicBalanceInput): AndrogenicBalanceResult {
+  return calculateAndrogenicBalance(input);
 }

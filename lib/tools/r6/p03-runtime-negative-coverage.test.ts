@@ -77,6 +77,7 @@ const CASES: Array<{
   { tool: '049', engineModule: '@/lib/tools/engines/tool-049-bone-density', engineFn: 'assessBoneDensity', pipelineModule: './tool-049-bone-density-pipeline', runFn: 'runBoneDensity' },
   { tool: '050', engineModule: '@/lib/tools/engines/tool-050-mental-health', engineFn: 'assessMentalHealth', pipelineModule: './tool-050-mental-health-pipeline', runFn: 'runMentalHealth' },
   { tool: '051', engineModule: '@/lib/tools/engines/tool-051-peptide-dosage-calculator', engineFn: 'computePeptideDose', pipelineModule: './tool-051-peptide-dosage-pipeline', runFn: 'runPeptideDose' },
+  { tool: '056', engineModule: '@/lib/tools/engines/tool-056-mini-pct-calculator', engineFn: 'calculateMiniPctTimeline', pipelineModule: './tool-056-mini-pct-calculator-pipeline', runFn: 'runMiniPct' },
 ];
 
 describe('P-03 runtime negative branch: mismatched engine result -> no envelope', () => {

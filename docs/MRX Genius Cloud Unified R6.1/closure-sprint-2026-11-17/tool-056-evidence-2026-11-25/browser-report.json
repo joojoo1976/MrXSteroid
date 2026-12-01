@@ -1,0 +1,148 @@
+{
+  "base": "http://localhost:3056",
+  "url": "/smarttools/cycle-management/tool-056-mini-pct-calculator",
+  "states": {
+    "empty": {
+      "state": "EMPTY",
+      "fields": 3,
+      "values": [
+        "",
+        "",
+        ""
+      ],
+      "hasSummary": false,
+      "summary": "",
+      "invalid": 0,
+      "alerts": [],
+      "dir": "ltr",
+      "scrollWidth": 390,
+      "viewport": 390,
+      "boxes": 12,
+      "storageWrites": 4
+    },
+    "partial": {
+      "state": "PARTIAL",
+      "fields": 3,
+      "values": [
+        "2026-01-01",
+        "28",
+        ""
+      ],
+      "hasSummary": false,
+      "summary": "",
+      "invalid": 0,
+      "alerts": [],
+      "dir": "ltr",
+      "scrollWidth": 390,
+      "viewport": 390,
+      "boxes": 12,
+      "storageWrites": 4,
+      "status": "2 of 3 values are complete."
+    },
+    "invalid": {
+      "state": "INVALID",
+      "fields": 3,
+      "values": [
+        "2026-01-01",
+        "3.5",
+        "28"
+      ],
+      "hasSummary": false,
+      "summary": "",
+      "invalid": 1,
+      "alerts": [
+        "Use a whole number; fractions are not accepted."
+      ],
+      "dir": "ltr",
+      "scrollWidth": 390,
+      "viewport": 390,
+      "boxes": 12,
+      "storageWrites": 4,
+      "describedBy": "_R_jav5ubr9fdb_-statedIntervalDays-error"
+    },
+    "full": {
+      "state": "FULL",
+      "fields": 3,
+      "values": [
+        "2026-01-01",
+        "28",
+        "28"
+      ],
+      "hasSummary": true,
+      "summary": "Descriptive calendar resultStated interval end2026-01-29Stated duration end2026-02-26Total days56daysDates are calculated only from the values you entered.Clinical assessment: NOT_AVAILABLE. No PCT interpretation, start recommendation or treatment duration is provided.",
+      "invalid": 0,
+      "alerts": [],
+      "dir": "ltr",
+      "scrollWidth": 390,
+      "viewport": 390,
+      "boxes": 12,
+      "storageWrites": 4
+    },
+    "desktop": {
+      "state": "FULL",
+      "fields": 3,
+      "values": [
+        "2026-01-01",
+        "28",
+        "28"
+      ],
+      "hasSummary": true,
+      "summary": "Descriptive calendar resultStated interval end2026-01-29Stated duration end2026-02-26Total days56daysDates are calculated only from the values you entered.Clinical assessment: NOT_AVAILABLE. No PCT interpretation, start recommendation or treatment duration is provided.",
+      "invalid": 0,
+      "alerts": [],
+      "dir": "ltr",
+      "scrollWidth": 1440,
+      "viewport": 1440,
+      "boxes": 12,
+      "storageWrites": 7
+    },
+    "arabic": {
+      "state": "FULL",
+      "fields": 3,
+      "values": [
+        "2026-01-01",
+        "28",
+        "28"
+      ],
+      "hasSummary": true,
+      "summary": "النتيجة التقويمية الوصفيةنهاية الفترة المذكورة2026-01-29نهاية المدة المذكورة2026-02-26إجمالي الأيام56أيامتُحسب التواريخ فقط من القيم التي أدخلتها.التقييم السريري: غير متاح. لا يُقدَّم تفسير PCT ولا توصية ببداية ولا مدة علاج.",
+      "invalid": 0,
+      "alerts": [],
+      "dir": "rtl",
+      "scrollWidth": 390,
+      "viewport": 390,
+      "boxes": 12,
+      "storageWrites": 7,
+      "lang": "ar",
+      "title": "حاسبة الـ PCT المصغّرة",
+      "hasArabicInput": true,
+      "clinical": true,
+      "noOldProtocol": true
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "logErrors": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 402 ()",
+    "Failed to load resource: the server responded with a status of 402 ()"
+  ],
+  "checks": {
+    "compact": [
+      "2",
+      "3",
+      "7",
+      "9",
+      "12"
+    ],
+    "twelveBoxes": true,
+    "arabicCompact": [
+      "2",
+      "3",
+      "7",
+      "9",
+      "12"
+    ]
+  }
+}

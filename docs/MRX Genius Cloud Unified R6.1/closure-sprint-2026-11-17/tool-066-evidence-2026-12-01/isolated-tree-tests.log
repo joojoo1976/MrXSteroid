@@ -1,0 +1,28 @@
+
+ RUN  v4.1.10 E:/mrx-066-verify
+
+ ✓ |node| lib/tools/schemas/tool-066-estrogen-sensitivity-manager.test.ts (9 tests) 47ms
+ ✓ |node| lib/tools/r6/tool-066-estrogen-sensitivity-manager-contract.test.ts (13 tests) 27ms
+ ✓ |node| lib/tools/r6/tool-066-estrogen-sensitivity-manager-pipeline.test.ts (5 tests) 84ms
+ ✓ |node| lib/tools/engines/tool-066-estrogen-sensitivity-manager.test.ts (6 tests) 13ms
+ ✓ |node| lib/tools/adapters/tool-066-070-batch.test.ts (5 tests) 30ms
+ ✓ |jsdom| components/smarttools/SmartToolsAIExperience.test.tsx (7 tests) 125ms
+ ✓ |jsdom| components/tools/tool-066-estrogen-sensitivity-manager.degraded.test.tsx (1 test) 705ms
+     ✓ shows DEGRADED and no classification when the guarded pipeline fails  702ms
+ ✓ |jsdom| components/tools/tool-066-estrogen-sensitivity-manager.test.tsx (10 tests) 2649ms
+     ✓ starts EMPTY with blank fields, not the legacy 30 pg/mL / score defaults  479ms
+     ✓ shows INVALID and a localized error for a negative E2 value  369ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the precision error  353ms
+ ✓ |node| lib/tools/r6/manifest.test.ts (6 tests) 5934ms
+     ✓ uses the published catalog total of 268  1347ms
+     ✓ uses the published catalog position for the progress index  1053ms
+     ✓ gives every published tool a unique 1..268 progress index  931ms
+     ✓ freezes the already-upgraded tools with custom GENIUS boxes  1052ms
+     ✓ returns null for an unknown slug  789ms
+     ✓ builds all twelve boxes in fixed order with honest sources  757ms
+
+ Test Files  9 passed (9)
+      Tests  62 passed (62)
+   Start at  06:19:22
+   Duration  8.19s (transform 3.23s, setup 555ms, import 6.11s, tests 9.62s, environment 6.13s)
+

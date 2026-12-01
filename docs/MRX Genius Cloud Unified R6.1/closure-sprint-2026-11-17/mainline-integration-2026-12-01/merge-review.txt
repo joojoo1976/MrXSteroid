@@ -1,0 +1,21 @@
+# Merge review — added / modified / deleted
+
+Latest main base: `6588e224c5e4dc1909b3d7bbbdbf1096bafc65a5`. Recovery: `acabe8fa`. 069 merge: `a958f8ab`. Latest-main merge: `09c1af58`.
+
+## Integration vs latest main
+
+- Added: 747
+- Modified: 93
+- Deleted: 0
+
+Full path list: `name-status-vs-main.txt` (verification-pack directory excluded so the counts describe product/evidence integration).
+
+## Integration vs Tool 069 branch tip
+
+- Added: 257
+- Modified: 63
+- Deleted: 0
+
+Full path list: `name-status-vs-069.txt` (verification-pack directory excluded).
+
+No deletion appears in either comparison. The extra added path versus 069 is `INTEGRATION_EXECUTION_AND_CLOSURE_REPORT.md`, preserved from latest main; the 069 chain itself is reachable through the merge parent.

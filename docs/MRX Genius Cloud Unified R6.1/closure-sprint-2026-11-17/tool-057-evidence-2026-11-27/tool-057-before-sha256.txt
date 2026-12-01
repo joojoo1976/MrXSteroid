@@ -1,0 +1,10 @@
+6e0cf3e715cfae7d9bd1da3182482cc0174ac8fae2f76f82fb5e9d917f62b129  lib/tools/engines/tool-057-free-testosterone-manager.ts
+854270d25e6de06e7f58cb575af4e01ede0e2abb190cfc9630c33da92a6b02ff  lib/tools/engines/tool-057-free-testosterone-manager.test.ts
+e471144a6ae943056817d7c40cf77d2ca6a6fd8bc42b057b7493318e774e67fe  lib/tools/schemas/tool-057-free-testosterone-manager.ts
+921db1d37c3b5c0ab882eff7e778186fa0b947a82a48093cd8cdf45040596e52  lib/tools/adapters/tool-057-free-testosterone-manager.ts
+b1f9b8f6e26439a3a43e675eece74211dc496fe33eb274f114de689a9ff8b399  components/tools/tool-057-free-testosterone-manager.tsx
+a2dc811e950b7d81b8680f65ebbe24af7f044465d6728d78f64889c8e2dbcedc  i18n/tool-057-free-testosterone-manager.json
+a34734edcd57f978a4393732ad96791bbbe63727c9034654fa74bb771cf14513  lib/tools/adapters/tool-056-060-batch.test.ts
+e3e161f955736c2b42dd2787f3275a85e1a8e28b909435b2414372cda6cdd052  components/tools/tool-041-060-header-preferences.test.tsx
+a755a7d3c016ac5ea38c4c6d891ba294a6c7172ba11d6d3c8aa193442753ecca  lib/tools/r6/p03-runtime-negative-coverage.test.ts
+

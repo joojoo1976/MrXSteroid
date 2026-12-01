@@ -1,0 +1,476 @@
+{
+  "capturedAt": "2026-11-29T08:23:54.903Z",
+  "consoleErrors": [],
+  "failedCheckNames": [
+    "en:empty-1280:noApiOnLoad",
+    "en:empty-1280:noExternalOnLoad",
+    "en:full-1280:noApiAfterFill",
+    "en:full-1280:noExternalAfterFill",
+    "en:what-if-1280:noApi",
+    "en:reload-1280:noApiOnReload",
+    "en:empty-393:noApiMobile",
+    "ar:empty-1280:noApiOnLoad",
+    "ar:empty-1280:noExternalOnLoad",
+    "ar:full-1280:noApiAfterFill",
+    "ar:full-1280:noExternalAfterFill",
+    "ar:what-if-1280:noApi",
+    "ar:reload-1280:noApiOnReload",
+    "ar:empty-393:noApiMobile"
+  ],
+  "checks": [
+    {
+      "locale": "en",
+      "phase": "empty-1280",
+      "lang": "en",
+      "title": "Hair Loss Tracker",
+      "state": "EMPTY",
+      "boxes": 12,
+      "primary": "",
+      "width": 1265,
+      "scrollWidth": 1265,
+      "aiPanelPresent": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "flags": {
+        "titleOk": true,
+        "stateOk": true,
+        "blanksOk": true,
+        "boxesOk": true,
+        "coresOk": true,
+        "fieldsOk": true,
+        "noStaleDht": true,
+        "noSaveControls": true,
+        "noAiPanel": true,
+        "noApiOnLoad": false,
+        "noExternalOnLoad": false
+      }
+    },
+    {
+      "locale": "en",
+      "phase": "full-1280",
+      "lang": "en",
+      "title": "Hair Loss Tracker",
+      "state": "FULL",
+      "boxes": 12,
+      "primary": "40.0",
+      "width": 1265,
+      "scrollWidth": 1265,
+      "aiPanelPresent": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "flags": {
+        "titleOk": true,
+        "stateOk": true,
+        "stateTitleOk": true,
+        "primaryOk": true,
+        "entriesOk": true,
+        "rangeOk": true,
+        "changeOk": true,
+        "directionOk": true,
+        "trendOk": true,
+        "historyOk": true,
+        "boxesOk": true,
+        "coresOk": true,
+        "noClinicalClaim": true,
+        "noDose": true,
+        "noNetworkDuringFill": true,
+        "noApiAfterFill": false,
+        "noExternalAfterFill": false,
+        "noAiPanelAfterFill": true,
+        "noHealthStorage": true,
+        "noOverflow": true,
+        "exportEnabled": true
+      }
+    },
+    {
+      "locale": "en",
+      "phase": "what-if-1280",
+      "lang": "en",
+      "title": "Hair Loss Tracker",
+      "state": "FULL",
+      "boxes": 12,
+      "primary": "40.0",
+      "width": 1265,
+      "scrollWidth": 1265,
+      "aiPanelPresent": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "flags": {
+        "scenarioOk": true,
+        "boxesOk": true,
+        "noNetwork": true,
+        "noApi": false
+      }
+    },
+    {
+      "locale": "en",
+      "phase": "reload-1280",
+      "lang": "en",
+      "title": "Hair Loss Tracker",
+      "state": "EMPTY",
+      "boxes": 12,
+      "primary": "",
+      "width": 1265,
+      "scrollWidth": 1265,
+      "aiPanelPresent": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/",
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "flags": {
+        "stateOk": true,
+        "blanksOk": true,
+        "noPrimary": true,
+        "boxesOk": true,
+        "noNetworkOnReload": true,
+        "noApiOnReload": false,
+        "noAiPanelOnReload": true
+      }
+    },
+    {
+      "locale": "en",
+      "phase": "empty-393",
+      "lang": "en",
+      "title": "Hair Loss Tracker",
+      "state": "EMPTY",
+      "boxes": 12,
+      "primary": "",
+      "width": 393,
+      "scrollWidth": 393,
+      "aiPanelPresent": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "flags": {
+        "stateOk": true,
+        "blanksOk": true,
+        "boxesOk": true,
+        "noOverflow": true,
+        "widthOk": true,
+        "noAiPanelMobile": true,
+        "noApiMobile": false
+      }
+    },
+    {
+      "locale": "ar",
+      "phase": "empty-1280",
+      "lang": "ar",
+      "title": "متتبع تساقط الشعر",
+      "state": "EMPTY",
+      "boxes": 12,
+      "primary": "",
+      "width": 1265,
+      "scrollWidth": 1265,
+      "aiPanelPresent": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "flags": {
+        "titleOk": true,
+        "stateOk": true,
+        "blanksOk": true,
+        "boxesOk": true,
+        "coresOk": true,
+        "fieldsOk": true,
+        "noStaleDht": true,
+        "noSaveControls": true,
+        "noAiPanel": true,
+        "noApiOnLoad": false,
+        "noExternalOnLoad": false
+      }
+    },
+    {
+      "locale": "ar",
+      "phase": "full-1280",
+      "lang": "ar",
+      "title": "متتبع تساقط الشعر",
+      "state": "FULL",
+      "boxes": 12,
+      "primary": "40.0",
+      "width": 1265,
+      "scrollWidth": 1265,
+      "aiPanelPresent": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "flags": {
+        "titleOk": true,
+        "stateOk": true,
+        "stateTitleOk": true,
+        "primaryOk": true,
+        "entriesOk": true,
+        "rangeOk": true,
+        "changeOk": true,
+        "directionOk": true,
+        "trendOk": true,
+        "historyOk": true,
+        "boxesOk": true,
+        "coresOk": true,
+        "noClinicalClaim": true,
+        "noDose": true,
+        "noNetworkDuringFill": true,
+        "noApiAfterFill": false,
+        "noExternalAfterFill": false,
+        "noAiPanelAfterFill": true,
+        "noHealthStorage": true,
+        "noOverflow": true,
+        "exportEnabled": true
+      }
+    },
+    {
+      "locale": "ar",
+      "phase": "what-if-1280",
+      "lang": "ar",
+      "title": "متتبع تساقط الشعر",
+      "state": "FULL",
+      "boxes": 12,
+      "primary": "40.0",
+      "width": 1265,
+      "scrollWidth": 1265,
+      "aiPanelPresent": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "flags": {
+        "scenarioOk": true,
+        "boxesOk": true,
+        "noNetwork": true,
+        "noApi": false
+      }
+    },
+    {
+      "locale": "ar",
+      "phase": "reload-1280",
+      "lang": "ar",
+      "title": "متتبع تساقط الشعر",
+      "state": "EMPTY",
+      "boxes": 12,
+      "primary": "",
+      "width": 1265,
+      "scrollWidth": 1265,
+      "aiPanelPresent": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/",
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "flags": {
+        "stateOk": true,
+        "blanksOk": true,
+        "noPrimary": true,
+        "boxesOk": true,
+        "noNetworkOnReload": true,
+        "noApiOnReload": false,
+        "noAiPanelOnReload": true
+      }
+    },
+    {
+      "locale": "ar",
+      "phase": "empty-393",
+      "lang": "ar",
+      "title": "متتبع تساقط الشعر",
+      "state": "EMPTY",
+      "boxes": 12,
+      "primary": "",
+      "width": 393,
+      "scrollWidth": 393,
+      "aiPanelPresent": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "flags": {
+        "stateOk": true,
+        "blanksOk": true,
+        "boxesOk": true,
+        "noOverflow": true,
+        "widthOk": true,
+        "noAiPanelMobile": true,
+        "noApiMobile": false
+      }
+    }
+  ]
+}

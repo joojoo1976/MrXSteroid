@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-01T08:52:49.364Z",
+  "baseUrl": "http://127.0.0.1:3103",
+  "buildId": "8__ifZf0CoYevHF_CAGP-",
+  "commit": "622f3375259890fc6b0fa49c9ad8fb9ed41ff09d",
+  "routes": [
+    {
+      "id": "en",
+      "href": "/smarttools/hormonal-health/tool-067-estrogen-balance-calculator",
+      "expectedTitle": "Estrogen Balance Calculator",
+      "expectedLang": "en",
+      "status": 200,
+      "bytes": 89706,
+      "h1": "Estrogen Balance Calculator",
+      "lang": "en",
+      "dir": "ltr",
+      "canonical": "https://mrxsteroid.com/smarttools/hormonal-health/tool-067-estrogen-balance-calculator",
+      "boxes": 12,
+      "cores": 5,
+      "titleMatches": true,
+      "langMatches": true,
+      "dirMatches": true,
+      "hasNoRating": true,
+      "hasNoAiPanel": true,
+      "htmlFile": "route-en.html"
+    },
+    {
+      "id": "ar",
+      "href": "/ar/smarttools/hormonal-health/tool-067-estrogen-balance-calculator",
+      "expectedTitle": "حاسبة التوازن الإستروجيني",
+      "expectedLang": "ar",
+      "status": 200,
+      "bytes": 92618,
+      "h1": "حاسبة التوازن الإستروجيني",
+      "lang": "ar",
+      "dir": "rtl",
+      "canonical": "https://mrxsteroid.com/smarttools/hormonal-health/tool-067-estrogen-balance-calculator",
+      "boxes": 12,
+      "cores": 5,
+      "titleMatches": true,
+      "langMatches": true,
+      "dirMatches": true,
+      "hasNoRating": true,
+      "hasNoAiPanel": true,
+      "htmlFile": "route-ar.html"
+    }
+  ],
+  "legacy": {
+    "status": 308,
+    "location": "/smarttools/hormonal-health/tool-067-estrogen-balance-calculator",
+    "redirectsToCanonical": true
+  },
+  "failures": []
+}

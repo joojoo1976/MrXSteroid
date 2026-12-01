@@ -1,0 +1,1080 @@
+{
+  "results": [
+    {
+      "locale": "en",
+      "phase": "empty-1280",
+      "url": "http://localhost:3102/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Hair Loss Tracker",
+      "state": "EMPTY",
+      "stateTitle": "No entries yet",
+      "blanks": [
+        "",
+        ""
+      ],
+      "boxes": 12,
+      "boxNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "cores": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "fields": 2,
+      "primary": "",
+      "entries": "",
+      "range": "",
+      "change": "",
+      "direction": "",
+      "stageRecord": "",
+      "trend": "",
+      "stage": "",
+      "clinical": "",
+      "dht": "",
+      "history": "11. History\nNOT_AVAILABLE\n\nHistory is unavailable in this build.\n\nW18 is not approved: no draft, database, cloud storage, sync or history is implemented. Refreshing clears the entries.",
+      "whatIf": "",
+      "text": "HOME\nFEATURES\nSMART TOOLS\nPREMIUM\nChoose your plan\nCONTACT US\nعربي\nMACHINE TRANSLATION UNAVAILABLE\nIMP\nLogin\nCreate Account\nMACRO CALCULATOR\nBODY FAT CALCULATOR\nINTERACTIVE INJECTION MAP\nHALF-LIFE SIMULATOR\nSMART LAB REFERENCE\nGENETIC POTENTIAL CALCULATOR\nCYCLE CALENDAR EXPORTER\nHome\n/\nSmart Tools\n/\nMedical Monitoring & Safety\n/\nHair Loss Tracker\nTool progress\n70/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting, especially on hormonal, medical or injection-related findings.\n\nHair Loss Tracker\n\nDescriptive tracking of self-reported weekly shed counts. Not a diagnosis, clinical stage or prediction.\n\nYour entries\n\nNo values are prefilled. Start from an empty page.\n\nWeekly shed counts\nEnter 3 to 12 whole numbers (0–500), separated by commas, spaces or new lines. · counts/week\nNorwood stage (optional)\nNot provided\nNot sure / prefer not to say\nStage 1 (self-reported)\nStage 2 (self-reported)\nStage 3 (self-reported)\nStage 4 (self-reported)\nStage 5 (self-reported)\nStage 6 (self-reported)\nStage 7 (self-reported)\nYour own selection only; it is not inferred or interpreted.\nNo entries yet\n\nEnter 3–12 weekly counts. No values are prefilled.\n\nLimits of this tracker\nCounts are self-reported, not instrumented.\nWashing, combing, styling and season can change a count.\nA change in counts does not prove biological change.\nNo normal/abnormal threshold, stage band or reference range.\nNo future-loss prediction, photo density or treatment response.\nNo persistence: refreshing clears entries (W18 is not approved).\n\nThis page computes locally. Nothing is saved, synced or sent to AI. Refreshing clears all entries.\n\nGENIUS-12 result surface\n\nTwelve boxes. CORE-5 is 2, 3, 7, 9, 12. Values come only from your entries or arithmetic.\n\n1. Summary\nENGINE\nState\nEMPTY\nWeeks entered\n0\nReported average\nNOT_AVAILABLE\nSuppressed claims\n10\n2. Primary result\nENGINE · CORE C1\n\nEnter 3–12 weekly counts. No values are prefilled.\n\n3. Formula\nSTATIC · CORE C2\n\naverage = (sum of entered weekly counts) / number of weeks\n\nreported change = last count - first count\n\nConstants: None — no threshold, band or conversion factor\n\n4. Inputs summary\nENGINE\n\nEnter 3–12 weekly counts. No values are prefilled.\n\n5. What-if\nENGINE\n\nScenario (not a forecast)\n\nReplace the latest weekly count with\n\nNot available\n\n6. Sensitivity\nENGINE\n\nEnter at least 3 counts to see arithmetic sensitivity.\n\n7. Safety and limits\nSTATIC · CORE C3\n\nWhat this tool does not do\n\nNo diagnosis, cause or clinical assessment.\nNo normal/abnormal threshold, stage band or reference range.\nNo future hair-loss prediction or density estimate.\nNo photo, camera or image analysis.\nNo 5-ARI, drug, dose, cycle or treatment-success advice.\n\n10 suppressed · E0\n\n8. Cross-tool\nSTATIC\nProstate Health Manager\n\nSeparate manual tool; no values are transferred.\n\nMANUAL RE-ENTRY ONLY\nAromatase Conversion Calculator\n\nSeparate manual tool; no values are transferred.\n\nMANUAL RE-ENTRY ONLY\n\nLinks only. Nothing is prefilled or transferred.\n\n9. Evidence\nNOT_AVAILABLE · CORE C4\n\nOnly the arithmetic definitions are sourced: mean, min, max and first-to-last difference (E1, arithmetic definition).\n\nArithmetic mean, minimum, maximum and first-to-last difference (E1)\n\nNo approved clinical source pack, population threshold or reference range exists for Tool 061.\n\n0 approved clinical sources\n\n10. Export\nENGINE\n\nDownload a local CSV of the entered counts and arithmetic. The file is created in your browser; nothing is uploaded.\n\nDownload CSV\n11. History\nNOT_AVAILABLE\n\nHistory is unavailable in this build.\n\nW18 is not approved: no draft, database, cloud storage, sync or history is implemented. Refreshing clears the entries.\n\n12. Feedback and next actions\nNOT_AVAILABLE · CORE C5\n\nYour rating stays on this page only.\n\nHow useful is this page?\n\n1\n2\n3\n4\n5\n\nNo rating, comment or outcome is transmitted.\n\nNext actions\n\nCheck that the counting method was consistent across weeks.\nRemember that washing, combing, styling and season can change a count.\nIf you are concerned, seek a qualified clinician; this tool cannot assess urgency.\n5-Alpha Conversion Calculator\nProstate Health Manager\n\nmrx.tool.061-hair-loss-tracker · v1.0.0\n\nTool progress\n70/268\n← 5-Alpha Conversion Calculator\nProstate Health Manager →\nVERIFIED PAYMENT GATEWAYS & SECURE PROCESSING\n\n256-Bit SSL encrypted transactions compliant with CBE and PCI-DSS Level 1\n\n100% Secure Checkout\nEGYPT (EGP)\nInstaPay IPN\nلحظي ⚡\nVodafone Cash & Wallets\nفوري\nVisa / MC / Meeza\nبنكي\nAman & Masary Kiosks\nنقدي\nINTERNATIONAL (USD)\nStripe & Apple Pay\n256-BIT\nPayPal Express\nGLOBAL\nInternational Cards\nPCI-DSS\nM\nr\n.\nX\n\nPrecision metabolic protocol engine — body-composition modeling, adaptive nutrition & performance engineering.\n\nGENERAL MENU\nHOME\nABOUT US\nCHOOSE YOUR PLAN\nSCIENTIFIC BLOG\nCAREERS & OPPORTUNITIES\nSITEMAP\nCOMMERCIAL\nPLANS\nSHIPPING POLICY\nRETURN & EXCHANGE POLICY\nREFUND POLICY\nINTERNATIONAL LEGAL\nPRIVACY POLICY\nTERMS OF SERVICE\nCOOKIE POLICY\nLEGAL DISCLAIMER\nMEDICAL DISCLAIMER & HIGH-RISK WARNING\nSUPPORT & HELP\nCONTACT THE SOURCE\nSUPPORT & HELP CENTER\nFREQUENTLY ASKED QUESTIONS\nGLOBAL COMPLIANCE\nACCESSIBILITY STATEMENT\nGDPR COMPLIANCE\nCCPA COMPLIANCE\nAll rights reserved © 2025 George Mourice • \n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+      "overflow": false,
+      "width": 1265,
+      "scrollWidth": 1265,
+      "net": [],
+      "storage": {
+        "local": 3,
+        "session": 0,
+        "cookie": "mrx_locale=en"
+      },
+      "local": 3,
+      "session": 0,
+      "cookie": "mrx_locale=en",
+      "localEntries": {
+        "theme": "dark",
+        "mrx_theme": "dark",
+        "mrx_ui_theme": "dark"
+      },
+      "sessionEntries": {},
+      "healthStorageLeak": false,
+      "aiPanelPresent": false,
+      "exportDisabled": true,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "titleOk": true,
+      "stateOk": true,
+      "blanksOk": true,
+      "boxesOk": true,
+      "coresOk": true,
+      "fieldsOk": true,
+      "noStaleDht": true,
+      "noSaveControls": true,
+      "noAiPanel": true,
+      "noApiOnLoad": false,
+      "noExternalOnLoad": false
+    },
+    {
+      "file": "tool-061-en-1280-empty.png",
+      "width": 1280,
+      "height": 2879
+    },
+    {
+      "locale": "en",
+      "phase": "full-1280",
+      "url": "http://localhost:3102/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Hair Loss Tracker",
+      "state": "FULL",
+      "stateTitle": "Descriptive result",
+      "blanks": [
+        "30, 40, 50",
+        "unknown"
+      ],
+      "boxes": 12,
+      "boxNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "cores": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "fields": 2,
+      "primary": "40.0",
+      "entries": "3",
+      "range": "30–50",
+      "change": "+20.0",
+      "direction": "Increased",
+      "stageRecord": "Not reported",
+      "trend": "Trend interpretationNOT AVAILABLENo validated model maps reported counts to a hair-loss trend.",
+      "stage": "Stage interpretationNOT AVAILABLENo approved Norwood banding is used; your selection is recorded, not interpreted.",
+      "clinical": "Clinical assessmentNOT AVAILABLEThis tool does not diagnose hair loss or identify a cause.",
+      "dht": "DHT analysisNOT AVAILABLENo DHT input, assay or validated inference exists in this tool.",
+      "history": "11. History\nNOT_AVAILABLE\n\nHistory is unavailable in this build.\n\nW18 is not approved: no draft, database, cloud storage, sync or history is implemented. Refreshing clears the entries.",
+      "whatIf": "",
+      "text": "HOME\nFEATURES\nSMART TOOLS\nPREMIUM\nChoose your plan\nCONTACT US\nعربي\nMACHINE TRANSLATION UNAVAILABLE\nIMP\nLogin\nCreate Account\nMACRO CALCULATOR\nBODY FAT CALCULATOR\nINTERACTIVE INJECTION MAP\nHALF-LIFE SIMULATOR\nSMART LAB REFERENCE\nGENETIC POTENTIAL CALCULATOR\nCYCLE CALENDAR EXPORTER\nHome\n/\nSmart Tools\n/\nMedical Monitoring & Safety\n/\nHair Loss Tracker\nTool progress\n70/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting, especially on hormonal, medical or injection-related findings.\n\nHair Loss Tracker\n\nDescriptive tracking of self-reported weekly shed counts. Not a diagnosis, clinical stage or prediction.\n\nYour entries\n\nNo values are prefilled. Start from an empty page.\n\nWeekly shed counts\nEnter 3 to 12 whole numbers (0–500), separated by commas, spaces or new lines. · counts/week\nNorwood stage (optional)\nNot provided\nNot sure / prefer not to say\nStage 1 (self-reported)\nStage 2 (self-reported)\nStage 3 (self-reported)\nStage 4 (self-reported)\nStage 5 (self-reported)\nStage 6 (self-reported)\nStage 7 (self-reported)\nYour own selection only; it is not inferred or interpreted.\nDescriptive result\n\nDescriptive arithmetic only; clinical interpretation is not available.\n\nReported average weekly shed count\n\n40.0\n\nArithmetic mean of the entered counts, not a clinical measurement.\n\nWeeks entered\n3\nEntered range\n30–50\nFirst-to-last change\n+20.0\nNumeric direction\nIncreased\nSelf-reported Norwood stage\nNot reported\n\nTrend interpretation\n\nNOT AVAILABLE\n\nNo validated model maps reported counts to a hair-loss trend.\n\nStage interpretation\n\nNOT AVAILABLE\n\nNo approved Norwood banding is used; your selection is recorded, not interpreted.\n\nClinical assessment\n\nNOT AVAILABLE\n\nThis tool does not diagnose hair loss or identify a cause.\n\nDHT analysis\n\nNOT AVAILABLE\n\nNo DHT input, assay or validated inference exists in this tool.\n\nLimits of this tracker\nCounts are self-reported, not instrumented.\nWashing, combing, styling and season can change a count.\nA change in counts does not prove biological change.\nNo normal/abnormal threshold, stage band or reference range.\nNo future-loss prediction, photo density or treatment response.\nNo persistence: refreshing clears entries (W18 is not approved).\n\nThis page computes locally. Nothing is saved, synced or sent to AI. Refreshing clears all entries.\n\nGENIUS-12 result surface\n\nTwelve boxes. CORE-5 is 2, 3, 7, 9, 12. Values come only from your entries or arithmetic.\n\n1. Summary\nENGINE\nState\nFULL\nWeeks entered\n3\nReported average\n40.0\nSuppressed claims\n10\n2. Primary result\nENGINE · CORE C1\n\nReported average weekly shed count\n\n40.0\n\nArithmetic mean of the entered counts, not a clinical measurement.\n\nTrend interpretation: NOT_AVAILABLE\n\nNo validated model maps reported counts to a hair-loss trend.\n\nStage interpretation: NOT_AVAILABLE\n\nNo approved Norwood banding is used; your selection is recorded, not interpreted.\n\n3. Formula\nSTATIC · CORE C2\n\naverage = (sum of entered weekly counts) / number of weeks\n\nreported change = last count - first count\n\nConstants: None — no threshold, band or conversion factor\n\n4. Inputs summary\nENGINE\nEntered weekly shed counts\nWeek\tReported count\n1\t30\n2\t40\n3\t50\nSelf-reported Norwood stage\nNot reported\nAverage\n40.0\nRange\n30–50\nFirst-to-last change\n20.0\nNumeric direction\nIncreased\n5. What-if\nENGINE\n\nScenario (not a forecast)\n\nReplace the latest weekly count with\n\nNot available\n\n6. Sensitivity\nENGINE\n\nWith 3 weeks entered, a one-count change in a single week moves the arithmetic mean by 0.3333 counts/week. This is arithmetic sensitivity, not a forecast.\n\n7. Safety and limits\nSTATIC · CORE C3\n\nWhat this tool does not do\n\nNo diagnosis, cause or clinical assessment.\nNo normal/abnormal threshold, stage band or reference range.\nNo future hair-loss prediction or density estimate.\nNo photo, camera or image analysis.\nNo 5-ARI, drug, dose, cycle or treatment-success advice.\n\n10 suppressed · E0\n\n8. Cross-tool\nSTATIC\nProstate Health Manager\n\nSeparate manual tool; no values are transferred.\n\nMANUAL RE-ENTRY ONLY\nAromatase Conversion Calculator\n\nSeparate manual tool; no values are transferred.\n\nMANUAL RE-ENTRY ONLY\n\nLinks only. Nothing is prefilled or transferred.\n\n9. Evidence\nNOT_AVAILABLE · CORE C4\n\nOnly the arithmetic definitions are sourced: mean, min, max and first-to-last difference (E1, arithmetic definition).\n\nArithmetic mean, minimum, maximum and first-to-last difference (E1)\n\nNo approved clinical source pack, population threshold or reference range exists for Tool 061.\n\n0 approved clinical sources\n\n10. Export\nENGINE\n\nDownload a local CSV of the entered counts and arithmetic. The file is created in your browser; nothing is uploaded.\n\nDownload CSV\n11. History\nNOT_AVAILABLE\n\nHistory is unavailable in this build.\n\nW18 is not approved: no draft, database, cloud storage, sync or history is implemented. Refreshing clears the entries.\n\n12. Feedback and next actions\nNOT_AVAILABLE · CORE C5\n\nYour rating stays on this page only.\n\nHow useful is this page?\n\n1\n2\n3\n4\n5\n\nNo rating, comment or outcome is transmitted.\n\nNext actions\n\nCheck that the counting method was consistent across weeks.\nRemember that washing, combing, styling and season can change a count.\nIf you are concerned, seek a qualified clinician; this tool cannot assess urgency.\n5-Alpha Conversion Calculator\nProstate Health Manager\n\nmrx.tool.061-hair-loss-tracker · v1.0.0\n\nTool progress\n70/268\n← 5-Alpha Conversion Calculator\nProstate Health Manager →\nVERIFIED PAYMENT GATEWAYS & SECURE PROCESSING\n\n256-Bit SSL encrypted transactions compliant with CBE and PCI-DSS Level 1\n\n100% Secure Checkout\nEGYPT (EGP)\nInstaPay IPN\nلحظي ⚡\nVodafone Cash & Wallets\nفوري\nVisa / MC / Meeza\nبنكي\nAman & Masary Kiosks\nنقدي\nINTERNATIONAL (USD)\nStripe & Apple Pay\n256-BIT\nPayPal Express\nGLOBAL\nInternational Cards\nPCI-DSS\nM\nr\n.\nX\n\nPrecision metabolic protocol engine — body-composition modeling, adaptive nutrition & performance engineering.\n\nGENERAL MENU\nHOME\nABOUT US\nCHOOSE YOUR PLAN\nSCIENTIFIC BLOG\nCAREERS & OPPORTUNITIES\nSITEMAP\nCOMMERCIAL\nPLANS\nSHIPPING POLICY\nRETURN & EXCHANGE POLICY\nREFUND POLICY\nINTERNATIONAL LEGAL\nPRIVACY POLICY\nTERMS OF SERVICE\nCOOKIE POLICY\nLEGAL DISCLAIMER\nMEDICAL DISCLAIMER & HIGH-RISK WARNING\nSUPPORT & HELP\nCONTACT THE SOURCE\nSUPPORT & HELP CENTER\nFREQUENTLY ASKED QUESTIONS\nGLOBAL COMPLIANCE\nACCESSIBILITY STATEMENT\nGDPR COMPLIANCE\nCCPA COMPLIANCE\nKEYWORD DIRECTORY (FALLBACK)\nCurated fallback (100)\nNo weekly comparison\n\nLive keyword data could not be fetched from the intelligence sources — showing the locally stored curated set as a fallback.\n\nAll\nTrending 🔥\nRising 🚀\nGuides 💡\nTools ⚡\nProtocols & Plans 💎\nBuy The Mr X Steroid Ultimate Protocol\nOrder the Official Mr X Steroid Bodybuilding Guide\nFirst Testosterone Only Cycle Dosage\nInstant PDF Download Mr X Anabolic Steroids Encyclopedia\nPost Cycle Therapy Protocol Guide\nMr X Steroid VIP Protocol Pricing and Guarantee\nSteroid Half-Life Simulator\nMr X Steroid Complete Cycle Guide Price\nAnabolic Cycle Architect Pro\nComprehensive Anabolic Steroids Ebook Download\nHow to Recover Natural Hormone Production After Long Cycle\nBest Steroid Cycle for Lean Mass and Hardness\nHow to Cruise on Testosterone Between Blasts\nBodybuilder Blood Work Reference Ranges\nCutting Cycle Macro Breakdown for Bodybuilders\nWhat is TRT Replacement Therapy vs Blast and Cruise\nHCG Dosage During Cycle for Testicular Maintenance\nBlast and Cruise vs Cycling On and Off Long Term Health\nHow to Prevent Gynecomastia on Cycle\nHow Many Weeks Should a First Cycle Last\nHow to Read a Total Testosterone Test\nBest Liver Support Supplements TUDCA and NAC\nTrenbolone Night Sweats and Insomnia Management\nCan You Build Muscle and Lose Fat Simultaneously Body Recomposition\nSteroid Conversion and Bioavailability Calculator\nClenbuterol Dosage and Two Weeks On Two Weeks Off Protocol\nHow to Lower LDL Cholesterol on Cycle Naturally\nHow to Read an Estradiol Ultra-Sensitive Lab Report\nShow All Keywords (+72)\nAll rights reserved © 2025 George Mourice • \n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+      "overflow": false,
+      "width": 1265,
+      "scrollWidth": 1265,
+      "net": [],
+      "storage": {
+        "local": 3,
+        "session": 0,
+        "cookie": "mrx_locale=en"
+      },
+      "local": 6,
+      "session": 0,
+      "cookie": "mrx_locale=en",
+      "localEntries": {
+        "theme": "dark",
+        "advanced_localization_state": "{\"country\":\"EG\",\"language\":\"ar\",\"currency\":{\"code\":\"EGP\",\"symbol\":\"ج.م\",\"rate\":50,\"locale\":\"ar-EG\"},\"direction\":\"rtl\",\"isAutoDetected\":true}",
+        "mrx_locale": "ar-EG",
+        "mrx_ui_theme": "dark",
+        "mrx_currency": "EGP",
+        "mrx_theme": "dark"
+      },
+      "sessionEntries": {},
+      "healthStorageLeak": false,
+      "aiPanelPresent": false,
+      "exportDisabled": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "titleOk": true,
+      "stateOk": true,
+      "stateTitleOk": true,
+      "primaryOk": true,
+      "entriesOk": true,
+      "rangeOk": true,
+      "changeOk": true,
+      "directionOk": true,
+      "trendOk": true,
+      "historyOk": true,
+      "boxesOk": true,
+      "coresOk": true,
+      "noClinicalClaim": true,
+      "noDose": true,
+      "noNetworkDuringFill": true,
+      "noApiAfterFill": false,
+      "noExternalAfterFill": false,
+      "noAiPanelAfterFill": true,
+      "noHealthStorage": true,
+      "noOverflow": true,
+      "exportEnabled": true
+    },
+    {
+      "file": "tool-061-en-1280-full.png",
+      "width": 1280,
+      "height": 3829
+    },
+    {
+      "locale": "en",
+      "phase": "what-if-1280",
+      "url": "http://localhost:3102/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Hair Loss Tracker",
+      "state": "FULL",
+      "stateTitle": "Descriptive result",
+      "blanks": [
+        "30, 40, 50",
+        "unknown"
+      ],
+      "boxes": 12,
+      "boxNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "cores": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "fields": 2,
+      "primary": "40.0",
+      "entries": "3",
+      "range": "30–50",
+      "change": "+20.0",
+      "direction": "Increased",
+      "stageRecord": "Not reported",
+      "trend": "Trend interpretationNOT AVAILABLENo validated model maps reported counts to a hair-loss trend.",
+      "stage": "Stage interpretationNOT AVAILABLENo approved Norwood banding is used; your selection is recorded, not interpreted.",
+      "clinical": "Clinical assessmentNOT AVAILABLEThis tool does not diagnose hair loss or identify a cause.",
+      "dht": "DHT analysisNOT AVAILABLENo DHT input, assay or validated inference exists in this tool.",
+      "history": "11. History\nNOT_AVAILABLE\n\nHistory is unavailable in this build.\n\nW18 is not approved: no draft, database, cloud storage, sync or history is implemented. Refreshing clears the entries.",
+      "whatIf": "Current average: 40.0 → Scenario average: 43.3\n\nOnly the arithmetic changes. This is not a prediction, a clinical scenario or a treatment model.",
+      "text": "HOME\nFEATURES\nSMART TOOLS\nPREMIUM\nChoose your plan\nCONTACT US\nعربي\nMACHINE TRANSLATION UNAVAILABLE\nIMP\nLogin\nCreate Account\nMACRO CALCULATOR\nBODY FAT CALCULATOR\nINTERACTIVE INJECTION MAP\nHALF-LIFE SIMULATOR\nSMART LAB REFERENCE\nGENETIC POTENTIAL CALCULATOR\nCYCLE CALENDAR EXPORTER\nHome\n/\nSmart Tools\n/\nMedical Monitoring & Safety\n/\nHair Loss Tracker\nTool progress\n70/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting, especially on hormonal, medical or injection-related findings.\n\nHair Loss Tracker\n\nDescriptive tracking of self-reported weekly shed counts. Not a diagnosis, clinical stage or prediction.\n\nYour entries\n\nNo values are prefilled. Start from an empty page.\n\nWeekly shed counts\nEnter 3 to 12 whole numbers (0–500), separated by commas, spaces or new lines. · counts/week\nNorwood stage (optional)\nNot provided\nNot sure / prefer not to say\nStage 1 (self-reported)\nStage 2 (self-reported)\nStage 3 (self-reported)\nStage 4 (self-reported)\nStage 5 (self-reported)\nStage 6 (self-reported)\nStage 7 (self-reported)\nYour own selection only; it is not inferred or interpreted.\nDescriptive result\n\nDescriptive arithmetic only; clinical interpretation is not available.\n\nReported average weekly shed count\n\n40.0\n\nArithmetic mean of the entered counts, not a clinical measurement.\n\nWeeks entered\n3\nEntered range\n30–50\nFirst-to-last change\n+20.0\nNumeric direction\nIncreased\nSelf-reported Norwood stage\nNot reported\n\nTrend interpretation\n\nNOT AVAILABLE\n\nNo validated model maps reported counts to a hair-loss trend.\n\nStage interpretation\n\nNOT AVAILABLE\n\nNo approved Norwood banding is used; your selection is recorded, not interpreted.\n\nClinical assessment\n\nNOT AVAILABLE\n\nThis tool does not diagnose hair loss or identify a cause.\n\nDHT analysis\n\nNOT AVAILABLE\n\nNo DHT input, assay or validated inference exists in this tool.\n\nLimits of this tracker\nCounts are self-reported, not instrumented.\nWashing, combing, styling and season can change a count.\nA change in counts does not prove biological change.\nNo normal/abnormal threshold, stage band or reference range.\nNo future-loss prediction, photo density or treatment response.\nNo persistence: refreshing clears entries (W18 is not approved).\n\nThis page computes locally. Nothing is saved, synced or sent to AI. Refreshing clears all entries.\n\nGENIUS-12 result surface\n\nTwelve boxes. CORE-5 is 2, 3, 7, 9, 12. Values come only from your entries or arithmetic.\n\n1. Summary\nENGINE\nState\nFULL\nWeeks entered\n3\nReported average\n40.0\nSuppressed claims\n10\n2. Primary result\nENGINE · CORE C1\n\nReported average weekly shed count\n\n40.0\n\nArithmetic mean of the entered counts, not a clinical measurement.\n\nTrend interpretation: NOT_AVAILABLE\n\nNo validated model maps reported counts to a hair-loss trend.\n\nStage interpretation: NOT_AVAILABLE\n\nNo approved Norwood banding is used; your selection is recorded, not interpreted.\n\n3. Formula\nSTATIC · CORE C2\n\naverage = (sum of entered weekly counts) / number of weeks\n\nreported change = last count - first count\n\nConstants: None — no threshold, band or conversion factor\n\n4. Inputs summary\nENGINE\nEntered weekly shed counts\nWeek\tReported count\n1\t30\n2\t40\n3\t50\nSelf-reported Norwood stage\nNot reported\nAverage\n40.0\nRange\n30–50\nFirst-to-last change\n20.0\nNumeric direction\nIncreased\n5. What-if\nENGINE\n\nScenario (not a forecast)\n\nReplace the latest weekly count with\n\nCurrent average: 40.0 → Scenario average: 43.3\n\nOnly the arithmetic changes. This is not a prediction, a clinical scenario or a treatment model.\n\n6. Sensitivity\nENGINE\n\nWith 3 weeks entered, a one-count change in a single week moves the arithmetic mean by 0.3333 counts/week. This is arithmetic sensitivity, not a forecast.\n\n7. Safety and limits\nSTATIC · CORE C3\n\nWhat this tool does not do\n\nNo diagnosis, cause or clinical assessment.\nNo normal/abnormal threshold, stage band or reference range.\nNo future hair-loss prediction or density estimate.\nNo photo, camera or image analysis.\nNo 5-ARI, drug, dose, cycle or treatment-success advice.\n\n10 suppressed · E0\n\n8. Cross-tool\nSTATIC\nProstate Health Manager\n\nSeparate manual tool; no values are transferred.\n\nMANUAL RE-ENTRY ONLY\nAromatase Conversion Calculator\n\nSeparate manual tool; no values are transferred.\n\nMANUAL RE-ENTRY ONLY\n\nLinks only. Nothing is prefilled or transferred.\n\n9. Evidence\nNOT_AVAILABLE · CORE C4\n\nOnly the arithmetic definitions are sourced: mean, min, max and first-to-last difference (E1, arithmetic definition).\n\nArithmetic mean, minimum, maximum and first-to-last difference (E1)\n\nNo approved clinical source pack, population threshold or reference range exists for Tool 061.\n\n0 approved clinical sources\n\n10. Export\nENGINE\n\nDownload a local CSV of the entered counts and arithmetic. The file is created in your browser; nothing is uploaded.\n\nDownload CSV\n11. History\nNOT_AVAILABLE\n\nHistory is unavailable in this build.\n\nW18 is not approved: no draft, database, cloud storage, sync or history is implemented. Refreshing clears the entries.\n\n12. Feedback and next actions\nNOT_AVAILABLE · CORE C5\n\nYour rating stays on this page only.\n\nHow useful is this page?\n\n1\n2\n3\n4\n5\n\nNo rating, comment or outcome is transmitted.\n\nNext actions\n\nCheck that the counting method was consistent across weeks.\nRemember that washing, combing, styling and season can change a count.\nIf you are concerned, seek a qualified clinician; this tool cannot assess urgency.\n5-Alpha Conversion Calculator\nProstate Health Manager\n\nmrx.tool.061-hair-loss-tracker · v1.0.0\n\nTool progress\n70/268\n← 5-Alpha Conversion Calculator\nProstate Health Manager →\nVERIFIED PAYMENT GATEWAYS & SECURE PROCESSING\n\n256-Bit SSL encrypted transactions compliant with CBE and PCI-DSS Level 1\n\n100% Secure Checkout\nEGYPT (EGP)\nInstaPay IPN\nلحظي ⚡\nVodafone Cash & Wallets\nفوري\nVisa / MC / Meeza\nبنكي\nAman & Masary Kiosks\nنقدي\nINTERNATIONAL (USD)\nStripe & Apple Pay\n256-BIT\nPayPal Express\nGLOBAL\nInternational Cards\nPCI-DSS\nM\nr\n.\nX\n\nPrecision metabolic protocol engine — body-composition modeling, adaptive nutrition & performance engineering.\n\nGENERAL MENU\nHOME\nABOUT US\nCHOOSE YOUR PLAN\nSCIENTIFIC BLOG\nCAREERS & OPPORTUNITIES\nSITEMAP\nCOMMERCIAL\nPLANS\nSHIPPING POLICY\nRETURN & EXCHANGE POLICY\nREFUND POLICY\nINTERNATIONAL LEGAL\nPRIVACY POLICY\nTERMS OF SERVICE\nCOOKIE POLICY\nLEGAL DISCLAIMER\nMEDICAL DISCLAIMER & HIGH-RISK WARNING\nSUPPORT & HELP\nCONTACT THE SOURCE\nSUPPORT & HELP CENTER\nFREQUENTLY ASKED QUESTIONS\nGLOBAL COMPLIANCE\nACCESSIBILITY STATEMENT\nGDPR COMPLIANCE\nCCPA COMPLIANCE\nKEYWORD DIRECTORY (FALLBACK)\nCurated fallback (100)\nNo weekly comparison\n\nLive keyword data could not be fetched from the intelligence sources — showing the locally stored curated set as a fallback.\n\nAll\nTrending 🔥\nRising 🚀\nGuides 💡\nTools ⚡\nProtocols & Plans 💎\nBuy The Mr X Steroid Ultimate Protocol\nOrder the Official Mr X Steroid Bodybuilding Guide\nFirst Testosterone Only Cycle Dosage\nInstant PDF Download Mr X Anabolic Steroids Encyclopedia\nPost Cycle Therapy Protocol Guide\nMr X Steroid VIP Protocol Pricing and Guarantee\nSteroid Half-Life Simulator\nMr X Steroid Complete Cycle Guide Price\nAnabolic Cycle Architect Pro\nComprehensive Anabolic Steroids Ebook Download\nHow to Recover Natural Hormone Production After Long Cycle\nBest Steroid Cycle for Lean Mass and Hardness\nHow to Cruise on Testosterone Between Blasts\nBodybuilder Blood Work Reference Ranges\nCutting Cycle Macro Breakdown for Bodybuilders\nWhat is TRT Replacement Therapy vs Blast and Cruise\nHCG Dosage During Cycle for Testicular Maintenance\nBlast and Cruise vs Cycling On and Off Long Term Health\nHow to Prevent Gynecomastia on Cycle\nHow Many Weeks Should a First Cycle Last\nHow to Read a Total Testosterone Test\nBest Liver Support Supplements TUDCA and NAC\nTrenbolone Night Sweats and Insomnia Management\nCan You Build Muscle and Lose Fat Simultaneously Body Recomposition\nSteroid Conversion and Bioavailability Calculator\nClenbuterol Dosage and Two Weeks On Two Weeks Off Protocol\nHow to Lower LDL Cholesterol on Cycle Naturally\nHow to Read an Estradiol Ultra-Sensitive Lab Report\nShow All Keywords (+72)\nAll rights reserved © 2025 George Mourice • \n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+      "overflow": false,
+      "width": 1265,
+      "scrollWidth": 1265,
+      "net": [],
+      "storage": {
+        "local": 3,
+        "session": 0,
+        "cookie": "mrx_locale=en"
+      },
+      "local": 6,
+      "session": 0,
+      "cookie": "mrx_locale=en",
+      "localEntries": {
+        "theme": "dark",
+        "advanced_localization_state": "{\"country\":\"EG\",\"language\":\"ar\",\"currency\":{\"code\":\"EGP\",\"symbol\":\"ج.م\",\"rate\":50,\"locale\":\"ar-EG\"},\"direction\":\"rtl\",\"isAutoDetected\":true}",
+        "mrx_locale": "ar-EG",
+        "mrx_ui_theme": "dark",
+        "mrx_currency": "EGP",
+        "mrx_theme": "dark"
+      },
+      "sessionEntries": {},
+      "healthStorageLeak": false,
+      "aiPanelPresent": false,
+      "exportDisabled": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "scenarioOk": true,
+      "boxesOk": true,
+      "noNetwork": true,
+      "noApi": false
+    },
+    {
+      "file": "tool-061-en-1280-whatif.png",
+      "width": 1280,
+      "height": 3870
+    },
+    {
+      "locale": "en",
+      "phase": "reload-1280",
+      "url": "http://localhost:3102/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Hair Loss Tracker",
+      "state": "EMPTY",
+      "stateTitle": "No entries yet",
+      "blanks": [
+        "",
+        ""
+      ],
+      "boxes": 12,
+      "boxNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "cores": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "fields": 2,
+      "primary": "",
+      "entries": "",
+      "range": "",
+      "change": "",
+      "direction": "",
+      "stageRecord": "",
+      "trend": "",
+      "stage": "",
+      "clinical": "",
+      "dht": "",
+      "history": "11. History\nNOT_AVAILABLE\n\nHistory is unavailable in this build.\n\nW18 is not approved: no draft, database, cloud storage, sync or history is implemented. Refreshing clears the entries.",
+      "whatIf": "",
+      "text": "HOME\nFEATURES\nSMART TOOLS\nPREMIUM\nChoose your plan\nCONTACT US\nعربي\nMACHINE TRANSLATION UNAVAILABLE\nIMP\nLogin\nCreate Account\nMACRO CALCULATOR\nBODY FAT CALCULATOR\nINTERACTIVE INJECTION MAP\nHALF-LIFE SIMULATOR\nSMART LAB REFERENCE\nGENETIC POTENTIAL CALCULATOR\nCYCLE CALENDAR EXPORTER\nHome\n/\nSmart Tools\n/\nMedical Monitoring & Safety\n/\nHair Loss Tracker\nTool progress\n70/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting, especially on hormonal, medical or injection-related findings.\n\nHair Loss Tracker\n\nDescriptive tracking of self-reported weekly shed counts. Not a diagnosis, clinical stage or prediction.\n\nYour entries\n\nNo values are prefilled. Start from an empty page.\n\nWeekly shed counts\nEnter 3 to 12 whole numbers (0–500), separated by commas, spaces or new lines. · counts/week\nNorwood stage (optional)\nNot provided\nNot sure / prefer not to say\nStage 1 (self-reported)\nStage 2 (self-reported)\nStage 3 (self-reported)\nStage 4 (self-reported)\nStage 5 (self-reported)\nStage 6 (self-reported)\nStage 7 (self-reported)\nYour own selection only; it is not inferred or interpreted.\nNo entries yet\n\nEnter 3–12 weekly counts. No values are prefilled.\n\nLimits of this tracker\nCounts are self-reported, not instrumented.\nWashing, combing, styling and season can change a count.\nA change in counts does not prove biological change.\nNo normal/abnormal threshold, stage band or reference range.\nNo future-loss prediction, photo density or treatment response.\nNo persistence: refreshing clears entries (W18 is not approved).\n\nThis page computes locally. Nothing is saved, synced or sent to AI. Refreshing clears all entries.\n\nGENIUS-12 result surface\n\nTwelve boxes. CORE-5 is 2, 3, 7, 9, 12. Values come only from your entries or arithmetic.\n\n1. Summary\nENGINE\nState\nEMPTY\nWeeks entered\n0\nReported average\nNOT_AVAILABLE\nSuppressed claims\n10\n2. Primary result\nENGINE · CORE C1\n\nEnter 3–12 weekly counts. No values are prefilled.\n\n3. Formula\nSTATIC · CORE C2\n\naverage = (sum of entered weekly counts) / number of weeks\n\nreported change = last count - first count\n\nConstants: None — no threshold, band or conversion factor\n\n4. Inputs summary\nENGINE\n\nEnter 3–12 weekly counts. No values are prefilled.\n\n5. What-if\nENGINE\n\nScenario (not a forecast)\n\nReplace the latest weekly count with\n\nNot available\n\n6. Sensitivity\nENGINE\n\nEnter at least 3 counts to see arithmetic sensitivity.\n\n7. Safety and limits\nSTATIC · CORE C3\n\nWhat this tool does not do\n\nNo diagnosis, cause or clinical assessment.\nNo normal/abnormal threshold, stage band or reference range.\nNo future hair-loss prediction or density estimate.\nNo photo, camera or image analysis.\nNo 5-ARI, drug, dose, cycle or treatment-success advice.\n\n10 suppressed · E0\n\n8. Cross-tool\nSTATIC\nProstate Health Manager\n\nSeparate manual tool; no values are transferred.\n\nMANUAL RE-ENTRY ONLY\nAromatase Conversion Calculator\n\nSeparate manual tool; no values are transferred.\n\nMANUAL RE-ENTRY ONLY\n\nLinks only. Nothing is prefilled or transferred.\n\n9. Evidence\nNOT_AVAILABLE · CORE C4\n\nOnly the arithmetic definitions are sourced: mean, min, max and first-to-last difference (E1, arithmetic definition).\n\nArithmetic mean, minimum, maximum and first-to-last difference (E1)\n\nNo approved clinical source pack, population threshold or reference range exists for Tool 061.\n\n0 approved clinical sources\n\n10. Export\nENGINE\n\nDownload a local CSV of the entered counts and arithmetic. The file is created in your browser; nothing is uploaded.\n\nDownload CSV\n11. History\nNOT_AVAILABLE\n\nHistory is unavailable in this build.\n\nW18 is not approved: no draft, database, cloud storage, sync or history is implemented. Refreshing clears the entries.\n\n12. Feedback and next actions\nNOT_AVAILABLE · CORE C5\n\nYour rating stays on this page only.\n\nHow useful is this page?\n\n1\n2\n3\n4\n5\n\nNo rating, comment or outcome is transmitted.\n\nNext actions\n\nCheck that the counting method was consistent across weeks.\nRemember that washing, combing, styling and season can change a count.\nIf you are concerned, seek a qualified clinician; this tool cannot assess urgency.\n5-Alpha Conversion Calculator\nProstate Health Manager\n\nmrx.tool.061-hair-loss-tracker · v1.0.0\n\nTool progress\n70/268\n← 5-Alpha Conversion Calculator\nProstate Health Manager →\nVERIFIED PAYMENT GATEWAYS & SECURE PROCESSING\n\n256-Bit SSL encrypted transactions compliant with CBE and PCI-DSS Level 1\n\n100% Secure Checkout\nEGYPT (EGP)\nInstaPay IPN\nلحظي ⚡\nVodafone Cash & Wallets\nفوري\nVisa / MC / Meeza\nبنكي\nAman & Masary Kiosks\nنقدي\nINTERNATIONAL (USD)\nStripe & Apple Pay\n256-BIT\nPayPal Express\nGLOBAL\nInternational Cards\nPCI-DSS\nM\nr\n.\nX\n\nPrecision metabolic protocol engine — body-composition modeling, adaptive nutrition & performance engineering.\n\nGENERAL MENU\nHOME\nABOUT US\nCHOOSE YOUR PLAN\nSCIENTIFIC BLOG\nCAREERS & OPPORTUNITIES\nSITEMAP\nCOMMERCIAL\nPLANS\nSHIPPING POLICY\nRETURN & EXCHANGE POLICY\nREFUND POLICY\nINTERNATIONAL LEGAL\nPRIVACY POLICY\nTERMS OF SERVICE\nCOOKIE POLICY\nLEGAL DISCLAIMER\nMEDICAL DISCLAIMER & HIGH-RISK WARNING\nSUPPORT & HELP\nCONTACT THE SOURCE\nSUPPORT & HELP CENTER\nFREQUENTLY ASKED QUESTIONS\nGLOBAL COMPLIANCE\nACCESSIBILITY STATEMENT\nGDPR COMPLIANCE\nCCPA COMPLIANCE\nKEYWORD DIRECTORY (FALLBACK)\nCurated fallback (100)\nNo weekly comparison\n\nLive keyword data could not be fetched from the intelligence sources — showing the locally stored curated set as a fallback.\n\nAll\nTrending 🔥\nRising 🚀\nGuides 💡\nTools ⚡\nProtocols & Plans 💎\nBuy The Mr X Steroid Ultimate Protocol\nOrder the Official Mr X Steroid Bodybuilding Guide\nFirst Testosterone Only Cycle Dosage\nInstant PDF Download Mr X Anabolic Steroids Encyclopedia\nPost Cycle Therapy Protocol Guide\nMr X Steroid VIP Protocol Pricing and Guarantee\nSteroid Half-Life Simulator\nMr X Steroid Complete Cycle Guide Price\nAnabolic Cycle Architect Pro\nComprehensive Anabolic Steroids Ebook Download\nHow to Recover Natural Hormone Production After Long Cycle\nBest Steroid Cycle for Lean Mass and Hardness\nHow to Cruise on Testosterone Between Blasts\nBodybuilder Blood Work Reference Ranges\nCutting Cycle Macro Breakdown for Bodybuilders\nWhat is TRT Replacement Therapy vs Blast and Cruise\nHCG Dosage During Cycle for Testicular Maintenance\nBlast and Cruise vs Cycling On and Off Long Term Health\nHow to Prevent Gynecomastia on Cycle\nHow Many Weeks Should a First Cycle Last\nHow to Read a Total Testosterone Test\nBest Liver Support Supplements TUDCA and NAC\nTrenbolone Night Sweats and Insomnia Management\nCan You Build Muscle and Lose Fat Simultaneously Body Recomposition\nSteroid Conversion and Bioavailability Calculator\nClenbuterol Dosage and Two Weeks On Two Weeks Off Protocol\nHow to Lower LDL Cholesterol on Cycle Naturally\nHow to Read an Estradiol Ultra-Sensitive Lab Report\nShow All Keywords (+72)\nAll rights reserved © 2025 George Mourice • \n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+      "overflow": false,
+      "width": 1265,
+      "scrollWidth": 1265,
+      "net": [],
+      "storage": {},
+      "local": 6,
+      "session": 0,
+      "cookie": "mrx_locale=en",
+      "localEntries": {
+        "theme": "dark",
+        "advanced_localization_state": "{\"country\":\"EG\",\"language\":\"ar\",\"currency\":{\"code\":\"EGP\",\"symbol\":\"ج.م\",\"rate\":50,\"locale\":\"ar-EG\"},\"direction\":\"rtl\",\"isAutoDetected\":true}",
+        "mrx_locale": "ar-EG",
+        "mrx_ui_theme": "dark",
+        "mrx_currency": "EGP",
+        "mrx_theme": "dark"
+      },
+      "sessionEntries": {},
+      "healthStorageLeak": false,
+      "aiPanelPresent": false,
+      "exportDisabled": true,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/",
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "stateOk": true,
+      "blanksOk": true,
+      "noPrimary": true,
+      "boxesOk": true,
+      "noNetworkOnReload": true,
+      "noApiOnReload": false,
+      "noAiPanelOnReload": true
+    },
+    {
+      "locale": "en",
+      "phase": "empty-393",
+      "url": "http://localhost:3102/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "lang": "en",
+      "dir": "ltr",
+      "title": "Hair Loss Tracker",
+      "state": "EMPTY",
+      "stateTitle": "No entries yet",
+      "blanks": [
+        "",
+        ""
+      ],
+      "boxes": 12,
+      "boxNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "cores": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "fields": 2,
+      "primary": "",
+      "entries": "",
+      "range": "",
+      "change": "",
+      "direction": "",
+      "stageRecord": "",
+      "trend": "",
+      "stage": "",
+      "clinical": "",
+      "dht": "",
+      "history": "11. History\nNOT_AVAILABLE\n\nHistory is unavailable in this build.\n\nW18 is not approved: no draft, database, cloud storage, sync or history is implemented. Refreshing clears the entries.",
+      "whatIf": "",
+      "text": "MACRO CALCULATOR\nBODY FAT CALCULATOR\nINTERACTIVE INJECTION MAP\nHALF-LIFE SIMULATOR\nSMART LAB REFERENCE\nGENETIC POTENTIAL CALCULATOR\nCYCLE CALENDAR EXPORTER\nHome\n/\nSmart Tools\n/\nMedical Monitoring & Safety\n/\nHair Loss Tracker\nTool progress\n70/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting, especially on hormonal, medical or injection-related findings.\n\nHair Loss Tracker\n\nDescriptive tracking of self-reported weekly shed counts. Not a diagnosis, clinical stage or prediction.\n\nYour entries\n\nNo values are prefilled. Start from an empty page.\n\nWeekly shed counts\nEnter 3 to 12 whole numbers (0–500), separated by commas, spaces or new lines. · counts/week\nNorwood stage (optional)\nNot provided\nNot sure / prefer not to say\nStage 1 (self-reported)\nStage 2 (self-reported)\nStage 3 (self-reported)\nStage 4 (self-reported)\nStage 5 (self-reported)\nStage 6 (self-reported)\nStage 7 (self-reported)\nYour own selection only; it is not inferred or interpreted.\nNo entries yet\n\nEnter 3–12 weekly counts. No values are prefilled.\n\nLimits of this tracker\nCounts are self-reported, not instrumented.\nWashing, combing, styling and season can change a count.\nA change in counts does not prove biological change.\nNo normal/abnormal threshold, stage band or reference range.\nNo future-loss prediction, photo density or treatment response.\nNo persistence: refreshing clears entries (W18 is not approved).\n\nThis page computes locally. Nothing is saved, synced or sent to AI. Refreshing clears all entries.\n\nGENIUS-12 result surface\n\nTwelve boxes. CORE-5 is 2, 3, 7, 9, 12. Values come only from your entries or arithmetic.\n\n1. Summary\nENGINE\nState\nEMPTY\nWeeks entered\n0\nReported average\nNOT_AVAILABLE\nSuppressed claims\n10\n2. Primary result\nENGINE · CORE C1\n\nEnter 3–12 weekly counts. No values are prefilled.\n\n3. Formula\nSTATIC · CORE C2\n\naverage = (sum of entered weekly counts) / number of weeks\n\nreported change = last count - first count\n\nConstants: None — no threshold, band or conversion factor\n\n4. Inputs summary\nENGINE\n\nEnter 3–12 weekly counts. No values are prefilled.\n\n5. What-if\nENGINE\n\nScenario (not a forecast)\n\nReplace the latest weekly count with\n\nNot available\n\n6. Sensitivity\nENGINE\n\nEnter at least 3 counts to see arithmetic sensitivity.\n\n7. Safety and limits\nSTATIC · CORE C3\n\nWhat this tool does not do\n\nNo diagnosis, cause or clinical assessment.\nNo normal/abnormal threshold, stage band or reference range.\nNo future hair-loss prediction or density estimate.\nNo photo, camera or image analysis.\nNo 5-ARI, drug, dose, cycle or treatment-success advice.\n\n10 suppressed · E0\n\n8. Cross-tool\nSTATIC\nProstate Health Manager\n\nSeparate manual tool; no values are transferred.\n\nMANUAL RE-ENTRY ONLY\nAromatase Conversion Calculator\n\nSeparate manual tool; no values are transferred.\n\nMANUAL RE-ENTRY ONLY\n\nLinks only. Nothing is prefilled or transferred.\n\n9. Evidence\nNOT_AVAILABLE · CORE C4\n\nOnly the arithmetic definitions are sourced: mean, min, max and first-to-last difference (E1, arithmetic definition).\n\nArithmetic mean, minimum, maximum and first-to-last difference (E1)\n\nNo approved clinical source pack, population threshold or reference range exists for Tool 061.\n\n0 approved clinical sources\n\n10. Export\nENGINE\n\nDownload a local CSV of the entered counts and arithmetic. The file is created in your browser; nothing is uploaded.\n\nDownload CSV\n11. History\nNOT_AVAILABLE\n\nHistory is unavailable in this build.\n\nW18 is not approved: no draft, database, cloud storage, sync or history is implemented. Refreshing clears the entries.\n\n12. Feedback and next actions\nNOT_AVAILABLE · CORE C5\n\nYour rating stays on this page only.\n\nHow useful is this page?\n\n1\n2\n3\n4\n5\n\nNo rating, comment or outcome is transmitted.\n\nNext actions\n\nCheck that the counting method was consistent across weeks.\nRemember that washing, combing, styling and season can change a count.\nIf you are concerned, seek a qualified clinician; this tool cannot assess urgency.\n5-Alpha Conversion Calculator\nProstate Health Manager\n\nmrx.tool.061-hair-loss-tracker · v1.0.0\n\nTool progress\n70/268\n← 5-Alpha Conversion Calculator\nProstate Health Manager →\nVERIFIED PAYMENT GATEWAYS & SECURE PROCESSING\n\n256-Bit SSL encrypted transactions compliant with CBE and PCI-DSS Level 1\n\n100% Secure Checkout\nEGYPT (EGP)\nInstaPay IPN\nلحظي ⚡\nVodafone Cash & Wallets\nفوري\nVisa / MC / Meeza\nبنكي\nAman & Masary Kiosks\nنقدي\nINTERNATIONAL (USD)\nStripe & Apple Pay\n256-BIT\nPayPal Express\nGLOBAL\nInternational Cards\nPCI-DSS\nM\nr\n.\nX\n\nPrecision metabolic protocol engine — body-composition modeling, adaptive nutrition & performance engineering.\n\nGENERAL MENU\nHOME\nABOUT US\nCHOOSE YOUR PLAN\nSCIENTIFIC BLOG\nCAREERS & OPPORTUNITIES\nSITEMAP\nCOMMERCIAL\nPLANS\nSHIPPING POLICY\nRETURN & EXCHANGE POLICY\nREFUND POLICY\nINTERNATIONAL LEGAL\nPRIVACY POLICY\nTERMS OF SERVICE\nCOOKIE POLICY\nLEGAL DISCLAIMER\nMEDICAL DISCLAIMER & HIGH-RISK WARNING\nSUPPORT & HELP\nCONTACT THE SOURCE\nSUPPORT & HELP CENTER\nFREQUENTLY ASKED QUESTIONS\nGLOBAL COMPLIANCE\nACCESSIBILITY STATEMENT\nGDPR COMPLIANCE\nCCPA COMPLIANCE\nAll rights reserved © 2025 George Mourice • \n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+      "overflow": false,
+      "width": 393,
+      "scrollWidth": 393,
+      "net": [],
+      "storage": {},
+      "local": 6,
+      "session": 0,
+      "cookie": "mrx_locale=en",
+      "localEntries": {
+        "theme": "dark",
+        "advanced_localization_state": "{\"country\":\"EG\",\"language\":\"ar\",\"currency\":{\"code\":\"EGP\",\"symbol\":\"ج.م\",\"rate\":50,\"locale\":\"ar-EG\"},\"direction\":\"rtl\",\"isAutoDetected\":true}",
+        "mrx_locale": "ar-EG",
+        "mrx_ui_theme": "dark",
+        "mrx_currency": "EGP",
+        "mrx_theme": "dark"
+      },
+      "sessionEntries": {},
+      "healthStorageLeak": false,
+      "aiPanelPresent": false,
+      "exportDisabled": true,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=en",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/translate",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "stateOk": true,
+      "blanksOk": true,
+      "boxesOk": true,
+      "noOverflow": true,
+      "widthOk": true,
+      "noAiPanelMobile": true,
+      "noApiMobile": false
+    },
+    {
+      "file": "tool-061-en-393-empty.png",
+      "width": 393,
+      "height": 5196
+    },
+    {
+      "locale": "ar",
+      "phase": "empty-1280",
+      "url": "http://localhost:3102/ar/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "متتبع تساقط الشعر",
+      "state": "EMPTY",
+      "stateTitle": "لا توجد بيانات بعد",
+      "blanks": [
+        "",
+        ""
+      ],
+      "boxes": 12,
+      "boxNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "cores": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "fields": 2,
+      "primary": "",
+      "entries": "",
+      "range": "",
+      "change": "",
+      "direction": "",
+      "stageRecord": "",
+      "trend": "",
+      "stage": "",
+      "clinical": "",
+      "dht": "",
+      "history": "11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح في هذا الإصدار.\n\nW18 غير معتمد: لا مسودة ولا قاعدة بيانات ولا تخزين سحابي ولا مزامنة ولا سجل. تحديث الصفحة يمسح الإدخالات.",
+      "whatIf": "",
+      "text": "مسترإكس\nالرئيسية\nالمميزات\nأدوات ذكية\nموارد حصرية\nاختر خطتك\nاتصل بنا\nEN\nEN CONTENT\nمتري\nتسجيل الدخول\nإنشاء حساب\nحاسبة الماكروز المتطورة\nحاسبة نسبة الدهون الجسمية\nخريطة الحقن التفاعلية\nمحاكي نصف العمر\nالمرجع الذكي للتحاليل\nحاسبة الإمكانات الوراثية\nمزامنة جدول الكورس\nالرئيسية\n/\nالأدوات الذكية\n/\nالمراقبة الطبية والسلامة\n/\nمتتبع تساقط الشعر\nتقدم الأدوات\n70/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting, especially on hormonal, medical or injection-related findings.\n\nمتتبع تساقط الشعر\n\nتتبّع وصفي لأعداد التساقط الأسبوعية التي تُدخلها بنفسك. ليس تشخيصاً ولا تصنيفاً لمرحلة ولا تنبؤاً.\n\nبياناتك\n\nلا توجد قيم مسبقة. ابدأ من صفحة فارغة.\n\nأعداد التساقط الأسبوعية\nأدخل 3 إلى 12 عدداً صحيحاً (0–500)، مفصولة بفواصل أو مسافات أو أسطر. · عدد/أسبوع\nمرحلة نوروود (اختياري)\nغير مُدخلة\nغير متأكد / أفضل عدم الذكر\nالمرحلة 1 (مُبلّغ عنها)\nالمرحلة 2 (مُبلّغ عنها)\nالمرحلة 3 (مُبلّغ عنها)\nالمرحلة 4 (مُبلّغ عنها)\nالمرحلة 5 (مُبلّغ عنها)\nالمرحلة 6 (مُبلّغ عنها)\nالمرحلة 7 (مُبلّغ عنها)\nاختيارك الشخصي فقط؛ لا يُستنتج ولا يُفسَّر.\nلا توجد بيانات بعد\n\nأدخل 3–12 عدداً أسبوعياً. لا توجد قيم مسبقة.\n\nحدود هذا المتتبع\nالأعداد مُبلّغ عنها ذاتياً وليست قياساً بجهاز.\nقد يتغير العدد بحسب الغسل والتمشيط والتصفيف والموسم.\nتغير الأعداد لا يثبت تغيراً بيولوجياً.\nلا يوجد حد طبيعي/غير طبيعي ولا تصنيف مرحلة ولا مدى مرجعي.\nلا تنبؤ بمستقبل التساقط ولا كثافة من الصور ولا استجابة للعلاج.\nلا حفظ للبيانات: تحديث الصفحة يمسح الإدخالات (W18 غير معتمد).\n\nتُحسب الصفحة محلياً. لا شيء يُحفظ أو يُزامن أو يُرسل إلى AI. تحديث الصفحة يمسح كل الإدخالات.\n\nسطح نتيجة GENIUS-12\n\nاثنا عشر صندوقاً. CORE-5 هي 2 و3 و7 و9 و12. القيم من إدخالك أو من الحساب فقط.\n\n1. الملخص\nENGINE\nالحالة\nEMPTY\nالأسابيع المُدخلة\n0\nالمتوسط المُبلّغ عنه\nNOT_AVAILABLE\nالادعاءات المحجوبة\n10\n2. النتيجة الأساسية\nENGINE · CORE C1\n\nأدخل 3–12 عدداً أسبوعياً. لا توجد قيم مسبقة.\n\n3. المعادلة\nSTATIC · CORE C2\n\nالمتوسط = (مجموع الأعداد الأسبوعية المُدخلة) ÷ عدد الأسابيع\n\nالتغير المُبلّغ عنه = العدد الأخير − العدد الأول\n\nالثوابت: لا يوجد — لا حد ولا تصنيف ولا معامل تحويل\n\n4. ملخص المدخلات\nENGINE\n\nأدخل 3–12 عدداً أسبوعياً. لا توجد قيم مسبقة.\n\n5. ماذا لو\nENGINE\n\nسيناريو (ليس تنبؤاً)\n\nاستبدل أحدث عدد أسبوعي بـ\n\nغير متاح\n\n6. الحساسية\nENGINE\n\nأدخل 3 أعداد على الأقل لعرض الحساسية الحسابية.\n\n7. السلامة والحدود\nSTATIC · CORE C3\n\nما لا تفعله هذه الأداة\n\nلا تشخيص ولا سبب ولا تقييم سريري.\nلا حد طبيعي/غير طبيعي ولا تصنيف مرحلة ولا مدى مرجعي.\nلا تنبؤ بمستقبل التساقط ولا تقدير كثافة.\nلا صور ولا كاميرا ولا تحليل صور.\nلا نصيحة عن 5-ARI أو دواء أو جرعة أو دورة أو نجاح علاج.\n\n10 suppressed · E0\n\n8. أدوات مرتبطة\nSTATIC\nمدير صحة البروستاتا\n\nأداة منفصلة تُفتح يدوياً؛ لا تُنقل أي قيم.\n\nإعادة إدخال يدوية فقط\nحاسبة التحويل الأروماتي\n\nأداة منفصلة تُفتح يدوياً؛ لا تُنقل أي قيم.\n\nإعادة إدخال يدوية فقط\n\nروابط فقط. لا تعبئة مسبقة ولا نقل.\n\n9. الأدلة\nNOT_AVAILABLE · CORE C4\n\nتُستند التعريفات الحسابية فقط: المتوسط والحد الأدنى والأعلى والفرق بين الأول والأخير (E1، تعريف حسابي).\n\nArithmetic mean, minimum, maximum and first-to-last difference (E1)\n\nلا توجد حزمة مصادر سريرية مُعتمدة ولا حد سكاني ولا مدى مرجعي للأداة 061.\n\n0 مصدر سريري معتمد\n\n10. التصدير\nENGINE\n\nنزّل ملف CSV محلياً يحتوي الأعداد المُدخلة والحساب. يُنشأ الملف في متصفحك؛ لا يُرفع شيء.\n\nتنزيل CSV\n11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح في هذا الإصدار.\n\nW18 غير معتمد: لا مسودة ولا قاعدة بيانات ولا تخزين سحابي ولا مزامنة ولا سجل. تحديث الصفحة يمسح الإدخالات.\n\n12. التقييم والخطوات التالية\nNOT_AVAILABLE · CORE C5\n\nيبقى تقييمك في هذه الصفحة فقط.\n\nما مدى فائدة هذه الصفحة؟\n\n1\n2\n3\n4\n5\n\nلا يُرسل تقييم ولا تعليق ولا نتيجة.\n\nخطوات تالية\n\nتأكد من ثبات طريقة العد بين الأسابيع.\nتذكّر أن الغسل والتمشيط والتصفيف والموسم قد تغيّر العدد.\nإذا كنت قلقاً، راجع مختصاً مؤهلاً؛ لا تستطيع الأداة تقييم درجة الاستعجال.\nحاسبة التحويل 5-ألفا\nمدير صحة البروستاتا\n\nmrx.tool.061-hair-loss-tracker · v1.0.0\n\nتقدم الأدوات\n70/268\n← حاسبة التحويل 5-ألفا\nمدير صحة البروستاتا →\nبوابات الدفع والمعاملات الآمنة المعتمدة\n\nدفع مشفر بنظام 256-Bit SSL ومتوافق مع معايير البنك المركزي و PCI-DSS\n\nتشفير مصرفي آمن 100%\nداخل مصر (EGP)\nإنستاباي (InstaPay IPN)\nلحظي ⚡\nفودافون كاش & محافظ المحمول\nفوري\nفيزا & ماستركارد & ميزة\nبنكي\nأمان & مصاري (Accept Kiosk)\nنقدي\nدولياً (USD / GLOBAL)\nStripe (Apple Pay & Cards)\n256-BIT\nPayPal Global Express\nGLOBAL\nبطاقات ائتمان دولية (Credit Cards)\nPCI-DSS\nمستر\nإكس\n\nالمنظومة العلمية والهندسية المتكاملة لتصميم خطط البناء العضلي وإدارة المكملات باحترافية وأمان مطلق.\n\nالقائمة العامة\nالرئيسية\nمن نحن\nاختر خطتك\nالمدونة العلمية\nالوظائف والفرص\nخريطة الموقع\nموقع تجاري\nالباقات\nسياسة الشحن\nسياسة الإرجاع والاستبدال\nسياسة الاسترجاع\nINTERNATIONAL LEGAL\nسياسة الخصوصية\nشروط الاستخدام\nسياسة ملفات الارتباط (COOKIES)\nإخلاء المسؤولية القانونية\nإخلاء المسؤولية الطبية وتحذير المخاطر\nالدعم والمساعدة\nتواصل مع المصدر\nمركز الدعم والمساعدة\nالأسئلة الشائعة\nالامتثال العالمي\nبيان سهولة الوصول\nقوانين حماية البيانات (GDPR)\nقوانين حماية المستهلك (CCPA)\nدليل الكلمات (نسخة احتياطية)\nنسخة احتياطية (100)\nلا توجد مقارنة أسبوعية\n\nتعذر جلب البيانات الحية من مصادر الذكاء — تُعرض الكلمات المحفوظة محلياً كنسخة احتياطية.\n\nالكل\nالأكثر رواجاً 🔥\nالصاعدة 🚀\nأدلة وإرشادات 💡\nأدوات وحاسبات ⚡\nالبروتوكولات والاشتراك 💎\nشراء كتاب مستر إكس ستيرويد البروتوكول النهائي\nأول كورس هرمون للمبتدئين تيست فقط\nطلب وشراء الدليل النهائي لمستر إكس ستيرويد\nجدول تنظيف بعد كورس الهرمون PCT علمي\nتحميل كتاب المنشطات والهرمونات PDF فوري\nحاسبة فترة عمر النصف للهرمونات والستيرويد\nمهندس السايكل وتخطيط دورات الهرمونات الاحترافي\nسعر كتاب مستر إكس ستيرويد وطرق الدفع\nسعر الباقة الذهبية لبروتوكول مستر إكس\nدليل تحاليل الدم الشاملة للاعبي كمال الأجسام\nكورس تنشيف وحرق الدهون مع الحفاظ على العضلات\nتحميل موسوعة المنشطات كمال الأجسام بالعربي\nكيف أستعيد هرموناتي الطبيعية بعد كورس طويل\nخريطة مواقع الحقن العضلي الآمن للرياضيين\nعلاج التثدي والوقاية منه عند لاعبي كمال الأجسام\nجرعة التستوستيرون الأسبوعية للمبتدئ\nقراءة تحليل التستوستيرون الكلي والحر\nما هو علاج التستوستيرون البديل TRT مقارنة بالكورسات\nأفضل كورس هرمون للضخامة الصافية والصلابة\nكيفية أخذ جرعة كروز بعد مرحلة البلاست\nحاسبة الماكروز والسعرات الحرارية لكمال الأجسام\nطريقة استخدام HCG أثناء كورس الهرمون\nمكان حقن الفينتروجلوتيال الآمن بالصور\nمكمل تودكا TUDCA و NAC لتنظيف الكبد\nترينبولون والآثار الجانبية النفسية والأرق والتعرق\nهل يمكن بناء العضلات وحرق الدهون في نفس الوقت إعادة التكوين\nجرعات HCG أثناء الكورس للحفاظ على الخصية\nمقارنة بين البلاست والكروز والسايكل المنفصل\nإظهار باقي الكلمات (+72)\nجميع الحقوق محفوظة © 2025 جورج موريس • \nمسترإكس-سترويد\n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+      "overflow": false,
+      "width": 1265,
+      "scrollWidth": 1265,
+      "net": [],
+      "storage": {
+        "local": 6,
+        "session": 0,
+        "cookie": "mrx_locale=ar"
+      },
+      "local": 6,
+      "session": 0,
+      "cookie": "mrx_locale=ar",
+      "localEntries": {
+        "theme": "dark",
+        "advanced_localization_state": "{\"country\":\"EG\",\"language\":\"ar\",\"currency\":{\"code\":\"EGP\",\"symbol\":\"ج.م\",\"rate\":50,\"locale\":\"ar-EG\"},\"direction\":\"rtl\",\"isAutoDetected\":true}",
+        "mrx_locale": "ar-EG",
+        "mrx_ui_theme": "dark",
+        "mrx_currency": "EGP",
+        "mrx_theme": "dark"
+      },
+      "sessionEntries": {},
+      "healthStorageLeak": false,
+      "aiPanelPresent": false,
+      "exportDisabled": true,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "titleOk": true,
+      "stateOk": true,
+      "blanksOk": true,
+      "boxesOk": true,
+      "coresOk": true,
+      "fieldsOk": true,
+      "noStaleDht": true,
+      "noSaveControls": true,
+      "noAiPanel": true,
+      "noApiOnLoad": false,
+      "noExternalOnLoad": false
+    },
+    {
+      "file": "tool-061-ar-1280-empty.png",
+      "width": 1280,
+      "height": 3346
+    },
+    {
+      "locale": "ar",
+      "phase": "full-1280",
+      "url": "http://localhost:3102/ar/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "متتبع تساقط الشعر",
+      "state": "FULL",
+      "stateTitle": "نتيجة وصفية",
+      "blanks": [
+        "30، 40، 50",
+        "unknown"
+      ],
+      "boxes": 12,
+      "boxNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "cores": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "fields": 2,
+      "primary": "40.0",
+      "entries": "3",
+      "range": "30–50",
+      "change": "+20.0",
+      "direction": "زاد",
+      "stageRecord": "غير مُبلّغ عنها",
+      "trend": "تفسير الاتجاهغير متاحلا يوجد نموذج مُعتمد يربط الأعداد المُبلّغ عنها باتجاه تساقط الشعر.",
+      "stage": "تفسير المرحلةغير متاحلا يُستخدم تصنيف نوروود هنا؛ يُسجَّل اختيارك فقط ولا يُفسَّر.",
+      "clinical": "التقييم السريريغير متاحلا تشخّص الأداة تساقط الشعر ولا تحدد سببه.",
+      "dht": "تحليل DHTغير متاحلا يوجد إدخال DHT أو فحص أو استنتاج مُعتمد في هذه الأداة.",
+      "history": "11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح في هذا الإصدار.\n\nW18 غير معتمد: لا مسودة ولا قاعدة بيانات ولا تخزين سحابي ولا مزامنة ولا سجل. تحديث الصفحة يمسح الإدخالات.",
+      "whatIf": "",
+      "text": "مسترإكس\nالرئيسية\nالمميزات\nأدوات ذكية\nموارد حصرية\nاختر خطتك\nاتصل بنا\nEN\nEN CONTENT\nمتري\nتسجيل الدخول\nإنشاء حساب\nحاسبة الماكروز المتطورة\nحاسبة نسبة الدهون الجسمية\nخريطة الحقن التفاعلية\nمحاكي نصف العمر\nالمرجع الذكي للتحاليل\nحاسبة الإمكانات الوراثية\nمزامنة جدول الكورس\nالرئيسية\n/\nالأدوات الذكية\n/\nالمراقبة الطبية والسلامة\n/\nمتتبع تساقط الشعر\nتقدم الأدوات\n70/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting, especially on hormonal, medical or injection-related findings.\n\nمتتبع تساقط الشعر\n\nتتبّع وصفي لأعداد التساقط الأسبوعية التي تُدخلها بنفسك. ليس تشخيصاً ولا تصنيفاً لمرحلة ولا تنبؤاً.\n\nبياناتك\n\nلا توجد قيم مسبقة. ابدأ من صفحة فارغة.\n\nأعداد التساقط الأسبوعية\nأدخل 3 إلى 12 عدداً صحيحاً (0–500)، مفصولة بفواصل أو مسافات أو أسطر. · عدد/أسبوع\nمرحلة نوروود (اختياري)\nغير مُدخلة\nغير متأكد / أفضل عدم الذكر\nالمرحلة 1 (مُبلّغ عنها)\nالمرحلة 2 (مُبلّغ عنها)\nالمرحلة 3 (مُبلّغ عنها)\nالمرحلة 4 (مُبلّغ عنها)\nالمرحلة 5 (مُبلّغ عنها)\nالمرحلة 6 (مُبلّغ عنها)\nالمرحلة 7 (مُبلّغ عنها)\nاختيارك الشخصي فقط؛ لا يُستنتج ولا يُفسَّر.\nنتيجة وصفية\n\nحساب وصفي فقط؛ التفسير السريري غير متاح.\n\nمتوسط التساقط الأسبوعي المُبلّغ عنه\n\n40.0\n\nمتوسط حسابي للأعداد المُدخلة، وليس قياساً سريرياً.\n\nعدد الأسابيع\n3\nالمدى المُدخل\n30–50\nالتغير من الأول إلى الأخير\n+20.0\nاتجاه الأرقام\nزاد\nمرحلة نوروود المُبلّغ عنها\nغير مُبلّغ عنها\n\nتفسير الاتجاه\n\nغير متاح\n\nلا يوجد نموذج مُعتمد يربط الأعداد المُبلّغ عنها باتجاه تساقط الشعر.\n\nتفسير المرحلة\n\nغير متاح\n\nلا يُستخدم تصنيف نوروود هنا؛ يُسجَّل اختيارك فقط ولا يُفسَّر.\n\nالتقييم السريري\n\nغير متاح\n\nلا تشخّص الأداة تساقط الشعر ولا تحدد سببه.\n\nتحليل DHT\n\nغير متاح\n\nلا يوجد إدخال DHT أو فحص أو استنتاج مُعتمد في هذه الأداة.\n\nحدود هذا المتتبع\nالأعداد مُبلّغ عنها ذاتياً وليست قياساً بجهاز.\nقد يتغير العدد بحسب الغسل والتمشيط والتصفيف والموسم.\nتغير الأعداد لا يثبت تغيراً بيولوجياً.\nلا يوجد حد طبيعي/غير طبيعي ولا تصنيف مرحلة ولا مدى مرجعي.\nلا تنبؤ بمستقبل التساقط ولا كثافة من الصور ولا استجابة للعلاج.\nلا حفظ للبيانات: تحديث الصفحة يمسح الإدخالات (W18 غير معتمد).\n\nتُحسب الصفحة محلياً. لا شيء يُحفظ أو يُزامن أو يُرسل إلى AI. تحديث الصفحة يمسح كل الإدخالات.\n\nسطح نتيجة GENIUS-12\n\nاثنا عشر صندوقاً. CORE-5 هي 2 و3 و7 و9 و12. القيم من إدخالك أو من الحساب فقط.\n\n1. الملخص\nENGINE\nالحالة\nFULL\nالأسابيع المُدخلة\n3\nالمتوسط المُبلّغ عنه\n40.0\nالادعاءات المحجوبة\n10\n2. النتيجة الأساسية\nENGINE · CORE C1\n\nمتوسط التساقط الأسبوعي المُبلّغ عنه\n\n40.0\n\nمتوسط حسابي للأعداد المُدخلة، وليس قياساً سريرياً.\n\nتفسير الاتجاه: NOT_AVAILABLE\n\nلا يوجد نموذج مُعتمد يربط الأعداد المُبلّغ عنها باتجاه تساقط الشعر.\n\nتفسير المرحلة: NOT_AVAILABLE\n\nلا يُستخدم تصنيف نوروود هنا؛ يُسجَّل اختيارك فقط ولا يُفسَّر.\n\n3. المعادلة\nSTATIC · CORE C2\n\nالمتوسط = (مجموع الأعداد الأسبوعية المُدخلة) ÷ عدد الأسابيع\n\nالتغير المُبلّغ عنه = العدد الأخير − العدد الأول\n\nالثوابت: لا يوجد — لا حد ولا تصنيف ولا معامل تحويل\n\n4. ملخص المدخلات\nENGINE\nأعداد التساقط الأسبوعية المُدخلة\nالأسبوع\tالعدد المُبلّغ عنه\n1\t30\n2\t40\n3\t50\nمرحلة نوروود المُبلّغ عنها\nغير مُبلّغ عنها\nالمتوسط\n40.0\nالمدى\n30–50\nالتغير من الأول إلى الأخير\n20.0\nاتجاه الأرقام\nزاد\n5. ماذا لو\nENGINE\n\nسيناريو (ليس تنبؤاً)\n\nاستبدل أحدث عدد أسبوعي بـ\n\nغير متاح\n\n6. الحساسية\nENGINE\n\nمع 3 أسبوعاً مُدخلاً، تغيّر عدد واحد في أسبوع واحد يحرّك المتوسط الحسابي بمقدار 0.3333 عدد/أسبوع. هذه حساسية حسابية وليست تنبؤاً.\n\n7. السلامة والحدود\nSTATIC · CORE C3\n\nما لا تفعله هذه الأداة\n\nلا تشخيص ولا سبب ولا تقييم سريري.\nلا حد طبيعي/غير طبيعي ولا تصنيف مرحلة ولا مدى مرجعي.\nلا تنبؤ بمستقبل التساقط ولا تقدير كثافة.\nلا صور ولا كاميرا ولا تحليل صور.\nلا نصيحة عن 5-ARI أو دواء أو جرعة أو دورة أو نجاح علاج.\n\n10 suppressed · E0\n\n8. أدوات مرتبطة\nSTATIC\nمدير صحة البروستاتا\n\nأداة منفصلة تُفتح يدوياً؛ لا تُنقل أي قيم.\n\nإعادة إدخال يدوية فقط\nحاسبة التحويل الأروماتي\n\nأداة منفصلة تُفتح يدوياً؛ لا تُنقل أي قيم.\n\nإعادة إدخال يدوية فقط\n\nروابط فقط. لا تعبئة مسبقة ولا نقل.\n\n9. الأدلة\nNOT_AVAILABLE · CORE C4\n\nتُستند التعريفات الحسابية فقط: المتوسط والحد الأدنى والأعلى والفرق بين الأول والأخير (E1، تعريف حسابي).\n\nArithmetic mean, minimum, maximum and first-to-last difference (E1)\n\nلا توجد حزمة مصادر سريرية مُعتمدة ولا حد سكاني ولا مدى مرجعي للأداة 061.\n\n0 مصدر سريري معتمد\n\n10. التصدير\nENGINE\n\nنزّل ملف CSV محلياً يحتوي الأعداد المُدخلة والحساب. يُنشأ الملف في متصفحك؛ لا يُرفع شيء.\n\nتنزيل CSV\n11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح في هذا الإصدار.\n\nW18 غير معتمد: لا مسودة ولا قاعدة بيانات ولا تخزين سحابي ولا مزامنة ولا سجل. تحديث الصفحة يمسح الإدخالات.\n\n12. التقييم والخطوات التالية\nNOT_AVAILABLE · CORE C5\n\nيبقى تقييمك في هذه الصفحة فقط.\n\nما مدى فائدة هذه الصفحة؟\n\n1\n2\n3\n4\n5\n\nلا يُرسل تقييم ولا تعليق ولا نتيجة.\n\nخطوات تالية\n\nتأكد من ثبات طريقة العد بين الأسابيع.\nتذكّر أن الغسل والتمشيط والتصفيف والموسم قد تغيّر العدد.\nإذا كنت قلقاً، راجع مختصاً مؤهلاً؛ لا تستطيع الأداة تقييم درجة الاستعجال.\nحاسبة التحويل 5-ألفا\nمدير صحة البروستاتا\n\nmrx.tool.061-hair-loss-tracker · v1.0.0\n\nتقدم الأدوات\n70/268\n← حاسبة التحويل 5-ألفا\nمدير صحة البروستاتا →\nبوابات الدفع والمعاملات الآمنة المعتمدة\n\nدفع مشفر بنظام 256-Bit SSL ومتوافق مع معايير البنك المركزي و PCI-DSS\n\nتشفير مصرفي آمن 100%\nداخل مصر (EGP)\nإنستاباي (InstaPay IPN)\nلحظي ⚡\nفودافون كاش & محافظ المحمول\nفوري\nفيزا & ماستركارد & ميزة\nبنكي\nأمان & مصاري (Accept Kiosk)\nنقدي\nدولياً (USD / GLOBAL)\nStripe (Apple Pay & Cards)\n256-BIT\nPayPal Global Express\nGLOBAL\nبطاقات ائتمان دولية (Credit Cards)\nPCI-DSS\nمستر\nإكس\n\nالمنظومة العلمية والهندسية المتكاملة لتصميم خطط البناء العضلي وإدارة المكملات باحترافية وأمان مطلق.\n\nالقائمة العامة\nالرئيسية\nمن نحن\nاختر خطتك\nالمدونة العلمية\nالوظائف والفرص\nخريطة الموقع\nموقع تجاري\nالباقات\nسياسة الشحن\nسياسة الإرجاع والاستبدال\nسياسة الاسترجاع\nINTERNATIONAL LEGAL\nسياسة الخصوصية\nشروط الاستخدام\nسياسة ملفات الارتباط (COOKIES)\nإخلاء المسؤولية القانونية\nإخلاء المسؤولية الطبية وتحذير المخاطر\nالدعم والمساعدة\nتواصل مع المصدر\nمركز الدعم والمساعدة\nالأسئلة الشائعة\nالامتثال العالمي\nبيان سهولة الوصول\nقوانين حماية البيانات (GDPR)\nقوانين حماية المستهلك (CCPA)\nدليل الكلمات (نسخة احتياطية)\nنسخة احتياطية (100)\nلا توجد مقارنة أسبوعية\n\nتعذر جلب البيانات الحية من مصادر الذكاء — تُعرض الكلمات المحفوظة محلياً كنسخة احتياطية.\n\nالكل\nالأكثر رواجاً 🔥\nالصاعدة 🚀\nأدلة وإرشادات 💡\nأدوات وحاسبات ⚡\nالبروتوكولات والاشتراك 💎\nشراء كتاب مستر إكس ستيرويد البروتوكول النهائي\nأول كورس هرمون للمبتدئين تيست فقط\nطلب وشراء الدليل النهائي لمستر إكس ستيرويد\nجدول تنظيف بعد كورس الهرمون PCT علمي\nتحميل كتاب المنشطات والهرمونات PDF فوري\nحاسبة فترة عمر النصف للهرمونات والستيرويد\nمهندس السايكل وتخطيط دورات الهرمونات الاحترافي\nسعر كتاب مستر إكس ستيرويد وطرق الدفع\nسعر الباقة الذهبية لبروتوكول مستر إكس\nدليل تحاليل الدم الشاملة للاعبي كمال الأجسام\nكورس تنشيف وحرق الدهون مع الحفاظ على العضلات\nتحميل موسوعة المنشطات كمال الأجسام بالعربي\nكيف أستعيد هرموناتي الطبيعية بعد كورس طويل\nخريطة مواقع الحقن العضلي الآمن للرياضيين\nعلاج التثدي والوقاية منه عند لاعبي كمال الأجسام\nجرعة التستوستيرون الأسبوعية للمبتدئ\nقراءة تحليل التستوستيرون الكلي والحر\nما هو علاج التستوستيرون البديل TRT مقارنة بالكورسات\nأفضل كورس هرمون للضخامة الصافية والصلابة\nكيفية أخذ جرعة كروز بعد مرحلة البلاست\nحاسبة الماكروز والسعرات الحرارية لكمال الأجسام\nطريقة استخدام HCG أثناء كورس الهرمون\nمكان حقن الفينتروجلوتيال الآمن بالصور\nمكمل تودكا TUDCA و NAC لتنظيف الكبد\nترينبولون والآثار الجانبية النفسية والأرق والتعرق\nهل يمكن بناء العضلات وحرق الدهون في نفس الوقت إعادة التكوين\nجرعات HCG أثناء الكورس للحفاظ على الخصية\nمقارنة بين البلاست والكروز والسايكل المنفصل\nإظهار باقي الكلمات (+72)\nجميع الحقوق محفوظة © 2025 جورج موريس • \nمسترإكس-سترويد\n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+      "overflow": false,
+      "width": 1265,
+      "scrollWidth": 1265,
+      "net": [],
+      "storage": {
+        "local": 6,
+        "session": 0,
+        "cookie": "mrx_locale=ar"
+      },
+      "local": 6,
+      "session": 0,
+      "cookie": "mrx_locale=ar",
+      "localEntries": {
+        "theme": "dark",
+        "advanced_localization_state": "{\"country\":\"EG\",\"language\":\"ar\",\"currency\":{\"code\":\"EGP\",\"symbol\":\"ج.م\",\"rate\":50,\"locale\":\"ar-EG\"},\"direction\":\"rtl\",\"isAutoDetected\":true}",
+        "mrx_locale": "ar-EG",
+        "mrx_ui_theme": "dark",
+        "mrx_currency": "EGP",
+        "mrx_theme": "dark"
+      },
+      "sessionEntries": {},
+      "healthStorageLeak": false,
+      "aiPanelPresent": false,
+      "exportDisabled": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "titleOk": true,
+      "stateOk": true,
+      "stateTitleOk": true,
+      "primaryOk": true,
+      "entriesOk": true,
+      "rangeOk": true,
+      "changeOk": true,
+      "directionOk": true,
+      "trendOk": true,
+      "historyOk": true,
+      "boxesOk": true,
+      "coresOk": true,
+      "noClinicalClaim": true,
+      "noDose": true,
+      "noNetworkDuringFill": true,
+      "noApiAfterFill": false,
+      "noExternalAfterFill": false,
+      "noAiPanelAfterFill": true,
+      "noHealthStorage": true,
+      "noOverflow": true,
+      "exportEnabled": true
+    },
+    {
+      "file": "tool-061-ar-1280-full.png",
+      "width": 1280,
+      "height": 3742
+    },
+    {
+      "locale": "ar",
+      "phase": "what-if-1280",
+      "url": "http://localhost:3102/ar/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "متتبع تساقط الشعر",
+      "state": "FULL",
+      "stateTitle": "نتيجة وصفية",
+      "blanks": [
+        "30، 40، 50",
+        "unknown"
+      ],
+      "boxes": 12,
+      "boxNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "cores": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "fields": 2,
+      "primary": "40.0",
+      "entries": "3",
+      "range": "30–50",
+      "change": "+20.0",
+      "direction": "زاد",
+      "stageRecord": "غير مُبلّغ عنها",
+      "trend": "تفسير الاتجاهغير متاحلا يوجد نموذج مُعتمد يربط الأعداد المُبلّغ عنها باتجاه تساقط الشعر.",
+      "stage": "تفسير المرحلةغير متاحلا يُستخدم تصنيف نوروود هنا؛ يُسجَّل اختيارك فقط ولا يُفسَّر.",
+      "clinical": "التقييم السريريغير متاحلا تشخّص الأداة تساقط الشعر ولا تحدد سببه.",
+      "dht": "تحليل DHTغير متاحلا يوجد إدخال DHT أو فحص أو استنتاج مُعتمد في هذه الأداة.",
+      "history": "11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح في هذا الإصدار.\n\nW18 غير معتمد: لا مسودة ولا قاعدة بيانات ولا تخزين سحابي ولا مزامنة ولا سجل. تحديث الصفحة يمسح الإدخالات.",
+      "whatIf": "المتوسط الحالي: 40.0 → متوسط السيناريو: 43.3\n\nيتغير الحساب فقط. هذا ليس تنبؤاً ولا سيناريو سريرياً ولا نموذج علاج.",
+      "text": "مسترإكس\nالرئيسية\nالمميزات\nأدوات ذكية\nموارد حصرية\nاختر خطتك\nاتصل بنا\nEN\nEN CONTENT\nمتري\nتسجيل الدخول\nإنشاء حساب\nحاسبة الماكروز المتطورة\nحاسبة نسبة الدهون الجسمية\nخريطة الحقن التفاعلية\nمحاكي نصف العمر\nالمرجع الذكي للتحاليل\nحاسبة الإمكانات الوراثية\nمزامنة جدول الكورس\nالرئيسية\n/\nالأدوات الذكية\n/\nالمراقبة الطبية والسلامة\n/\nمتتبع تساقط الشعر\nتقدم الأدوات\n70/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting, especially on hormonal, medical or injection-related findings.\n\nمتتبع تساقط الشعر\n\nتتبّع وصفي لأعداد التساقط الأسبوعية التي تُدخلها بنفسك. ليس تشخيصاً ولا تصنيفاً لمرحلة ولا تنبؤاً.\n\nبياناتك\n\nلا توجد قيم مسبقة. ابدأ من صفحة فارغة.\n\nأعداد التساقط الأسبوعية\nأدخل 3 إلى 12 عدداً صحيحاً (0–500)، مفصولة بفواصل أو مسافات أو أسطر. · عدد/أسبوع\nمرحلة نوروود (اختياري)\nغير مُدخلة\nغير متأكد / أفضل عدم الذكر\nالمرحلة 1 (مُبلّغ عنها)\nالمرحلة 2 (مُبلّغ عنها)\nالمرحلة 3 (مُبلّغ عنها)\nالمرحلة 4 (مُبلّغ عنها)\nالمرحلة 5 (مُبلّغ عنها)\nالمرحلة 6 (مُبلّغ عنها)\nالمرحلة 7 (مُبلّغ عنها)\nاختيارك الشخصي فقط؛ لا يُستنتج ولا يُفسَّر.\nنتيجة وصفية\n\nحساب وصفي فقط؛ التفسير السريري غير متاح.\n\nمتوسط التساقط الأسبوعي المُبلّغ عنه\n\n40.0\n\nمتوسط حسابي للأعداد المُدخلة، وليس قياساً سريرياً.\n\nعدد الأسابيع\n3\nالمدى المُدخل\n30–50\nالتغير من الأول إلى الأخير\n+20.0\nاتجاه الأرقام\nزاد\nمرحلة نوروود المُبلّغ عنها\nغير مُبلّغ عنها\n\nتفسير الاتجاه\n\nغير متاح\n\nلا يوجد نموذج مُعتمد يربط الأعداد المُبلّغ عنها باتجاه تساقط الشعر.\n\nتفسير المرحلة\n\nغير متاح\n\nلا يُستخدم تصنيف نوروود هنا؛ يُسجَّل اختيارك فقط ولا يُفسَّر.\n\nالتقييم السريري\n\nغير متاح\n\nلا تشخّص الأداة تساقط الشعر ولا تحدد سببه.\n\nتحليل DHT\n\nغير متاح\n\nلا يوجد إدخال DHT أو فحص أو استنتاج مُعتمد في هذه الأداة.\n\nحدود هذا المتتبع\nالأعداد مُبلّغ عنها ذاتياً وليست قياساً بجهاز.\nقد يتغير العدد بحسب الغسل والتمشيط والتصفيف والموسم.\nتغير الأعداد لا يثبت تغيراً بيولوجياً.\nلا يوجد حد طبيعي/غير طبيعي ولا تصنيف مرحلة ولا مدى مرجعي.\nلا تنبؤ بمستقبل التساقط ولا كثافة من الصور ولا استجابة للعلاج.\nلا حفظ للبيانات: تحديث الصفحة يمسح الإدخالات (W18 غير معتمد).\n\nتُحسب الصفحة محلياً. لا شيء يُحفظ أو يُزامن أو يُرسل إلى AI. تحديث الصفحة يمسح كل الإدخالات.\n\nسطح نتيجة GENIUS-12\n\nاثنا عشر صندوقاً. CORE-5 هي 2 و3 و7 و9 و12. القيم من إدخالك أو من الحساب فقط.\n\n1. الملخص\nENGINE\nالحالة\nFULL\nالأسابيع المُدخلة\n3\nالمتوسط المُبلّغ عنه\n40.0\nالادعاءات المحجوبة\n10\n2. النتيجة الأساسية\nENGINE · CORE C1\n\nمتوسط التساقط الأسبوعي المُبلّغ عنه\n\n40.0\n\nمتوسط حسابي للأعداد المُدخلة، وليس قياساً سريرياً.\n\nتفسير الاتجاه: NOT_AVAILABLE\n\nلا يوجد نموذج مُعتمد يربط الأعداد المُبلّغ عنها باتجاه تساقط الشعر.\n\nتفسير المرحلة: NOT_AVAILABLE\n\nلا يُستخدم تصنيف نوروود هنا؛ يُسجَّل اختيارك فقط ولا يُفسَّر.\n\n3. المعادلة\nSTATIC · CORE C2\n\nالمتوسط = (مجموع الأعداد الأسبوعية المُدخلة) ÷ عدد الأسابيع\n\nالتغير المُبلّغ عنه = العدد الأخير − العدد الأول\n\nالثوابت: لا يوجد — لا حد ولا تصنيف ولا معامل تحويل\n\n4. ملخص المدخلات\nENGINE\nأعداد التساقط الأسبوعية المُدخلة\nالأسبوع\tالعدد المُبلّغ عنه\n1\t30\n2\t40\n3\t50\nمرحلة نوروود المُبلّغ عنها\nغير مُبلّغ عنها\nالمتوسط\n40.0\nالمدى\n30–50\nالتغير من الأول إلى الأخير\n20.0\nاتجاه الأرقام\nزاد\n5. ماذا لو\nENGINE\n\nسيناريو (ليس تنبؤاً)\n\nاستبدل أحدث عدد أسبوعي بـ\n\nالمتوسط الحالي: 40.0 → متوسط السيناريو: 43.3\n\nيتغير الحساب فقط. هذا ليس تنبؤاً ولا سيناريو سريرياً ولا نموذج علاج.\n\n6. الحساسية\nENGINE\n\nمع 3 أسبوعاً مُدخلاً، تغيّر عدد واحد في أسبوع واحد يحرّك المتوسط الحسابي بمقدار 0.3333 عدد/أسبوع. هذه حساسية حسابية وليست تنبؤاً.\n\n7. السلامة والحدود\nSTATIC · CORE C3\n\nما لا تفعله هذه الأداة\n\nلا تشخيص ولا سبب ولا تقييم سريري.\nلا حد طبيعي/غير طبيعي ولا تصنيف مرحلة ولا مدى مرجعي.\nلا تنبؤ بمستقبل التساقط ولا تقدير كثافة.\nلا صور ولا كاميرا ولا تحليل صور.\nلا نصيحة عن 5-ARI أو دواء أو جرعة أو دورة أو نجاح علاج.\n\n10 suppressed · E0\n\n8. أدوات مرتبطة\nSTATIC\nمدير صحة البروستاتا\n\nأداة منفصلة تُفتح يدوياً؛ لا تُنقل أي قيم.\n\nإعادة إدخال يدوية فقط\nحاسبة التحويل الأروماتي\n\nأداة منفصلة تُفتح يدوياً؛ لا تُنقل أي قيم.\n\nإعادة إدخال يدوية فقط\n\nروابط فقط. لا تعبئة مسبقة ولا نقل.\n\n9. الأدلة\nNOT_AVAILABLE · CORE C4\n\nتُستند التعريفات الحسابية فقط: المتوسط والحد الأدنى والأعلى والفرق بين الأول والأخير (E1، تعريف حسابي).\n\nArithmetic mean, minimum, maximum and first-to-last difference (E1)\n\nلا توجد حزمة مصادر سريرية مُعتمدة ولا حد سكاني ولا مدى مرجعي للأداة 061.\n\n0 مصدر سريري معتمد\n\n10. التصدير\nENGINE\n\nنزّل ملف CSV محلياً يحتوي الأعداد المُدخلة والحساب. يُنشأ الملف في متصفحك؛ لا يُرفع شيء.\n\nتنزيل CSV\n11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح في هذا الإصدار.\n\nW18 غير معتمد: لا مسودة ولا قاعدة بيانات ولا تخزين سحابي ولا مزامنة ولا سجل. تحديث الصفحة يمسح الإدخالات.\n\n12. التقييم والخطوات التالية\nNOT_AVAILABLE · CORE C5\n\nيبقى تقييمك في هذه الصفحة فقط.\n\nما مدى فائدة هذه الصفحة؟\n\n1\n2\n3\n4\n5\n\nلا يُرسل تقييم ولا تعليق ولا نتيجة.\n\nخطوات تالية\n\nتأكد من ثبات طريقة العد بين الأسابيع.\nتذكّر أن الغسل والتمشيط والتصفيف والموسم قد تغيّر العدد.\nإذا كنت قلقاً، راجع مختصاً مؤهلاً؛ لا تستطيع الأداة تقييم درجة الاستعجال.\nحاسبة التحويل 5-ألفا\nمدير صحة البروستاتا\n\nmrx.tool.061-hair-loss-tracker · v1.0.0\n\nتقدم الأدوات\n70/268\n← حاسبة التحويل 5-ألفا\nمدير صحة البروستاتا →\nبوابات الدفع والمعاملات الآمنة المعتمدة\n\nدفع مشفر بنظام 256-Bit SSL ومتوافق مع معايير البنك المركزي و PCI-DSS\n\nتشفير مصرفي آمن 100%\nداخل مصر (EGP)\nإنستاباي (InstaPay IPN)\nلحظي ⚡\nفودافون كاش & محافظ المحمول\nفوري\nفيزا & ماستركارد & ميزة\nبنكي\nأمان & مصاري (Accept Kiosk)\nنقدي\nدولياً (USD / GLOBAL)\nStripe (Apple Pay & Cards)\n256-BIT\nPayPal Global Express\nGLOBAL\nبطاقات ائتمان دولية (Credit Cards)\nPCI-DSS\nمستر\nإكس\n\nالمنظومة العلمية والهندسية المتكاملة لتصميم خطط البناء العضلي وإدارة المكملات باحترافية وأمان مطلق.\n\nالقائمة العامة\nالرئيسية\nمن نحن\nاختر خطتك\nالمدونة العلمية\nالوظائف والفرص\nخريطة الموقع\nموقع تجاري\nالباقات\nسياسة الشحن\nسياسة الإرجاع والاستبدال\nسياسة الاسترجاع\nINTERNATIONAL LEGAL\nسياسة الخصوصية\nشروط الاستخدام\nسياسة ملفات الارتباط (COOKIES)\nإخلاء المسؤولية القانونية\nإخلاء المسؤولية الطبية وتحذير المخاطر\nالدعم والمساعدة\nتواصل مع المصدر\nمركز الدعم والمساعدة\nالأسئلة الشائعة\nالامتثال العالمي\nبيان سهولة الوصول\nقوانين حماية البيانات (GDPR)\nقوانين حماية المستهلك (CCPA)\nدليل الكلمات (نسخة احتياطية)\nنسخة احتياطية (100)\nلا توجد مقارنة أسبوعية\n\nتعذر جلب البيانات الحية من مصادر الذكاء — تُعرض الكلمات المحفوظة محلياً كنسخة احتياطية.\n\nالكل\nالأكثر رواجاً 🔥\nالصاعدة 🚀\nأدلة وإرشادات 💡\nأدوات وحاسبات ⚡\nالبروتوكولات والاشتراك 💎\nشراء كتاب مستر إكس ستيرويد البروتوكول النهائي\nأول كورس هرمون للمبتدئين تيست فقط\nطلب وشراء الدليل النهائي لمستر إكس ستيرويد\nجدول تنظيف بعد كورس الهرمون PCT علمي\nتحميل كتاب المنشطات والهرمونات PDF فوري\nحاسبة فترة عمر النصف للهرمونات والستيرويد\nمهندس السايكل وتخطيط دورات الهرمونات الاحترافي\nسعر كتاب مستر إكس ستيرويد وطرق الدفع\nسعر الباقة الذهبية لبروتوكول مستر إكس\nدليل تحاليل الدم الشاملة للاعبي كمال الأجسام\nكورس تنشيف وحرق الدهون مع الحفاظ على العضلات\nتحميل موسوعة المنشطات كمال الأجسام بالعربي\nكيف أستعيد هرموناتي الطبيعية بعد كورس طويل\nخريطة مواقع الحقن العضلي الآمن للرياضيين\nعلاج التثدي والوقاية منه عند لاعبي كمال الأجسام\nجرعة التستوستيرون الأسبوعية للمبتدئ\nقراءة تحليل التستوستيرون الكلي والحر\nما هو علاج التستوستيرون البديل TRT مقارنة بالكورسات\nأفضل كورس هرمون للضخامة الصافية والصلابة\nكيفية أخذ جرعة كروز بعد مرحلة البلاست\nحاسبة الماكروز والسعرات الحرارية لكمال الأجسام\nطريقة استخدام HCG أثناء كورس الهرمون\nمكان حقن الفينتروجلوتيال الآمن بالصور\nمكمل تودكا TUDCA و NAC لتنظيف الكبد\nترينبولون والآثار الجانبية النفسية والأرق والتعرق\nهل يمكن بناء العضلات وحرق الدهون في نفس الوقت إعادة التكوين\nجرعات HCG أثناء الكورس للحفاظ على الخصية\nمقارنة بين البلاست والكروز والسايكل المنفصل\nإظهار باقي الكلمات (+72)\nجميع الحقوق محفوظة © 2025 جورج موريس • \nمسترإكس-سترويد\n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+      "overflow": false,
+      "width": 1265,
+      "scrollWidth": 1265,
+      "net": [],
+      "storage": {
+        "local": 6,
+        "session": 0,
+        "cookie": "mrx_locale=ar"
+      },
+      "local": 6,
+      "session": 0,
+      "cookie": "mrx_locale=ar",
+      "localEntries": {
+        "theme": "dark",
+        "advanced_localization_state": "{\"country\":\"EG\",\"language\":\"ar\",\"currency\":{\"code\":\"EGP\",\"symbol\":\"ج.م\",\"rate\":50,\"locale\":\"ar-EG\"},\"direction\":\"rtl\",\"isAutoDetected\":true}",
+        "mrx_locale": "ar-EG",
+        "mrx_ui_theme": "dark",
+        "mrx_currency": "EGP",
+        "mrx_theme": "dark"
+      },
+      "sessionEntries": {},
+      "healthStorageLeak": false,
+      "aiPanelPresent": false,
+      "exportDisabled": false,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "scenarioOk": true,
+      "boxesOk": true,
+      "noNetwork": true,
+      "noApi": false
+    },
+    {
+      "file": "tool-061-ar-1280-whatif.png",
+      "width": 1280,
+      "height": 3769
+    },
+    {
+      "locale": "ar",
+      "phase": "reload-1280",
+      "url": "http://localhost:3102/ar/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "متتبع تساقط الشعر",
+      "state": "EMPTY",
+      "stateTitle": "لا توجد بيانات بعد",
+      "blanks": [
+        "",
+        ""
+      ],
+      "boxes": 12,
+      "boxNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "cores": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "fields": 2,
+      "primary": "",
+      "entries": "",
+      "range": "",
+      "change": "",
+      "direction": "",
+      "stageRecord": "",
+      "trend": "",
+      "stage": "",
+      "clinical": "",
+      "dht": "",
+      "history": "11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح في هذا الإصدار.\n\nW18 غير معتمد: لا مسودة ولا قاعدة بيانات ولا تخزين سحابي ولا مزامنة ولا سجل. تحديث الصفحة يمسح الإدخالات.",
+      "whatIf": "",
+      "text": "مسترإكس\nالرئيسية\nالمميزات\nأدوات ذكية\nموارد حصرية\nاختر خطتك\nاتصل بنا\nEN\nEN CONTENT\nمتري\nتسجيل الدخول\nإنشاء حساب\nحاسبة الماكروز المتطورة\nحاسبة نسبة الدهون الجسمية\nخريطة الحقن التفاعلية\nمحاكي نصف العمر\nالمرجع الذكي للتحاليل\nحاسبة الإمكانات الوراثية\nمزامنة جدول الكورس\nالرئيسية\n/\nالأدوات الذكية\n/\nالمراقبة الطبية والسلامة\n/\nمتتبع تساقط الشعر\nتقدم الأدوات\n70/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting, especially on hormonal, medical or injection-related findings.\n\nمتتبع تساقط الشعر\n\nتتبّع وصفي لأعداد التساقط الأسبوعية التي تُدخلها بنفسك. ليس تشخيصاً ولا تصنيفاً لمرحلة ولا تنبؤاً.\n\nبياناتك\n\nلا توجد قيم مسبقة. ابدأ من صفحة فارغة.\n\nأعداد التساقط الأسبوعية\nأدخل 3 إلى 12 عدداً صحيحاً (0–500)، مفصولة بفواصل أو مسافات أو أسطر. · عدد/أسبوع\nمرحلة نوروود (اختياري)\nغير مُدخلة\nغير متأكد / أفضل عدم الذكر\nالمرحلة 1 (مُبلّغ عنها)\nالمرحلة 2 (مُبلّغ عنها)\nالمرحلة 3 (مُبلّغ عنها)\nالمرحلة 4 (مُبلّغ عنها)\nالمرحلة 5 (مُبلّغ عنها)\nالمرحلة 6 (مُبلّغ عنها)\nالمرحلة 7 (مُبلّغ عنها)\nاختيارك الشخصي فقط؛ لا يُستنتج ولا يُفسَّر.\nلا توجد بيانات بعد\n\nأدخل 3–12 عدداً أسبوعياً. لا توجد قيم مسبقة.\n\nحدود هذا المتتبع\nالأعداد مُبلّغ عنها ذاتياً وليست قياساً بجهاز.\nقد يتغير العدد بحسب الغسل والتمشيط والتصفيف والموسم.\nتغير الأعداد لا يثبت تغيراً بيولوجياً.\nلا يوجد حد طبيعي/غير طبيعي ولا تصنيف مرحلة ولا مدى مرجعي.\nلا تنبؤ بمستقبل التساقط ولا كثافة من الصور ولا استجابة للعلاج.\nلا حفظ للبيانات: تحديث الصفحة يمسح الإدخالات (W18 غير معتمد).\n\nتُحسب الصفحة محلياً. لا شيء يُحفظ أو يُزامن أو يُرسل إلى AI. تحديث الصفحة يمسح كل الإدخالات.\n\nسطح نتيجة GENIUS-12\n\nاثنا عشر صندوقاً. CORE-5 هي 2 و3 و7 و9 و12. القيم من إدخالك أو من الحساب فقط.\n\n1. الملخص\nENGINE\nالحالة\nEMPTY\nالأسابيع المُدخلة\n0\nالمتوسط المُبلّغ عنه\nNOT_AVAILABLE\nالادعاءات المحجوبة\n10\n2. النتيجة الأساسية\nENGINE · CORE C1\n\nأدخل 3–12 عدداً أسبوعياً. لا توجد قيم مسبقة.\n\n3. المعادلة\nSTATIC · CORE C2\n\nالمتوسط = (مجموع الأعداد الأسبوعية المُدخلة) ÷ عدد الأسابيع\n\nالتغير المُبلّغ عنه = العدد الأخير − العدد الأول\n\nالثوابت: لا يوجد — لا حد ولا تصنيف ولا معامل تحويل\n\n4. ملخص المدخلات\nENGINE\n\nأدخل 3–12 عدداً أسبوعياً. لا توجد قيم مسبقة.\n\n5. ماذا لو\nENGINE\n\nسيناريو (ليس تنبؤاً)\n\nاستبدل أحدث عدد أسبوعي بـ\n\nغير متاح\n\n6. الحساسية\nENGINE\n\nأدخل 3 أعداد على الأقل لعرض الحساسية الحسابية.\n\n7. السلامة والحدود\nSTATIC · CORE C3\n\nما لا تفعله هذه الأداة\n\nلا تشخيص ولا سبب ولا تقييم سريري.\nلا حد طبيعي/غير طبيعي ولا تصنيف مرحلة ولا مدى مرجعي.\nلا تنبؤ بمستقبل التساقط ولا تقدير كثافة.\nلا صور ولا كاميرا ولا تحليل صور.\nلا نصيحة عن 5-ARI أو دواء أو جرعة أو دورة أو نجاح علاج.\n\n10 suppressed · E0\n\n8. أدوات مرتبطة\nSTATIC\nمدير صحة البروستاتا\n\nأداة منفصلة تُفتح يدوياً؛ لا تُنقل أي قيم.\n\nإعادة إدخال يدوية فقط\nحاسبة التحويل الأروماتي\n\nأداة منفصلة تُفتح يدوياً؛ لا تُنقل أي قيم.\n\nإعادة إدخال يدوية فقط\n\nروابط فقط. لا تعبئة مسبقة ولا نقل.\n\n9. الأدلة\nNOT_AVAILABLE · CORE C4\n\nتُستند التعريفات الحسابية فقط: المتوسط والحد الأدنى والأعلى والفرق بين الأول والأخير (E1، تعريف حسابي).\n\nArithmetic mean, minimum, maximum and first-to-last difference (E1)\n\nلا توجد حزمة مصادر سريرية مُعتمدة ولا حد سكاني ولا مدى مرجعي للأداة 061.\n\n0 مصدر سريري معتمد\n\n10. التصدير\nENGINE\n\nنزّل ملف CSV محلياً يحتوي الأعداد المُدخلة والحساب. يُنشأ الملف في متصفحك؛ لا يُرفع شيء.\n\nتنزيل CSV\n11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح في هذا الإصدار.\n\nW18 غير معتمد: لا مسودة ولا قاعدة بيانات ولا تخزين سحابي ولا مزامنة ولا سجل. تحديث الصفحة يمسح الإدخالات.\n\n12. التقييم والخطوات التالية\nNOT_AVAILABLE · CORE C5\n\nيبقى تقييمك في هذه الصفحة فقط.\n\nما مدى فائدة هذه الصفحة؟\n\n1\n2\n3\n4\n5\n\nلا يُرسل تقييم ولا تعليق ولا نتيجة.\n\nخطوات تالية\n\nتأكد من ثبات طريقة العد بين الأسابيع.\nتذكّر أن الغسل والتمشيط والتصفيف والموسم قد تغيّر العدد.\nإذا كنت قلقاً، راجع مختصاً مؤهلاً؛ لا تستطيع الأداة تقييم درجة الاستعجال.\nحاسبة التحويل 5-ألفا\nمدير صحة البروستاتا\n\nmrx.tool.061-hair-loss-tracker · v1.0.0\n\nتقدم الأدوات\n70/268\n← حاسبة التحويل 5-ألفا\nمدير صحة البروستاتا →\nبوابات الدفع والمعاملات الآمنة المعتمدة\n\nدفع مشفر بنظام 256-Bit SSL ومتوافق مع معايير البنك المركزي و PCI-DSS\n\nتشفير مصرفي آمن 100%\nداخل مصر (EGP)\nإنستاباي (InstaPay IPN)\nلحظي ⚡\nفودافون كاش & محافظ المحمول\nفوري\nفيزا & ماستركارد & ميزة\nبنكي\nأمان & مصاري (Accept Kiosk)\nنقدي\nدولياً (USD / GLOBAL)\nStripe (Apple Pay & Cards)\n256-BIT\nPayPal Global Express\nGLOBAL\nبطاقات ائتمان دولية (Credit Cards)\nPCI-DSS\nمستر\nإكس\n\nالمنظومة العلمية والهندسية المتكاملة لتصميم خطط البناء العضلي وإدارة المكملات باحترافية وأمان مطلق.\n\nالقائمة العامة\nالرئيسية\nمن نحن\nاختر خطتك\nالمدونة العلمية\nالوظائف والفرص\nخريطة الموقع\nموقع تجاري\nالباقات\nسياسة الشحن\nسياسة الإرجاع والاستبدال\nسياسة الاسترجاع\nINTERNATIONAL LEGAL\nسياسة الخصوصية\nشروط الاستخدام\nسياسة ملفات الارتباط (COOKIES)\nإخلاء المسؤولية القانونية\nإخلاء المسؤولية الطبية وتحذير المخاطر\nالدعم والمساعدة\nتواصل مع المصدر\nمركز الدعم والمساعدة\nالأسئلة الشائعة\nالامتثال العالمي\nبيان سهولة الوصول\nقوانين حماية البيانات (GDPR)\nقوانين حماية المستهلك (CCPA)\nدليل الكلمات (نسخة احتياطية)\nنسخة احتياطية (100)\nلا توجد مقارنة أسبوعية\n\nتعذر جلب البيانات الحية من مصادر الذكاء — تُعرض الكلمات المحفوظة محلياً كنسخة احتياطية.\n\nالكل\nالأكثر رواجاً 🔥\nالصاعدة 🚀\nأدلة وإرشادات 💡\nأدوات وحاسبات ⚡\nالبروتوكولات والاشتراك 💎\nشراء كتاب مستر إكس ستيرويد البروتوكول النهائي\nأول كورس هرمون للمبتدئين تيست فقط\nطلب وشراء الدليل النهائي لمستر إكس ستيرويد\nجدول تنظيف بعد كورس الهرمون PCT علمي\nتحميل كتاب المنشطات والهرمونات PDF فوري\nحاسبة فترة عمر النصف للهرمونات والستيرويد\nمهندس السايكل وتخطيط دورات الهرمونات الاحترافي\nسعر كتاب مستر إكس ستيرويد وطرق الدفع\nسعر الباقة الذهبية لبروتوكول مستر إكس\nدليل تحاليل الدم الشاملة للاعبي كمال الأجسام\nكورس تنشيف وحرق الدهون مع الحفاظ على العضلات\nتحميل موسوعة المنشطات كمال الأجسام بالعربي\nكيف أستعيد هرموناتي الطبيعية بعد كورس طويل\nخريطة مواقع الحقن العضلي الآمن للرياضيين\nعلاج التثدي والوقاية منه عند لاعبي كمال الأجسام\nجرعة التستوستيرون الأسبوعية للمبتدئ\nقراءة تحليل التستوستيرون الكلي والحر\nما هو علاج التستوستيرون البديل TRT مقارنة بالكورسات\nأفضل كورس هرمون للضخامة الصافية والصلابة\nكيفية أخذ جرعة كروز بعد مرحلة البلاست\nحاسبة الماكروز والسعرات الحرارية لكمال الأجسام\nطريقة استخدام HCG أثناء كورس الهرمون\nمكان حقن الفينتروجلوتيال الآمن بالصور\nمكمل تودكا TUDCA و NAC لتنظيف الكبد\nترينبولون والآثار الجانبية النفسية والأرق والتعرق\nهل يمكن بناء العضلات وحرق الدهون في نفس الوقت إعادة التكوين\nجرعات HCG أثناء الكورس للحفاظ على الخصية\nمقارنة بين البلاست والكروز والسايكل المنفصل\nإظهار باقي الكلمات (+72)\nجميع الحقوق محفوظة © 2025 جورج موريس • \nمسترإكس-سترويد\n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+      "overflow": false,
+      "width": 1265,
+      "scrollWidth": 1265,
+      "net": [],
+      "storage": {},
+      "local": 6,
+      "session": 0,
+      "cookie": "mrx_locale=ar",
+      "localEntries": {
+        "theme": "dark",
+        "advanced_localization_state": "{\"country\":\"EG\",\"language\":\"ar\",\"currency\":{\"code\":\"EGP\",\"symbol\":\"ج.م\",\"rate\":50,\"locale\":\"ar-EG\"},\"direction\":\"rtl\",\"isAutoDetected\":true}",
+        "mrx_locale": "ar-EG",
+        "mrx_ui_theme": "dark",
+        "mrx_currency": "EGP",
+        "mrx_theme": "dark"
+      },
+      "sessionEntries": {},
+      "healthStorageLeak": false,
+      "aiPanelPresent": false,
+      "exportDisabled": true,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/",
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "stateOk": true,
+      "blanksOk": true,
+      "noPrimary": true,
+      "boxesOk": true,
+      "noNetworkOnReload": true,
+      "noApiOnReload": false,
+      "noAiPanelOnReload": true
+    },
+    {
+      "locale": "ar",
+      "phase": "empty-393",
+      "url": "http://localhost:3102/ar/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "lang": "ar",
+      "dir": "rtl",
+      "title": "متتبع تساقط الشعر",
+      "state": "EMPTY",
+      "stateTitle": "لا توجد بيانات بعد",
+      "blanks": [
+        "",
+        ""
+      ],
+      "boxes": 12,
+      "boxNumbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "cores": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "fields": 2,
+      "primary": "",
+      "entries": "",
+      "range": "",
+      "change": "",
+      "direction": "",
+      "stageRecord": "",
+      "trend": "",
+      "stage": "",
+      "clinical": "",
+      "dht": "",
+      "history": "11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح في هذا الإصدار.\n\nW18 غير معتمد: لا مسودة ولا قاعدة بيانات ولا تخزين سحابي ولا مزامنة ولا سجل. تحديث الصفحة يمسح الإدخالات.",
+      "whatIf": "",
+      "text": "مسترإكس\nحاسبة الماكروز المتطورة\nحاسبة نسبة الدهون الجسمية\nخريطة الحقن التفاعلية\nمحاكي نصف العمر\nالمرجع الذكي للتحاليل\nحاسبة الإمكانات الوراثية\nمزامنة جدول الكورس\nالرئيسية\n/\nالأدوات الذكية\n/\nالمراقبة الطبية والسلامة\n/\nمتتبع تساقط الشعر\nتقدم الأدوات\n70/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting, especially on hormonal, medical or injection-related findings.\n\nمتتبع تساقط الشعر\n\nتتبّع وصفي لأعداد التساقط الأسبوعية التي تُدخلها بنفسك. ليس تشخيصاً ولا تصنيفاً لمرحلة ولا تنبؤاً.\n\nبياناتك\n\nلا توجد قيم مسبقة. ابدأ من صفحة فارغة.\n\nأعداد التساقط الأسبوعية\nأدخل 3 إلى 12 عدداً صحيحاً (0–500)، مفصولة بفواصل أو مسافات أو أسطر. · عدد/أسبوع\nمرحلة نوروود (اختياري)\nغير مُدخلة\nغير متأكد / أفضل عدم الذكر\nالمرحلة 1 (مُبلّغ عنها)\nالمرحلة 2 (مُبلّغ عنها)\nالمرحلة 3 (مُبلّغ عنها)\nالمرحلة 4 (مُبلّغ عنها)\nالمرحلة 5 (مُبلّغ عنها)\nالمرحلة 6 (مُبلّغ عنها)\nالمرحلة 7 (مُبلّغ عنها)\nاختيارك الشخصي فقط؛ لا يُستنتج ولا يُفسَّر.\nلا توجد بيانات بعد\n\nأدخل 3–12 عدداً أسبوعياً. لا توجد قيم مسبقة.\n\nحدود هذا المتتبع\nالأعداد مُبلّغ عنها ذاتياً وليست قياساً بجهاز.\nقد يتغير العدد بحسب الغسل والتمشيط والتصفيف والموسم.\nتغير الأعداد لا يثبت تغيراً بيولوجياً.\nلا يوجد حد طبيعي/غير طبيعي ولا تصنيف مرحلة ولا مدى مرجعي.\nلا تنبؤ بمستقبل التساقط ولا كثافة من الصور ولا استجابة للعلاج.\nلا حفظ للبيانات: تحديث الصفحة يمسح الإدخالات (W18 غير معتمد).\n\nتُحسب الصفحة محلياً. لا شيء يُحفظ أو يُزامن أو يُرسل إلى AI. تحديث الصفحة يمسح كل الإدخالات.\n\nسطح نتيجة GENIUS-12\n\nاثنا عشر صندوقاً. CORE-5 هي 2 و3 و7 و9 و12. القيم من إدخالك أو من الحساب فقط.\n\n1. الملخص\nENGINE\nالحالة\nEMPTY\nالأسابيع المُدخلة\n0\nالمتوسط المُبلّغ عنه\nNOT_AVAILABLE\nالادعاءات المحجوبة\n10\n2. النتيجة الأساسية\nENGINE · CORE C1\n\nأدخل 3–12 عدداً أسبوعياً. لا توجد قيم مسبقة.\n\n3. المعادلة\nSTATIC · CORE C2\n\nالمتوسط = (مجموع الأعداد الأسبوعية المُدخلة) ÷ عدد الأسابيع\n\nالتغير المُبلّغ عنه = العدد الأخير − العدد الأول\n\nالثوابت: لا يوجد — لا حد ولا تصنيف ولا معامل تحويل\n\n4. ملخص المدخلات\nENGINE\n\nأدخل 3–12 عدداً أسبوعياً. لا توجد قيم مسبقة.\n\n5. ماذا لو\nENGINE\n\nسيناريو (ليس تنبؤاً)\n\nاستبدل أحدث عدد أسبوعي بـ\n\nغير متاح\n\n6. الحساسية\nENGINE\n\nأدخل 3 أعداد على الأقل لعرض الحساسية الحسابية.\n\n7. السلامة والحدود\nSTATIC · CORE C3\n\nما لا تفعله هذه الأداة\n\nلا تشخيص ولا سبب ولا تقييم سريري.\nلا حد طبيعي/غير طبيعي ولا تصنيف مرحلة ولا مدى مرجعي.\nلا تنبؤ بمستقبل التساقط ولا تقدير كثافة.\nلا صور ولا كاميرا ولا تحليل صور.\nلا نصيحة عن 5-ARI أو دواء أو جرعة أو دورة أو نجاح علاج.\n\n10 suppressed · E0\n\n8. أدوات مرتبطة\nSTATIC\nمدير صحة البروستاتا\n\nأداة منفصلة تُفتح يدوياً؛ لا تُنقل أي قيم.\n\nإعادة إدخال يدوية فقط\nحاسبة التحويل الأروماتي\n\nأداة منفصلة تُفتح يدوياً؛ لا تُنقل أي قيم.\n\nإعادة إدخال يدوية فقط\n\nروابط فقط. لا تعبئة مسبقة ولا نقل.\n\n9. الأدلة\nNOT_AVAILABLE · CORE C4\n\nتُستند التعريفات الحسابية فقط: المتوسط والحد الأدنى والأعلى والفرق بين الأول والأخير (E1، تعريف حسابي).\n\nArithmetic mean, minimum, maximum and first-to-last difference (E1)\n\nلا توجد حزمة مصادر سريرية مُعتمدة ولا حد سكاني ولا مدى مرجعي للأداة 061.\n\n0 مصدر سريري معتمد\n\n10. التصدير\nENGINE\n\nنزّل ملف CSV محلياً يحتوي الأعداد المُدخلة والحساب. يُنشأ الملف في متصفحك؛ لا يُرفع شيء.\n\nتنزيل CSV\n11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح في هذا الإصدار.\n\nW18 غير معتمد: لا مسودة ولا قاعدة بيانات ولا تخزين سحابي ولا مزامنة ولا سجل. تحديث الصفحة يمسح الإدخالات.\n\n12. التقييم والخطوات التالية\nNOT_AVAILABLE · CORE C5\n\nيبقى تقييمك في هذه الصفحة فقط.\n\nما مدى فائدة هذه الصفحة؟\n\n1\n2\n3\n4\n5\n\nلا يُرسل تقييم ولا تعليق ولا نتيجة.\n\nخطوات تالية\n\nتأكد من ثبات طريقة العد بين الأسابيع.\nتذكّر أن الغسل والتمشيط والتصفيف والموسم قد تغيّر العدد.\nإذا كنت قلقاً، راجع مختصاً مؤهلاً؛ لا تستطيع الأداة تقييم درجة الاستعجال.\nحاسبة التحويل 5-ألفا\nمدير صحة البروستاتا\n\nmrx.tool.061-hair-loss-tracker · v1.0.0\n\nتقدم الأدوات\n70/268\n← حاسبة التحويل 5-ألفا\nمدير صحة البروستاتا →\nبوابات الدفع والمعاملات الآمنة المعتمدة\n\nدفع مشفر بنظام 256-Bit SSL ومتوافق مع معايير البنك المركزي و PCI-DSS\n\nتشفير مصرفي آمن 100%\nداخل مصر (EGP)\nإنستاباي (InstaPay IPN)\nلحظي ⚡\nفودافون كاش & محافظ المحمول\nفوري\nفيزا & ماستركارد & ميزة\nبنكي\nأمان & مصاري (Accept Kiosk)\nنقدي\nدولياً (USD / GLOBAL)\nStripe (Apple Pay & Cards)\n256-BIT\nPayPal Global Express\nGLOBAL\nبطاقات ائتمان دولية (Credit Cards)\nPCI-DSS\nمستر\nإكس\n\nالمنظومة العلمية والهندسية المتكاملة لتصميم خطط البناء العضلي وإدارة المكملات باحترافية وأمان مطلق.\n\nالقائمة العامة\nالرئيسية\nمن نحن\nاختر خطتك\nالمدونة العلمية\nالوظائف والفرص\nخريطة الموقع\nموقع تجاري\nالباقات\nسياسة الشحن\nسياسة الإرجاع والاستبدال\nسياسة الاسترجاع\nINTERNATIONAL LEGAL\nسياسة الخصوصية\nشروط الاستخدام\nسياسة ملفات الارتباط (COOKIES)\nإخلاء المسؤولية القانونية\nإخلاء المسؤولية الطبية وتحذير المخاطر\nالدعم والمساعدة\nتواصل مع المصدر\nمركز الدعم والمساعدة\nالأسئلة الشائعة\nالامتثال العالمي\nبيان سهولة الوصول\nقوانين حماية البيانات (GDPR)\nقوانين حماية المستهلك (CCPA)\nدليل الكلمات (نسخة احتياطية)\nنسخة احتياطية (100)\nلا توجد مقارنة أسبوعية\n\nتعذر جلب البيانات الحية من مصادر الذكاء — تُعرض الكلمات المحفوظة محلياً كنسخة احتياطية.\n\nالكل\nالأكثر رواجاً 🔥\nالصاعدة 🚀\nأدلة وإرشادات 💡\nأدوات وحاسبات ⚡\nالبروتوكولات والاشتراك 💎\nشراء كتاب مستر إكس ستيرويد البروتوكول النهائي\nأول كورس هرمون للمبتدئين تيست فقط\nطلب وشراء الدليل النهائي لمستر إكس ستيرويد\nجدول تنظيف بعد كورس الهرمون PCT علمي\nتحميل كتاب المنشطات والهرمونات PDF فوري\nحاسبة فترة عمر النصف للهرمونات والستيرويد\nمهندس السايكل وتخطيط دورات الهرمونات الاحترافي\nسعر كتاب مستر إكس ستيرويد وطرق الدفع\nسعر الباقة الذهبية لبروتوكول مستر إكس\nدليل تحاليل الدم الشاملة للاعبي كمال الأجسام\nكورس تنشيف وحرق الدهون مع الحفاظ على العضلات\nتحميل موسوعة المنشطات كمال الأجسام بالعربي\nكيف أستعيد هرموناتي الطبيعية بعد كورس طويل\nخريطة مواقع الحقن العضلي الآمن للرياضيين\nعلاج التثدي والوقاية منه عند لاعبي كمال الأجسام\nجرعة التستوستيرون الأسبوعية للمبتدئ\nقراءة تحليل التستوستيرون الكلي والحر\nما هو علاج التستوستيرون البديل TRT مقارنة بالكورسات\nأفضل كورس هرمون للضخامة الصافية والصلابة\nكيفية أخذ جرعة كروز بعد مرحلة البلاست\nحاسبة الماكروز والسعرات الحرارية لكمال الأجسام\nطريقة استخدام HCG أثناء كورس الهرمون\nمكان حقن الفينتروجلوتيال الآمن بالصور\nمكمل تودكا TUDCA و NAC لتنظيف الكبد\nترينبولون والآثار الجانبية النفسية والأرق والتعرق\nهل يمكن بناء العضلات وحرق الدهون في نفس الوقت إعادة التكوين\nجرعات HCG أثناء الكورس للحفاظ على الخصية\nمقارنة بين البلاست والكروز والسايكل المنفصل\nإظهار باقي الكلمات (+72)\nجميع الحقوق محفوظة © 2025 جورج موريس • \nمسترإكس-سترويد\n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+      "overflow": false,
+      "width": 393,
+      "scrollWidth": 393,
+      "net": [],
+      "storage": {},
+      "local": 6,
+      "session": 0,
+      "cookie": "mrx_locale=ar",
+      "localEntries": {
+        "theme": "dark",
+        "advanced_localization_state": "{\"country\":\"EG\",\"language\":\"ar\",\"currency\":{\"code\":\"EGP\",\"symbol\":\"ج.م\",\"rate\":50,\"locale\":\"ar-EG\"},\"direction\":\"rtl\",\"isAutoDetected\":true}",
+        "mrx_locale": "ar-EG",
+        "mrx_ui_theme": "dark",
+        "mrx_currency": "EGP",
+        "mrx_theme": "dark"
+      },
+      "sessionEntries": {},
+      "healthStorageLeak": false,
+      "aiPanelPresent": false,
+      "exportDisabled": true,
+      "apiRequests": [
+        {
+          "url": "http://localhost:3102/api/seo/keywords?lang=ar",
+          "method": "GET",
+          "postData": null
+        },
+        {
+          "url": "http://localhost:3102/api/geo",
+          "method": "GET",
+          "postData": null
+        }
+      ],
+      "externalRequests": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "stateOk": true,
+      "blanksOk": true,
+      "boxesOk": true,
+      "noOverflow": true,
+      "widthOk": true,
+      "noAiPanelMobile": true,
+      "noApiMobile": false
+    },
+    {
+      "file": "tool-061-ar-393-empty.png",
+      "width": 393,
+      "height": 6512
+    }
+  ],
+  "consoleErrors": []
+}

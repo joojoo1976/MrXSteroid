@@ -1,26 +1,39 @@
-import { describe, it, expect } from 'vitest';
-import { scoreReceptorResponsiveness } from './tool-059-androgen-receptor-optimizer';
+import { describe, expect, it } from 'vitest';
+import { describeReceptorContext } from './tool-059-androgen-receptor-optimizer';
 
-describe('tool-059 androgen receptor engine', () => {
-  it('scores a well-rested, broken-in context as responsive', () => {
-    const r = scoreReceptorResponsiveness({ training_days_per_week: 4, sleep_hours: 8, weeks_since_last_break: 10, current_cycle_week: 0 });
-    expect(r.score).toBe(90); // 60 +10 sleep +8 training +12 break
-    expect(r.band).toBe('responsive-context');
-    expect(r.recommendations).toEqual([]);
-    expect(r.warnings).toContain('educational_guidance_not_lab');
+const base = { training_days_per_week: 4, sleep_hours: 7, weeks_since_last_break: 10, current_cycle_week: 0 };
+
+describe('tool-059 descriptive context engine', () => {
+  it('returns zero debt at the 7 h/night reference', () => {
+    expect(describeReceptorContext(base).sleep_debt_hours_per_week).toBe(0);
   });
 
-  it('scores an overtrained, long-running context as downregulated', () => {
-    const r = scoreReceptorResponsiveness({ training_days_per_week: 7, sleep_hours: 5, weeks_since_last_break: 0, current_cycle_week: 14 });
-    expect(r.score).toBe(42); // 60 −8 overtraining −10 long-cycle
-    expect(r.band).toBe('downregulated-context');
-    expect(r.recommendations).toEqual(['sleep_7_5h', 'training_4_5_days', 'cycle_break_8_weeks', 'time_off_recommended']);
+  it('computes 14 h/week debt at 5 h/night', () => {
+    expect(describeReceptorContext({ ...base, sleep_hours: 5 }).sleep_debt_hours_per_week).toBe(14);
   });
 
-  it('caps at 100 and treats short breaks as partial credit', () => {
-    const r = scoreReceptorResponsiveness({ training_days_per_week: 5, sleep_hours: 8, weeks_since_last_break: 5, current_cycle_week: 2 });
-    expect(r.score).toBe(84); // 60 +10 +8 +6
-    expect(r.band).toBe('responsive-context');
-    expect(r.recommendations).toEqual(['cycle_break_8_weeks']);
+  it('never returns negative debt when sleep exceeds the reference', () => {
+    expect(describeReceptorContext({ ...base, sleep_hours: 10 }).sleep_debt_hours_per_week).toBe(0);
+  });
+
+  it('preserves every entered value exactly', () => {
+    const result = describeReceptorContext({ training_days_per_week: 6, sleep_hours: 6.5, weeks_since_last_break: 3, current_cycle_week: 12 });
+    expect(result.training_days_per_week).toBe(6);
+    expect(result.sleep_hours).toBe(6.5);
+    expect(result.weeks_since_last_break).toBe(3);
+    expect(result.current_cycle_week).toBe(12);
+    expect(result.sleep_debt_hours_per_week).toBe(3.5);
+  });
+
+  it('has no receptor score, band or recommendation channel', () => {
+    const result = describeReceptorContext(base) as unknown as Record<string, unknown>;
+    expect(result).not.toHaveProperty('score');
+    expect(result).not.toHaveProperty('band');
+    expect(result).not.toHaveProperty('recommendations');
+    expect(result.claims_suppressed).toBe(7);
+  });
+
+  it('is deterministic', () => {
+    expect(describeReceptorContext(base)).toEqual(describeReceptorContext(base));
   });
 });

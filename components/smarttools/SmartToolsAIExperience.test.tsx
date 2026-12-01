@@ -19,6 +19,69 @@ describe('SmartToolsAIExperience tool-specific availability', () => {
     expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
   });
 
+  it('does not render AI explainer for the descriptive Tool 061', () => {
+    pathname.value = '/smarttools/medical-monitoring/tool-061-hair-loss-tracker';
+    render(<SmartToolsAIExperience><p>Descriptive tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
+  it('does not render AI explainer for the descriptive Tool 062', () => {
+    pathname.value = '/smarttools/medical-monitoring/tool-062-prostate-health-manager';
+    render(<SmartToolsAIExperience><p>Descriptive PSA tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive PSA tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
+  it('does not render AI explainer for the descriptive Tool 063', () => {
+    pathname.value = '/smarttools/hormonal-health/tool-063-testicular-suppression-calculator';
+    render(<SmartToolsAIExperience><p>Descriptive suppression tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive suppression tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
+  it('does not render AI explainer for the descriptive Tool 068', () => {
+    pathname.value = '/smarttools/medical-monitoring/tool-068-gynecomastia-tracker';
+    render(<SmartToolsAIExperience><p>Descriptive gynecomastia tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive gynecomastia tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
+  it('does not render AI explainer for the descriptive Tool 069', () => {
+    pathname.value = '/smarttools/medical-monitoring/tool-069-detoxification-optimizer';
+    render(<SmartToolsAIExperience><p>Descriptive detoxification tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive detoxification tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
+  it('does not render AI explainer for the descriptive Tool 067', () => {
+    pathname.value = '/smarttools/hormonal-health/tool-067-estrogen-balance-calculator';
+    render(<SmartToolsAIExperience><p>Descriptive balance tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive balance tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
+  it('does not render AI explainer for the descriptive Tool 064', () => {
+    pathname.value = '/smarttools/reproductive-wellbeing/tool-064-sperm-production-optimizer';
+    render(<SmartToolsAIExperience><p>Descriptive sperm timeline tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive sperm timeline tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
+  it('does not render AI explainer for the descriptive Tool 065', () => {
+    pathname.value = '/smarttools/pharmacokinetics/tool-065-aromatase-conversion-calculator';
+    render(<SmartToolsAIExperience><p>Descriptive exposure tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive exposure tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
+  it('does not render AI explainer for the descriptive Tool 066', () => {
+    pathname.value = '/smarttools/hormonal-health/tool-066-estrogen-sensitivity-manager';
+    render(<SmartToolsAIExperience><p>Descriptive symptom tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive symptom tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
   it('keeps the shared explainer available for other tool routes', () => {
     pathname.value = '/smarttools/body-composition/tool-149-physique-trajectory-simulator';
     render(<SmartToolsAIExperience><p>Other tool</p></SmartToolsAIExperience>);

@@ -1,0 +1,58 @@
+{
+  "tool_id": "mrx.tool.067-estrogen-balance-calculator",
+  "commit": "622f3375259890fc6b0fa49c9ad8fb9ed41ff09d",
+  "worktree": "E:\\MrXSteroid-worktrees\\tool067-verify",
+  "date": "2026-12-01",
+  "focused": {
+    "files": 6,
+    "tests": 42,
+    "passed": 42,
+    "failed": 0,
+    "log": "focused-tests-067.log"
+  },
+  "shared": {
+    "files": 4,
+    "tests": 37,
+    "passed": 37,
+    "failed": 0,
+    "log": "shared-tests-067.log"
+  },
+  "combined": {
+    "files": 10,
+    "tests": 79,
+    "passed": 79,
+    "failed": 0,
+    "log": "exact-commit-tests.log"
+  },
+  "typecheck": {
+    "command": "npx tsc --noEmit",
+    "exit": 0,
+    "log": "tsc-067.log"
+  },
+  "lint": {
+    "command": "npx eslint <seven 067 source files>",
+    "exit": 0,
+    "log": "eslint-067.log",
+    "note": "Repository ESLint config ignores test files"
+  },
+  "build": {
+    "command": "npx next build",
+    "exit": 0,
+    "buildId": "8__ifZf0CoYevHF_CAGP-",
+    "log": "isolated-tree-build.log",
+    "result": "isolated-tree-build-result.log"
+  },
+  "browser": {
+    "phases": 20,
+    "failures": 0,
+    "uncaughtExceptions": 0,
+    "log": "browser-capture.log",
+    "json": "browser-evidence.json"
+  },
+  "gate": {
+    "e4": "BLOCKED",
+    "e5": "NOT_RUN",
+    "owner": "PENDING",
+    "release": "NOT_RELEASED"
+  }
+}

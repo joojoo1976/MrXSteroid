@@ -1,0 +1,5 @@
+83a086d6d83e2ffd753ae2bdd658a334807957e4566b62034b9b9ff15d430d97 *components/tools/tool-055-insulin-sensitivity-optimizer.tsx
+1000e2cf75b020c4389337a505e461e84d1627077c4eae33431acfaf0001aac9 *lib/tools/engines/tool-055-insulin-sensitivity-optimizer.ts
+bbee5804fa74641c24705fafa58bdf206a605143f27fdba2e33775d7dcb9f8e1 *lib/tools/schemas/tool-055-insulin-sensitivity-optimizer.ts
+02c5a52bfb2732ce2fe256db512e11a928a93d07bf03c989eb750c26c4195ec3 *lib/tools/adapters/tool-055-insulin-sensitivity-optimizer.ts
+7110dfe6cab5c1bb5b250e97e583aa7a19ea18e6e161bfc58c724698a1af5eb0 *i18n/tool-055-insulin-sensitivity-optimizer.json

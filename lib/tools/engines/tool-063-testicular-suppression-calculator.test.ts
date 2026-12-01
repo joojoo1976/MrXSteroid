@@ -1,26 +1,64 @@
-import { describe, it, expect } from 'vitest';
-import { projectSuppression } from './tool-063-testicular-suppression-calculator';
+import { describe, expect, it } from 'vitest';
+import { calculateSuppressionTimeline } from './tool-063-testicular-suppression-calculator';
+import { SuppressionResultSchema } from '@/lib/tools/schemas/tool-063-testicular-suppression-calculator';
 
-describe('tool-063 testicular suppression engine', () => {
-  it('projects moderate suppression for a 12-week cycle', () => {
-    const r = projectSuppression({ weeks_on_cycle: 12, suppression_tier: 'moderate', age: 28 });
-    expect(r.suppression_depth_pct).toBe(75); // 70 base + floor(12/8)×5
-    expect(r.estimated_recovery_months).toBe(4); // ceil(12/8)=2 +2 tier +0 age
-    expect(r.band).toBe('deep-suppression');
-    expect(r.warnings).toContain('educational_projection_not_guarantee');
+const input = (weeks: number, label: 'not_set' | 'mild' | 'moderate' | 'severe' = 'not_set') => ({
+  weeks_on_cycle: weeks,
+  reported_suppression_label: label,
+});
+
+describe('tool-063 descriptive cycle timeline', () => {
+  it('converts 12 weeks to 2.8 months and one completed block', () => {
+    const r = calculateSuppressionTimeline(input(12, 'moderate'));
+    expect(r.cycle_months).toBe(2.8);
+    expect(r.completed_8_week_blocks).toBe(1);
+    expect(r.weeks_into_current_block).toBe(4);
+    expect(r.label_status).toBe('SELF_REPORTED_NOT_CLINICALLY_VALIDATED');
+    expect(SuppressionResultSchema.safeParse(r).success).toBe(true);
   });
 
-  it('flags severe suppression with extended recovery at older age', () => {
-    const r = projectSuppression({ weeks_on_cycle: 16, suppression_tier: 'severe', age: 40 });
-    expect(r.suppression_depth_pct).toBe(95); // clamped (90 + 10 > 95)
-    expect(r.estimated_recovery_months).toBe(8); // ceil(16/8)=2 +4 tier +2 age
-    expect(r.warnings).toContain('deep_suppression_extended_recovery');
+  it('keeps an explicit zero at zero without inventing a value', () => {
+    const r = calculateSuppressionTimeline(input(0));
+    expect(r.weeks_on_cycle).toBe(0);
+    expect(r.cycle_months).toBe(0);
+    expect(r.completed_8_week_blocks).toBe(0);
+    expect(r.weeks_into_current_block).toBe(0);
+    expect(r.label_status).toBe('NOT_PROVIDED');
   });
 
-  it('keeps mild short cycles at the 2-month recovery floor', () => {
-    const r = projectSuppression({ weeks_on_cycle: 8, suppression_tier: 'mild', age: 28 });
-    expect(r.suppression_depth_pct).toBe(45); // 40 base + floor(8/8)×5
-    expect(r.estimated_recovery_months).toBe(2); // ceil(8/8)=1 → floor 2
-    expect(r.warnings).not.toContain('deep_suppression_extended_recovery');
+  it('handles the maximum 104 weeks as 13 blocks and 23.9 months', () => {
+    const r = calculateSuppressionTimeline(input(104));
+    expect(r.cycle_months).toBe(23.9);
+    expect(r.completed_8_week_blocks).toBe(13);
+    expect(r.weeks_into_current_block).toBe(0);
+  });
+
+  it('handles an exact eight-week boundary', () => {
+    const r = calculateSuppressionTimeline(input(8));
+    expect(r.cycle_months).toBe(1.8);
+    expect(r.completed_8_week_blocks).toBe(1);
+    expect(r.weeks_into_current_block).toBe(0);
+  });
+
+  it('keeps seven weeks inside the first block', () => {
+    const r = calculateSuppressionTimeline(input(7));
+    expect(r.cycle_months).toBe(1.6);
+    expect(r.completed_8_week_blocks).toBe(0);
+    expect(r.weeks_into_current_block).toBe(7);
+  });
+
+  it('records a self-reported label without turning it into a tier outcome', () => {
+    const r = calculateSuppressionTimeline(input(8, 'severe'));
+    expect(r.reported_suppression_label).toBe('severe');
+    expect(r.label_status).toBe('SELF_REPORTED_NOT_CLINICALLY_VALIDATED');
+    expect(r).not.toHaveProperty('suppression_depth_pct');
+    expect(r).not.toHaveProperty('recovery_months');
+    expect(r).not.toHaveProperty('tier');
+  });
+
+  it('uses the arithmetic formula id and no constants', () => {
+    const r = calculateSuppressionTimeline(input(12));
+    expect(r.formula_id).toBe('descriptive-cycle-timeline-v1');
+    expect(r.constants_id).toBe('none');
   });
 });

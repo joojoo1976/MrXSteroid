@@ -1,0 +1,136 @@
+[
+  {
+    "locale": "en",
+    "phase": "empty-1280",
+    "dir": "ltr",
+    "title": "5-Alpha Conversion Calculator",
+    "state": "EMPTY",
+    "blanks": [
+      "",
+      "",
+      ""
+    ],
+    "boxes": 12,
+    "cores": [
+      "2:c1",
+      "3:c2",
+      "7:c3",
+      "9:c4",
+      "12:c5"
+    ],
+    "text": "HOME\nFEATURES\nSMART TOOLS\nPREMIUM\nChoose your plan\nCONTACT US\nعربي\nMACHINE TRANSLATION UNAVAILABLE\nIMP\nLogin\nCreate Account\nMACRO CALCULATOR\nBODY FAT CALCULATOR\nINTERACTIVE INJECTION MAP\nHALF-LIFE SIMULATOR\nSMART LAB REFERENCE\nGENETIC POTENTIAL CALCULATOR\nCYCLE CALENDAR EXPORTER\nHome\n/\nSmart Tools\n/\nPharmacokinetics & Half-Life\n/\n5-Alpha Conversion Calculator\nTool progress\n69/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting.\n\n5-Alpha Conversion Calculator\n\nMeasured DHT-to-testosterone ratio — arithmetic only. This is not an enzyme-activity or in-vivo conversion measurement.\n\nMeasured laboratory values\n\nNo values are pre-filled. Enter both measured results and state whether the assay is comparable.\n\nTotal testosterone\nUse the value reported by your laboratory. Input guard only — not a reference range. · ng/dL\nDHT (dihydrotestosterone)\nUse the measured DHT value from the same unit. Input guard only — not a reference range. · ng/dL\nAssay comparability\nSelect comparability\nSame laboratory and same assay\nDifferent laboratory, different assay, or unknown\nState whether both results came from the same laboratory and assay. This affects comparability, not the arithmetic.\nNo result yet\n\nEnter measured total testosterone and DHT to calculate their arithmetic ratio.\n\nWhat this result does and does not mean\nThe result is the ratio of two measured concentrations in ng/dL.\nIt does not measure 5-alpha-reductase activity, tissue conversion or receptor response.\nIt is not a diagnosis, risk score, treatment target or reference-range classification.\nDifferent assays or laboratories can make values non-comparable; the declaration above is not verified by this tool.\nNo dose, cycle, inhibitor protocol or treatment recommendation is provided.\nGENIUS-12\n\nTwelve functional boxes; unavailable clinical capabilities are labelled, not simulated.\n\n1. KPI summary\nENGINE\nState\nEMPTY\nMeasured inputs\n0\nMeasured DHT-to-testosterone ratio\nNOT_AVAILABLE\nSuppressed claims\n9\n2. Primary result\nENGINE · CORE C1\n\nEnter measured total testosterone and DHT to calculate their arithmetic ratio.\n\n3. Formula\nSTATIC · CORE C2\n\nratio (%) = (measured DHT ÷ measured total testosterone) × 100\n\nConstant: 100 (percent scale). Rounding: 2 decimals.\n\n4. Inputs summary\nENGINE\n\nEnter measured total testosterone and DHT to calculate their arithmetic ratio.\n\n5. What-if\nENGINE\n\nArithmetic scenario: change measured DHT only\n\nAlternative DHT (ng/dL)\n\nNot available\n\n6. Sensitivity\nNOT_AVAILABLE\n\nNot available\n\nNo conversion model exists to vary. The ratio changes mechanically with the two entered values; this is not biological sensitivity.\n\n7. Safety\nSTATIC · CORE C3\n\nSafety boundaries\n\nNo doses, cycles, stacks or 5-alpha-reductase inhibitor protocols.\nNo diagnosis, clinical classification, risk score or treatment recommendation.\nNo invented efficacy, suppression percentage, confidence or reference range.\nNo claim that a serum ratio measures enzyme activity or tissue conversion.\n\n9 suppressed · E0\n\n8. Cross-tool\nSTATIC\nOpen Androgenic Balance Calculator\n\nRelated hormonal context; re-enter values manually.\n\nMANUAL-REENTRY\nOpen Aromatase Conversion Calculator\n\nRelated pharmacokinetic context; re-enter values manually.\n\nMANUAL-REENTRY\n\nManual re-entry only. No values are transferred automatically.\n\n9. Evidence\nNOT_AVAILABLE · CORE C4\n\nSourced content:\n\nPercentage ratio: (measured DHT ÷ measured total testosterone) × 100 (E1)\n\nNo approved clinical conversion model or reference range is available. Clinical sources: 0.\n\n0 approved clinical sources\n\n10. Export\nENGINE\n\nDownload the entered values, arithmetic ratio, comparability declaration and explicit unavailability reasons.\n\nDownload CSV\n11. History\nNOT_AVAILABLE\n\nHistory is unavailable because W18 persistence is not approved.\n\nNo draft, snapshot, account or cross-session history is stored.\n\n12. Feedback / rating and next actions\nNOT_AVAILABLE · CORE C5\n\nRating and outcome feedback are unavailable because no approved feedback service exists.\n\nNo rating is simulated and no data is transmitted.\n\nNext actions\n\nReview the assay and units with the laboratory that produced the results.\nDiscuss interpretation with a qualified clinician; this page does not interpret the ratio.\nClear the page when finished; nothing is saved.\nAndrogen Receptor Optimizer\nHair Loss Tracker\n\nmrx.tool.060-5-alpha-conversion-calculator · v1.0.0\n\nTool progress\n69/268\n← Androgen Receptor Optimizer\nHair Loss Tracker →\n✨ AI results explainer\nNo live model provider; deterministic explanation will be used\n\nThe assistant explains the tool or results you choose to share. It does not change calculations, diagnose, or provide treatment. Sending results or question text requires your consent.\n\nFree-form questions require a live model provider, which is not configured. You can still request a deterministic explanation of the tool or its results; it is not an AI answer.\n\nExplain this tool\nVERIFIED PAYMENT GATEWAYS & SECURE PROCESSING\n\n256-Bit SSL encrypted transactions compliant with CBE and PCI-DSS Level 1\n\n100% Secure Checkout\nEGYPT (EGP)\nInstaPay IPN\nلحظي ⚡\nVodafone Cash & Wallets\nفوري\nVisa / MC / Meeza\nبنكي\nAman & Masary Kiosks\nنقدي\nINTERNATIONAL (USD)\nStripe & Apple Pay\n256-BIT\nPayPal Express\nGLOBAL\nInternational Cards\nPCI-DSS\nM\nr\n.\nX\n\nPrecision metabolic protocol engine — body-composition modeling, adaptive nutrition & performance engineering.\n\nGENERAL MENU\nHOME\nABOUT US\nCHOOSE YOUR PLAN\nSCIENTIFIC BLOG\nCAREERS & OPPORTUNITIES\nSITEMAP\nCOMMERCIAL\nPLANS\nSHIPPING POLICY\nRETURN & EXCHANGE POLICY\nREFUND POLICY\nINTERNATIONAL LEGAL\nPRIVACY POLICY\nTERMS OF SERVICE\nCOOKIE POLICY\nLEGAL DISCLAIMER\nMEDICAL DISCLAIMER & HIGH-RISK WARNING\nSUPPORT & HELP\nCONTACT THE SOURCE\nSUPPORT & HELP CENTER\nFREQUENTLY ASKED QUESTIONS\nGLOBAL COMPLIANCE\nACCESSIBILITY STATEMENT\nGDPR COMPLIANCE\nCCPA COMPLIANCE\nAll rights reserved © 2025 George Mourice • \n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+    "titleOk": true,
+    "stateOk": true,
+    "boxesOk": true,
+    "blanksOk": true
+  },
+  {
+    "file": "tool-060-en-1280-empty.png",
+    "width": 1280,
+    "height": 2993
+  },
+  {
+    "locale": "en",
+    "phase": "full-1280",
+    "state": "FULL",
+    "title": "Arithmetic result available",
+    "ratio": "10.00%",
+    "stateOk": true,
+    "titleOk": true,
+    "ratioOk": true,
+    "conversionOk": true,
+    "clinicalOk": true,
+    "noFabricatedEstimate": true,
+    "noDose": true,
+    "boxesOk": true,
+    "overflow": false
+  },
+  {
+    "file": "tool-060-en-1280-full.png",
+    "width": 1280,
+    "height": 3751
+  },
+  {
+    "locale": "en",
+    "phase": "empty-393",
+    "state": "EMPTY",
+    "width": 393,
+    "scrollWidth": 393,
+    "boxes": 12,
+    "dir": "ltr",
+    "stateOk": true,
+    "boxesOk": true
+  },
+  {
+    "file": "tool-060-en-393-empty.png",
+    "width": 393,
+    "height": 7150
+  },
+  {
+    "locale": "ar",
+    "phase": "empty-1280",
+    "dir": "rtl",
+    "title": "حاسبة التحويل 5-ألفا",
+    "state": "EMPTY",
+    "blanks": [
+      "",
+      "",
+      ""
+    ],
+    "boxes": 12,
+    "cores": [
+      "2:c1",
+      "3:c2",
+      "7:c3",
+      "9:c4",
+      "12:c5"
+    ],
+    "text": "مسترإكس\nالرئيسية\nالمميزات\nأدوات ذكية\nموارد حصرية\nاختر خطتك\nاتصل بنا\nEN\nEN CONTENT\nمتري\nتسجيل الدخول\nإنشاء حساب\nحاسبة الماكروز المتطورة\nحاسبة نسبة الدهون الجسمية\nخريطة الحقن التفاعلية\nمحاكي نصف العمر\nالمرجع الذكي للتحاليل\nحاسبة الإمكانات الوراثية\nمزامنة جدول الكورس\nالرئيسية\n/\nالأدوات الذكية\n/\nالحركية الدوائية ونصف العمر\n/\nحاسبة التحويل 5-ألفا\nتقدم الأدوات\n69/268\n\nتنبيه تعليمي: هذه الأداة لأغراض التثقيف وتقليل الضرر فقط — وليست تشخيصاً أو وصفة طبية. راجع مختصاً مؤهلاً قبل أي قرار.\n\nEducational use only — not a diagnosis or prescription. Consult a qualified clinician before acting.\n\nحاسبة التحويل 5-ألفا\n\nنسبة DHT إلى التستوستيرون المقاسة — حساب وصفي فقط، وليست قياساً لنشاط الإنزيم أو للتحويل داخل الجسم.\n\nالقيم المخبرية المقاسة\n\nلا توجد قيم معبأة مسبقاً. أدخل نتيجتي القياس وحدد مدى قابلية المقارنة بين طريقتي القياس.\n\nالتستوستيرون الكلي\nاستخدم القيمة التي أبلغ عنها مختبرك. الحدود هنا حماية للإدخال وليست نطاقاً مرجعياً. · نانوغرام/ديسيلتر (ng/dL)\nDHT (ثنائي هيدروتستوستيرون)\nاستخدم قيمة DHT المقاسة بالوحدة نفسها. الحدود حماية للإدخال وليست نطاقاً مرجعياً. · نانوغرام/ديسيلتر (ng/dL)\nقابلية مقارنة القياس\nاختر حالة قابلية المقارنة\nالمختبر نفسه وطريقة القياس نفسها\nمختبر مختلف أو طريقة قياس مختلفة أو غير معروف\nحدد ما إذا كانت النتيجتان من المختبر وطريقة القياس نفسيهما. هذا يخص قابلية المقارنة لا الحساب.\nلا توجد نتيجة بعد\n\nأدخل التستوستيرون الكلي وDHT المقاسين لحساب نسبتهما الحسابية.\n\nما تعنيه هذه النتيجة وما لا تعنيه\nالنتيجة هي نسبة بين تركيزين مقاسين بوحدة ng/dL.\nلا تقيس نشاط إنزيم 5-ألفا ريدكتاز أو التحويل النسيجي أو استجابة المستقبلات.\nليست تشخيصاً أو درجة خطر أو هدف علاج أو تصنيفاً ضمن نطاق مرجعي.\nاختلاف المختبر أو طريقة القياس قد يمنع المقارنة؛ الأداة لا تتحقق من الإقرار أعلاه.\nلا تُقدّم جرعة أو دورة أو بروتوكول مثبطات أو توصية علاجية.\nGENIUS-12\n\nاثنا عشر صندوقاً وظيفياً؛ القدرات السريرية غير المتاحة تُوسم بوضوح ولا تُحاكى.\n\n1. ملخص المؤشرات\nENGINE\nالحالة\nEMPTY\nالمدخلات المقاسة\n0\nنسبة DHT إلى التستوستيرون المقاسة\nNOT_AVAILABLE\nالادعاءات المحجوبة\n9\n2. النتيجة الأساسية\nENGINE · CORE C1\n\nأدخل التستوستيرون الكلي وDHT المقاسين لحساب نسبتهما الحسابية.\n\n3. المعادلة\nSTATIC · CORE C2\n\nالنسبة (%) = (DHT المقاس ÷ التستوستيرون الكلي المقاس) × 100\n\nالثابت: 100 (مقياس النسبة المئوية). التقريب: منزلتان عشريتان.\n\n4. ملخص المدخلات\nENGINE\n\nأدخل التستوستيرون الكلي وDHT المقاسين لحساب نسبتهما الحسابية.\n\n5. ماذا لو\nENGINE\n\nسيناريو حسابي: تغيير DHT المقاس فقط\n\nDHT بديل (ng/dL)\n\nغير متاح\n\n6. الحساسية\nNOT_AVAILABLE\n\nغير متاح\n\nلا يوجد نموذج تحويل يمكن تغييره. تتغير النسبة حسابياً بتغير القيمتين، وهذا ليس حساسية بيولوجية.\n\n7. السلامة\nSTATIC · CORE C3\n\nحدود السلامة\n\nلا جرعات أو دورات أو تركيب أو بروتوكولات لمثبطات 5-ألفا ريدكتاز.\nلا تشخيص أو تصنيف سريري أو درجة خطر أو توصية علاجية.\nلا فاعلية أو نسبة كبح أو ثقة أو نطاق مرجعي مختلق.\nلا ادعاء أن نسبة مصلية تقيس نشاط الإنزيم أو التحويل النسيجي.\n\n9 suppressed · E0\n\n8. الأدوات المرتبطة\nSTATIC\nافتح حاسبة التوازن الأندروجيني\n\nسياق هرموني مرتبط؛ أعد إدخال القيم يدوياً.\n\nMANUAL-REENTRY\nافتح حاسبة تحويل الأروماتاز\n\nسياق حركية دوائية مرتبط؛ أعد إدخال القيم يدوياً.\n\nMANUAL-REENTRY\n\nإعادة إدخال يدوية فقط. لا تُنقل أي قيم تلقائياً.\n\n9. الأدلة\nNOT_AVAILABLE · CORE C4\n\nالمحتوى المسنود:\n\nPercentage ratio: (measured DHT ÷ measured total testosterone) × 100 (E1)\n\nلا يوجد نموذج تحويل سريري معتمد أو نطاق مرجعي. المصادر السريرية: 0.\n\n0 approved clinical sources\n\n10. التصدير\nENGINE\n\nنزّل القيم المدخلة والنسبة الحسابية وإقرار قابلية المقارنة وأسباب عدم التوافر الصريحة.\n\nتنزيل CSV\n11. السجل\nNOT_AVAILABLE\n\nالسجل غير متاح لأن تخزين W18 غير معتمد.\n\nلا تُخزّن مسودة أو لقطة أو حساب أو سجل بين الجلسات.\n\n12. التقييم والإجراءات التالية\nNOT_AVAILABLE · CORE C5\n\nالتقييم وملاحظات النتيجة غير متاحة لعدم وجود خدمة تقييم معتمدة.\n\nلا يُحاكى أي تقييم ولا تُنقل أي بيانات.\n\nالإجراءات التالية\n\nراجع طريقة القياس والوحدات مع المختبر الذي أصدر النتائج.\nناقش التفسير مع مختص مؤهل؛ هذه الصفحة لا تفسر النسبة.\nامسح الصفحة عند الانتهاء؛ لا يُحفظ شيء.\nمحسّن مستقبلات الأندروجين\nمتتبع تساقط الشعر\n\nmrx.tool.060-5-alpha-conversion-calculator · v1.0.0\n\nتقدم الأدوات\n69/268\n← محسّن مستقبلات الأندروجين\nمتتبع تساقط الشعر →\n✨ مساعد تفسير النتائج\nلا يوجد مزود نموذج حي؛ سيُستخدم الشرح الحتمي\n\nيشرح المساعد الأداة أو النتائج التي تختار مشاركتها. لا يغيّر الحسابات ولا يشخّص ولا يقدّم علاجًا. إرسال النتائج أو نص السؤال يحتاج موافقتك.\n\nالأسئلة الحرة تتطلب مزود نموذج حي. هذا غير مضبوط حاليًا؛ يمكنك طلب شرح حتمي لوظيفة الأداة أو نتائجها دون اعتباره إجابة ذكاء اصطناعي.\n\nاشرح لي هذه الأداة\nبوابات الدفع والمعاملات الآمنة المعتمدة\n\nدفع مشفر بنظام 256-Bit SSL ومتوافق مع معايير البنك المركزي و PCI-DSS\n\nتشفير مصرفي آمن 100%\nداخل مصر (EGP)\nإنستاباي (InstaPay IPN)\nلحظي ⚡\nفودافون كاش & محافظ المحمول\nفوري\nفيزا & ماستركارد & ميزة\nبنكي\nأمان & مصاري (Accept Kiosk)\nنقدي\nدولياً (USD / GLOBAL)\nStripe (Apple Pay & Cards)\n256-BIT\nPayPal Global Express\nGLOBAL\nبطاقات ائتمان دولية (Credit Cards)\nPCI-DSS\nمستر\nإكس\n\nالمنظومة العلمية والهندسية المتكاملة لتصميم خطط البناء العضلي وإدارة المكملات باحترافية وأمان مطلق.\n\nالقائمة العامة\nالرئيسية\nمن نحن\nاختر خطتك\nالمدونة العلمية\nالوظائف والفرص\nخريطة الموقع\nموقع تجاري\nالباقات\nسياسة الشحن\nسياسة الإرجاع والاستبدال\nسياسة الاسترجاع\nINTERNATIONAL LEGAL\nسياسة الخصوصية\nشروط الاستخدام\nسياسة ملفات الارتباط (COOKIES)\nإخلاء المسؤولية القانونية\nإخلاء المسؤولية الطبية وتحذير المخاطر\nالدعم والمساعدة\nتواصل مع المصدر\nمركز الدعم والمساعدة\nالأسئلة الشائعة\nالامتثال العالمي\nبيان سهولة الوصول\nقوانين حماية البيانات (GDPR)\nقوانين حماية المستهلك (CCPA)\nدليل الكلمات (نسخة احتياطية)\nنسخة احتياطية (100)\nلا توجد مقارنة أسبوعية\n\nتعذر جلب البيانات الحية من مصادر الذكاء — تُعرض الكلمات المحفوظة محلياً كنسخة احتياطية.\n\nالكل\nالأكثر رواجاً 🔥\nالصاعدة 🚀\nأدلة وإرشادات 💡\nأدوات وحاسبات ⚡\nالبروتوكولات والاشتراك 💎\nشراء كتاب مستر إكس ستيرويد البروتوكول النهائي\nأول كورس هرمون للمبتدئين تيست فقط\nطلب وشراء الدليل النهائي لمستر إكس ستيرويد\nجدول تنظيف بعد كورس الهرمون PCT علمي\nتحميل كتاب المنشطات والهرمونات PDF فوري\nحاسبة فترة عمر النصف للهرمونات والستيرويد\nمهندس السايكل وتخطيط دورات الهرمونات الاحترافي\nسعر كتاب مستر إكس ستيرويد وطرق الدفع\nسعر الباقة الذهبية لبروتوكول مستر إكس\nدليل تحاليل الدم الشاملة للاعبي كمال الأجسام\nكورس تنشيف وحرق الدهون مع الحفاظ على العضلات\nتحميل موسوعة المنشطات كمال الأجسام بالعربي\nكيف أستعيد هرموناتي الطبيعية بعد كورس طويل\nخريطة مواقع الحقن العضلي الآمن للرياضيين\nعلاج التثدي والوقاية منه عند لاعبي كمال الأجسام\nجرعة التستوستيرون الأسبوعية للمبتدئ\nقراءة تحليل التستوستيرون الكلي والحر\nما هو علاج التستوستيرون البديل TRT مقارنة بالكورسات\nأفضل كورس هرمون للضخامة الصافية والصلابة\nكيفية أخذ جرعة كروز بعد مرحلة البلاست\nحاسبة الماكروز والسعرات الحرارية لكمال الأجسام\nطريقة استخدام HCG أثناء كورس الهرمون\nمكان حقن الفينتروجلوتيال الآمن بالصور\nمكمل تودكا TUDCA و NAC لتنظيف الكبد\nترينبولون والآثار الجانبية النفسية والأرق والتعرق\nهل يمكن بناء العضلات وحرق الدهون في نفس الوقت إعادة التكوين\nجرعات HCG أثناء الكورس للحفاظ على الخصية\nمقارنة بين البلاست والكروز والسايكل المنفصل\nإظهار باقي الكلمات (+72)\nجميع الحقوق محفوظة © 2025 جورج موريس • \nمسترإكس-سترويد\n \"George Mourice\"\nSSL: 4096-BIT ENCRYPTED\nVERIFIED GATEWAY",
+    "titleOk": true,
+    "stateOk": true,
+    "boxesOk": true,
+    "blanksOk": true
+  },
+  {
+    "file": "tool-060-ar-1280-empty.png",
+    "width": 1280,
+    "height": 3430
+  },
+  {
+    "locale": "ar",
+    "phase": "full-1280",
+    "state": "FULL",
+    "title": "النتيجة الحسابية متاحة",
+    "ratio": "10.00%",
+    "stateOk": true,
+    "titleOk": true,
+    "ratioOk": true,
+    "conversionOk": true,
+    "clinicalOk": true,
+    "noFabricatedEstimate": true,
+    "noDose": true,
+    "boxesOk": true,
+    "overflow": false
+  },
+  {
+    "file": "tool-060-ar-1280-full.png",
+    "width": 1280,
+    "height": 3622
+  },
+  {
+    "locale": "ar",
+    "phase": "empty-393",
+    "state": "EMPTY",
+    "width": 393,
+    "scrollWidth": 393,
+    "boxes": 12,
+    "dir": "rtl",
+    "stateOk": true,
+    "boxesOk": true
+  },
+  {
+    "file": "tool-060-ar-393-empty.png",
+    "width": 393,
+    "height": 5419
+  }
+]

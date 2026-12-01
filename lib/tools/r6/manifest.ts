@@ -55,6 +55,46 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   'tool-049-bone-density',
   'tool-050-mental-health',
   'tool-051-peptide-dosage-calculator',
+  'tool-056-mini-pct-calculator',
+  // Tool 057 renders its own GENIUS-12 boxes with an explicit
+  // NOT_AVAILABLE clinical marker; the generic shell would duplicate it.
+  'tool-057-free-testosterone-manager',
+  // Tool 058 renders its own twelve ratio-only boxes; the clinical
+  // interpretation box is an explicit NOT_AVAILABLE, not shell filler.
+  'tool-058-androgenic-balance-calculator',
+  // Tool 059 describes context only; receptor activity is an explicit
+  // NOT_AVAILABLE, so the generic shell must not add boxes.
+  'tool-059-androgen-receptor-optimizer',
+  // Tool 060 renders measured-ratio boxes only; conversion and clinical
+  // interpretation are explicit NOT_AVAILABLE panels, not shell filler.
+  'tool-060-5-alpha-conversion-calculator',
+  // Tool 061 renders descriptive arithmetic boxes with explicit NOT_AVAILABLE
+  // clinical/DHT/trend panels; the generic shell would duplicate them.
+  'tool-061-hair-loss-tracker',
+  // Tool 062 renders descriptive PSA boxes with explicit NOT_AVAILABLE
+  // clinical/risk/screening/velocity panels; the shell must not duplicate them.
+  'tool-062-prostate-health-manager',
+  // Tool 063 renders descriptive cycle-timeline boxes with explicit
+  // NOT_AVAILABLE suppression/recovery/tier panels; the shell must not add them.
+  'tool-063-testicular-suppression-calculator',
+  // Tool 064 displays a descriptive cycle-free timeline with explicit
+  // NOT_AVAILABLE fertility/recovery panels; the shell must not add them.
+  'tool-064-sperm-production-optimizer',
+  // Tool 065 displays descriptive exposure arithmetic with explicit
+  // NOT_AVAILABLE E2/rate/band/inhibitor panels; the shell must not add them.
+  'tool-065-aromatase-conversion-calculator',
+  // Tool 066 displays a descriptive symptom-domain count with explicit
+  // NOT_AVAILABLE pattern/score/band/recommendation panels; the shell must not add them.
+  'tool-066-estrogen-sensitivity-manager',
+  // Tool 067 displays descriptive same-unit quotient boxes with explicit
+  // NOT_AVAILABLE balance/optimal/warning panels; the shell must not add them.
+  'tool-067-estrogen-balance-calculator',
+  // Tool 068 displays descriptive self-report boxes with explicit
+  // NOT_AVAILABLE stage/fibrosis/escalation panels; the shell must not add them.
+  'tool-068-gynecomastia-tracker',
+  // Tool 069 displays descriptive self-report boxes with explicit
+  // NOT_AVAILABLE score/tier/burden/clinical panels; the shell must not add them.
+  'tool-069-detoxification-optimizer',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;

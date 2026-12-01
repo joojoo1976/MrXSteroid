@@ -1,0 +1,6 @@
+import hashlib, json
+files=["lib/tools/engines/tool-057-free-testosterone-manager.ts","lib/tools/engines/tool-057-free-testosterone-manager.test.ts","lib/tools/schemas/tool-057-free-testosterone-manager.ts","lib/tools/adapters/tool-057-free-testosterone-manager.ts","components/tools/tool-057-free-testosterone-manager.tsx","components/tools/tool-057-free-testosterone-manager.test.tsx","components/tools/tool-057-free-testosterone-manager.genius.tsx","components/tools/tool-057-free-testosterone-manager.genius.test.tsx","lib/tools/r6/tool-057-free-testosterone-manager-contract.ts","lib/tools/r6/tool-057-free-testosterone-manager-contract.test.ts","lib/tools/r6/tool-057-free-testosterone-manager-pipeline.ts","lib/tools/r6/tool-057-free-testosterone-manager-pipeline.test.ts","i18n/tool-057-free-testosterone-manager.json","lib/tools/r6/tool-057-i18n.test.ts","lib/tools/r6/tool-057-negative-coverage.test.ts","lib/tools/r6/manifest.ts","lib/tools/adapters/tool-056-060-batch.test.ts"]
+out={}
+for f in files:
+    out[f]=hashlib.sha256(open(f,'rb').read()).hexdigest()
+print(json.dumps(out,indent=1))

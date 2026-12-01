@@ -1,0 +1,70 @@
+{
+  "commit": "7b58e6fcad66fd753bd0f4dbc0ab1f4e4045019b",
+  "files": [
+    {
+      "path": "components/tools/tool-064-sperm-production-optimizer.tsx",
+      "sha256": "B0BD665851038298369E3C0D206ED36A8AA198CE6A116DD86C9FDD8E1493B03E",
+      "bytes": 10233
+    },
+    {
+      "path": "lib/tools/engines/tool-064-sperm-production-optimizer.ts",
+      "sha256": "B1CA14E03B8AFC0CF7FEFB6145C96D5103C367825A37CCB782E877C133B7F3CB",
+      "bytes": 1797
+    },
+    {
+      "path": "lib/tools/engines/tool-064-sperm-production-optimizer.test.ts",
+      "sha256": "231CDB19E159779ABB589EADCFF492551F121656F1EAF3D6CBE37937524C555C",
+      "bytes": 1457
+    },
+    {
+      "path": "lib/tools/schemas/tool-064-sperm-production-optimizer.ts",
+      "sha256": "8D49482AA5D3F5385AB95356F7A1C8D33B2615C886B39C8A6C917A68643569AA",
+      "bytes": 1175
+    },
+    {
+      "path": "lib/tools/adapters/tool-064-sperm-production-optimizer.ts",
+      "sha256": "341A83BD9D6D66135E7CEBB0C65B046076B5DF04A2F510610A85FDBF93C66764",
+      "bytes": 3118
+    },
+    {
+      "path": "i18n/tool-064-sperm-production-optimizer.json",
+      "sha256": "8EE064009924A4CE4E039F7F916BD02D9FF18C37A436E7CF985A0DE4F37B143E",
+      "bytes": 1288
+    },
+    {
+      "path": "lib/tools/smartToolsCatalog7.ts",
+      "sha256": "EAC553B5209928A054D37073C14773DEE035B4670AFDAB6826F75B159FD2930A",
+      "bytes": 17486
+    },
+    {
+      "path": "lib/tools/registry.ts",
+      "sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638",
+      "bytes": 107157
+    },
+    {
+      "path": "lib/tools/r6/manifest.ts",
+      "sha256": "6709C0B0C66B027E275B1369848E6B7F127C119A754674702547996641EFB86B",
+      "bytes": 6103
+    },
+    {
+      "path": "lib/tools/r6/manifest.test.ts",
+      "sha256": "1B9DEF454B069F1F99F8CE9E02BAAF5B740316B889A3EA42BD8A3347E432850E",
+      "bytes": 2494
+    },
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.tsx",
+      "sha256": "73299830D708B66B0DB8862CB2F8E1E0F21FC57022E9C139E069689B0AA81684",
+      "bytes": 1220
+    },
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.test.tsx",
+      "sha256": "A1A2711C51816723EEF38B039FB1F92846B4B3FE7BA6A747DF34B45DE729FFC2",
+      "bytes": 2602
+    },
+    {
+      "path": "lib/tools/adapters/tool-061-065-batch.test.ts",
+      "sha256": "9FD8F6FA05281581B54D3198FF0DBFB2F43E8A9CA3E79ECC0BF9192C2AFC2115",
+      "bytes": 3712
+    }
+  ]
+}

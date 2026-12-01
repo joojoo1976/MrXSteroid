@@ -1,0 +1,18 @@
+{
+  "en_status": 200,
+  "ar_status": 200,
+  "legacy_status": 308,
+  "legacy_location": "/smarttools/pharmacokinetics/tool-060-5-alpha-conversion-calculator",
+  "en_bytes": 92578,
+  "ar_bytes": 95499,
+  "en_has_title": true,
+  "en_has_ratio_label": true,
+  "en_has_blank_copy": true,
+  "en_main_count": 1,
+  "en_boxes": 12,
+  "en_blank_values": 3,
+  "ar_has_title": true,
+  "ar_has_rtl": true,
+  "ar_main_count": 1,
+  "ar_boxes": 12
+}

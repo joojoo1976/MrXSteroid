@@ -1,49 +1,39 @@
 /**
  * Tool #067 — Estrogen Balance Calculator
- * Analyzes circulating Estradiol (E2) relative to Total Testosterone (T).
- * Calculates the T:E2 ratio (pg/mL : pg/mL equivalent or ng/dL : pg/mL basis).
- * Standard physiological balance target: Total T (ng/dL) to E2 (pg/mL) ratio between 14:1 and 30:1.
- * Pure deterministic educational engine.
+ * Descriptive arithmetic engine.
+ *
+ * It converts total testosterone from ng/dL to pg/mL (1 ng/dL = 10 pg/mL) and
+ * divides by the entered E2 pg/mL value. The quotient is dimensionless because
+ * both concentrations are in pg/mL. It is not a molar ratio, a physiological
+ * target, a balance classification, a warning or a recommendation.
  */
+import {
+  T_TO_E2_CONSTANTS_ID,
+  T_TO_E2_FORMULA_ID,
+  type EstrogenBalanceInput,
+  type EstrogenBalanceResult,
+} from '@/lib/tools/schemas/tool-067-estrogen-balance-calculator';
 
-export interface EstrogenBalanceInput {
-  total_testosterone_ng_dl: number; // 100..3000
-  estradiol_pg_ml: number; // 5..250
-}
+export type { EstrogenBalanceInput, EstrogenBalanceResult };
 
-export interface EstrogenBalanceResult {
-  t_to_e2_ratio: number;
-  balance_band: 'estrogen-dominant' | 'balanced-optimal' | 'androgen-dominant-low-e2';
-  warnings: string[];
-}
-
-export function calculateEstrogenBalance(input: EstrogenBalanceInput): EstrogenBalanceResult {
-  const { total_testosterone_ng_dl, estradiol_pg_ml } = input;
-  const warnings: string[] = ['educational_hormonal_balance_screen'];
-
-  const t_to_e2_ratio = Math.round((total_testosterone_ng_dl / estradiol_pg_ml) * 10) / 10;
-
-  if (estradiol_pg_ml < 15) {
-    warnings.push('low_e2_joint_cardio_risk');
-  }
-  if (estradiol_pg_ml > 60) {
-    warnings.push('elevated_e2_monitoring_recommended');
+export function recordEstrogenBalanceMeasurements(input: EstrogenBalanceInput): EstrogenBalanceResult {
+  if (!Number.isFinite(input.total_testosterone_ng_dl) || !Number.isFinite(input.estradiol_pg_ml) || input.estradiol_pg_ml <= 0) {
+    throw new Error('tool-067 requires finite measurements and a positive estradiol value');
   }
 
-  let balance_band: EstrogenBalanceResult['balance_band'];
-  if (t_to_e2_ratio < 14) {
-    balance_band = 'estrogen-dominant';
-    warnings.push('relative_estrogen_dominance');
-  } else if (t_to_e2_ratio <= 30) {
-    balance_band = 'balanced-optimal';
-  } else {
-    balance_band = 'androgen-dominant-low-e2';
-    warnings.push('relative_androgen_excess_or_crushed_e2');
-  }
+  const total_testosterone_pg_ml = input.total_testosterone_ng_dl * 10;
+  const same_unit_mass_concentration_quotient =
+    Math.round((total_testosterone_pg_ml / input.estradiol_pg_ml) * 100) / 100;
 
   return {
-    t_to_e2_ratio,
-    balance_band,
-    warnings: [...new Set(warnings)],
+    total_testosterone_ng_dl: input.total_testosterone_ng_dl,
+    estradiol_pg_ml: input.estradiol_pg_ml,
+    total_testosterone_pg_ml,
+    same_unit_mass_concentration_quotient,
+    formula_id: T_TO_E2_FORMULA_ID,
+    constants_id: T_TO_E2_CONSTANTS_ID,
   };
 }
+
+export const calculateEstrogenBalance = recordEstrogenBalanceMeasurements;
+export const manageEstrogenBalance = recordEstrogenBalanceMeasurements;

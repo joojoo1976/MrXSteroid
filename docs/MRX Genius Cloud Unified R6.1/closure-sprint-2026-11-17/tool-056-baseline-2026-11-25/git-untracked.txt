@@ -1,0 +1,494 @@
+components/tools/tool-010-compound-stack-builder.regression.dom.test.tsx
+components/tools/tool-011-progress-tracker.regression.dom.test.tsx
+components/tools/tool-014-water-retention.dom.test.tsx
+components/tools/tool-018-hpta-recovery.regression.dom.test.tsx
+components/tools/tool-019-cardio-monitor.regression.dom.test.tsx
+components/tools/tool-020-genetic-potential.regression.dom.test.tsx
+components/tools/tool-021-peptide-protocol.regression.dom.test.tsx
+components/tools/tool-024-bloodwork-interpreter.regression.dom.test.tsx
+components/tools/tool-028-stacking-synergy.regression.dom.test.tsx
+components/tools/tool-030-cycle-cost-calculator.regression.dom.test.tsx
+components/tools/tool-031-cycle-length-optimizer.dom.test.tsx
+components/tools/tool-032-advanced-pct-planner.regression.dom.test.tsx
+components/tools/tool-033-bloodwork-trend-analyzer.regression.dom.test.tsx
+components/tools/tool-036-injection-schedule.regression.dom.test.tsx
+components/tools/tool-037-side-effect-probability.dom.test.tsx
+components/tools/tool-038-stack-compatibility.dom.test.tsx
+components/tools/tool-050-mental-health.dom.test.tsx
+components/tools/tool-052-growth-hormone-protocol-planner.genius.tsx
+components/tools/tool-052-growth-hormone-protocol-planner.test.tsx
+components/tools/tool-053-insulin-conversion-calculator.genius.tsx
+components/tools/tool-053-insulin-conversion-calculator.test.tsx
+components/tools/tool-054-glucose-tracker.genius.tsx
+components/tools/tool-054-glucose-tracker.test.tsx
+components/tools/tool-055-insulin-sensitivity-optimizer.genius.tsx
+components/tools/tool-055-insulin-sensitivity-optimizer.test.tsx
+docs/MRX Genius Cloud Unified R6.1/SMARTTOOLS-COMPLETION-TRACKER-2026-11-20-wave2.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/CYCLE-2026-11-23-TOOLS-025-029-051-053.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/CYCLE-2026-11-24-TOOL-054.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/CYCLE-2026-11-25-TOOL-055.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/W18-030-PERSISTENCE-INVESTIGATION-2026-11-22.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/WORKING-TREE-PRESERVATION-MANIFEST-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/completion-board-reconciliation-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/exec-queue-reconciliation-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-006-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-006-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-007-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-007-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-009-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-009-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-010-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-010-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-011-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-011-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-012-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-012-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-013-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-013-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-014-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-014-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-015-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-015-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-016-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-016-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-017-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-017-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-018-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-018-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-019-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-019-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-020-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-020-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-021-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-021-atomic-ledger-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-021-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-021-completion-report-2026-11-23.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-022-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-022-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-023-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-023-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-024-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-024-atomic-ledger-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-024-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-024-completion-report-2026-11-23.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-025-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-025-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-026-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-026-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-027-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-027-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-028-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-028-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-029-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-029-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-030-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-030-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-031-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-031-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-032-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-032-completion-report-2026-11-23.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-033-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-033-completion-report-2026-11-23.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-034-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-034-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-035-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-035-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-036-atomic-ledger-2026-11-23-update.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-036-atomic-ledger-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-036-completion-report-2026-11-23.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-037-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-037-atomic-ledger-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-037-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-037-completion-report-2026-11-23.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-038-atomic-ledger-update-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-038-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-040-atomic-ledger-2026-11-20-reconciliation.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-040-ledger-reconciliation-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-043-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-043-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-044-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-044-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-046-atomic-ledger-2026-11-20-update.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-046-atomic-ledger-2026-11-20-update.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-046-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-048-atomic-ledger-2026-11-20-update.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-048-atomic-ledger-2026-11-20-update.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-048-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-049-atomic-ledger-2026-11-20-update.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-049-atomic-ledger-2026-11-20-update.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-049-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-050-atomic-ledger-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-050-completion-report-2026-11-20.md
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-atomic-ledger-2026-11-24.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-deliverable-2026-11-24.sha256
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/SHA256SUMS.txt
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/ar-compact-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/ar-full-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/ar-full-page-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/browser-full-report.json
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/browser-report.json
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/build-054-ledger.py
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/cdp-fullpage.cjs
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/cdp-verify.cjs
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/en-empty-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/en-full-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/en-full-desktop.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/en-full-page-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/en-invalid-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/en-partial-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-atomic-ledger-2026-11-24.csv
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-deliverable-2026-11-24.sha256
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/SHA256SUMS.txt
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/ar-compact-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/ar-full-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/ar-full-page-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/browser-full-report.json
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/browser-report.json
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/build-055-ledger.py
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/en-empty-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/en-full-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/en-full-desktop.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/en-full-page-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/en-invalid-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/en-partial-390.png
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/tool-055-fullpage.cjs
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/tool-055-verify.cjs
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/git-baseline.txt
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/git-staged-stat.txt
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/git-status-full.txt
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/git-unstaged-stat.txt
+docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/git-untracked.txt
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/RUN-METADATA-ADDENDUM-2026-11-20-tool-038.json
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-006/tool-006-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-006/tool-006-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-006/tool-006-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-006/tool-006-en-390x844-cleanworktree-empty.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-006/tool-006-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-006/tool-006-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-007/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-007/tool-007-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-007/tool-007-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-007/tool-007-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-007/tool-007-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-009/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-009/tool-009-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-009/tool-009-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-009/tool-009-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-009/tool-009-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-010/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-010/tool-010-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-010/tool-010-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-010/tool-010-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-010/tool-010-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-011/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-011/tool-011-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-011/tool-011-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-011/tool-011-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-011/tool-011-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-012/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-012/tool-012-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-012/tool-012-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-012/tool-012-en-390x844-isolated-invalid-alert.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-012/tool-012-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-013/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-013/tool-013-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-013/tool-013-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-013/tool-013-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-013/tool-013-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-014/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-014/tool-014-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-014/tool-014-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-014/tool-014-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-014/tool-014-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-015/tool-015-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-015/tool-015-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-015/tool-015-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-015/tool-015-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-015/tool-015-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-016/tool-016-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-016/tool-016-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-016/tool-016-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-016/tool-016-en-390x844-cleanworktree-empty.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-016/tool-016-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-016/tool-016-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-017/tool-017-ar-1440x900-cleanworktree-unavailable.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-017/tool-017-ar-390x844-cleanworktree-unavailable.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-017/tool-017-en-1440x900-cleanworktree-unavailable.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-017/tool-017-en-390x844-cleanworktree-unavailable.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-018/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-018/tool-018-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-018/tool-018-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-018/tool-018-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-018/tool-018-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-019/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-019/tool-019-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-019/tool-019-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-019/tool-019-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-019/tool-019-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-020/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-020/tool-020-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-020/tool-020-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/EXECUTION-LOG-ADDENDUM-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/SOURCE-FINGERPRINTS-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/tool-021-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/tool-021-ar-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/tool-021-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/tool-021-ar-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/tool-021-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/tool-021-en-1440x900-compound-cap.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/tool-021-en-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/tool-021-en-390x844-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/tool-021-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/tool-021-en-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-022/tool-022-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-022/tool-022-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-022/tool-022-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-022/tool-022-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-022/tool-022-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-023/tool-023-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-023/tool-023-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-023/tool-023-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-023/tool-023-en-390x844-cleanworktree-empty.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-023/tool-023-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-023/tool-023-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/EXECUTION-LOG-ADDENDUM-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/SOURCE-FINGERPRINTS-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/tool-024-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/tool-024-ar-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/tool-024-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/tool-024-ar-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/tool-024-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/tool-024-en-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/tool-024-en-390x844-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/tool-024-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/tool-024-en-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-025/tool-025-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-025/tool-025-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-025/tool-025-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-025/tool-025-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-026/tool-026-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-026/tool-026-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-026/tool-026-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-026/tool-026-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-027/tool-027-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-027/tool-027-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-027/tool-027-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-027/tool-027-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-028/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-028/tool-028-ar-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-028/tool-028-ar-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-028/tool-028-en-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-028/tool-028-en-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-029/tool-029-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-029/tool-029-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-029/tool-029-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-029/tool-029-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-030/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-030/tool-030-ar-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-030/tool-030-ar-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-030/tool-030-en-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-030/tool-030-en-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-031/tool-031-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-031/tool-031-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-031/tool-031-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-031/tool-031-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-032/EXECUTION-LOG-ADDENDUM-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-032/tool-032-ar-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-032/tool-032-ar-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-032/tool-032-en-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-032/tool-032-en-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-033/EXECUTION-LOG-ADDENDUM-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-033/tool-033-ar-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-033/tool-033-ar-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-033/tool-033-en-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-033/tool-033-en-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-034/tool-034-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-034/tool-034-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-034/tool-034-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-034/tool-034-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-035/tool-035-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-035/tool-035-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-035/tool-035-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-035/tool-035-en-390x844-cleanworktree-empty.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-035/tool-035-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-035/tool-035-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-036/EXECUTION-LOG-ADDENDUM-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-036/SOURCE-FINGERPRINTS-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-036/tool-036-ar-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-036/tool-036-ar-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-036/tool-036-en-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-036/tool-036-en-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/EXECUTION-LOG-ADDENDUM-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/SOURCE-FINGERPRINTS-2026-11-23.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-ar-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-ar-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-en-1440x900-core5.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-en-1440x900-genius12.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-en-1440x900-requested.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-en-390x844-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/tool-037-en-390x844.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-038/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-038/tool-038-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-038/tool-038-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-038/tool-038-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-038/tool-038-en-390x844-isolated-full-recovered.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-038/tool-038-en-390x844-isolated-incomplete-blocked.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-038/tool-038-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-043/tool-043-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-043/tool-043-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-043/tool-043-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-043/tool-043-en-390x844-cleanworktree-empty.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-043/tool-043-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-043/tool-043-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-044/tool-044-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-044/tool-044-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-044/tool-044-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-044/tool-044-en-390x844-cleanworktree-empty.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-044/tool-044-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-044/tool-044-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-045/STATUS-AND-CLOSURE-GATES.md
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-046/tool-046-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-046/tool-046-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-046/tool-046-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-046/tool-046-en-390x844-cleanworktree-empty.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-046/tool-046-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-046/tool-046-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-047/STATUS-AND-CLOSURE-GATES.md
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-048/tool-048-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-048/tool-048-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-048/tool-048-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-048/tool-048-en-390x844-cleanworktree-empty.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-048/tool-048-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-048/tool-048-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-049/tool-049-ar-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-049/tool-049-ar-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-049/tool-049-en-1440x900-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-049/tool-049-en-390x844-cleanworktree-empty.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-049/tool-049-en-390x844-cleanworktree-full.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-049/tool-049-en-390x844-cleanworktree-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-050/EXECUTION-LOG-ADDENDUM-2026-11-20.csv
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-050/tool-050-ar-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-050/tool-050-ar-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-050/tool-050-en-1280x800-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-050/tool-050-en-390x844-isolated-invalid.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-050/tool-050-en-390x844-isolated-recovered.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-050/tool-050-en-390x844-isolated.png
+docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-051/STATUS-AND-CLOSURE-GATES.md
+docs/MRX Genius Cloud Unified R6.1/tool-006-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-007-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-009-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-010-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-011-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-012-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-013-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-015-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-018-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-019-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-020-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-021-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-023-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-024-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-028-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-030-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-032-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-033-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-035-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-036-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-043-i18n-check.mjs
+docs/MRX Genius Cloud Unified R6.1/tool-044-i18n-check.mjs
+docs/devtool-vcs-performance/VCS-REFRESH-PERFORMANCE-REPORT-2026-11-23.md
+docs/devtool-vcs-performance/vcs-refresh-coalescing-patch.mjs
+features/checkout/lib/checkoutTypes.ts
+lib/tools/r6/tool-006-estrogen-prolactin-contract.test.ts
+lib/tools/r6/tool-007-bloodwork-analyzer-contract.test.ts
+lib/tools/r6/tool-009-injection-site-rotator-contract.test.ts
+lib/tools/r6/tool-010-compound-stack-builder-contract.test.ts
+lib/tools/r6/tool-011-progress-tracker-contract.test.ts
+lib/tools/r6/tool-012-calorie-adjuster-contract.test.ts
+lib/tools/r6/tool-013-macro-optimizer-contract.test.ts
+lib/tools/r6/tool-014-water-retention-contract.test.ts
+lib/tools/r6/tool-015-shbg-modulator-contract.test.ts
+lib/tools/r6/tool-017-drug-interaction-contract.test.ts
+lib/tools/r6/tool-018-hpta-recovery-contract.test.ts
+lib/tools/r6/tool-019-cardio-monitor-contract.test.ts
+lib/tools/r6/tool-020-genetic-potential-contract.test.ts
+lib/tools/r6/tool-021-peptide-protocol-contract.test.ts
+lib/tools/r6/tool-022-half-life-stacker-contract.test.ts
+lib/tools/r6/tool-023-trt-optimization-contract.test.ts
+lib/tools/r6/tool-024-bloodwork-interpreter-contract.test.ts
+lib/tools/r6/tool-025-drug-interaction-pro-contract.test.ts
+lib/tools/r6/tool-026-injection-pain-contract.test.ts
+lib/tools/r6/tool-027-ester-conversion-contract.test.ts
+lib/tools/r6/tool-028-stacking-synergy-contract.test.ts
+lib/tools/r6/tool-029-side-effect-early-warning-contract.test.ts
+lib/tools/r6/tool-030-cycle-cost-calculator-contract.test.ts
+lib/tools/r6/tool-031-cycle-length-contract.test.ts
+lib/tools/r6/tool-032-advanced-pct-planner-contract.test.ts
+lib/tools/r6/tool-033-bloodwork-trend-analyzer-contract.test.ts
+lib/tools/r6/tool-034-compound-clearance-contract.test.ts
+lib/tools/r6/tool-035-hormone-conversion-contract.test.ts
+lib/tools/r6/tool-036-injection-schedule-contract.test.ts
+lib/tools/r6/tool-037-side-effect-probability-contract.test.ts
+lib/tools/r6/tool-038-stack-compatibility-contract.test.ts
+lib/tools/r6/tool-038-stack-compatibility-pipeline-negative.test.ts
+lib/tools/r6/tool-043-prolactin-management-contract.test.ts
+lib/tools/r6/tool-044-dht-side-effects-contract.test.ts
+lib/tools/r6/tool-050-mental-health-contract.test.ts
+lib/tools/r6/tool-051-peptide-dosage-contract.test.ts
+lib/tools/r6/tool-051-peptide-dosage-pipeline.test.ts
+lib/tools/r6/tool-052-growth-hormone-protocol-planner-contract.test.ts
+lib/tools/r6/tool-052-growth-hormone-protocol-planner-contract.ts
+lib/tools/r6/tool-052-growth-hormone-protocol-planner-pipeline.test.ts
+lib/tools/r6/tool-052-growth-hormone-protocol-planner-pipeline.ts
+lib/tools/r6/tool-053-insulin-conversion-calculator-contract.test.ts
+lib/tools/r6/tool-053-insulin-conversion-calculator-contract.ts
+lib/tools/r6/tool-053-insulin-conversion-calculator-pipeline.test.ts
+lib/tools/r6/tool-053-insulin-conversion-calculator-pipeline.ts
+lib/tools/r6/tool-054-glucose-tracker-contract.test.ts
+lib/tools/r6/tool-054-glucose-tracker-contract.ts
+lib/tools/r6/tool-054-glucose-tracker-pipeline.test.ts
+lib/tools/r6/tool-054-glucose-tracker-pipeline.ts
+lib/tools/r6/tool-055-insulin-sensitivity-optimizer-contract.test.ts
+lib/tools/r6/tool-055-insulin-sensitivity-optimizer-contract.ts
+lib/tools/r6/tool-055-insulin-sensitivity-optimizer-pipeline.test.ts
+lib/tools/r6/tool-055-insulin-sensitivity-optimizer-pipeline.ts
+server-verify-010.out
+state/coverage.csv
+state/delivery_manifest.json
+state/glossary.json
+state/inputs.json
+state/phase_zero_inventory.json
+state/pilot_en_ar.md
+state/style_sheet.md
+tests/unit/components/checkout-region-sync.test.tsx
+tests/unit/tool-006-i18n-evidence.test.ts
+tests/unit/tool-007-i18n-evidence.test.ts
+tests/unit/tool-009-i18n-evidence.test.ts
+tests/unit/tool-010-i18n-evidence.test.ts
+tests/unit/tool-011-i18n-evidence.test.ts
+tests/unit/tool-012-i18n-evidence.test.ts
+tests/unit/tool-013-i18n-evidence.test.ts
+tests/unit/tool-015-i18n-evidence.test.ts
+tests/unit/tool-018-i18n-evidence.test.ts
+tests/unit/tool-019-i18n-evidence.test.ts
+tests/unit/tool-020-i18n-evidence.test.ts
+tests/unit/tool-021-i18n-evidence.test.ts
+tests/unit/tool-023-i18n-evidence.test.ts
+tests/unit/tool-024-i18n-evidence.test.ts
+tests/unit/tool-028-i18n-evidence.test.ts
+tests/unit/tool-030-i18n-evidence.test.ts
+tests/unit/tool-032-i18n-evidence.test.ts
+tests/unit/tool-033-i18n-evidence.test.ts
+tests/unit/tool-035-i18n-evidence.test.ts
+tests/unit/tool-036-i18n-evidence.test.ts
+tests/unit/tool-043-i18n-evidence.test.ts
+tests/unit/tool-044-i18n-evidence.test.ts
+tests/unit/tool-052-053-i18n-evidence.test.ts
+tests/unit/tool-054-i18n-evidence.test.ts
+tests/unit/tool-055-i18n-evidence.test.ts

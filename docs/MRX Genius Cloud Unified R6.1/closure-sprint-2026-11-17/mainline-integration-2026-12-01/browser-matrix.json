@@ -1,0 +1,539 @@
+{
+  "capturedAt": "2026-12-01T13:46:21.649Z",
+  "base": "http://127.0.0.1:3104",
+  "browser": "Chrome/158.0.8127.37",
+  "buildId": "xmxIznJzjwnU2G2FJIa85",
+  "scenarios": [
+    {
+      "number": "056",
+      "lang": "en",
+      "url": "http://127.0.0.1:3104/smarttools/cycle-management/tool-056-mini-pct-calculator",
+      "slug": "tool-056-mini-pct-calculator",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "ltr",
+        "title": "Mini PCT Calculator",
+        "boxes": 12,
+        "coreBoxes": 10,
+        "genius": "tool-056",
+        "aiExplainer": false,
+        "bodyTextLength": 7959
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/smarttools/ai/explain",
+        "http://127.0.0.1:3104/api/seo/keywords?lang=en",
+        "http://127.0.0.1:3104/api/translate",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 402 ()",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "056",
+      "lang": "ar",
+      "url": "http://127.0.0.1:3104/ar/smarttools/cycle-management/tool-056-mini-pct-calculator",
+      "slug": "tool-056-mini-pct-calculator",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "rtl",
+        "title": "حاسبة الـ PCT المصغّرة",
+        "boxes": 12,
+        "coreBoxes": 10,
+        "genius": "tool-056",
+        "aiExplainer": false,
+        "bodyTextLength": 7064
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/smarttools/ai/explain",
+        "http://127.0.0.1:3104/api/seo/keywords?lang=ar",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 402 ()",
+        "❌ Invalid environment configuration: Object",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "057",
+      "lang": "en",
+      "url": "http://127.0.0.1:3104/smarttools/hormonal-health/tool-057-free-testosterone-manager",
+      "slug": "tool-057-free-testosterone-manager",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "ltr",
+        "title": "Free Testosterone Manager",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "tool-057",
+        "aiExplainer": false,
+        "bodyTextLength": 10252
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/smarttools/ai/explain",
+        "http://127.0.0.1:3104/api/seo/keywords?lang=en",
+        "http://127.0.0.1:3104/api/translate",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 402 ()",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "057",
+      "lang": "ar",
+      "url": "http://127.0.0.1:3104/ar/smarttools/hormonal-health/tool-057-free-testosterone-manager",
+      "slug": "tool-057-free-testosterone-manager",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "rtl",
+        "title": "مدير التستوستيرون الحر",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "tool-057",
+        "aiExplainer": false,
+        "bodyTextLength": 9313
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/smarttools/ai/explain",
+        "http://127.0.0.1:3104/api/seo/keywords?lang=ar",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 402 ()",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "058",
+      "lang": "en",
+      "url": "http://127.0.0.1:3104/smarttools/hormonal-health/tool-058-androgenic-balance-calculator",
+      "slug": "tool-058-androgenic-balance-calculator",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "ltr",
+        "title": "Androgenic Balance Calculator",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 7295
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/smarttools/ai/explain",
+        "http://127.0.0.1:3104/api/seo/keywords?lang=en",
+        "http://127.0.0.1:3104/api/translate",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 402 ()",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "058",
+      "lang": "ar",
+      "url": "http://127.0.0.1:3104/ar/smarttools/hormonal-health/tool-058-androgenic-balance-calculator",
+      "slug": "tool-058-androgenic-balance-calculator",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "rtl",
+        "title": "حاسبة التوازن الأندروجيني",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 6650
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/smarttools/ai/explain",
+        "http://127.0.0.1:3104/api/seo/keywords?lang=ar",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "059",
+      "lang": "en",
+      "url": "http://127.0.0.1:3104/smarttools/hormonal-health/tool-059-androgen-receptor-optimizer",
+      "slug": "tool-059-androgen-receptor-optimizer",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "ltr",
+        "title": "Androgen Receptor Optimizer",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 6794
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/smarttools/ai/explain",
+        "http://127.0.0.1:3104/api/seo/keywords?lang=en",
+        "http://127.0.0.1:3104/api/translate",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "059",
+      "lang": "ar",
+      "url": "http://127.0.0.1:3104/ar/smarttools/hormonal-health/tool-059-androgen-receptor-optimizer",
+      "slug": "tool-059-androgen-receptor-optimizer",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "rtl",
+        "title": "محسّن مستقبلات الأندروجين",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 6197
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/smarttools/ai/explain",
+        "http://127.0.0.1:3104/api/seo/keywords?lang=ar",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "060",
+      "lang": "en",
+      "url": "http://127.0.0.1:3104/smarttools/pharmacokinetics/tool-060-5-alpha-conversion-calculator",
+      "slug": "tool-060-5-alpha-conversion-calculator",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "ltr",
+        "title": "5-Alpha Conversion Calculator",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 7691
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/smarttools/ai/explain",
+        "http://127.0.0.1:3104/api/seo/keywords?lang=en",
+        "http://127.0.0.1:3104/api/translate",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 402 ()",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "060",
+      "lang": "ar",
+      "url": "http://127.0.0.1:3104/ar/smarttools/pharmacokinetics/tool-060-5-alpha-conversion-calculator",
+      "slug": "tool-060-5-alpha-conversion-calculator",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "rtl",
+        "title": "حاسبة التحويل 5-ألفا",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 6969
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/smarttools/ai/explain",
+        "http://127.0.0.1:3104/api/seo/keywords?lang=ar",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 402 ()",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "061",
+      "lang": "en",
+      "url": "http://127.0.0.1:3104/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "slug": "tool-061-hair-loss-tracker",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "ltr",
+        "title": "Hair Loss Tracker",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 7015
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/seo/keywords?lang=en",
+        "http://127.0.0.1:3104/api/translate",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "061",
+      "lang": "ar",
+      "url": "http://127.0.0.1:3104/ar/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+      "slug": "tool-061-hair-loss-tracker",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "rtl",
+        "title": "متتبع تساقط الشعر",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 6560
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/seo/keywords?lang=ar",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "069",
+      "lang": "en",
+      "url": "http://127.0.0.1:3104/smarttools/medical-monitoring/tool-069-detoxification-optimizer",
+      "slug": "tool-069-detoxification-optimizer",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "ltr",
+        "title": "Detoxification Optimizer",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 7410
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/seo/keywords?lang=en",
+        "http://127.0.0.1:3104/api/translate",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "069",
+      "lang": "ar",
+      "url": "http://127.0.0.1:3104/ar/smarttools/medical-monitoring/tool-069-detoxification-optimizer",
+      "slug": "tool-069-detoxification-optimizer",
+      "metrics": {
+        "state": "EMPTY",
+        "dir": "rtl",
+        "title": "محسّن إزالة السموم",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 6868
+      },
+      "apiUrls": [
+        "http://127.0.0.1:3104/api/seo/keywords?lang=ar",
+        "http://127.0.0.1:3104/api/geo"
+      ],
+      "healthApiUrls": [],
+      "externalUrls": [
+        "https://grainy-gradients.vercel.app/noise.svg",
+        "https://ipapi.co/json/"
+      ],
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 402 ()",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "relevantConsoleErrors": [],
+      "failures": []
+    },
+    {
+      "number": "069",
+      "lang": "en",
+      "url": "http://127.0.0.1:3104/smarttools/medical-monitoring/tool-069-detoxification-optimizer",
+      "slug": "tool-069-detoxification-optimizer",
+      "scenario": "full",
+      "metrics": {
+        "state": "FULL",
+        "dir": "ltr",
+        "title": "Detoxification Optimizer",
+        "boxes": 12,
+        "coreBoxes": 5,
+        "genius": "12",
+        "aiExplainer": false,
+        "bodyTextLength": 7675
+      },
+      "exceptions": [],
+      "consoleErrors": [
+        "❌ Invalid environment configuration: Object",
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 402 ()",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "failures": []
+    }
+  ],
+  "summary": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0
+  }
+}

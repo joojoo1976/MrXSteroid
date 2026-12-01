@@ -1,0 +1,4 @@
+﻿tool-061 TypeScript check
+command: npx tsc --noEmit
+timestamp: 2026-11-29T10:16:25.8162927+02:00
+exit_code: 0

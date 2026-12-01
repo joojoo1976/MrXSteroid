@@ -1,0 +1,44 @@
+5f29d709bef7898943a613ce3dbd67a22e7cb01792329abf2fae7e9c1f0896f4  components/tools/tool-059-androgen-receptor-optimizer.genius.test.tsx
+7774ac72afc87a1a9665fedfe44364e8ae093fd2f04a3f356e0a6799539128df  components/tools/tool-059-androgen-receptor-optimizer.genius.tsx
+e6ce4eab9f1c3f08c4789a71ef6b203815426c42757a361532f9068697028407  components/tools/tool-059-androgen-receptor-optimizer.test.tsx
+80aec0d74957d423135c428b2a4a3e45f4235c7844e88bc345570f165c1122ea  components/tools/tool-059-androgen-receptor-optimizer.tsx
+8a1bd73c3dfe6408d4681b627732d16a0b15b3014971754d8b56aa33fbe18a17  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/build.log
+50eaf7551485fecb2492664671a11c767a717b41ce0c4bf99259901ef975923e  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/dev-server.log
+781127a58524ed008ed997161630feef065504bd8d80c9d0cb7c5ed9efd900fa  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/eslint-059.log
+098acfc31b1081e6672e0f7b544cc7638d153b60b30a89a1b441e0585b56c193  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/test-run.log
+c96464f6618a55afbff4f0326ec3a055e77e4474c88599ecff5bb053a3d121ea  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-ar-1280.png
+ac58732c8a77dfce3a3fc9b8766f58464cef35414d0a16c436e690f65b64aeb8  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-ar-390.png
+02ab91fe8d9e69f1b9fa3c79c7fe66e2e91fb96195ea2ba8e304294ee67281a9  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-atomic-requirements-ledger-2026-11-28.md
+1b671b7d9c99dba07ebd503ed3fa027d403f525b5dbdc2ae140503298ff3d684  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-before-after-sha256-2026-11-28.md
+5671b9c97250ce84d1b762592ade324a428f250025e935dd76db15c9cda8dfc7  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-browser-evidence-2026-11-28.md
+0f0a436198e7c7577d4f71943089ca782b8bdc54c46072723218e4829827c278  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-closure-report-2026-11-28.md
+ea083e7da266ea6f650399cf8f00fcbc3ca5066f344131c073bfb7f5fcaf342b  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-core5-genius12-mapping-2026-11-28.md
+2da29d956ce127a985cde365d5bf8817d349a412ae94c5b114f1e0848b5f55a7  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-crosswalk-2026-11-28.md
+42299f9a8c6177a5d4218a95acb6ddb91e3f83b2fd3d8b46075fbaf7767f5be5  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-design-contracts-2026-11-28.md
+825a192a2b6d69ee1ddc2d6db96d151f4c558c16e42f8f515d0af1fd0ea083f6  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-en-1280.png
+ea6424ccdebbb4cc9f2244c1344ef7c982c4950c6937f7904acd0ce850d1c5b3  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-en-390.png
+3b968fb64a5764fb6ef74ef423cb4edd5b9587543f850f211cef2d0bafa1b0f8  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-engine-math-2026-11-28.md
+cbbd2c995638a3c0f5afe3392da41a45a2bedb07d26f826c651754454facee51  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-open-gates-owner-decisions-2026-11-28.md
+526a53a15afbfa807d5f88fe782915825d3c0607ca41e7d4ae9ceabc3d312e3d  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-pipeline-contract-2026-11-28.md
+5001463b9a6e812337c9364e229a51e4c5f99f7079f50123868e432cbd13320e  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-privacy-2026-11-28.md
+584b9c15e67c8302a3b8318c1b325aa302f4bf1cc6a30890af8cdddd8d7f67cd  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-r0-forensic-baseline-2026-11-28.md
+dc8e2fdd634f918b0d444ac37262d4ca9f51d76744c06c1671b921a0de4ed3f0  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-r5-reconciliation-crosswalk-2026-11-28.md
+b6c8cc57edcc58021fff508e7456f3ea65e3c3334861765b8368e26e44646100  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-safety-blocked-claims-2026-11-28.md
+dd6be1408c988facf68d743a2b20a2dc623b416b8e47e11ce0184d66881d5737  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-shared-impact-matrix-2026-11-28.md
+fe2114d0b8d5d6bf6051148f6aebfc583f55ade58bbe094519a3ecedeb46436c  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-test-log-2026-11-28.md
+6011eaad98c6ea6f110062b4f970d17e681a4d34304c33590326239992b968c6  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tool-059-ts-eslint-build-log-2026-11-28.md
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tsc-full.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-059-evidence-2026-11-28/tsc-scoped-059.log
+1e54bfc2a4fd3d78f9be3cddb77adf2b719ecc44d0bae5eb2b6758985b656f55  i18n/tool-059-androgen-receptor-optimizer.json
+094adfdbb7734fec14b0e14fcf09c6e88e622cc426ccb14cf5e78860d418efef  lib/tools/adapters/tool-056-060-batch.test.ts
+4bfe7bae8a2f175d51f923fda167da0517a71fe21a82bac81bce715714f2da16  lib/tools/adapters/tool-059-androgen-receptor-optimizer.ts
+68f255a1a4272017c347750926384dc5f14792e3a7d7ff03d557bbc5f9673cf4  lib/tools/engines/tool-059-androgen-receptor-optimizer.test.ts
+9d4d168af85f5c9501edbc24691ae4503b1cc80b68bc498d5a65c574176cb6ab  lib/tools/engines/tool-059-androgen-receptor-optimizer.ts
+1c1a27838460e1e47f5d4592f47bc7ee38cff2de8763d30dd0432dfe91167d18  lib/tools/r6/manifest.ts
+aa3bc8f4d5540de28adc6dd70443fcfef5eb0247a0ef624b24b9de507016990d  lib/tools/r6/tool-059-androgen-receptor-optimizer-contract.test.ts
+9bf642ade62678f6e32212ba9bf7bbc814f215486b68682b17228fc99a8b9bf1  lib/tools/r6/tool-059-androgen-receptor-optimizer-contract.ts
+189045a57725598a73f06aa4883d165789c3d8d7a819768efb6326b15f1f33b5  lib/tools/r6/tool-059-androgen-receptor-optimizer-pipeline.test.ts
+26ff93b454530688f75faae9726afb5f45ed84b0d29f7a42d3705b21a597f4db  lib/tools/r6/tool-059-androgen-receptor-optimizer-pipeline.ts
+3d570f4281551ace4e7ffdbe6ae7f10df4791ff767b27831b6edecfbce36d45a  lib/tools/r6/tool-059-i18n.test.ts
+5bf96dacc84fa433ba78d5855f96e1e993506bb7c0ba39ceafe1dc1135a53225  lib/tools/r6/tool-059-runtime-negative-coverage.test.ts
+c1bcd545b7d4204b21eb655c5d7ea3b74625d0ff2e8e21d9f375302c4dc847a6  lib/tools/schemas/tool-059-androgen-receptor-optimizer.ts

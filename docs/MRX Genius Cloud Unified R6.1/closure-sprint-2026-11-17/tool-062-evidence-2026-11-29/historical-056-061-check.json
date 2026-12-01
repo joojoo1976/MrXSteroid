@@ -1,0 +1,63 @@
+[
+  {
+    "tool": "056",
+    "manifestEntries": 17,
+    "evidenceEntries": 17,
+    "bad": 0,
+    "badEvidence": 0,
+    "badFiles": []
+  },
+  {
+    "tool": "057",
+    "manifestEntries": 35,
+    "evidenceEntries": 35,
+    "bad": 0,
+    "badEvidence": 0,
+    "badFiles": []
+  },
+  {
+    "tool": "058",
+    "manifestEntries": 23,
+    "evidenceEntries": 23,
+    "bad": 0,
+    "badEvidence": 0,
+    "badFiles": []
+  },
+  {
+    "tool": "059",
+    "manifestEntries": 44,
+    "evidenceEntries": 27,
+    "bad": 2,
+    "badEvidence": 0,
+    "badFiles": [
+      {
+        "file": "lib/tools/adapters/tool-056-060-batch.test.ts",
+        "isEvidence": false,
+        "expected": "094ADFDBB7734FEC14B0E14FCF09C6E88E622CC426CCB14CF5E78860D418EFEF",
+        "actual": "D14E9797726B3B211CCED0F0953430C072514C9DC22BA84F92C8A4D00816CD9A"
+      },
+      {
+        "file": "lib/tools/r6/manifest.ts",
+        "isEvidence": false,
+        "expected": "1C1A27838460E1E47F5D4592F47BC7EE38CFF2DE8763D30DD0432DFE91167D18",
+        "actual": "885112FA5B109855155E84C54FCB68F77983778C95A09A275C54B8523F254FA9"
+      }
+    ]
+  },
+  {
+    "tool": "060",
+    "manifestEntries": 39,
+    "evidenceEntries": 39,
+    "bad": 0,
+    "badEvidence": 0,
+    "badFiles": []
+  },
+  {
+    "tool": "061",
+    "manifestEntries": 44,
+    "evidenceEntries": 44,
+    "bad": 0,
+    "badEvidence": 0,
+    "badFiles": []
+  }
+]

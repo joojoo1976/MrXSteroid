@@ -1,0 +1,46 @@
+{
+  "toolId": "mrx.tool.069-detoxification-optimizer",
+  "branch": "feat/tool-069-detoxification-optimizer",
+  "baselineCommit": "89e0fcc8a34153e32defa563a8879411710dab34",
+  "baselineTree": "d47c1a801f53bf8a0998a205d9796c1c5abd10fe",
+  "capturedAt": "2026-12-01T00:00:00.000Z",
+  "verifiedAgainst": "git show <baselineCommit>:<path>",
+  "files": [
+    {
+      "path": "components/tools/tool-069-detoxification-optimizer.tsx",
+      "sha256": "D8CBBAC1F85CF1EA8BD6000FE9612ACD7DB9C8647E84FD55410CB096655C6154",
+      "bytes": 11351,
+      "lines": 157
+    },
+    {
+      "path": "lib/tools/engines/tool-069-detoxification-optimizer.ts",
+      "sha256": "37A3DEC4021E5349DD87F72B614FAA13B6054B6683FA2C0641D8C8765D84F2D3",
+      "bytes": 3322,
+      "lines": 111
+    },
+    {
+      "path": "lib/tools/engines/tool-069-detoxification-optimizer.test.ts",
+      "sha256": "EF921AA1D1F99E96A64AE546D82072A2B0DD9A9D24970ACBF8AF50420B458D0E",
+      "bytes": 2195,
+      "lines": 53
+    },
+    {
+      "path": "lib/tools/schemas/tool-069-detoxification-optimizer.ts",
+      "sha256": "040ACD074DE27B7C04B9E32416A6DE736C343508D06833C346131F98528F52AC",
+      "bytes": 1277,
+      "lines": 40
+    },
+    {
+      "path": "lib/tools/adapters/tool-069-detoxification-optimizer.ts",
+      "sha256": "4C103DCC0912C68CE524EA60AB3E0D73B83673D1AF5CEFC0D7113C29F0B8ED1C",
+      "bytes": 3181,
+      "lines": 90
+    },
+    {
+      "path": "i18n/tool-069-detoxification-optimizer.json",
+      "sha256": "86AB2ABEDD1A6656CDBFFBD44BA24C168B8A78164B6799990D65C5203C8A12A3",
+      "bytes": 1987,
+      "lines": 31
+    }
+  ]
+}

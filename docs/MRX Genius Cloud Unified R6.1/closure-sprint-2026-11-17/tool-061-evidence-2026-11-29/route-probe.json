@@ -1,0 +1,20 @@
+{
+  "en_status": 200,
+  "ar_status": 200,
+  "legacy_status": 308,
+  "legacy_location": "/smarttools/medical-monitoring/tool-061-hair-loss-tracker",
+  "en_bytes": 91714,
+  "ar_bytes": 94617,
+  "en_has_title": true,
+  "en_has_new_scope": true,
+  "en_has_stale_dht": false,
+  "en_blank_copy": true,
+  "en_main_count": 1,
+  "en_boxes": 12,
+  "en_fields": 2,
+  "ar_has_title": true,
+  "ar_has_rtl": true,
+  "ar_has_stale_dht": false,
+  "ar_main_count": 1,
+  "ar_boxes": 12
+}

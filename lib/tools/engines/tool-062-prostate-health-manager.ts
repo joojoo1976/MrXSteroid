@@ -1,48 +1,61 @@
 /**
  * Tool #062 — Prostate Health Manager
- * PSA trend and age-specific screening guide. Published age-specific ceilings
- * (educational): <40 → 2.0, 40–49 → 2.5, 50–59 → 3.5, 60–69 → 4.5, ≥70 → 6.5.
- * Screening context only — PSA is not a diagnosis. Pure engine, no I/O.
+ * Pure descriptive PSA arithmetic. No clinical model, threshold, band,
+ * velocity, risk, screening rule, reference range or I/O.
+ *
+ * The former age-specific ceilings and the 0.75 ng/mL/year warning are
+ * intentionally absent: they were not backed by an approved clinical model.
  */
+import type { ProstateHealthInput, ProstateHealthResult } from '@/lib/tools/schemas/tool-062-prostate-health-manager';
 
-export interface ProstateHealthInput {
-  age: number; // 30..90
-  psa_ng_ml: number; // 0..50
-  psa_prev_1y_ng_ml?: number; // optional, treated as the value one year ago
-}
+const round3 = (value: number): number => {
+  const rounded = Math.round((value + Number.EPSILON) * 1000) / 1000;
+  return Object.is(rounded, -0) || Math.abs(rounded) < 0.0005 ? 0 : rounded;
+};
 
-export interface ProstateHealthResult {
-  psa_ceiling: number;
-  psa_delta_1y: number | null;
-  band: 'age-normal' | 'above-age-ceiling' | 'notably-elevated';
-  warnings: string[];
-}
+const round1 = (value: number): number => {
+  const rounded = Math.round((value + Number.EPSILON) * 10) / 10;
+  return Object.is(rounded, -0) || Math.abs(rounded) < 0.05 ? 0 : rounded;
+};
 
-export function assessProstateHealth(input: ProstateHealthInput): ProstateHealthResult {
-  const { age, psa_ng_ml, psa_prev_1y_ng_ml } = input;
-  const warnings: string[] = ['educational_screening_not_diagnosis'];
+export function calculateProstatePsa(input: ProstateHealthInput): ProstateHealthResult {
+  const { current_psa_ng_ml, previous_psa_ng_ml } = input;
 
-  const ceiling = agePsaCeiling(age);
-  const delta = typeof psa_prev_1y_ng_ml === 'number' ? Math.round((psa_ng_ml - psa_prev_1y_ng_ml) * 100) / 100 : null;
+  if (previous_psa_ng_ml === null) {
+    return {
+      current_psa_ng_ml,
+      previous_psa_ng_ml: null,
+      psa_difference: null,
+      psa_percent_change: null,
+      percent_change_reason: 'NO_PREVIOUS_VALUE',
+      direction: 'not_comparable',
+      formula_id: 'descriptive-psa-difference-v1',
+      constants_id: 'none',
+    };
+  }
 
-  if (psa_ng_ml > ceiling) warnings.push('psa_above_age_reference');
-  if (delta !== null && delta > 0.75) warnings.push('rapid_psa_rise_see_urologist');
+  const rawDifference = current_psa_ng_ml - previous_psa_ng_ml;
+  const difference = round3(rawDifference);
+  const direction =
+    difference > 0 ? 'increased' : difference < 0 ? 'decreased' : 'unchanged';
 
-  const band: ProstateHealthResult['band'] =
-    psa_ng_ml <= ceiling ? 'age-normal' : psa_ng_ml <= ceiling * 2 ? 'above-age-ceiling' : 'notably-elevated';
+  const percentChange =
+    previous_psa_ng_ml === 0
+      ? null
+      : round1((rawDifference / previous_psa_ng_ml) * 100);
 
   return {
-    psa_ceiling: ceiling,
-    psa_delta_1y: delta,
-    band,
-    warnings: [...new Set(warnings)],
+    current_psa_ng_ml,
+    previous_psa_ng_ml,
+    psa_difference: difference,
+    psa_percent_change: percentChange,
+    percent_change_reason: previous_psa_ng_ml === 0 ? 'PREVIOUS_ZERO' : null,
+    direction,
+    formula_id: 'descriptive-psa-difference-v1',
+    constants_id: 'none',
   };
 }
 
-function agePsaCeiling(age: number): number {
-  if (age < 40) return 2;
-  if (age < 50) return 2.5;
-  if (age < 60) return 3.5;
-  if (age < 70) return 4.5;
-  return 6.5;
-}
+/** Compatibility export for callers that used the old engine name. */
+export const assessProstatePsa = calculateProstatePsa;
+export type { ProstateHealthInput, ProstateHealthResult };

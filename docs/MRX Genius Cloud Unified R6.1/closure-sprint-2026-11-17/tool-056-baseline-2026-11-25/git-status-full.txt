@@ -1,0 +1,381 @@
+ M components/tools/tool-007-bloodwork-analyzer.tsx
+ M components/tools/tool-010-compound-stack-builder.tsx
+ M components/tools/tool-011-progress-tracker.tsx
+ M components/tools/tool-014-water-retention.tsx
+ M components/tools/tool-016-half-life-calculator.dom.test.tsx
+ M components/tools/tool-017-drug-interaction.dom.test.tsx
+ M components/tools/tool-018-hpta-recovery.tsx
+ M components/tools/tool-019-cardio-monitor.tsx
+ M components/tools/tool-020-genetic-potential.tsx
+ M components/tools/tool-021-peptide-protocol.tsx
+ M components/tools/tool-022-half-life-stacker.test.tsx
+ M components/tools/tool-024-bloodwork-interpreter.tsx
+ M components/tools/tool-028-stacking-synergy.tsx
+ M components/tools/tool-030-cycle-cost-calculator.tsx
+ M components/tools/tool-031-cycle-length-optimizer.tsx
+ M components/tools/tool-032-advanced-pct-planner.tsx
+ M components/tools/tool-033-bloodwork-trend-analyzer.tsx
+ M components/tools/tool-034-compound-clearance.dom.test.tsx
+ M components/tools/tool-034-compound-clearance.test.tsx
+ M components/tools/tool-036-injection-schedule.test.tsx
+ M components/tools/tool-036-injection-schedule.tsx
+ M components/tools/tool-036-weekly-calendar.tsx
+ M components/tools/tool-037-side-effect-probability.genius.tsx
+ M components/tools/tool-037-side-effect-probability.tsx
+ M components/tools/tool-038-stack-compatibility.genius.tsx
+ M components/tools/tool-038-stack-compatibility.tsx
+ M components/tools/tool-050-mental-health.tsx
+ M components/tools/tool-052-growth-hormone-protocol-planner.tsx
+ M components/tools/tool-053-insulin-conversion-calculator.tsx
+ M components/tools/tool-054-glucose-tracker.tsx
+ M components/tools/tool-055-insulin-sensitivity-optimizer.tsx
+ M components/tools/tools-012-014-header-preferences.dom.test.tsx
+ M "docs/MRX Genius Cloud Unified R6.1/TOOL-039-ACCEPTANCE.md"
+ M "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/EXECUTION-LOG.csv"
+ M "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/SOURCE-FINGERPRINTS.csv"
+ M "docs/MRX Genius Cloud Unified R6.1/tool-016-i18n-check.mjs"
+ M "docs/MRX Genius Cloud Unified R6.1/tool-022-i18n-check.mjs"
+ M "docs/MRX Genius Cloud Unified R6.1/tool-027-i18n-check.mjs"
+ M "docs/MRX Genius Cloud Unified R6.1/tool-031-i18n-check.mjs"
+ M "docs/MRX Genius Cloud Unified R6.1/tool-034-i18n-check.mjs"
+ M features/checkout/hooks/useCheckout.ts
+ M i18n/tool-007-bloodwork-analyzer.json
+ M i18n/tool-010-compound-stack-builder.json
+ M i18n/tool-011-progress-tracker.json
+ M i18n/tool-014-water-retention.json
+ M i18n/tool-018-hpta-recovery.json
+ M i18n/tool-019-cardio-monitor.json
+ M i18n/tool-020-genetic-potential.json
+ M i18n/tool-021-peptide-protocol.json
+ M i18n/tool-024-bloodwork-interpreter.json
+ M i18n/tool-028-stacking-synergy.json
+ M i18n/tool-030-cycle-cost-calculator.json
+ M i18n/tool-032-advanced-pct-planner.json
+ M i18n/tool-033-bloodwork-trend-analyzer.json
+ M i18n/tool-036-injection-schedule.json
+ M i18n/tool-037-side-effect-probability.json
+ M i18n/tool-038-stack-compatibility.json
+ M i18n/tool-052-growth-hormone-protocol-planner.json
+ M i18n/tool-053-insulin-conversion-calculator.json
+ M i18n/tool-054-glucose-tracker.json
+ M i18n/tool-055-insulin-sensitivity-optimizer.json
+ M lib/tools/adapters/tool-037-side-effect-probability.ts
+ M lib/tools/adapters/tool-051-055-batch.test.ts
+ M lib/tools/adapters/tool-051-peptide-dosage-calculator.ts
+ M lib/tools/adapters/tool-052-growth-hormone-protocol-planner.ts
+ M lib/tools/adapters/tool-053-insulin-conversion-calculator.ts
+ M lib/tools/adapters/tool-054-glucose-tracker.ts
+ M lib/tools/adapters/tool-055-insulin-sensitivity-optimizer.ts
+ M lib/tools/engines/tool-054-glucose-tracker.test.ts
+ M lib/tools/engines/tool-054-glucose-tracker.ts
+ M lib/tools/engines/tool-055-insulin-sensitivity-optimizer.test.ts
+ M lib/tools/engines/tool-055-insulin-sensitivity-optimizer.ts
+ M lib/tools/r6/p03-runtime-negative-coverage.test.ts
+ M lib/tools/r6/tool-013-macro-optimizer-pipeline.ts
+ M lib/tools/r6/tool-021-peptide-protocol-pipeline.ts
+ M lib/tools/r6/tool-023-trt-optimization-contract.ts
+ M lib/tools/r6/tool-024-bloodwork-interpreter-pipeline.ts
+ M lib/tools/r6/tool-035-hormone-conversion-contract.ts
+ M lib/tools/r6/tool-037-side-effect-probability-contract.ts
+ M lib/tools/r6/tool-038-stack-compatibility-contract.ts
+ M lib/tools/r6/tool-043-prolactin-management-contract.ts
+ M lib/tools/r6/tool-044-dht-side-effects-contract.ts
+ M lib/tools/r6/tool-051-peptide-dosage-contract.ts
+ M lib/tools/schemas/tool-010-compound-stack-builder.ts
+ M lib/tools/schemas/tool-019-cardio-monitor.ts
+ M lib/tools/schemas/tool-020-genetic-potential.ts
+ M lib/tools/schemas/tool-021-peptide-protocol.ts
+ M lib/tools/schemas/tool-030-cycle-cost-calculator.ts
+ M lib/tools/schemas/tool-031-cycle-length-optimizer.ts
+ M lib/tools/schemas/tool-032-advanced-pct-planner.ts
+ M lib/tools/schemas/tool-036-injection-schedule.ts
+ M lib/tools/schemas/tool-037-side-effect-probability.ts
+ M lib/tools/schemas/tool-050-mental-health.ts
+ M lib/tools/schemas/tool-051-peptide-dosage-calculator.ts
+ M lib/tools/schemas/tool-052-growth-hormone-protocol-planner.ts
+ M lib/tools/schemas/tool-053-insulin-conversion-calculator.ts
+ M lib/tools/schemas/tool-054-glucose-tracker.ts
+ M lib/tools/schemas/tool-055-insulin-sensitivity-optimizer.ts
+ M supabase/migrations/20261123130000_fix_approve_instapay_receipt.sql
+ M tests/security/securityHardeningPosture.test.ts
+ M tests/unit/components/tool-025-medication-session-log.test.tsx
+ M tests/unit/components/tool-026-injection-experience-log.test.tsx
+ M tests/unit/components/tool-027-molar-mass-calculator.test.tsx
+ M tests/unit/components/tool-029-measurement-summary.test.tsx
+ M tests/unit/orderProducersStatusContract.test.ts
+ M tests/unit/smartToolsCatalog.test.ts
+?? components/tools/tool-010-compound-stack-builder.regression.dom.test.tsx
+?? components/tools/tool-011-progress-tracker.regression.dom.test.tsx
+?? components/tools/tool-014-water-retention.dom.test.tsx
+?? components/tools/tool-018-hpta-recovery.regression.dom.test.tsx
+?? components/tools/tool-019-cardio-monitor.regression.dom.test.tsx
+?? components/tools/tool-020-genetic-potential.regression.dom.test.tsx
+?? components/tools/tool-021-peptide-protocol.regression.dom.test.tsx
+?? components/tools/tool-024-bloodwork-interpreter.regression.dom.test.tsx
+?? components/tools/tool-028-stacking-synergy.regression.dom.test.tsx
+?? components/tools/tool-030-cycle-cost-calculator.regression.dom.test.tsx
+?? components/tools/tool-031-cycle-length-optimizer.dom.test.tsx
+?? components/tools/tool-032-advanced-pct-planner.regression.dom.test.tsx
+?? components/tools/tool-033-bloodwork-trend-analyzer.regression.dom.test.tsx
+?? components/tools/tool-036-injection-schedule.regression.dom.test.tsx
+?? components/tools/tool-037-side-effect-probability.dom.test.tsx
+?? components/tools/tool-038-stack-compatibility.dom.test.tsx
+?? components/tools/tool-050-mental-health.dom.test.tsx
+?? components/tools/tool-052-growth-hormone-protocol-planner.genius.tsx
+?? components/tools/tool-052-growth-hormone-protocol-planner.test.tsx
+?? components/tools/tool-053-insulin-conversion-calculator.genius.tsx
+?? components/tools/tool-053-insulin-conversion-calculator.test.tsx
+?? components/tools/tool-054-glucose-tracker.genius.tsx
+?? components/tools/tool-054-glucose-tracker.test.tsx
+?? components/tools/tool-055-insulin-sensitivity-optimizer.genius.tsx
+?? components/tools/tool-055-insulin-sensitivity-optimizer.test.tsx
+?? "docs/MRX Genius Cloud Unified R6.1/SMARTTOOLS-COMPLETION-TRACKER-2026-11-20-wave2.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/CYCLE-2026-11-23-TOOLS-025-029-051-053.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/CYCLE-2026-11-24-TOOL-054.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/CYCLE-2026-11-25-TOOL-055.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/W18-030-PERSISTENCE-INVESTIGATION-2026-11-22.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/WORKING-TREE-PRESERVATION-MANIFEST-2026-11-23.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/completion-board-reconciliation-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/exec-queue-reconciliation-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-006-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-006-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-007-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-007-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-009-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-009-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-010-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-010-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-011-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-011-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-012-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-012-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-013-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-013-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-014-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-014-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-015-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-015-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-016-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-016-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-017-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-017-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-018-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-018-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-019-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-019-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-020-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-020-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-021-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-021-atomic-ledger-2026-11-23.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-021-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-021-completion-report-2026-11-23.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-022-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-022-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-023-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-023-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-024-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-024-atomic-ledger-2026-11-23.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-024-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-024-completion-report-2026-11-23.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-025-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-025-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-026-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-026-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-027-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-027-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-028-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-028-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-029-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-029-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-030-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-030-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-031-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-031-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-032-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-032-completion-report-2026-11-23.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-033-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-033-completion-report-2026-11-23.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-034-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-034-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-035-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-035-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-036-atomic-ledger-2026-11-23-update.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-036-atomic-ledger-2026-11-23.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-036-completion-report-2026-11-23.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-037-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-037-atomic-ledger-2026-11-23.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-037-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-037-completion-report-2026-11-23.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-038-atomic-ledger-update-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-038-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-040-atomic-ledger-2026-11-20-reconciliation.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-040-ledger-reconciliation-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-043-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-043-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-044-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-044-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-046-atomic-ledger-2026-11-20-update.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-046-atomic-ledger-2026-11-20-update.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-046-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-048-atomic-ledger-2026-11-20-update.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-048-atomic-ledger-2026-11-20-update.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-048-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-049-atomic-ledger-2026-11-20-update.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-049-atomic-ledger-2026-11-20-update.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-049-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-050-atomic-ledger-2026-11-20.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-050-completion-report-2026-11-20.md"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-atomic-ledger-2026-11-24.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-deliverable-2026-11-24.sha256"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-054-evidence-2026-11-24/"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-atomic-ledger-2026-11-24.csv"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-deliverable-2026-11-24.sha256"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-055-evidence-2026-11-24/"
+?? "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-056-baseline-2026-11-25/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/RUN-METADATA-ADDENDUM-2026-11-20-tool-038.json"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-006/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-007/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-009/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-010/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-011/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-012/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-013/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-014/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-015/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-016/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-017/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-018/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-019/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-020/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-021/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-022/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-023/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-024/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-025/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-026/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-027/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-028/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-029/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-030/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-031/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-032/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-033/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-034/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-035/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-036/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-037/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-038/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-043/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-044/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-045/STATUS-AND-CLOSURE-GATES.md"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-046/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-047/STATUS-AND-CLOSURE-GATES.md"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-048/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-049/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-050/"
+?? "docs/MRX Genius Cloud Unified R6.1/local-browser-evidence-2026-11-20/tool-051/STATUS-AND-CLOSURE-GATES.md"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-006-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-007-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-009-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-010-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-011-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-012-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-013-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-015-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-018-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-019-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-020-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-021-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-023-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-024-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-028-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-030-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-032-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-033-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-035-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-036-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-043-i18n-check.mjs"
+?? "docs/MRX Genius Cloud Unified R6.1/tool-044-i18n-check.mjs"
+?? docs/devtool-vcs-performance/
+?? features/checkout/lib/checkoutTypes.ts
+?? lib/tools/r6/tool-006-estrogen-prolactin-contract.test.ts
+?? lib/tools/r6/tool-007-bloodwork-analyzer-contract.test.ts
+?? lib/tools/r6/tool-009-injection-site-rotator-contract.test.ts
+?? lib/tools/r6/tool-010-compound-stack-builder-contract.test.ts
+?? lib/tools/r6/tool-011-progress-tracker-contract.test.ts
+?? lib/tools/r6/tool-012-calorie-adjuster-contract.test.ts
+?? lib/tools/r6/tool-013-macro-optimizer-contract.test.ts
+?? lib/tools/r6/tool-014-water-retention-contract.test.ts
+?? lib/tools/r6/tool-015-shbg-modulator-contract.test.ts
+?? lib/tools/r6/tool-017-drug-interaction-contract.test.ts
+?? lib/tools/r6/tool-018-hpta-recovery-contract.test.ts
+?? lib/tools/r6/tool-019-cardio-monitor-contract.test.ts
+?? lib/tools/r6/tool-020-genetic-potential-contract.test.ts
+?? lib/tools/r6/tool-021-peptide-protocol-contract.test.ts
+?? lib/tools/r6/tool-022-half-life-stacker-contract.test.ts
+?? lib/tools/r6/tool-023-trt-optimization-contract.test.ts
+?? lib/tools/r6/tool-024-bloodwork-interpreter-contract.test.ts
+?? lib/tools/r6/tool-025-drug-interaction-pro-contract.test.ts
+?? lib/tools/r6/tool-026-injection-pain-contract.test.ts
+?? lib/tools/r6/tool-027-ester-conversion-contract.test.ts
+?? lib/tools/r6/tool-028-stacking-synergy-contract.test.ts
+?? lib/tools/r6/tool-029-side-effect-early-warning-contract.test.ts
+?? lib/tools/r6/tool-030-cycle-cost-calculator-contract.test.ts
+?? lib/tools/r6/tool-031-cycle-length-contract.test.ts
+?? lib/tools/r6/tool-032-advanced-pct-planner-contract.test.ts
+?? lib/tools/r6/tool-033-bloodwork-trend-analyzer-contract.test.ts
+?? lib/tools/r6/tool-034-compound-clearance-contract.test.ts
+?? lib/tools/r6/tool-035-hormone-conversion-contract.test.ts
+?? lib/tools/r6/tool-036-injection-schedule-contract.test.ts
+?? lib/tools/r6/tool-037-side-effect-probability-contract.test.ts
+?? lib/tools/r6/tool-038-stack-compatibility-contract.test.ts
+?? lib/tools/r6/tool-038-stack-compatibility-pipeline-negative.test.ts
+?? lib/tools/r6/tool-043-prolactin-management-contract.test.ts
+?? lib/tools/r6/tool-044-dht-side-effects-contract.test.ts
+?? lib/tools/r6/tool-050-mental-health-contract.test.ts
+?? lib/tools/r6/tool-051-peptide-dosage-contract.test.ts
+?? lib/tools/r6/tool-051-peptide-dosage-pipeline.test.ts
+?? lib/tools/r6/tool-052-growth-hormone-protocol-planner-contract.test.ts
+?? lib/tools/r6/tool-052-growth-hormone-protocol-planner-contract.ts
+?? lib/tools/r6/tool-052-growth-hormone-protocol-planner-pipeline.test.ts
+?? lib/tools/r6/tool-052-growth-hormone-protocol-planner-pipeline.ts
+?? lib/tools/r6/tool-053-insulin-conversion-calculator-contract.test.ts
+?? lib/tools/r6/tool-053-insulin-conversion-calculator-contract.ts
+?? lib/tools/r6/tool-053-insulin-conversion-calculator-pipeline.test.ts
+?? lib/tools/r6/tool-053-insulin-conversion-calculator-pipeline.ts
+?? lib/tools/r6/tool-054-glucose-tracker-contract.test.ts
+?? lib/tools/r6/tool-054-glucose-tracker-contract.ts
+?? lib/tools/r6/tool-054-glucose-tracker-pipeline.test.ts
+?? lib/tools/r6/tool-054-glucose-tracker-pipeline.ts
+?? lib/tools/r6/tool-055-insulin-sensitivity-optimizer-contract.test.ts
+?? lib/tools/r6/tool-055-insulin-sensitivity-optimizer-contract.ts
+?? lib/tools/r6/tool-055-insulin-sensitivity-optimizer-pipeline.test.ts
+?? lib/tools/r6/tool-055-insulin-sensitivity-optimizer-pipeline.ts
+?? server-verify-010.out
+?? state/
+?? tests/unit/components/checkout-region-sync.test.tsx
+?? tests/unit/tool-006-i18n-evidence.test.ts
+?? tests/unit/tool-007-i18n-evidence.test.ts
+?? tests/unit/tool-009-i18n-evidence.test.ts
+?? tests/unit/tool-010-i18n-evidence.test.ts
+?? tests/unit/tool-011-i18n-evidence.test.ts
+?? tests/unit/tool-012-i18n-evidence.test.ts
+?? tests/unit/tool-013-i18n-evidence.test.ts
+?? tests/unit/tool-015-i18n-evidence.test.ts
+?? tests/unit/tool-018-i18n-evidence.test.ts
+?? tests/unit/tool-019-i18n-evidence.test.ts
+?? tests/unit/tool-020-i18n-evidence.test.ts
+?? tests/unit/tool-021-i18n-evidence.test.ts
+?? tests/unit/tool-023-i18n-evidence.test.ts
+?? tests/unit/tool-024-i18n-evidence.test.ts
+?? tests/unit/tool-028-i18n-evidence.test.ts
+?? tests/unit/tool-030-i18n-evidence.test.ts
+?? tests/unit/tool-032-i18n-evidence.test.ts
+?? tests/unit/tool-033-i18n-evidence.test.ts
+?? tests/unit/tool-035-i18n-evidence.test.ts
+?? tests/unit/tool-036-i18n-evidence.test.ts
+?? tests/unit/tool-043-i18n-evidence.test.ts
+?? tests/unit/tool-044-i18n-evidence.test.ts
+?? tests/unit/tool-052-053-i18n-evidence.test.ts
+?? tests/unit/tool-054-i18n-evidence.test.ts
+?? tests/unit/tool-055-i18n-evidence.test.ts

@@ -1,28 +1,49 @@
 import { describe, it, expect } from 'vitest';
-import { estimateDhtConversion } from './tool-060-5-alpha-conversion-calculator';
+import { calculateDhtRatio } from './tool-060-5-alpha-conversion-calculator';
 
-describe('tool-060 5-alpha conversion engine', () => {
-  it('estimates DHT at the baseline 10% conversion without an inhibitor', () => {
-    const r = estimateDhtConversion({ testosterone_ng_dl: 800, inhibitor: 'none' });
-    expect(r.dht_estimate_ng_dl).toBe(80);
-    expect(r.est_conversion_pct).toBe(10);
-    expect(r.suppression_pct).toBe(0);
-    expect(r.band).toBe('normal-range');
-    expect(r.warnings).toEqual(['educational_population_estimate']);
+const base = {
+  testosterone_ng_dl: 800,
+  dht_ng_dl: 80,
+  assay_comparability: 'same_lab_same_assay' as const,
+};
+
+describe('tool-060 measured-ratio engine', () => {
+  it('computes the arithmetic percentage ratio, not a conversion factor', () => {
+    const r = calculateDhtRatio(base);
+    expect(r.dht_testosterone_ratio_pct).toBe(10);
+    expect(r.ratio_definition).toBe('measured-dht-over-testosterone-v1');
+    expect(r.formula_id).toBe('ratio-arithmetic-v1');
+    expect(r).not.toHaveProperty('dht_estimate_ng_dl');
+    expect(r).not.toHaveProperty('est_conversion_pct');
+    expect(r).not.toHaveProperty('suppression_pct');
+    expect(r).not.toHaveProperty('band');
   });
 
-  it('models finasteride 5mg suppression and flags the suppressed band', () => {
-    const r = estimateDhtConversion({ testosterone_ng_dl: 800, inhibitor: 'finasteride_5mg' });
-    expect(r.dht_estimate_ng_dl).toBe(24); // 800 × 0.03
-    expect(r.suppression_pct).toBe(70); // (0.10−0.03)/0.10
-    expect(r.band).toBe('suppressed-dht');
-    expect(r.warnings).toContain('dht_suppression_context');
+  it('rounds to two decimals', () => {
+    const r = calculateDhtRatio({ ...base, testosterone_ng_dl: 300, dht_ng_dl: 70 });
+    expect(r.dht_testosterone_ratio_pct).toBe(23.33);
   });
 
-  it('models dutasteride near-complete suppression', () => {
-    const r = estimateDhtConversion({ testosterone_ng_dl: 1000, inhibitor: 'dutasteride_0.5mg' });
-    expect(r.dht_estimate_ng_dl).toBe(10); // 1000 × 0.01
-    expect(r.suppression_pct).toBe(90);
-    expect(r.band).toBe('suppressed-dht');
+  it('echoes measured inputs and marks comparability', () => {
+    const same = calculateDhtRatio(base);
+    expect(same.testosterone_ng_dl).toBe(800);
+    expect(same.dht_ng_dl).toBe(80);
+    expect(same.comparability_status).toBe('ESTABLISHED');
+
+    const unknown = calculateDhtRatio({ ...base, assay_comparability: 'different_or_unknown' });
+    expect(unknown.comparability_status).toBe('NOT_ESTABLISHED');
+  });
+
+  it('is deterministic and does not mutate input', () => {
+    const input = { ...base };
+    const a = calculateDhtRatio(input);
+    const b = calculateDhtRatio(input);
+    expect(a).toEqual(b);
+    expect(input).toEqual(base);
+  });
+
+  it('handles allowable extremes without fabricating a band', () => {
+    expect(calculateDhtRatio({ ...base, testosterone_ng_dl: 1, dht_ng_dl: 1000 }).dht_testosterone_ratio_pct).toBe(100000);
+    expect(calculateDhtRatio({ ...base, testosterone_ng_dl: 5000, dht_ng_dl: 1 }).dht_testosterone_ratio_pct).toBe(0.02);
   });
 });

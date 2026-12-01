@@ -1,0 +1,21 @@
+en-desktop-empty EMPTY Detoxification Optimizer boxes=12 api=3 healthApi=0 external=2 exceptions=0 console=5
+en-desktop-partial PARTIAL Detoxification Optimizer boxes=12 api=3 healthApi=0 external=2 exceptions=0 console=5
+en-desktop-invalid INVALID Detoxification Optimizer boxes=12 api=3 healthApi=0 external=2 exceptions=0 console=5
+en-desktop-full FULL Detoxification Optimizer boxes=12 api=3 healthApi=0 external=2 exceptions=0 console=5
+ar-desktop-empty EMPTY محسّن إزالة السموم boxes=12 api=2 healthApi=0 external=2 exceptions=0 console=4
+ar-desktop-partial PARTIAL محسّن إزالة السموم boxes=12 api=2 healthApi=0 external=2 exceptions=0 console=4
+ar-desktop-invalid INVALID محسّن إزالة السموم boxes=12 api=2 healthApi=0 external=2 exceptions=0 console=4
+ar-desktop-full FULL محسّن إزالة السموم boxes=12 api=2 healthApi=0 external=2 exceptions=0 console=4
+en-mobile-empty EMPTY Detoxification Optimizer boxes=12 api=3 healthApi=0 external=2 exceptions=0 console=5
+en-mobile-partial PARTIAL Detoxification Optimizer boxes=12 api=3 healthApi=0 external=2 exceptions=0 console=5
+en-mobile-invalid INVALID Detoxification Optimizer boxes=12 api=3 healthApi=0 external=2 exceptions=0 console=5
+en-mobile-full FULL Detoxification Optimizer boxes=12 api=3 healthApi=0 external=2 exceptions=0 console=5
+ar-mobile-empty EMPTY محسّن إزالة السموم boxes=12 api=2 healthApi=0 external=2 exceptions=0 console=4
+ar-mobile-partial PARTIAL محسّن إزالة السموم boxes=12 api=2 healthApi=0 external=2 exceptions=0 console=4
+ar-mobile-invalid INVALID محسّن إزالة السموم boxes=12 api=2 healthApi=0 external=2 exceptions=0 console=4
+ar-mobile-full FULL محسّن إزالة السموم boxes=12 api=2 healthApi=0 external=2 exceptions=0 console=4
+en-full-wide FULL Detoxification Optimizer boxes=12 api=3 healthApi=0 external=2 exceptions=0 console=5
+ar-full-wide FULL محسّن إزالة السموم boxes=12 api=2 healthApi=0 external=2 exceptions=0 console=4
+en-flat-route EMPTY Detoxification Optimizer boxes=12 api=3 healthApi=0 external=2 exceptions=0 console=5
+ar-flat-route EMPTY محسّن إزالة السموم boxes=12 api=2 healthApi=0 external=2 exceptions=0 console=4
+SCENARIOS=20 FAILURES=0

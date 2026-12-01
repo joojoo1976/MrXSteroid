@@ -1,0 +1,23 @@
+﻿
+ RUN  v4.1.10 E:/MrXSteroid-worktrees/tool068-build
+
+ ✓ |node| lib/tools/engines/tool-068-gynecomastia-tracker.test.ts (8 tests) 56ms
+ ✓ |node| lib/tools/schemas/tool-068-gynecomastia-tracker.test.ts (8 tests) 78ms
+ ✓ |node| lib/tools/r6/tool-068-gynecomastia-tracker-pipeline.test.ts (7 tests) 99ms
+ ✓ |node| lib/tools/r6/tool-068-gynecomastia-tracker-contract.test.ts (12 tests) 44ms
+ ✓ |jsdom| components/tools/tool-068-gynecomastia-tracker.degraded.test.tsx (1 test) 985ms
+     ✓ shows DEGRADED and no record when the guarded pipeline fails  983ms
+ ✓ |jsdom| components/tools/tool-068-gynecomastia-tracker.test.tsx (9 tests) 2748ms
+     ✓ starts EMPTY with no default answers, no default size and no result  504ms
+     ✓ shows FULL with the raw observations and no clinical stage  414ms
+     ✓ renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12  346ms
+     ✓ keeps export disabled until the record is complete  368ms
+     ✓ does not read or write browser storage  304ms
+     ✓ renders Arabic RTL, accepts Arabic-Indic digits and translates the integer error  383ms
+
+ Test Files  6 passed (6)
+      Tests  45 passed (45)
+   Start at  12:14:53
+   Duration  15.62s (transform 4.44s, setup 1.34s, import 12.08s, tests 4.01s, environment 18.73s)
+
+EXIT_CODE=0

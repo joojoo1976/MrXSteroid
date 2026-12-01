@@ -1,0 +1,8 @@
+Tool 067 evidence SHA-256 verification
+===================================
+verified_at=2026-12-01T11:24:17.4224836+02:00
+worktree=E:\MrXSteroid-worktrees\tool067-verify
+commit=622f3375259890fc6b0fa49c9ad8fb9ed41ff09d
+files_in_manifest=65
+mismatches=0
+RESULT=PASS
