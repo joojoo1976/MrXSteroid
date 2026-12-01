@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-12-01T13:22:59.412Z",
+  "capturedAt": "2026-12-01T13:46:21.649Z",
   "base": "http://127.0.0.1:3104",
   "browser": "Chrome/158.0.8127.37",
-  "buildId": "MiO9Cppkhn9HqgFe53LDW",
+  "buildId": "xmxIznJzjwnU2G2FJIa85",
   "scenarios": [
     {
       "number": "056",
@@ -33,8 +33,8 @@
       "exceptions": [],
       "consoleErrors": [
         "❌ Invalid environment configuration: Object",
-        "Failed to load resource: the server responded with a status of 402 ()",
         "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Failed to load resource: the server responded with a status of 402 ()",
         "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
         "Failed to load resource: net::ERR_FAILED"
       ],
@@ -68,8 +68,8 @@
       ],
       "exceptions": [],
       "consoleErrors": [
-        "❌ Invalid environment configuration: Object",
         "Failed to load resource: the server responded with a status of 402 ()",
+        "❌ Invalid environment configuration: Object",
         "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
         "Failed to load resource: net::ERR_FAILED"
       ],
@@ -213,9 +213,9 @@
       "exceptions": [],
       "consoleErrors": [
         "❌ Invalid environment configuration: Object",
-        "Failed to load resource: the server responded with a status of 402 ()",
         "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
       ],
       "relevantConsoleErrors": [],
       "failures": []
@@ -250,9 +250,9 @@
       "consoleErrors": [
         "❌ Invalid environment configuration: Object",
         "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
-        "Failed to load resource: the server responded with a status of 402 ()",
         "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
       ],
       "relevantConsoleErrors": [],
       "failures": []
@@ -285,9 +285,9 @@
       "exceptions": [],
       "consoleErrors": [
         "❌ Invalid environment configuration: Object",
-        "Failed to load resource: the server responded with a status of 402 ()",
         "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
       ],
       "relevantConsoleErrors": [],
       "failures": []
@@ -392,8 +392,10 @@
       "exceptions": [],
       "consoleErrors": [
         "❌ Invalid environment configuration: Object",
-        "Failed to load resource: the server responded with a status of 402 ()",
-        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+        "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
       ],
       "relevantConsoleErrors": [],
       "failures": []
@@ -425,9 +427,9 @@
       "exceptions": [],
       "consoleErrors": [
         "❌ Invalid environment configuration: Object",
-        "Failed to load resource: the server responded with a status of 402 ()",
         "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
       ],
       "relevantConsoleErrors": [],
       "failures": []
@@ -460,10 +462,10 @@
       "exceptions": [],
       "consoleErrors": [
         "❌ Invalid environment configuration: Object",
-        "Failed to load resource: the server responded with a status of 402 ()",
         "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
         "Access to fetch at 'https://ipapi.co/json/' from origin 'http://127.0.0.1:3104' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-        "Failed to load resource: net::ERR_FAILED"
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: the server responded with a status of 402 ()"
       ],
       "relevantConsoleErrors": [],
       "failures": []

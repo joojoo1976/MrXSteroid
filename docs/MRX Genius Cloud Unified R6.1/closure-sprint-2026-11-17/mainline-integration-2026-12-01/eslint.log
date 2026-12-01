@@ -1,3 +1,323 @@
-command: npx eslint <195 changed .ts/.tsx paths, 7 batches of at most 30>
-LINT_FILES=195
-LINT_EXIT=0
+﻿
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\smarttools\SmartToolsAIExperience.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-056-mini-pct-calculator.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-057-free-testosterone-manager.genius.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-057-free-testosterone-manager.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-058-androgenic-balance-calculator.genius.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-058-androgenic-balance-calculator.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-059-androgen-receptor-optimizer.genius.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-059-androgen-receptor-optimizer.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-060-5-alpha-conversion-calculator.degraded.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-060-5-alpha-conversion-calculator.genius.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-060-5-alpha-conversion-calculator.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-061-hair-loss-tracker.degraded.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-061-hair-loss-tracker.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-062-prostate-health-manager.degraded.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-062-prostate-health-manager.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+✖ 15 problems (0 errors, 15 warnings)
+
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-063-testicular-suppression-calculator.degraded.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-063-testicular-suppression-calculator.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-064-sperm-production-optimizer.degraded.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-064-sperm-production-optimizer.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-065-aromatase-conversion-calculator.degraded.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-065-aromatase-conversion-calculator.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-066-estrogen-sensitivity-manager.degraded.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-066-estrogen-sensitivity-manager.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-067-estrogen-balance-calculator.degraded.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-067-estrogen-balance-calculator.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-068-gynecomastia-tracker.degraded.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-068-gynecomastia-tracker.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\components\tools\tool-069-detoxification-optimizer.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\adapters\tool-056-060-batch.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+✖ 14 problems (0 errors, 14 warnings)
+
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\adapters\tool-061-065-batch.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\adapters\tool-066-070-batch.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-056-mini-pct-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-057-free-testosterone-manager.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-058-androgenic-balance-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-059-androgen-receptor-optimizer.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-060-5-alpha-conversion-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-061-hair-loss-tracker.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-062-prostate-health-manager.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-063-testicular-suppression-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+✖ 10 problems (0 errors, 10 warnings)
+
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-064-sperm-production-optimizer.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-065-aromatase-conversion-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-066-estrogen-sensitivity-manager.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-067-estrogen-balance-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-068-gynecomastia-tracker.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\engines\tool-069-detoxification-optimizer.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\manifest.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\p03-runtime-negative-coverage.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-056-mini-pct-calculator-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-056-mini-pct-calculator-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-057-free-testosterone-manager-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-057-free-testosterone-manager-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-057-i18n.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-057-negative-coverage.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-058-androgenic-balance-calculator-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-058-androgenic-balance-calculator-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-058-i18n.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+✖ 17 problems (0 errors, 17 warnings)
+
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-058-runtime-negative-coverage.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-059-androgen-receptor-optimizer-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-059-androgen-receptor-optimizer-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-059-i18n.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-059-runtime-negative-coverage.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-060-5-alpha-conversion-calculator-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-060-5-alpha-conversion-calculator-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-060-i18n.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-060-runtime-negative-coverage.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-061-hair-loss-tracker-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-061-hair-loss-tracker-i18n.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-061-hair-loss-tracker-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-061-hair-loss-tracker-runtime-negative.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-062-prostate-health-manager-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-062-prostate-health-manager-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-063-testicular-suppression-calculator-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-063-testicular-suppression-calculator-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-064-sperm-production-optimizer-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-064-sperm-production-optimizer-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+✖ 19 problems (0 errors, 19 warnings)
+
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-065-aromatase-conversion-calculator-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-065-aromatase-conversion-calculator-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-066-estrogen-sensitivity-manager-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-066-estrogen-sensitivity-manager-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-067-estrogen-balance-calculator-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-067-estrogen-balance-calculator-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-068-gynecomastia-tracker-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-068-gynecomastia-tracker-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-069-detoxification-optimizer-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\r6\tool-069-detoxification-optimizer-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\schemas\tool-062-prostate-health-manager.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\schemas\tool-063-testicular-suppression-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+✖ 12 problems (0 errors, 12 warnings)
+
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\schemas\tool-064-sperm-production-optimizer.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\schemas\tool-065-aromatase-conversion-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\schemas\tool-066-estrogen-sensitivity-manager.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\schemas\tool-067-estrogen-balance-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\schemas\tool-068-gynecomastia-tracker.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\lib\tools\schemas\tool-069-detoxification-optimizer.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\tests\integration\fourthwallGlobalCheckout.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\tests\integration\fourthwallWebhookRoute.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\tests\unit\FourthwallGateway.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\tests\unit\combinedCheckoutGatewayAdapter.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\tests\unit\merchantResolverFourthwall.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\tests\unit\multiLegCheckoutIntegration.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\integration-mainline-20261201\tests\unit\tool-056-i18n-evidence.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+✖ 13 problems (0 errors, 13 warnings)
+
+L I N T _ F I L E S = 2 0 2   L I N T _ E X I T = 0  
+ 
