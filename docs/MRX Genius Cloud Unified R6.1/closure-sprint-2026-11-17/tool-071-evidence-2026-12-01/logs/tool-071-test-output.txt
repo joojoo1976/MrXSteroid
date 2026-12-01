@@ -1,0 +1,32 @@
+﻿
+ RUN  v4.1.10 E:/MrXSteroid-worktrees/tool071-build
+
+ ✓ |node| lib/tools/schemas/tool-071-antioxidant-manager.test.ts (10 tests) 70ms
+ ✓ |node| lib/tools/r6/tool-071-antioxidant-manager-pipeline.test.ts (8 tests) 203ms
+ ✓ |node| lib/tools/engines/tool-071-antioxidant-manager.test.ts (6 tests) 38ms
+ ✓ |node| lib/tools/r6/tool-071-antioxidant-manager-contract.test.ts (13 tests) 33ms
+ ✓ |node| lib/tools/adapters/tool-071-075-batch.test.ts (5 tests) 69ms
+ ✓ |node| lib/tools/r6/tool-071-i18n.test.ts (5 tests) 29ms
+ ✓ |jsdom| components/smarttools/SmartToolsAIExperience.test.tsx (13 tests) 338ms
+ ✓ |jsdom| components/tools/tool-071-antioxidant-manager.test.tsx (8 tests) 2803ms
+     ✓ starts EMPTY with no defaults and no result  984ms
+     ✓ shows FULL with the five echoed observations and every clinical output N/A  446ms
+     ✓ keeps export disabled until the record is complete  318ms
+     ✓ does not persist, fetch or auto-save a completed record  420ms
+ ✓ |jsdom| components/tools/tool-061-080-header-preferences.test.tsx (18 tests) 2351ms
+     ✓ Tool 061 follows global locale while retaining domain units  602ms
+ ✓ |node| lib/tools/r6/manifest.test.ts (7 tests) 8108ms
+     ✓ uses the published catalog total of 268  2002ms
+     ✓ uses the published catalog position for the progress index  1123ms
+     ✓ gives every published tool a unique 1..268 progress index  890ms
+     ✓ freezes the already-upgraded tools with custom GENIUS boxes  1098ms
+     ✓ freezes the recovered Tool 061 custom GENIUS boxes  1036ms
+     ✓ returns null for an unknown slug  1186ms
+     ✓ builds all twelve boxes in fixed order with honest sources  769ms
+
+ Test Files  10 passed (10)
+      Tests  93 passed (93)
+   Start at  22:56:34
+   Duration  13.72s (transform 15.62s, setup 2.30s, import 20.17s, tests 14.04s, environment 7.32s)
+
+TEST_EXIT=0

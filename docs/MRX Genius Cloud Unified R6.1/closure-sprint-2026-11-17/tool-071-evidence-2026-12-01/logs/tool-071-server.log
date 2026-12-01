@@ -1,0 +1,25 @@
+﻿
+> 008mr.-x-steroid-landing-page@0.0.0 start
+> next start -p 3107
+
+   ▲ Next.js 15.5.23
+   - Local:        http://localhost:3107
+   - Network:      http://172.26.240.1:3107
+
+ ✓ Starting...
+ ✓ Ready in 1568ms
+✅ Supabase configured: https://alghvtpkpspnqupbvodu.supabase.co
+node.exe : ❌ Invalid environment configuration: {
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (❌ Invalid environment configuration: {:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  _errors: [],
+  SUPABASE_URL: { _errors: [ 'Invalid input: expected string, received undefined' ] },
+  SUPABASE_ANON_KEY: { _errors: [ 'Invalid input: expected string, received undefined' ] }
+}
+⚠️ [2026-12-01T20:58:11.618Z] [WARN] [Payment] SpaceRemit Public Key not configured 
+ ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using 
+"http://localhost:3107". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase

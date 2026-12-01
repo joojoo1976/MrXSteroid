@@ -1,0 +1,133 @@
+{
+  "toolId": "mrx.tool.071-antioxidant-manager",
+  "sourceCommit": "a8110362263bfcc006bad34924a80c9124616034",
+  "sourceTree": "e041465a726bdd8a1aaceacc66f5dd808f2086f6",
+  "parent": "358922c249a2601b3c1e216559d764b6e5456fba",
+  "total": 20,
+  "modified": 12,
+  "added": 8,
+  "deleted": 0,
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "status": "M",
+      "file": "components/smarttools/SmartToolsAIExperience.test.tsx",
+      "bytes": 6034,
+      "sha256": "CFAA5F5217052B5CFECBBC5410D1042F28DD6CB1C993137D5CCB402B88CE2648"
+    },
+    {
+      "status": "M",
+      "file": "components/smarttools/SmartToolsAIExperience.tsx",
+      "bytes": 1641,
+      "sha256": "5100196FE6D8512127F9A7D9136789FB2EF4F45AC2EFF50D6B21A14A56D5A5FE"
+    },
+    {
+      "status": "A",
+      "file": "components/tools/tool-071-antioxidant-manager.genius.tsx",
+      "bytes": 5813,
+      "sha256": "35FE7EEE863D9EE3345C15FCFF09DDA012F379E7560E5608A5BD824008232A01"
+    },
+    {
+      "status": "A",
+      "file": "components/tools/tool-071-antioxidant-manager.test.tsx",
+      "bytes": 5729,
+      "sha256": "9E464602159411F371EA094D6A173CCB472D11EEAFA9740DFDD0672050B25996"
+    },
+    {
+      "status": "M",
+      "file": "components/tools/tool-071-antioxidant-manager.tsx",
+      "bytes": 15178,
+      "sha256": "F0F8CFB41DE9FE2F741F281BC154CE2014646797E42613BB2855D8DD39410174"
+    },
+    {
+      "status": "M",
+      "file": "i18n/tool-071-antioxidant-manager.json",
+      "bytes": 17889,
+      "sha256": "622BD0E5EC6AE966DC1C6CF1AB1A92DBFC2318A2AB16275C63D47FE7706A2309"
+    },
+    {
+      "status": "M",
+      "file": "lib/tools/adapters/tool-071-075-batch.test.ts",
+      "bytes": 3702,
+      "sha256": "A8E3DACBEBF4C3E84183FFB08F9CE6A17480BCB1FEEA96F4D5A255BBC29C29A6"
+    },
+    {
+      "status": "M",
+      "file": "lib/tools/adapters/tool-071-antioxidant-manager.ts",
+      "bytes": 862,
+      "sha256": "AF1EC1D4CB5B05AE89EB7756A75A4153E66CFFF1CB8AD987021237110ABD4117"
+    },
+    {
+      "status": "M",
+      "file": "lib/tools/engines/tool-071-antioxidant-manager.test.ts",
+      "bytes": 3038,
+      "sha256": "AC0C0F457A07E783F008A97ED738ABF59D031EF0B1220482013DC0F8DC3F366D"
+    },
+    {
+      "status": "M",
+      "file": "lib/tools/engines/tool-071-antioxidant-manager.ts",
+      "bytes": 1061,
+      "sha256": "CF702BAE0BBF174E80C94F7F78B549C821AA0A07B0D464E5CC2E6500E330561A"
+    },
+    {
+      "status": "M",
+      "file": "lib/tools/r6/manifest.test.ts",
+      "bytes": 3272,
+      "sha256": "308AAF53D117EAEEF189CA4F8C16F6D1CAA3F14110865CF9BDF2BC0089B2E5F6"
+    },
+    {
+      "status": "M",
+      "file": "lib/tools/r6/manifest.ts",
+      "bytes": 7487,
+      "sha256": "AC69815B047C3EB42AC3A1E7FE242CAB8DB1FD9C20C04A78A03E83F02E3C75DC"
+    },
+    {
+      "status": "A",
+      "file": "lib/tools/r6/tool-071-antioxidant-manager-contract.test.ts",
+      "bytes": 6638,
+      "sha256": "4619BC39F3FEA9D13B1D72AE9886D04275295BA278C18CC48D1500A6013A38D1"
+    },
+    {
+      "status": "A",
+      "file": "lib/tools/r6/tool-071-antioxidant-manager-contract.ts",
+      "bytes": 14158,
+      "sha256": "C023B497FD1C9A4A938986E4255CFF2F2D326FBEDD52585B6EEDC88347D28EFD"
+    },
+    {
+      "status": "A",
+      "file": "lib/tools/r6/tool-071-antioxidant-manager-pipeline.test.ts",
+      "bytes": 5511,
+      "sha256": "23BBC3BCFE7A520E4B4007730B289FCBCBF054A22897665A569B9D96B6E6F8E4"
+    },
+    {
+      "status": "A",
+      "file": "lib/tools/r6/tool-071-antioxidant-manager-pipeline.ts",
+      "bytes": 6462,
+      "sha256": "4F5743E8DDC029391045320B96306B5806F1E4FFDD5D743B64A231C65BF1B5B4"
+    },
+    {
+      "status": "A",
+      "file": "lib/tools/r6/tool-071-i18n.test.ts",
+      "bytes": 1510,
+      "sha256": "860E5FEC3DF08377729AE76F2AA90DE6FBA8754E0762F787792E0C8FBCC6E587"
+    },
+    {
+      "status": "A",
+      "file": "lib/tools/schemas/tool-071-antioxidant-manager.test.ts",
+      "bytes": 6143,
+      "sha256": "A6CF8F54BD5D0B66E5F6CF2C0A5C7F1FAD50380FFF138C5522103230CDE1D215"
+    },
+    {
+      "status": "M",
+      "file": "lib/tools/schemas/tool-071-antioxidant-manager.ts",
+      "bytes": 4280,
+      "sha256": "AC72D82694D7BFB348D507AC767F54963BD08887BD7F671EB51A504CD6A6A6D0"
+    },
+    {
+      "status": "M",
+      "file": "lib/tools/smartToolsCatalog7.ts",
+      "bytes": 18341,
+      "sha256": "ED0ADC45F05957DA5E521902EE43A7889256CC4B6EABD032669DDD27F232893B"
+    }
+  ]
+}

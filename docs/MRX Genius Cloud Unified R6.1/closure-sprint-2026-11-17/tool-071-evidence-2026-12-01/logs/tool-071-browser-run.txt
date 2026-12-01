@@ -1,0 +1,2 @@
+﻿{"scenarios":16,"checks":57,"passed":57,"failed":0,"consoleErrors":0,"healthRequests":0,"external":4}
+BROWSER_EXIT=0
