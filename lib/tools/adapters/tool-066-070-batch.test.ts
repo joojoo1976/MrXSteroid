@@ -18,19 +18,21 @@ const OPTS = {
 };
 
 describe('tools 066-070 adapters — canonical envelope', () => {
-  it('066 wraps estrogen sensitivity with registry identity', () => {
+  it('066 wraps the descriptive symptom-domain log with registry identity', () => {
     const out = buildEstrogenSensitivityOutput({
       e2_level_pg_ml: 28,
-      water_retention_score: 0,
-      nipple_sensitivity: false,
-      mood_lability_score: 0,
-      libido_impact: 'none',
+      water_retention_score: 2,
+      nipple_sensitivity: true,
+      mood_lability_score: 1,
+      libido_impact: 'reduced',
     }, OPTS);
     expect(out.toolId).toBe('mrx.tool.066-estrogen-sensitivity-manager');
     expect(out.toolSlug).toBe('tool-066-estrogen-sensitivity-manager');
-    expect(out.result.total_symptom_score).toBe(0);
-    expect(out.keyFindings.some((f) => f.code === 'SENSITIVITY_PATTERN')).toBe(true);
-    expect(out.provenance.unit).toBe('score');
+    expect(out.result.symptom_domains_reported).toBe(4);
+    expect(out.result.sensitivity_pattern).toBe('NOT_AVAILABLE');
+    expect(out.result.sensitivity_score).toBeNull();
+    expect(out.keyFindings.some((f) => f.code === 'SENSITIVITY_PATTERN' && f.value === 'NOT_AVAILABLE')).toBe(true);
+    expect(out.provenance.unit).toBe('domains');
   });
 
   it('067 wraps estrogen balance with registry identity', () => {

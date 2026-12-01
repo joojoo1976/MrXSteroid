@@ -1,47 +1,57 @@
-import { describe, it, expect } from 'vitest';
-import { manageEstrogenSensitivity } from './tool-066-estrogen-sensitivity-manager';
+import { describe, expect, it } from 'vitest';
+import { recordEstrogenSymptoms, manageEstrogenSensitivity } from './tool-066-estrogen-sensitivity-manager';
 
-describe('Tool #066 — Estrogen Sensitivity Manager Engine', () => {
-  it('identifies asymptomatic baseline with normal sensitivity', () => {
-    const res = manageEstrogenSensitivity({
-      e2_level_pg_ml: 28,
-      water_retention_score: 0,
-      nipple_sensitivity: false,
-      mood_lability_score: 0,
-      libido_impact: 'none',
-    });
-    expect(res.total_symptom_score).toBe(0);
-    expect(res.sensitivity_pattern).toBe('normal-sensitivity');
-    expect(res.contextual_band).toBe('asymptomatic');
-    expect(res.warnings).toContain('educational_sensitivity_assessment');
+const base = {
+  e2_level_pg_ml: 30,
+  water_retention_score: 0 as const,
+  nipple_sensitivity: false,
+  mood_lability_score: 0 as const,
+  libido_impact: 'none' as const,
+};
+
+describe('tool-066 descriptive symptom engine', () => {
+  it('returns zero domains when all four items are negative/none', () => {
+    const result = recordEstrogenSymptoms(base);
+    expect(result.symptom_domains_reported).toBe(0);
+    expect(result.formula_id).toBe('descriptive-symptom-domain-count-v1');
+    expect(result.constants_id).toBe('none');
   });
 
-  it('detects high-sensitivity when heavy symptoms occur at normal E2 levels', () => {
-    const res = manageEstrogenSensitivity({
-      e2_level_pg_ml: 30,
-      water_retention_score: 2,
+  it('counts each reported domain once, regardless of severity', () => {
+    expect(recordEstrogenSymptoms({ ...base, water_retention_score: 3 }).symptom_domains_reported).toBe(1);
+    expect(recordEstrogenSymptoms({ ...base, nipple_sensitivity: true }).symptom_domains_reported).toBe(1);
+    expect(recordEstrogenSymptoms({ ...base, mood_lability_score: 3 }).symptom_domains_reported).toBe(1);
+    expect(recordEstrogenSymptoms({ ...base, libido_impact: 'crashed' }).symptom_domains_reported).toBe(1);
+  });
+
+  it('counts all four domains without weighting severity', () => {
+    const result = recordEstrogenSymptoms({
+      ...base,
+      water_retention_score: 3,
       nipple_sensitivity: true,
-      mood_lability_score: 1,
-      libido_impact: 'reduced',
+      mood_lability_score: 3,
+      libido_impact: 'crashed',
     });
-    // score: 2 + 1 + 3 (nipple) + 1 (libido) = 7
-    expect(res.total_symptom_score).toBe(7);
-    expect(res.sensitivity_pattern).toBe('high-sensitivity');
-    expect(res.contextual_band).toBe('significant-estrogenic-burden');
-    expect(res.warnings).toContain('symptomatic_at_normal_e2_levels');
-    expect(res.warnings).toContain('nipple_sensitivity_monitor_closely');
+    expect(result.symptom_domains_reported).toBe(4);
+    expect(result.water_retention_score).toBe(3);
+    expect(result.mood_lability_score).toBe(3);
   });
 
-  it('detects low-sensitivity when minimal symptoms persist despite elevated E2', () => {
-    const res = manageEstrogenSensitivity({
-      e2_level_pg_ml: 65,
-      water_retention_score: 1,
-      nipple_sensitivity: false,
-      mood_lability_score: 0,
-      libido_impact: 'none',
-    });
-    expect(res.total_symptom_score).toBe(1);
-    expect(res.sensitivity_pattern).toBe('low-sensitivity');
-    expect(res.contextual_band).toBe('mild-estrogenic-burden');
+  it('preserves optional E2 context verbatim and never interprets it', () => {
+    expect(recordEstrogenSymptoms({ ...base, e2_level_pg_ml: 42.5 }).e2_level_pg_ml).toBe(42.5);
+    expect(recordEstrogenSymptoms({ ...base, e2_level_pg_ml: null }).e2_level_pg_ml).toBeNull();
+  });
+
+  it('does not emit a pattern, score, band or recommendation', () => {
+    const result = recordEstrogenSymptoms({ ...base, mood_lability_score: 2 });
+    expect(result).not.toHaveProperty('sensitivity_pattern');
+    expect(result).not.toHaveProperty('sensitivity_score');
+    expect(result).not.toHaveProperty('e2_band');
+    expect(result).not.toHaveProperty('recommendation');
+  });
+
+  it('keeps the compatibility alias on the same descriptive result', () => {
+    expect(manageEstrogenSensitivity).toBe(recordEstrogenSymptoms);
+    expect(manageEstrogenSensitivity({ ...base, nipple_sensitivity: true }).symptom_domains_reported).toBe(1);
   });
 });

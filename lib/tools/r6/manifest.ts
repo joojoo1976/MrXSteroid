@@ -67,6 +67,9 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   // Tool 065 displays descriptive exposure arithmetic with explicit
   // NOT_AVAILABLE E2/rate/band/inhibitor panels; the shell must not add them.
   'tool-065-aromatase-conversion-calculator',
+  // Tool 066 displays a descriptive symptom-domain count with explicit
+  // NOT_AVAILABLE pattern/score/band/recommendation panels; the shell must not add them.
+  'tool-066-estrogen-sensitivity-manager',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;
