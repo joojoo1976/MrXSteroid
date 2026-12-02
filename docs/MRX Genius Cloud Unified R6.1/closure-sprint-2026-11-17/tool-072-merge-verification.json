@@ -1,0 +1,22 @@
+{
+  "tool": "mrx.tool.072-systemic-inflammation-calculator",
+  "baseline": "1c48fe57f5084a9df45de736f8f09eb8b56c69de",
+  "sourceCommit": "60a55603dbea5aa18db6e146bc198cd2b4c8efe1",
+  "evidenceCommit": "ebabc31832d5750f9c5fc1577cdceb0802ecc5fc",
+  "mergeCommit": "575fcaa11bd7e652940c84d29d8750a226414165",
+  "remoteMain": "575fcaa11bd7e652940c84d29d8750a226414165",
+  "mergeParents": [
+    "1c48fe57f5084a9df45de736f8f09eb8b56c69de",
+    "ebabc31832d5750f9c5fc1577cdceb0802ecc5fc"
+  ],
+  "sourceIsAncestorOfMain": true,
+  "evidenceIsAncestorOfMain": true,
+  "branchRef": "ebabc31832d5750f9c5fc1577cdceb0802ecc5fc",
+  "tool071EvidenceChanges": 0,
+  "forcePush": false,
+  "squash": false,
+  "rebase": false,
+  "reset": false,
+  "historyDeleted": false,
+  "verifiedAt": "2026-12-02T04:04:51.284Z"
+}
