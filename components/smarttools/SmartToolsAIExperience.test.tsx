@@ -96,6 +96,13 @@ describe('SmartToolsAIExperience tool-specific availability', () => {
     expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
   });
 
+  it('does not render AI explainer for the descriptive Tool 072', () => {
+    pathname.value = '/smarttools/medical-monitoring/tool-072-systemic-inflammation-calculator';
+    render(<SmartToolsAIExperience><p>Descriptive systemic inflammation tool</p></SmartToolsAIExperience>);
+    expect(screen.getByText('Descriptive systemic inflammation tool')).toBeInTheDocument();
+    expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+  });
+
   it('keeps the shared explainer available for other tool routes', () => {
     pathname.value = '/smarttools/body-composition/tool-149-physique-trajectory-simulator';
     render(<SmartToolsAIExperience><p>Other tool</p></SmartToolsAIExperience>);

@@ -43,9 +43,9 @@ describe('tools 071-075 adapters — canonical envelope', () => {
       chronic_joint_pain: false,
     }, OPTS);
     expect(out.toolId).toBe('mrx.tool.072-systemic-inflammation-calculator');
-    expect(out.result.inflammation_risk_score).toBe(10);
-    expect(out.keyFindings.some((f) => f.code === 'INFLAMMATION_SCORE')).toBe(true);
-    expect(out.provenance.unit).toBe('score');
+    expect(out.result.inflammation_risk_score).toBe('NOT_AVAILABLE');
+    expect(out.keyFindings.some((f) => f.code === 'INFLAMMATION_RISK_SCORE')).toBe(true);
+    expect(out.provenance.unit).toBe('observation');
   });
 
   it('073 wraps immune system optimizer with registry identity', () => {
