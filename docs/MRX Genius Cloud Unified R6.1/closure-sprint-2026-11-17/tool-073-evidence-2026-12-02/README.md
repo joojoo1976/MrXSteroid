@@ -26,6 +26,7 @@ Release: **NOT RELEASED** — E4/E5/Owner pending
 | `tool-073-release-gates.{json,md}` | E3-local gate position |
 | `tool-073-closure-report.md` | Final source-closure report |
 | `tool-073-verification-summary.md` | Commands and outcomes |
+| `tool-073-merge-verification.md` | PR, merge commit and merge-tree regression |
 | `sha256sums.txt` | Hashes for every evidence file |
 | `logs/` | Raw command logs |
 | `artifacts/` | Browser matrix, route matrix, capture script |
