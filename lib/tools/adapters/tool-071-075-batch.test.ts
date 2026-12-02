@@ -57,9 +57,10 @@ describe('tools 071-075 adapters — canonical envelope', () => {
       takes_zinc_vitamin_c: true,
     }, OPTS);
     expect(out.toolId).toBe('mrx.tool.073-immune-system-optimizer');
-    expect(out.result.immune_resilience_score).toBe(100);
-    expect(out.keyFindings.some((f) => f.code === 'RESILIENCE_SCORE')).toBe(true);
-    expect(out.provenance.unit).toBe('score');
+    expect(out.result.immune_resilience_score).toBe('NOT_AVAILABLE');
+    expect(out.result.resilience_band).toBe('NOT_AVAILABLE');
+    expect(out.keyFindings.some((f) => f.code === 'IMMUNE_RESILIENCE_SCORE')).toBe(true);
+    expect(out.provenance.unit).toBe('observation');
   });
 
   it('074 wraps blood pressure tracker with registry identity', () => {
