@@ -1,0 +1,82 @@
+{
+  "tool": "mrx.tool.072-systemic-inflammation-calculator",
+  "baseline": "1c48fe57f5084a9df45de736f8f09eb8b56c69de",
+  "captured_at": "2026-12-02T02:51:41.481Z",
+  "files": [
+    {
+      "file": "components/tools/tool-072-systemic-inflammation-calculator.tsx",
+      "bytes": 10782,
+      "sha256": "99E6E5344B3DDCAEA44DB1C09686BFB7BCA29EB1CB8C9F9598E24AA25FEC8149",
+      "role": "primary"
+    },
+    {
+      "file": "lib/tools/engines/tool-072-systemic-inflammation-calculator.ts",
+      "bytes": 2750,
+      "sha256": "5263A943365F42133080139202EF4987EF05494B1065852CEB7FB53C91CC595D",
+      "role": "primary"
+    },
+    {
+      "file": "lib/tools/schemas/tool-072-systemic-inflammation-calculator.ts",
+      "bytes": 1323,
+      "sha256": "D701351AACF2AE75D9661D1821310A17685A0CE3B0AAE7492C83E9761A21195F",
+      "role": "primary"
+    },
+    {
+      "file": "lib/tools/adapters/tool-072-systemic-inflammation-calculator.ts",
+      "bytes": 3402,
+      "sha256": "D969297197AAC9FD294E66D97F515714958DB31DD109220F2CBE7F10E33127A9",
+      "role": "primary"
+    },
+    {
+      "file": "lib/tools/engines/tool-072-systemic-inflammation-calculator.test.ts",
+      "bytes": 1813,
+      "sha256": "9F2B9BC5C06E28EAC8C666DB6C4DB94B78E49D2B155C3F296672C34DF767F7D8",
+      "role": "primary"
+    },
+    {
+      "file": "i18n/tool-072-systemic-inflammation-calculator.json",
+      "bytes": 1712,
+      "sha256": "C8B192C16E3AF320F51690EEBD7F2551654B11B1AA1A21CF9A3B4B5B1346EAF6",
+      "role": "primary"
+    },
+    {
+      "file": "app/smarttools/tool-072-systemic-inflammation-calculator/page.tsx",
+      "bytes": 384,
+      "sha256": "EC514E7566FB5122CA55BE2514BE2004747067FD8184910BEE947ECC95DECA74",
+      "role": "primary"
+    },
+    {
+      "file": "lib/tools/smartToolsCatalog7.ts",
+      "bytes": 18341,
+      "sha256": "ED0ADC45F05957DA5E521902EE43A7889256CC4B6EABD032669DDD27F232893B",
+      "role": "shared"
+    },
+    {
+      "file": "lib/tools/registry.ts",
+      "bytes": 107157,
+      "sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638",
+      "role": "shared"
+    },
+    {
+      "file": "lib/tools/categories.ts",
+      "bytes": 23042,
+      "sha256": "43F6AFB05417DD8182482CDA12374DB12DB45DE86DDCFE60679FD6C62B4E2938",
+      "role": "shared"
+    },
+    {
+      "file": "components/tools/tool-061-080-header-preferences.test.tsx",
+      "bytes": 3929,
+      "sha256": "3BA3F706D0B419A0505AD46ED8A18B16687FDAC8FF934C3E6B0D83794F0C09F9",
+      "role": "shared"
+    },
+    {
+      "file": "lib/tools/adapters/tool-071-075-batch.test.ts",
+      "bytes": 3702,
+      "sha256": "A8E3DACBEBF4C3E84183FFB08F9CE6A17480BCB1FEEA96F4D5A255BBC29C29A6",
+      "role": "shared"
+    }
+  ],
+  "total": 12,
+  "primary": 7,
+  "shared": 5
+}

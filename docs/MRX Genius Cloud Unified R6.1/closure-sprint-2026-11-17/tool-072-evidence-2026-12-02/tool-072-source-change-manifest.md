@@ -1,0 +1,40 @@
+# Tool 072 — Source Change Manifest
+
+| Field | Value |
+|---|---|
+| Baseline | `1c48fe57f5084a9df45de736f8f09eb8b56c69de` |
+| Files | 21 (12 modified, 9 added, 0 unchanged) |
+| Hash | SHA-256, uppercase hex |
+
+Full machine-readable data: `tool-072-source-manifest.json`; flat table: `tool-072-before-after-sha.csv`.
+
+| Status | File | Bytes | Before SHA-256 | After SHA-256 |
+|---|---|---:|---|---|
+| modified | `components/tools/tool-072-systemic-inflammation-calculator.tsx` | 16229 | 99E6E5344B3DDCAEA44DB1C09686BFB7BCA29EB1CB8C9F9598E24AA25FEC8149 | `FCA5CFC520C89625CE9C86985A416720856AFAF19F668C1A823C7E827632E0C1` |
+| added | `components/tools/tool-072-systemic-inflammation-calculator.genius.tsx` | 5852 | — | `731F296FC88E2D745F98A0046C31107698E12DCCE82F83E59033D1020EC4A61C` |
+| modified | `lib/tools/schemas/tool-072-systemic-inflammation-calculator.ts` | 5496 | D701351AACF2AE75D9661D1821310A17685A0CE3B0AAE7492C83E9761A21195F | `B24DD5C1C3322091402880259B24416E6C4EE2AEDEFB1F26DFD64DF1F0D6275E` |
+| modified | `lib/tools/engines/tool-072-systemic-inflammation-calculator.ts` | 1256 | 5263A943365F42133080139202EF4987EF05494B1065852CEB7FB53C91CC595D | `EEA0FAF2C6C6BA4D7BBEA59A2FE76C10745678AA2014345857BD652AE4DD568A` |
+| added | `lib/tools/r6/tool-072-systemic-inflammation-calculator-contract.ts` | 15404 | — | `1870425B1214D65FB41DCB1D2E6909719FCD0E1745C6AD3EA9089902075563FE` |
+| added | `lib/tools/r6/tool-072-systemic-inflammation-calculator-pipeline.ts` | 7031 | — | `9829777B337952334CF405361B4CED0EB5A6C40ECC9ACFA04CE3C3F84317966B` |
+| modified | `lib/tools/adapters/tool-072-systemic-inflammation-calculator.ts` | 1010 | D969297197AAC9FD294E66D97F515714958DB31DD109220F2CBE7F10E33127A9 | `BCDF76B81D062C55F2BDF2167F98CB5A2DA5D27FA170DC738F1452D371545C57` |
+| modified | `i18n/tool-072-systemic-inflammation-calculator.json` | 20396 | C8B192C16E3AF320F51690EEBD7F2551654B11B1AA1A21CF9A3B4B5B1346EAF6 | `F813FA4D6A23D9D13D601D155848AB14391A8E75CC5707A1F89BF8A63EFCF479` |
+| modified | `components/smarttools/SmartToolsAIExperience.tsx` | 1705 | 5100196FE6D8512127F9A7D9136789FB2EF4F45AC2EFF50D6B21A14A56D5A5FE | `CAC81C0799517864FF37CFADBFC9C8B17EC12DFCF3DE7E5DFC1D5BC75A6ECBCF` |
+| modified | `lib/tools/smartToolsCatalog7.ts` | 18448 | ED0ADC45F05957DA5E521902EE43A7889256CC4B6EABD032669DDD27F232893B | `9C211527E8B7331CD99C710BF2EF69BAC122998605BEA809654D841336913721` |
+| modified | `lib/tools/r6/manifest.ts` | 7697 | AC69815B047C3EB42AC3A1E7FE242CAB8DB1FD9C20C04A78A03E83F02E3C75DC | `D8BB560C71D30FD967DF76173FD83D089B05E47E85313670A5D2B7E00D46D18F` |
+| modified | `lib/tools/r6/manifest.test.ts` | 3356 | 308AAF53D117EAEEF189CA4F8C16F6D1CAA3F14110865CF9BDF2BC0089B2E5F6 | `7BD70037759C72DAC55D275948549E4B5CE7EA486E10175004864FF4DC72E179` |
+| modified | `lib/tools/adapters/tool-071-075-batch.test.ts` | 3726 | A8E3DACBEBF4C3E84183FFB08F9CE6A17480BCB1FEEA96F4D5A255BBC29C29A6 | `0113E36D8AD6480F450E16472986F686E30C24555B2E470971A2727252264AA6` |
+| added | `lib/tools/schemas/tool-072-systemic-inflammation-calculator.test.ts` | 6625 | — | `9189B903FF65C2662E5462A9B6CBB476784B95703C36CA0D1C45E8A0A16ACA12` |
+| modified | `lib/tools/engines/tool-072-systemic-inflammation-calculator.test.ts` | 2526 | 9F2B9BC5C06E28EAC8C666DB6C4DB94B78E49D2B155C3F296672C34DF767F7D8 | `E87EDF81A1CA2A714FFBEB6DE469B2529A957912301265609C5CBE11282F3408` |
+| added | `lib/tools/r6/tool-072-systemic-inflammation-calculator-contract.test.ts` | 6075 | — | `FF63378D5B4A1014CA9F6AE5C3735430AB3270B763AF5BCD3533DB5490A0FFE9` |
+| added | `lib/tools/r6/tool-072-systemic-inflammation-calculator-pipeline.test.ts` | 5700 | — | `BE9150C86DE70218EE75541E1AC4FA56AA96E3F065E4CDB4515E39CF049C7184` |
+| added | `lib/tools/r6/tool-072-i18n.test.ts` | 2717 | — | `5115A2F20E4EE77607674BB5770965BB9648A6F91408FEE2C70B553E26405D2B` |
+| added | `lib/tools/r6/tool-072-privacy.test.ts` | 2666 | — | `6FE1210DC34A4EED54DA2CF6E64E85303A30F5341A0C997CB96FA0A3BCF25FF7` |
+| added | `components/tools/tool-072-systemic-inflammation-calculator.test.tsx` | 6775 | — | `68EA6D187B90D6CF8EC2C48206C1B567102C79745B274E4668F629A17F138E10` |
+| modified | `components/smarttools/SmartToolsAIExperience.test.tsx` | 6490 | CFAA5F5217052B5CFECBBC5410D1042F28DD6CB1C993137D5CCB402B88CE2648 | `F7DF8EB544FD4E5F879CFECF3BC8854BAA9315B983B45ECC45FCEBD1044BA5FE` |
+
+## Notes
+
+- The seven primary legacy files are snapshotted byte-for-byte under `artifacts/tool-072-r0-source/`.
+- Baseline hashes for files not in the initial R0 JSON were taken from a detached worktree at `1c48fe57f5084a9df45de736f8f09eb8b56c69de`; the worktree was removed after hashing.
+- No file was reverted, cleaned, squashed or deleted.
+- Evidence files are not included in the source manifest; they are covered by `SHA256SUMS`.

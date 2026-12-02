@@ -1,0 +1,55 @@
+{
+  "tool": "mrx.tool.072-systemic-inflammation-calculator",
+  "branch": "feat/tool-072-systemic-inflammation",
+  "baseline": "1c48fe57f5084a9df45de736f8f09eb8b56c69de",
+  "date": "2026-12-02",
+  "focused": {
+    "files": 8,
+    "tests": 62,
+    "passed": 62,
+    "log": "tool-072-focused-vitest.log"
+  },
+  "regression": {
+    "files": 9,
+    "tests": 113,
+    "passed": 113,
+    "log": "logs/tool-072-regression.log"
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "log": "logs/tool-072-typecheck.log"
+  },
+  "eslint": {
+    "exitCode": 0,
+    "log": "logs/tool-072-eslint.log"
+  },
+  "build": {
+    "exitCode": 0,
+    "log": "logs/tool-072-build.log"
+  },
+  "routes": {
+    "passed": 5,
+    "total": 5,
+    "log": "logs/tool-072-route-check.json"
+  },
+  "browser": {
+    "scenarios": 16,
+    "checks": 59,
+    "passed": 59,
+    "failed": 0,
+    "consoleErrors": 0,
+    "healthRequests": 0,
+    "matrix": "artifacts/tool-072-browser-matrix.json"
+  },
+  "gates": {
+    "e4Production": "NOT_RUN",
+    "e5IndependentAudit": "NOT_RUN",
+    "ownerAcceptance": "PENDING",
+    "release": "NOT_RELEASED",
+    "dClin": "OPEN",
+    "dC4": "OPEN",
+    "dC5": "OPEN",
+    "dW18": "OPEN"
+  },
+  "fullRepositorySuite": "NOT_RUN"
+}

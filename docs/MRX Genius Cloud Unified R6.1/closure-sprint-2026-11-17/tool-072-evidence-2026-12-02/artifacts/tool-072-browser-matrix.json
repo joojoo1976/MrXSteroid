@@ -1,0 +1,417 @@
+{
+  "toolId": "mrx.tool.072-systemic-inflammation-calculator",
+  "baseUrl": "http://127.0.0.1:3108",
+  "route": "/smarttools/medical-monitoring/tool-072-systemic-inflammation-calculator",
+  "browser": "Chrome headless via CDP",
+  "viewport": {
+    "desktop": "1280x900",
+    "mobile": "390x844"
+  },
+  "scenarios": [
+    "en-empty",
+    "en-partial",
+    "en-invalid-range",
+    "en-invalid-decimals",
+    "en-full",
+    "en-clinical-na",
+    "en-genius",
+    "en-export",
+    "en-no-ai",
+    "en-network",
+    "en-a11y",
+    "ar-empty",
+    "ar-full",
+    "ar-layout",
+    "en-mobile",
+    "ar-mobile"
+  ],
+  "scenarioCount": 16,
+  "checks": 59,
+  "passed": 59,
+  "failed": 0,
+  "consoleErrors": [],
+  "requestCount": 54,
+  "apiRequests": [
+    {
+      "url": "http://127.0.0.1:3108/api/seo/keywords?lang=ar",
+      "method": "GET",
+      "postData": null
+    },
+    {
+      "url": "http://127.0.0.1:3108/api/geo",
+      "method": "GET",
+      "postData": null
+    }
+  ],
+  "healthRequests": [],
+  "sensitiveRequests": [],
+  "externalRequests": [
+    {
+      "url": "https://grainy-gradients.vercel.app/noise.svg",
+      "method": "GET",
+      "postData": null
+    },
+    {
+      "url": "https://ipapi.co/json/",
+      "method": "GET",
+      "postData": null
+    }
+  ],
+  "externalSensitive": [],
+  "results": [
+    {
+      "scenario": "en-empty",
+      "name": "state is EMPTY",
+      "pass": true,
+      "actual": "EMPTY"
+    },
+    {
+      "scenario": "en-empty",
+      "name": "English title rendered",
+      "pass": true,
+      "actual": "Systemic Inflammation Calculator"
+    },
+    {
+      "scenario": "en-empty",
+      "name": "main dir is ltr",
+      "pass": true,
+      "actual": "ltr"
+    },
+    {
+      "scenario": "en-empty",
+      "name": "no result card",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-empty",
+      "name": "export disabled",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-empty",
+      "name": "hs-CRP is blank, not defaulted",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-partial",
+      "name": "state is PARTIAL",
+      "pass": true,
+      "actual": "PARTIAL"
+    },
+    {
+      "scenario": "en-partial",
+      "name": "no observation rendered",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-partial",
+      "name": "progress is 1/5",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-invalid-range",
+      "name": "state is INVALID",
+      "pass": true,
+      "actual": "INVALID"
+    },
+    {
+      "scenario": "en-invalid-range",
+      "name": "range error shown",
+      "pass": true,
+      "actual": "Value is outside the allowed form limits."
+    },
+    {
+      "scenario": "en-invalid-range",
+      "name": "aria-invalid set",
+      "pass": true,
+      "actual": "true"
+    },
+    {
+      "scenario": "en-invalid-decimals",
+      "name": "precision error shown",
+      "pass": true,
+      "actual": "Use at most one decimal place."
+    },
+    {
+      "scenario": "en-invalid-decimals",
+      "name": "still no result",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-full",
+      "name": "state is FULL",
+      "pass": true,
+      "actual": "FULL"
+    },
+    {
+      "scenario": "en-full",
+      "name": "waist echoed as 85",
+      "pass": true,
+      "actual": "85"
+    },
+    {
+      "scenario": "en-full",
+      "name": "sleep echoed as 7.5",
+      "pass": true,
+      "actual": "7.5"
+    },
+    {
+      "scenario": "en-full",
+      "name": "smoker echoed as no",
+      "pass": true,
+      "actual": "no"
+    },
+    {
+      "scenario": "en-full",
+      "name": "joint pain echoed as no",
+      "pass": true,
+      "actual": "no"
+    },
+    {
+      "scenario": "en-full",
+      "name": "optional CRP is NOT_PROVIDED",
+      "pass": true,
+      "actual": "NOT_PROVIDED"
+    },
+    {
+      "scenario": "en-full",
+      "name": "export enabled",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-clinical-na",
+      "name": "score is NOT_AVAILABLE",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-clinical-na",
+      "name": "band is NOT_AVAILABLE",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-clinical-na",
+      "name": "crp-context is NOT_AVAILABLE",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-clinical-na",
+      "name": "recommendations is NOT_AVAILABLE",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-clinical-na",
+      "name": "warnings is NOT_AVAILABLE",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-clinical-na",
+      "name": "clinical is NOT_AVAILABLE",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-clinical-na",
+      "name": "reference range is NOT_AVAILABLE",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-clinical-na",
+      "name": "confidence is NOT_ASSESSED",
+      "pass": true,
+      "actual": "NOT_ASSESSED"
+    },
+    {
+      "scenario": "en-clinical-na",
+      "name": "no 10/100 scale text",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-clinical-na",
+      "name": "no high systemic risk text",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-genius",
+      "name": "12 boxes",
+      "pass": true,
+      "actual": 12
+    },
+    {
+      "scenario": "en-genius",
+      "name": "5 core boxes",
+      "pass": true,
+      "actual": 5
+    },
+    {
+      "scenario": "en-genius",
+      "name": "box order 1..12",
+      "pass": true,
+      "actual": "1,2,3,4,5,6,7,8,9,10,11,12"
+    },
+    {
+      "scenario": "en-export",
+      "name": "CSV downloaded",
+      "pass": true,
+      "actual": "E:\\MrXSteroid-worktrees\\tool072-build\\docs\\MRX Genius Cloud Unified R6.1\\closure-sprint-2026-11-17\\tool-072-evidence-2026-12-02\\downloads\\tool-072-systemic-inflammation-observations.csv"
+    },
+    {
+      "scenario": "en-export",
+      "name": "CSV has 18 entries",
+      "pass": true,
+      "actual": 18
+    },
+    {
+      "scenario": "en-export",
+      "name": "CSV contains N/A score",
+      "pass": true,
+      "actual": "inflammation_risk_score,NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-no-ai",
+      "name": "no AI explainer button",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-no-ai",
+      "name": "genius section present",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-network",
+      "name": "no observation payload to any API",
+      "pass": true,
+      "actual": "[]"
+    },
+    {
+      "scenario": "en-network",
+      "name": "no health/AI provider request",
+      "pass": true,
+      "actual": "[]"
+    },
+    {
+      "scenario": "en-network",
+      "name": "no observation payload to external origin",
+      "pass": true,
+      "actual": "[]"
+    },
+    {
+      "scenario": "en-a11y",
+      "name": "three labelled numeric inputs",
+      "pass": true,
+      "actual": 3
+    },
+    {
+      "scenario": "en-a11y",
+      "name": "two tri-state groups",
+      "pass": true,
+      "actual": 2
+    },
+    {
+      "scenario": "en-a11y",
+      "name": "input has describedby help",
+      "pass": true,
+      "actual": "tool-072-waistCm-help"
+    },
+    {
+      "scenario": "ar-empty",
+      "name": "Arabic title rendered",
+      "pass": true,
+      "actual": "حاسبة الالتهاب الجهازي"
+    },
+    {
+      "scenario": "ar-empty",
+      "name": "main dir is rtl",
+      "pass": true,
+      "actual": "rtl"
+    },
+    {
+      "scenario": "ar-empty",
+      "name": "state is EMPTY",
+      "pass": true,
+      "actual": "EMPTY"
+    },
+    {
+      "scenario": "ar-empty",
+      "name": "Arabic privacy badge",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "ar-full",
+      "name": "state is FULL",
+      "pass": true,
+      "actual": "FULL"
+    },
+    {
+      "scenario": "ar-full",
+      "name": "waist echoed",
+      "pass": true,
+      "actual": "85"
+    },
+    {
+      "scenario": "ar-full",
+      "name": "score N/A",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "ar-full",
+      "name": "Arabic N/A text",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "ar-full",
+      "name": "no score scale",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "ar-layout",
+      "name": "no horizontal overflow",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-mobile",
+      "name": "no horizontal overflow at 390px",
+      "pass": true,
+      "actual": "390 / 390"
+    },
+    {
+      "scenario": "en-mobile",
+      "name": "state is FULL",
+      "pass": true,
+      "actual": "FULL"
+    },
+    {
+      "scenario": "ar-mobile",
+      "name": "no horizontal overflow at 390px",
+      "pass": true,
+      "actual": "390 / 390"
+    },
+    {
+      "scenario": "ar-mobile",
+      "name": "state is FULL",
+      "pass": true,
+      "actual": "FULL"
+    }
+  ]
+}
