@@ -1,0 +1,279 @@
+﻿
+ RUN  v4.1.10 E:/MrXSteroid-worktrees/tool073-build
+
+ ❯ |node| tests/unit/schemasClean.test.ts (2 tests | 1 failed) 152ms
+     ✓ no schema file contains a `nexport template-literal artifact 51ms
+     × no schema file contains stray lone-backtick lines 98ms
+ ❯ |node| tests/unit/phase10CheckoutDecomposition.test.ts (8 tests | 1 failed) 69ms
+     × no file under features/checkout exceeds 400 lines 29ms
+     ✓ keeps the public CheckoutForm exports stable for existing consumers 2ms
+     ✓ applies percentage promo to the shipping-inclusive subtotal 1ms
+     ✓ applies a fixed promo after shipping 1ms
+     ✓ ignores an invalid promo and never lets the total go negative 1ms
+     ✓ requires a postal code outside Egypt and makes it optional inside Egypt 16ms
+     ✓ requires address, city and shipping provider for physical orders 9ms
+     ✓ requires weight and height only for body-stat tiers 6ms
+ ✓ |node| lib/tools/adapters/tool-061-065-batch.test.ts (5 tests) 29ms
+ ✓ |node| tests/unit/pricingSingleSource.test.ts (11 tests) 808ms
+     ✓ shipping displays are canonical (including the 199 EGP flat rate)  625ms
+ ✓ |node| tests/security/securityHardeningPosture.test.ts (13 tests) 1743ms
+     ✓ create-transfer.ts (service role) is imported only by tests, never by a client component  780ms
+     ✓ no hardcoded secret material in tracked source (except the documented publishable anon key)  898ms
+ ❯ |jsdom| app/smarttools/[category]/[tool]/page.a11y.test.tsx (1 test | 1 failed) 12ms
+     × is readable on the dark tool surface and marks the current page 9ms
+ ❯ |jsdom| app/smarttools/page.test.tsx (2 tests | 1 failed) 1377ms
+     × finds a tool by visible English UI copy outside its catalog description 750ms
+     ✓ finds the same localized tool by its Arabic UI copy  625ms
+npx.cmd : 
+At line:1 char:129
++ ... ew($false); & npx.cmd vitest run app/smarttools/page.test.tsx 'app/sm ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| tests/unit/phase10CheckoutDecomposition.test.ts > Phase 10 — CheckoutForm decomposition keeps every 
+checkout file small > no file under features/checkout exceeds 400 lines
+AssertionError: expected [ { …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "lines": 480,
++     "path": "features\\checkout\\hooks\\useCheckout.ts",
++   },
++ ]
+
+ ❯ tests/unit/phase10CheckoutDecomposition.test.ts:40:27
+     38|             .filter(file => file.lines > 400);
+     39|
+     40|         expect(oversized).toEqual([]);
+       |                           ^
+     41|     });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| tests/unit/schemasClean.test.ts > tool schemas hygiene > no schema file contains stray lone-backtick 
+lines
+AssertionError: expected [ 'tool-056-mini-pct-calculator.ts' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tool-056-mini-pct-calculator.ts",
++ ]
+
+ ❯ tests/unit/schemasClean.test.ts:32:23
+     30|       if (lines.some((l) => /^`/.test(l.trim()))) offenders.push(f);
+     31|     }
+     32|     expect(offenders).toEqual([]);
+       |                       ^
+     33|   });
+     34| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |jsdom| app/smarttools/page.test.tsx > SmartTools catalog-wide search integration > finds a tool by visible 
+English UI copy outside its catalog description
+TestingLibraryElementError: Unable to find an element with the text: Search results: 1 of 264 tools. This could be 
+because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to 
+make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+      [33mclass[39m=[32m"min-h-screen bg-gradient-to-b from-zinc-50 via-white to-zinc-100 dark:from-zinc-950 
+dark:via-black dark:to-zinc-900"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"container mx-auto max-w-7xl px-4 py-8 md:py-12"[39m
+        [33mdir[39m=[32m"ltr"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"mb-10 text-center md:mb-14"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mb-3 text-xs font-black uppercase tracking-[0.2em] text-gold-600 
+dark:text-gold-400"[39m
+          [36m>[39m
+            [0m15 categories · 268 published tools[0m
+          [36m</p>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"mb-3 text-4xl font-black text-zinc-950 dark:text-white md:text-5xl"[39m
+          [36m>[39m
+            [0mSmart Tools[0m
+          [36m</h1>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"mx-auto max-w-3xl text-base text-zinc-600 dark:text-zinc-400 md:text-lg"[39m
+          [36m>[39m
+            [0mBrowse tools by category. Every tool link opens under its category route.[0m
+          [36m</p>[39m
+        [36m</header>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 text-sm text-zinc-600 dark:text-zinc-400"[39m
+        [36m>[39m
+          [0mClick once to jump to the category here, or double-click to open its page. A direct page link is also 
+available.[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Tool categories"[39m
+          [33mclass[39m=[32m"mb-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rounded-xl border border-zinc-200 bg-white/80 p-4 transition 
+hover:border-gold-500/60 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/70"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"block rounded focus-visible:outline focus-visible:outline-2 
+focus-visible:outline-gold-500"[39m
+              [33mdata-testid[39m=[32m"category-jump-nutrition"[39m
+              [33mhref[39m=[32m"/smarttools/nutrition"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block font-bold text-zinc-900 dark:text-white"[39m
+              [36m>[39m
+                [0mNutrition & Calories[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"mt-1 block text-xs text-zinc-500"[39m
+              [36m>[39m
+                [0m19[0m
+                [0m [0m
+                [0mpublished tools[0m
+              [36m</span>[39m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mt-2 inline-block text-xs font-bold text-gold-700 hover:underline 
+dark:text-gold-400"[39m
+              [33mdata-testid[39m=[32m"category-open-nutrition"[39m
+              [33mhref[39m=[32m"/smarttools/nutrition"[39m
+            [36m>[39m
+              [0mOpen category page directly[0m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rounded-xl border border-zinc-200 bg-white/80 p-4 transition 
+hover:border-gold-500/60 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/70"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"block rounded focus-visible:outline focus-visible:outline-2 
+focus-visible:outline-gold-500"[39m
+              [33mdata-testid[39m=[32m"category-jump-ai-nutrition-vision"[39m
+              [33mhref[39m=[32m"/smarttools/ai-nutrition-vision"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block font-bold text-zinc-900 dark:text-white"[39m
+              [36m>[39m
+                [0mMeal Analysis & Nutrition[0m
+
+ Test Files  4 failed | 3 passed (7)
+      Tests  4 failed | 38 passed (42)
+   Start at  15:17:25
+   Duration  4.14s (transform 2.03s, setup 305ms, import 3.37s, tests 4.19s, environment 2.72s)
+
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"mt-1 block text-xs text-zinc-500"[39m
+              [36m>[39m
+                [0m9[0m
+                [0m [0m
+                [0mpublished tools[0m
+              [36m</span>[39m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mt-2 inline-block text-xs font-bold text-gold-700 hover:underline 
+dark:text-gold-400"[39m
+              [33mdata-testid[39m=[32m"category-open-ai-nutrition-vision"[39m
+              [33mhref[39m=[32m"/smarttools/ai-nutrition-vision"[39m
+            [36m>[39m
+              [0mOpen category page directly[0m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rounded-xl border border-zinc-200 bg-white/80 p-4 transition 
+hover:border-gold-500/60 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/70"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"block rounded focus-visible:outline focus-visible:outline-2 
+focus-visible:outline-gold-500"[39m
+              [33mdata-testid[39m=[32m"category-jump-body-composition"[39m
+              [33mhref[39m=[32m"/smarttools/body-composition"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block font-bold text-zinc-900 dark:text-white"[39m
+              [36m>[39m
+                [0mBody Composition[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"mt-1 block text-xs text-zinc-500"[39m
+              [36m>[39m
+                [0m10[0m
+                [0m [0m
+                [0mpublished tools[0m
+              [36m</span>[39m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"mt-2 inline-block text-xs font-bold text-gold-700 hover:underline 
+dark:text-gold-400"[39m
+              [33mdata-testid[39m=[32m"category-open-body-composition"[39m
+              [33mhref[39m=[32m"/smarttools/body-composition"[39m
+            [36m>[39m
+              [0mOpen category page directly[0m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"rounded-xl border border-zinc-200 bg-white/80 p-4 transition 
+hover:border-gold-500/60 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900/70"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"block rounded focus-visible:outline focus-visible:outline-2 
+focus-visible:outline-gold-500"[39m
+              [33mdata-testid[39m=[32m"category-jump-pharmacokinetics"[39m
+              [33mhref[39m=[32m"/smarttools/pharmacokinetics"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"block font-bold text-zinc-900 dark:text-white"[39m
+              [36m>[39m
+                [0mPharmacokinetics & Half-Life[0m
+              [36m</span>...
+ ❯ Object.getElementError ../../MrXSteroid-main/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../MrXSteroid-main/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../MrXSteroid-main/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../MrXSteroid-main/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ app/smarttools/page.test.tsx:48:19
+     46|     expect(screen.getByRole('link', { name: /Smart Food & Macro Substi…
+     47|       .toHaveAttribute('href', '/smarttools/nutrition/tool-111-smart-f…
+     48|     expect(screen.getByText('Search results: 1 of 264 tools')).toBeInT…
+       |                   ^
+     49|   });
+     50|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |jsdom| app/smarttools/[category]/[tool]/page.a11y.test.tsx > Shared tool breadcrumb > is readable on the dark 
+tool surface and marks the current page
+Error: `headers` was called outside a request scope. Read more: 
+https://nextjs.org/docs/messages/next-dynamic-api-wrong-context
+ ❯ throwForMissingRequestStore 
+../../MrXSteroid-main/node_modules/next/src/server/app-render/work-unit-async-storage.external.ts:335:8
+ ❯ callingExpression ../../MrXSteroid-main/node_modules/next/src/server/request/headers.ts:188:30
+ ❯ Module.ToolPage app/smarttools/[category]/[tool]/page.tsx:51:19
+     49|   if (!entry || !cat || getCategoryOfSlug(entry.slug) !== cat.slug) no…
+     50|
+     51|   const h = await headers();
+       |                   ^
+     52|   const locale = h.get('x-locale') === 'ar' ? 'ar' : 'en';
+     53|   const isAr = locale === 'ar';
+ ❯ app/smarttools/[category]/[tool]/page.a11y.test.tsx:54:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+NON073_EXIT=1

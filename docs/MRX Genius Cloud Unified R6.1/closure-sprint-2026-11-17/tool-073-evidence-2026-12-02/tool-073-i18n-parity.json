@@ -1,0 +1,14 @@
+{
+  "tool": "mrx.tool.073-immune-system-optimizer",
+  "locale_files": [
+    "i18n/tool-073-immune-system-optimizer.json"
+  ],
+  "en_keys": 143,
+  "ar_keys": 143,
+  "parity": true,
+  "only_en": [],
+  "only_ar": [],
+  "empty_en": [],
+  "empty_ar": [],
+  "arabic_digits": true
+}

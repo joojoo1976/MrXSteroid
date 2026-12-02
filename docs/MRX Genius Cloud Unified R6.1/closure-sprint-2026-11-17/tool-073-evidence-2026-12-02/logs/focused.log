@@ -1,0 +1,35 @@
+﻿
+ RUN  v4.1.10 E:/MrXSteroid-worktrees/tool073-build
+
+ ✓ |node| lib/tools/schemas/tool-073-immune-system-optimizer.test.ts (11 tests) 69ms
+ ✓ |node| lib/tools/r6/tool-073-privacy.test.ts (5 tests) 21ms
+ ✓ |node| lib/tools/r6/tool-073-immune-system-optimizer-contract.test.ts (11 tests) 170ms
+ ✓ |node| lib/tools/r6/tool-073-immune-system-optimizer-pipeline.test.ts (10 tests) 382ms
+ ✓ |node| lib/tools/r6/tool-073-i18n.test.ts (5 tests) 19ms
+ ✓ |node| lib/tools/engines/tool-073-immune-system-optimizer.test.ts (7 tests) 19ms
+ ✓ |jsdom| components/smarttools/SmartToolsAIExperience.test.tsx (15 tests) 323ms
+ ✓ |node| lib/tools/adapters/tool-071-075-batch.test.ts (5 tests) 234ms
+ ✓ |jsdom| components/tools/tool-073-immune-system-optimizer.test.tsx (10 tests) 6908ms
+     ✓ starts EMPTY with no defaults and no result  1794ms
+     ✓ shows PARTIAL until the four required entries are answered  497ms
+     ✓ shows INVALID with a localized error for a malformed entry  495ms
+     ✓ rejects excessive decimals and out-of-range values without clamping  517ms
+     ✓ shows FULL with exact echoes and every clinical output N/A  921ms
+     ✓ echoes a supplied vitamin D and never replaces it with a default  973ms
+     ✓ keeps export disabled until the record is complete  686ms
+     ✓ does not persist, fetch, auto-save or send health data  783ms
+ ✓ |node| lib/tools/r6/manifest.test.ts (7 tests) 16114ms
+     ✓ uses the published catalog total of 268  2510ms
+     ✓ uses the published catalog position for the progress index  2447ms
+     ✓ gives every published tool a unique 1..268 progress index  2385ms
+     ✓ freezes the already-upgraded tools with custom GENIUS boxes  2175ms
+     ✓ freezes the recovered Tool 061 custom GENIUS boxes  2132ms
+     ✓ returns null for an unknown slug  2238ms
+     ✓ builds all twelve boxes in fixed order with honest sources  2213ms
+
+ Test Files  10 passed (10)
+      Tests  86 passed (86)
+   Start at  15:11:39
+   Duration  24.02s (transform 20.38s, setup 1.83s, import 26.71s, tests 24.26s, environment 6.24s)
+
+FOCUSED_EXIT=0
