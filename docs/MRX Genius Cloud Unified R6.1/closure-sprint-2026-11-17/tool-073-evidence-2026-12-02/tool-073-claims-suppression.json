@@ -1,0 +1,119 @@
+{
+  "tool": "mrx.tool.073-immune-system-optimizer",
+  "claims": [
+    {
+      "id": "C-073-01",
+      "statement": "additive 0–100 immune resilience score with hidden +20 baseline",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "legacy engine weight table; no approved immunity model or validation study"
+    },
+    {
+      "id": "C-073-02",
+      "statement": "score bands <45 compromised, 45–74 moderate, ≥75 robust",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "arbitrary thresholds; no clinical derivation"
+    },
+    {
+      "id": "C-073-03",
+      "statement": "serum 25(OH)D 40–70 ng/mL is optimal and adds +30 points",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "no source for the range or the point value"
+    },
+    {
+      "id": "C-073-04",
+      "statement": "vitamin D below 30 ng/mL impairs innate T-cell activation",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "mechanistic claim not established for an individual record"
+    },
+    {
+      "id": "C-073-05",
+      "statement": "untested vitamin D can be replaced by +15 neutral points",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "missing data was converted into a favourable score"
+    },
+    {
+      "id": "C-073-06",
+      "statement": "sleep ≥7.5 h adds +25, <6.5 h adds +5",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "no dose-response source or validated scoring"
+    },
+    {
+      "id": "C-073-07",
+      "statement": "chronic sleep deprivation blunts NK cell function in this person",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "population mechanism cannot be asserted for this individual"
+    },
+    {
+      "id": "C-073-08",
+      "statement": "extreme overreaching creates a transient immunosuppressive window",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "context claim, not a measured outcome"
+    },
+    {
+      "id": "C-073-09",
+      "statement": "a deload can prevent an immune crash",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "causal intervention claim without trial evidence"
+    },
+    {
+      "id": "C-073-10",
+      "statement": "zinc and vitamin C add +15 immune points",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "no validated supplement scoring"
+    },
+    {
+      "id": "C-073-11",
+      "statement": "recurrent colds signal underlying immunological stress",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "self-report cannot establish immunological stress"
+    },
+    {
+      "id": "C-073-12",
+      "statement": "score can guide supplementation, training or immune priorities",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "would constitute medical advice from an unvalidated score"
+    },
+    {
+      "id": "C-073-13",
+      "statement": "an immune resilience reference range of 0–100 is meaningful",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "fabricated reference range"
+    },
+    {
+      "id": "C-073-14",
+      "statement": "confidence 0.8 describes reliability of the immunity result",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "fixed confidence with no calibration"
+    },
+    {
+      "id": "C-073-15",
+      "statement": "score predicts infection risk or immune competence",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "no predictive validation"
+    },
+    {
+      "id": "C-073-16",
+      "statement": "sleep, strain and supplements are direct measurements of immune function",
+      "evidenceLevel": "E0",
+      "suppressed": true,
+      "reason": "they are self-reported exposures, not immune measurements"
+    }
+  ],
+  "claims_suppressed": 16,
+  "note": "All sixteen legacy claims are suppressed in the canonical output at E0. Suppression is not evidence of safety or efficacy."
+}

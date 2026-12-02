@@ -1,0 +1,67 @@
+{
+  "tool": "mrx.tool.073-immune-system-optimizer",
+  "baseline": "e17e03c412020d8e8f1103029e22f46d81d573c3",
+  "captured_at": "2026-12-02T04:14:03.881Z",
+  "files": [
+    {
+      "file": "components/tools/tool-073-immune-system-optimizer.tsx",
+      "bytes": 11126,
+      "sha256": "BD281E8F50E9DECE7B779E9D8757BBE99F1D0645E57F1F20AF3D7AD9D9701335"
+    },
+    {
+      "file": "lib/tools/engines/tool-073-immune-system-optimizer.ts",
+      "bytes": 3262,
+      "sha256": "2D1F113CE77AD6FC601E4B2F21D92BAED39CF11D15CB47F28D81C4DD668EA445"
+    },
+    {
+      "file": "lib/tools/engines/tool-073-immune-system-optimizer.test.ts",
+      "bytes": 2046,
+      "sha256": "3B035CDD3B8DEA5FC36885E1CAF5AA7F0B817B0DAC0BF744A439DB43054657F6"
+    },
+    {
+      "file": "lib/tools/schemas/tool-073-immune-system-optimizer.ts",
+      "bytes": 1256,
+      "sha256": "879107C3B5D3D9AEA67B06C9F5A4C261EB188288F7A790B6039226206B1CDA46"
+    },
+    {
+      "file": "lib/tools/adapters/tool-073-immune-system-optimizer.ts",
+      "bytes": 3172,
+      "sha256": "EC7B52B00731EA9557AF7E0926A60A84EDDAEE7FE5CDC75B372BDA9C74BF8184"
+    },
+    {
+      "file": "i18n/tool-073-immune-system-optimizer.json",
+      "bytes": 2030,
+      "sha256": "9F36ACFBB69B4BDA9373AFF6C11F9DAB0A1E80397DC217A15B2AD946F5B7B9A6"
+    },
+    {
+      "file": "app/smarttools/tool-073-immune-system-optimizer/page.tsx",
+      "bytes": 375,
+      "sha256": "EAE857EA7CF56DBA0DDE60713614C4B56E74A2CC6D4F7243814D2F0CAFD33097"
+    },
+    {
+      "file": "lib/tools/registry.ts",
+      "bytes": 107157,
+      "sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638"
+    },
+    {
+      "file": "lib/tools/categories.ts",
+      "bytes": 23042,
+      "sha256": "43F6AFB05417DD8182482CDA12374DB12DB45DE86DDCFE60679FD6C62B4E2938"
+    },
+    {
+      "file": "lib/legacy-routes.ts",
+      "bytes": 27187,
+      "sha256": "77AABC42C935231CA00E42690BE1576298F5CCA6D36B796B516E09F72569BECE"
+    },
+    {
+      "file": "lib/tools/smartToolsCatalog7.ts",
+      "bytes": 18448,
+      "sha256": "9C211527E8B7331CD99C710BF2EF69BAC122998605BEA809654D841336913721"
+    },
+    {
+      "file": "components/smarttools/SmartToolsAIExperience.tsx",
+      "bytes": 1705,
+      "sha256": "CAC81C0799517864FF37CFADBFC9C8B17EC12DFCF3DE7E5DFC1D5BC75A6ECBCF"
+    }
+  ]
+}

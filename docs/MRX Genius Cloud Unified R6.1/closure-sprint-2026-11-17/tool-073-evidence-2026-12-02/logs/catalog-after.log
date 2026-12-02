@@ -1,0 +1,13 @@
+﻿
+ RUN  v4.1.10 E:/MrXSteroid-worktrees/tool073-build
+
+ ✓ |node| tests/unit/smartToolsCatalog.test.ts (8 tests) 123ms
+ ✓ |jsdom| app/smarttools/page.test.tsx (2 tests) 1250ms
+     ✓ finds a tool by visible English UI copy outside its catalog description  688ms
+     ✓ finds the same localized tool by its Arabic UI copy  560ms
+
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+   Start at  00:48:35
+   Duration  3.15s (transform 812ms, setup 110ms, import 1.19s, tests 1.37s, environment 888ms)
+

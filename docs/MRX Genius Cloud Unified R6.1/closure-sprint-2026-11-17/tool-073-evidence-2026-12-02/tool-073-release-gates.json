@@ -1,0 +1,91 @@
+{
+  "tool": "mrx.tool.073-immune-system-optimizer",
+  "overall": "NOT RELEASED",
+  "evidence_tier": "E3-local",
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Source completion",
+      "state": "PASS",
+      "detail": "UI, engine, schema, adapter, contract, pipeline, GENIUS, i18n and shared touchpoints present"
+    },
+    {
+      "id": "G2",
+      "name": "Unsafe score removed",
+      "state": "PASS",
+      "detail": "Score, bands, vitamin D context, priorities, warnings and clinical assessment are NOT_AVAILABLE"
+    },
+    {
+      "id": "G3",
+      "name": "Missing data not converted",
+      "state": "PASS",
+      "detail": "Untested vitamin D remains null / NOT_PROVIDED"
+    },
+    {
+      "id": "G4",
+      "name": "Focused tests",
+      "state": "PASS",
+      "detail": "86/86"
+    },
+    {
+      "id": "G5",
+      "name": "Static gates",
+      "state": "PASS",
+      "detail": "tsc 0, ESLint 0, next build 0"
+    },
+    {
+      "id": "G6",
+      "name": "Routes",
+      "state": "PASS",
+      "detail": "5/5 canonical and legacy redirects"
+    },
+    {
+      "id": "G7",
+      "name": "Browser and privacy",
+      "state": "PASS",
+      "detail": "59/59, 0 console errors, 0 health requests, 0 sensitive external requests"
+    },
+    {
+      "id": "G8",
+      "name": "Full repository green",
+      "state": "FAIL_BASELINE",
+      "detail": "7368/7424; no full-repository green claimed"
+    },
+    {
+      "id": "G9",
+      "name": "E4 independent clinical review",
+      "state": "BLOCKED",
+      "detail": "not performed"
+    },
+    {
+      "id": "G10",
+      "name": "E5 clinical validation",
+      "state": "BLOCKED",
+      "detail": "not performed"
+    },
+    {
+      "id": "G11",
+      "name": "Owner acceptance",
+      "state": "PENDING",
+      "detail": "not granted"
+    },
+    {
+      "id": "G12",
+      "name": "D-CLIN / D-C4 / D-C5 / D-W18",
+      "state": "BLOCKED",
+      "detail": "open"
+    },
+    {
+      "id": "G13",
+      "name": "Deploy / DB / migration / RLS / Supabase",
+      "state": "BLOCKED",
+      "detail": "not authorized and not run"
+    }
+  ],
+  "counts": {
+    "pass": 7,
+    "fail_baseline": 1,
+    "blocked": 4,
+    "pending": 1
+  }
+}

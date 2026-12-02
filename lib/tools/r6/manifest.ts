@@ -104,6 +104,10 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   // Tool 072 displays descriptive observation boxes with explicit
   // NOT_AVAILABLE score/band/CRP-context/warning/clinical panels; the shell must not add them.
   'tool-072-systemic-inflammation-calculator',
+  // Tool 073 displays descriptive observation boxes with explicit
+  // NOT_AVAILABLE score/band/vitamin-D-context/priority/warning/clinical panels;
+  // the shell must not add them.
+  'tool-073-immune-system-optimizer',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;

@@ -1,0 +1,16 @@
+{
+  "tool": "mrx.tool.073-immune-system-optimizer",
+  "baseline": "e17e03c412020d8e8f1103029e22f46d81d573c3",
+  "denominator": 71,
+  "pass": 65,
+  "fail_baseline": 1,
+  "pending": 1,
+  "blocked": 4,
+  "pass_with_gap": 0,
+  "pass_rate_pct": 91.55,
+  "release_status": "NOT RELEASED",
+  "evidence_tier": "E3-local",
+  "rule": "PASS_WITH_GAP is never counted as PASS; no row deleted; denominator not reduced",
+  "updated_at": "2026-12-02T22:49:45.310Z",
+  "catalog_correction": "268 implemented + 0 planned = 268; stale 162+4 test expectations corrected"
+}

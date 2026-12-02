@@ -1,0 +1,105 @@
+﻿
+ RUN  v4.1.10 E:/MrXSteroid-worktrees/tool073-build
+
+ ✓ |jsdom| components/tools/tool-069-079-header-preferences.test.tsx (2 tests) 2068ms
+     ✓ keeps the Tool 069 descriptive record stable across metric, imperial and Arabic shells  1716ms
+     ✓ converts body weight kg/lb and keeps fat oxidation outputs stable  349ms
+ ✓ |jsdom| components/tools/tool-070-oxidative-stress-calculator.test.tsx (7 tests) 3183ms
+     ✓ starts EMPTY with no defaults and no result  774ms
+     ✓ shows INVALID with a localized error for malformed sleep  305ms
+     ✓ rejects excessive decimals and out-of-range values without clamping  361ms
+     ✓ shows FULL with the six echoed observations and every clinical output N/A  721ms
+     ✓ keeps export disabled until the record is complete  650ms
+ ✓ |jsdom| components/tools/tool-071-antioxidant-manager.test.tsx (8 tests) 3525ms
+     ✓ starts EMPTY with no defaults and no result  861ms
+     ✓ shows PARTIAL until all five observations are answered  343ms
+     ✓ shows FULL with the five echoed observations and every clinical output N/A  648ms
+     ✓ keeps export disabled until the record is complete  581ms
+     ✓ does not persist, fetch or auto-save a completed record  506ms
+ ✓ |jsdom| components/tools/tool-072-systemic-inflammation-calculator.test.tsx (10 tests) 3752ms
+     ✓ starts EMPTY with no defaults and no result  937ms
+     ✓ shows PARTIAL until the four required entries are answered  346ms
+     ✓ rejects excessive decimals and out-of-range values without clamping  343ms
+     ✓ shows FULL with exact echoes and every clinical output N/A  474ms
+     ✓ echoes a supplied hs-CRP and never replaces it with a default  491ms
+     ✓ keeps export disabled until the record is complete  347ms
+     ✓ does not persist, fetch, auto-save or send health data  385ms
+ ✓ |jsdom| components/tools/tool-073-immune-system-optimizer.test.tsx (10 tests) 4093ms
+     ✓ starts EMPTY with no defaults and no result  996ms
+     ✓ shows PARTIAL until the four required entries are answered  377ms
+     ✓ rejects excessive decimals and out-of-range values without clamping  309ms
+     ✓ shows FULL with exact echoes and every clinical output N/A  594ms
+     ✓ echoes a supplied vitamin D and never replaces it with a default  550ms
+     ✓ keeps export disabled until the record is complete  449ms
+     ✓ does not persist, fetch, auto-save or send health data  473ms
+npx.cmd : 12:49:20 AM [vite] (ssr) warning: invalid import "../../components/tools/${slug}". A file extension must be 
+included in the static part of the import. For example: import(`./foo/${bar}.js`).
+At line:1 char:129
++ ... ew($false); & npx.cmd vitest run components/tools/tool-069-079-header ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (12:49:20 AM [vi...oo/${bar}.js`).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Plugin: vite:dynamic-import-vars
+  File: E:/MrXSteroid-worktrees/tool073-build/lib/tools/loaders.ts
+ ✓ |jsdom| components/tools/tool-069-detoxification-optimizer.test.tsx (9 tests) 4441ms
+     ✓ starts EMPTY with no defaults and no result  773ms
+     ✓ shows PARTIAL until all six observations are answered  304ms
+     ✓ shows INVALID with a localized error for malformed water  311ms
+     ✓ rejects excessive decimals and out-of-range values without clamping  349ms
+     ✓ shows FULL with the six echoed observations and every clinical output N/A  708ms
+     ✓ renders all 12 GENIUS boxes with CORE-5 marked  577ms
+     ✓ enables local CSV export only after a complete record  628ms
+     ✓ does not write to localStorage or sessionStorage  545ms
+Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ |node| lib/tools/registry.test.ts (23 tests) 171ms
+ ✓ |node| lib/tools/ai-registry.test.ts (4 tests) 87ms
+ ✓ |node| lib/tools/loaders.r5.test.ts (3 tests) 1433ms
+     ✓ resolves bmi to a React component  1016ms
+ ✓ |jsdom| components/smarttools/SmartToolsAIExperience.test.tsx (15 tests) 157ms
+ ✓ |node| lib/tools/r6/tool-071-antioxidant-manager-pipeline.test.ts (8 tests) 73ms
+ ✓ |node| tests/unit/smartToolsCatalog.test.ts (8 tests) 253ms
+ ✓ |node| lib/tools/r6/tool-073-immune-system-optimizer-pipeline.test.ts (10 tests) 88ms
+ ✓ |jsdom| components/tools/tool-061-080-header-preferences.test.tsx (18 tests) 3985ms
+     ✓ Tool 061 follows global locale while retaining domain units  1105ms
+     ✓ Tool 062 follows global locale while retaining domain units  448ms
+ ✓ |node| lib/tools/r6/tool-072-systemic-inflammation-calculator-pipeline.test.ts (10 tests) 72ms
+ ✓ |node| lib/tools/schemas/tool-073-immune-system-optimizer.test.ts (11 tests) 39ms
+ ✓ |node| lib/tools/adapters/tool-066-070-batch.test.ts (5 tests) 64ms
+ ✓ |node| lib/tools/adapters/tool-071-075-batch.test.ts (5 tests) 67ms
+ ✓ |node| lib/tools/schemas/tool-072-systemic-inflammation-calculator.test.ts (10 tests) 45ms
+ ✓ |node| lib/tools/r6/tool-071-antioxidant-manager-contract.test.ts (13 tests) 28ms
+ ✓ |node| lib/tools/r6/tool-070-i18n.test.ts (5 tests) 29ms
+ ✓ |node| lib/tools/r6/tool-073-i18n.test.ts (5 tests) 29ms
+ ✓ |node| tests/unit/seoRegistryAdapterTruth.test.ts (18 tests) 115ms
+ ✓ |node| lib/tools/r6/tool-073-immune-system-optimizer-contract.test.ts (11 tests) 29ms
+ ✓ |node| lib/tools/r6/tool-071-i18n.test.ts (5 tests) 28ms
+ ✓ |node| tests/unit/seoSourceRegistryHonesty.test.ts (8 tests) 26ms
+ ✓ |node| lib/tools/r6/tool-072-systemic-inflammation-calculator-contract.test.ts (11 tests) 28ms
+ ✓ |node| lib/legacy-routes.test.ts (19 tests) 18ms
+ ✓ |node| lib/tools/r6/tool-072-i18n.test.ts (5 tests) 20ms
+ ✓ |node| lib/tools/r6/tool-072-privacy.test.ts (5 tests) 18ms
+ ✓ |node| lib/tools/engines/tool-072-systemic-inflammation-calculator.test.ts (6 tests) 19ms
+ ✓ |node| lib/tools/r6/tool-073-privacy.test.ts (5 tests) 19ms
+ ✓ |node| lib/tools/engines/tool-073-immune-system-optimizer.test.ts (7 tests) 16ms
+ ✓ |jsdom| app/smarttools/page.test.tsx (2 tests) 3617ms
+     ✓ finds a tool by visible English UI copy outside its catalog description  1999ms
+     ✓ finds the same localized tool by its Arabic UI copy  1614ms
+ ✓ |node| lib/tools/r6/phase2-manifest.test.ts (4 tests) 6ms
+ ✓ |node| lib/tools/r6/manifest.test.ts (7 tests) 7700ms
+     ✓ uses the published catalog total of 268  1719ms
+     ✓ uses the published catalog position for the progress index  1753ms
+     ✓ gives every published tool a unique 1..268 progress index  1305ms
+     ✓ freezes the already-upgraded tools with custom GENIUS boxes  729ms
+     ✓ freezes the recovered Tool 061 custom GENIUS boxes  713ms
+     ✓ returns null for an unknown slug  721ms
+     ✓ builds all twelve boxes in fixed order with honest sources  757ms
+
+ Test Files  36 passed (36)
+      Tests  312 passed (312)
+   Start at  00:49:11
+   Duration  17.71s (transform 12.86s, setup 1.81s, import 26.67s, tests 39.34s, environment 15.70s)
+
+SCOPE_EXIT=0

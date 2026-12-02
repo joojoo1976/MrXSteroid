@@ -1,0 +1,283 @@
+{
+  "tool": "mrx.tool.073-immune-system-optimizer",
+  "baseline": "e17e03c412020d8e8f1103029e22f46d81d573c3",
+  "generated_at": "2026-12-02T22:51:14.735Z",
+  "files": [
+    {
+      "file": "components/tools/tool-073-immune-system-optimizer.tsx",
+      "status": "modified",
+      "role": "descriptive observation UI",
+      "bytes": 19016,
+      "lines": 438,
+      "sha256": "000D5718685953149B304D6DCA402F56B29FED1B2F0B3190E323FEE90DF657F6",
+      "before_sha256": "BD281E8F50E9DECE7B779E9D8757BBE99F1D0645E57F1F20AF3D7AD9D9701335",
+      "before_bytes": 11126
+    },
+    {
+      "file": "components/tools/tool-073-immune-system-optimizer.genius.tsx",
+      "status": "added",
+      "role": "GENIUS-12 record shell",
+      "bytes": 5815,
+      "lines": 144,
+      "sha256": "2CAEB08B67F36A427CA97792AB22494426B849629BF68BCFB06D63A0C1313DC5",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "components/tools/tool-073-immune-system-optimizer.test.tsx",
+      "status": "added",
+      "role": "10 UI state/privacy tests",
+      "bytes": 6858,
+      "lines": 125,
+      "sha256": "B1E2302C6739C00D45A2C402DED835C18C8E0B148965446BF35D01ACD48EBA97",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "lib/tools/engines/tool-073-immune-system-optimizer.ts",
+      "status": "modified",
+      "role": "exact-echo deterministic engine",
+      "bytes": 1314,
+      "lines": 30,
+      "sha256": "827E98A11391759116C4EBA60CE3E4B889E7FBF868C37DD2EB3553BB83E07D2B",
+      "before_sha256": "2D1F113CE77AD6FC601E4B2F21D92BAED39CF11D15CB47F28D81C4DD668EA445",
+      "before_bytes": 3262
+    },
+    {
+      "file": "lib/tools/engines/tool-073-immune-system-optimizer.test.ts",
+      "status": "modified",
+      "role": "7 engine tests",
+      "bytes": 2946,
+      "lines": 75,
+      "sha256": "40146974609224668E57A9C842080D414BE12926F1DC7BD296318A083DE43902",
+      "before_sha256": "3B035CDD3B8DEA5FC36885E1CAF5AA7F0B817B0DAC0BF744A439DB43054657F6",
+      "before_bytes": 2046
+    },
+    {
+      "file": "lib/tools/schemas/tool-073-immune-system-optimizer.ts",
+      "status": "modified",
+      "role": "strict input and N/A result schemas",
+      "bytes": 4871,
+      "lines": 124,
+      "sha256": "A503F42A54CC1FC66DCB4D10F4B3D23492209DE73EA8D8FB46507AF0F5C290DE",
+      "before_sha256": "879107C3B5D3D9AEA67B06C9F5A4C261EB188288F7A790B6039226206B1CDA46",
+      "before_bytes": 1256
+    },
+    {
+      "file": "lib/tools/schemas/tool-073-immune-system-optimizer.test.ts",
+      "status": "added",
+      "role": "11 schema tests",
+      "bytes": 6501,
+      "lines": 127,
+      "sha256": "F3121470C3E5ED8E26FA503B6DDA7E769105431DA6AFEBC85A2DBC6F58EA1DA5",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "lib/tools/adapters/tool-073-immune-system-optimizer.ts",
+      "status": "modified",
+      "role": "thin adapter over guarded pipeline",
+      "bytes": 952,
+      "lines": 28,
+      "sha256": "C9A7A0D37B81F283F119BAB42A77D5D1A9B5F934A4EC6B007FCC06F091FF8D01",
+      "before_sha256": "EC7B52B00731EA9557AF7E0926A60A84EDDAEE7FE5CDC75B372BDA9C74BF8184",
+      "before_bytes": 3172
+    },
+    {
+      "file": "lib/tools/r6/tool-073-immune-system-optimizer-contract.ts",
+      "status": "added",
+      "role": "draft, claims, links, CSV contract",
+      "bytes": 15287,
+      "lines": 319,
+      "sha256": "01FD04A0BD73A87302970D7439657B7CD90FA02E6516DA87EC18B6D3AD828265",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "lib/tools/r6/tool-073-immune-system-optimizer-contract.test.ts",
+      "status": "added",
+      "role": "11 contract tests",
+      "bytes": 6375,
+      "lines": 139,
+      "sha256": "671645F4CD410066F29ECFCC2796A43B0CE743D6465C9B68C2F4740649CB0ED3",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "lib/tools/r6/tool-073-immune-system-optimizer-pipeline.ts",
+      "status": "added",
+      "role": "six-stage guarded pipeline",
+      "bytes": 6968,
+      "lines": 143,
+      "sha256": "DE2438C062FB36AF6B4559C9126667B3CB17B8EA18548B7A59A031A9ADC5DF7F",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "lib/tools/r6/tool-073-immune-system-optimizer-pipeline.test.ts",
+      "status": "added",
+      "role": "10 pipeline tests",
+      "bytes": 5817,
+      "lines": 138,
+      "sha256": "FACE76F3191794DE174E8F4E0478846098AF40F83CDF4D30D4063456D2B495A6",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "lib/tools/r6/tool-073-i18n.test.ts",
+      "status": "added",
+      "role": "5 i18n parity tests",
+      "bytes": 2839,
+      "lines": 58,
+      "sha256": "CCEF9BF019DACD92DFD7D4DE3AABFDEF87CFC13ECC9B0EBC709E058C773AD44D",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "lib/tools/r6/tool-073-privacy.test.ts",
+      "status": "added",
+      "role": "5 privacy guard tests",
+      "bytes": 2670,
+      "lines": 52,
+      "sha256": "9DBA83A45DAEAC0076F2D8B33C83DE486EC55D5CEA4006D04AA85A5C504DFDD9",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "i18n/tool-073-immune-system-optimizer.json",
+      "status": "modified",
+      "role": "143/143 EN-AR keys",
+      "bytes": 21960,
+      "lines": 292,
+      "sha256": "2DCFC771D6EBF2746664BD8DE19438E65F3476FC3ECF883898C0DACDF353DE3E",
+      "before_sha256": "9F36ACFBB69B4BDA9373AFF6C11F9DAB0A1E80397DC217A15B2AD946F5B7B9A6",
+      "before_bytes": 2030
+    },
+    {
+      "file": "app/smarttools/tool-073-immune-system-optimizer/page.tsx",
+      "status": "unchanged",
+      "role": "flat legacy route redirect",
+      "bytes": 375,
+      "lines": 9,
+      "sha256": "EAE857EA7CF56DBA0DDE60713614C4B56E74A2CC6D4F7243814D2F0CAFD33097",
+      "before_sha256": "EAE857EA7CF56DBA0DDE60713614C4B56E74A2CC6D4F7243814D2F0CAFD33097",
+      "before_bytes": 375
+    },
+    {
+      "file": "lib/tools/smartToolsCatalog7.ts",
+      "status": "modified",
+      "role": "honest non-scoring catalog copy",
+      "bytes": 18552,
+      "lines": 35,
+      "sha256": "4BE497B22F7BE35682FDF0872A486D4572648643751AD3F898EBE4507C670BA1",
+      "before_sha256": "9C211527E8B7331CD99C710BF2EF69BAC122998605BEA809654D841336913721",
+      "before_bytes": 18448
+    },
+    {
+      "file": "lib/tools/r6/manifest.ts",
+      "status": "modified",
+      "role": "Tool073 R6 exemption registration",
+      "bytes": 7918,
+      "lines": 193,
+      "sha256": "BE310DD764B3BD7F5A4F4B05442BF0DDC99B9507BB3A6616087C02B7073AF81C",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "lib/tools/r6/manifest.test.ts",
+      "status": "modified",
+      "role": "exemption assertion",
+      "bytes": 3431,
+      "lines": 73,
+      "sha256": "C67A4BAEB40EE1A44A15DFAA3E7E25466056247FA375E7DBFCBAB5B81C7011A6",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "lib/tools/adapters/tool-071-075-batch.test.ts",
+      "status": "modified",
+      "role": "Tool073 batch expectations",
+      "bytes": 3813,
+      "lines": 93,
+      "sha256": "AD0C065A4747845B89F7D2647A352E7B1B6A9282E5D5F08A17D3308F38589644",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "components/smarttools/SmartToolsAIExperience.tsx",
+      "status": "modified",
+      "role": "Tool073 AI explainer exclusion",
+      "bytes": 1760,
+      "lines": 39,
+      "sha256": "3DFC50824A7664DAB779C7419643AAB9B0459CFD28B1F27B2232EBC43069FBE7",
+      "before_sha256": "CAC81C0799517864FF37CFADBFC9C8B17EC12DFCF3DE7E5DFC1D5BC75A6ECBCF",
+      "before_bytes": 1705
+    },
+    {
+      "file": "components/smarttools/SmartToolsAIExperience.test.tsx",
+      "status": "modified",
+      "role": "exclusion assertion",
+      "bytes": 6931,
+      "lines": 118,
+      "sha256": "B36DEC19B95BFB194FB32234FF6C21B3E6B0A9212B78D96443A1CB8550C9AAE1",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "lib/tools/registry.ts",
+      "status": "unchanged",
+      "role": "registry already contained Tool073",
+      "bytes": 107157,
+      "lines": 510,
+      "sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638",
+      "before_sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638",
+      "before_bytes": 107157
+    },
+    {
+      "file": "lib/tools/categories.ts",
+      "status": "unchanged",
+      "role": "category already medical-monitoring",
+      "bytes": 23042,
+      "lines": 386,
+      "sha256": "43F6AFB05417DD8182482CDA12374DB12DB45DE86DDCFE60679FD6C62B4E2938",
+      "before_sha256": "43F6AFB05417DD8182482CDA12374DB12DB45DE86DDCFE60679FD6C62B4E2938",
+      "before_bytes": 23042
+    },
+    {
+      "file": "lib/legacy-routes.ts",
+      "status": "unchanged",
+      "role": "legacy route already registered",
+      "bytes": 27187,
+      "lines": 377,
+      "sha256": "77AABC42C935231CA00E42690BE1576298F5CCA6D36B796B516E09F72569BECE",
+      "before_sha256": "77AABC42C935231CA00E42690BE1576298F5CCA6D36B796B516E09F72569BECE",
+      "before_bytes": 27187
+    },
+    {
+      "file": "tests/unit/smartToolsCatalog.test.ts",
+      "status": "modified",
+      "role": "canonical catalog count corrected to 268/0",
+      "bytes": 4310,
+      "lines": 92,
+      "sha256": "711F0DB3301B4DC7DC67B28E1E8069AB7BFCBA272A5FDB4414DCF993FEE4DF41",
+      "before_sha256": null,
+      "before_bytes": null
+    },
+    {
+      "file": "app/smarttools/page.test.tsx",
+      "status": "modified",
+      "role": "rendered search count corrected to 268",
+      "bytes": 2356,
+      "lines": 59,
+      "sha256": "5A89A149AE1940EAA8732FE1020C1CF070DF5593A433E642969EA19424F8D49E",
+      "before_sha256": null,
+      "before_bytes": null
+    }
+  ],
+  "counts": {
+    "total": 27,
+    "added": 9,
+    "modified": 14,
+    "unchanged": 4
+  }
+}

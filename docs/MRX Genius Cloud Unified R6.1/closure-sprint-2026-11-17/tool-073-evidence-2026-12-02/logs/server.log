@@ -1,0 +1,21 @@
+﻿   ▲ Next.js 15.5.23
+   - Local:        http://localhost:3473
+   - Network:      http://172.26.240.1:3473
+
+ ✓ Starting...
+ ✓ Ready in 1639ms
+✅ Supabase configured: https://alghvtpkpspnqupbvodu.supabase.co
+npx.cmd : ❌ Invalid environment configuration: {
+At line:1 char:129
++ ... UTF8Encoding]::new($false); & npx.cmd next start -p 3473 2>&1 | Out-F ...
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (❌ Invalid environment configuration: {:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  _errors: [],
+  SUPABASE_URL: { _errors: [ 'Invalid input: expected string, received undefined' ] },
+  SUPABASE_ANON_KEY: { _errors: [ 'Invalid input: expected string, received undefined' ] }
+}
+⚠️ [2026-12-02T04:46:58.198Z] [WARN] [Payment] SpaceRemit Public Key not configured 
+ ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using 
+"http://localhost:3473". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase

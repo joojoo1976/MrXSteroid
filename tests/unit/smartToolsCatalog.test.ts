@@ -1,6 +1,6 @@
 /**
  * tests/unit/smartToolsCatalog.test.ts
- * Validates the central Smart Tools catalog: 30 user-facing tools,
+ * Validates the central Smart Tools catalog: 268 published tools,
  * unique identities, and filesystem wiring (component/engine/schema/route).
  */
 import { describe, it, expect } from 'vitest';
@@ -26,12 +26,12 @@ describe('Smart Tools catalog', () => {
     expect(ok).toBe(true);
   });
 
-  it('exposes the current catalog: 162 published + 4 planned = 166 identities', () => {
+  it('exposes the current catalog: 268 published + 0 planned = 268 identities', () => {
     const tools = getCatalogTools();
     const implemented = tools.filter((t) => t.status !== 'planned');
     const planned = tools.filter((t) => t.status === 'planned');
-    expect(implemented.length).toBe(264);
-    expect(planned.length).toBe(4);
+    expect(implemented.length).toBe(268);
+    expect(planned.length).toBe(0);
     expect(tools.length).toBe(268);
   });
 
@@ -72,7 +72,7 @@ describe('Smart Tools catalog', () => {
   it('published views (category pages, sitemap, tool params) exclude planned entries', () => {
     const published = getPublishedCatalogTools();
     expect(published.some((t) => t.status === 'planned')).toBe(false);
-    expect(published.length).toBe(264);
+    expect(published.length).toBe(268);
     for (const cat of SMART_TOOL_CATEGORIES) {
       expect(getPublishedToolsByCategory(cat.slug).some((t) => t.status === 'planned'), cat.slug).toBe(false);
     }

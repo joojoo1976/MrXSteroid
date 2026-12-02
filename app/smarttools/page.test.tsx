@@ -45,7 +45,7 @@ describe('SmartTools catalog-wide search integration', () => {
 
     expect(screen.getByRole('link', { name: /Smart Food & Macro Substitution Engine/ }))
       .toHaveAttribute('href', '/smarttools/nutrition/tool-111-smart-food-macro-substitution');
-    expect(screen.getByText('Search results: 1 of 264 tools')).toBeInTheDocument();
+    expect(screen.getByText('Search results: 1 of 268 tools')).toBeInTheDocument();
   });
 
   it('finds the same localized tool by its Arabic UI copy', () => {
