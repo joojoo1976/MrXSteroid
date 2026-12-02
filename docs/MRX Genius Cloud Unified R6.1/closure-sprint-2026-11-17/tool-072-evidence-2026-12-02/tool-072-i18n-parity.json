@@ -1,0 +1,12 @@
+{
+  "tool": "mrx.tool.072-systemic-inflammation-calculator",
+  "enKeys": 141,
+  "arKeys": 141,
+  "missingInAr": [],
+  "missingInEn": [],
+  "emptyEn": [],
+  "emptyAr": [],
+  "duplicateEn": [],
+  "duplicateAr": [],
+  "requiredFields": true
+}
