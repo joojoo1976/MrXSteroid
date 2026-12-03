@@ -10,6 +10,8 @@ import { SafetyNotice } from '@/components/tools/SafetyNotice';
 import { getToolNeighbors } from '@/lib/tools/registry';
 import { R6Progress } from '@/components/tools/r6/R6Progress';
 import { R6ToolShell } from '@/components/tools/r6/R6ToolShell';
+import { UniversalEvidencePanel } from '@/components/tools/r6/UniversalEvidencePanel';
+import { getToolEvidencePack } from '@/lib/tools/evidence/tool-evidence-registry';
 import { getR6ManifestEntry } from '@/lib/tools/r6/manifest';
 
 export function generateStaticParams(): Array<{ category: string; tool: string }> {
@@ -109,6 +111,14 @@ export default async function ToolPage({
         ) : (
           <ToolComponent />
         )}
+        <UniversalEvidencePanel
+          locale={locale}
+          toolId={entry.slug}
+          toolTitleEn={entry.titleEn}
+          toolTitleAr={entry.titleAr}
+          categorySlug={cat.slug}
+          pack={getToolEvidencePack(entry.slug)}
+        />
         {r6 && <R6Progress index={r6.index} total={r6.total} locale={locale} />}
         <nav className="mt-8 flex items-center justify-between text-sm" aria-label={isAr ? 'التنقل بين الأدوات' : 'Tool navigation'}>
           {prevHref ? (
