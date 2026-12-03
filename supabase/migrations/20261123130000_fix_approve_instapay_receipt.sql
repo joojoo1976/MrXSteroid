@@ -16,6 +16,32 @@
 --   5b/5c/5f still referenced `v_receipt.payment_intent_id` — NULL when the
 --   intent had just been created. It is hoisted to function scope now.
 --
+--   Defects found while executing the prepared function against a real
+--   PostgreSQL instance (local, disposable — never production):
+--   5. The payment_intents row was inserted with `invoice_id = $1`, i.e. the
+--      RECEIPT id, while payment_intents.invoice_id references invoices(id).
+--      The insert therefore raised a foreign-key violation, the EXCEPTION trap
+--      swallowed it and EVERY approval still failed with
+--      "Approval failed: ...". The column now carries v_invoice_id, and a
+--      receipt without an invoice fails closed with a clear error.
+--   6. `provider_transaction_id = COALESCE($6, $7, v_receipt.transaction_reference)`
+--      used p_review_notes ($7) as a transaction id, so the free-text review
+--      note was written into payment_intents.provider_transaction_id. The
+--      chain is now $6 (instapay_transaction_id) -> $5 (instapay_reference)
+--      -> transaction_reference.
+--   7. v_payment_intent_id was assigned BEFORE the intent existed (always
+--      NULL) and the guard branch was a self-assignment. The id is now
+--      captured where the intent actually is created.
+--   8. The settlement journal did not match the live `financial_ledger`
+--      table: the table has no `metadata` column, it REQUIRES
+--      `journal_entry_id` / `source_id` / `source_event_type`, its
+--      `event_type` CHECK does not allow 'SETTLEMENT', and `amount_minor > 0`
+--      forbids the two zero-amount rows the old insert wrote (a manual
+--      transfer has no gateway fee). The journal is rewritten to the real
+--      schema: one journal_entry_id for the whole settlement, the allowed
+--      vocabulary (PAYMENT_CAPTURED / SPLIT_ALLOCATED), positive amounts only
+--      and the invoice currency instead of the EGP column default.
+--
 -- SAFETY & GOVERNANCE
 --   - Function replacement ONLY: no table/column/index/policy change, no data
 --     rewrite, no DROP. Signature unchanged, so the existing caller is intact.
@@ -43,6 +69,9 @@ CREATE OR REPLACE FUNCTION public.approve_instapay_receipt(
 ) RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+-- Pin the search path: the function is SECURITY DEFINER, so an unqualified
+-- name would otherwise be resolved through the caller's search_path.
+SET search_path = public, pg_temp
 AS $$
 DECLARE
     v_receipt RECORD;
@@ -95,7 +124,6 @@ BEGIN
     -- Extract linked IDs
     v_order_id := v_receipt.order_id;
     v_invoice_id := v_receipt.invoice_id;
-    v_payment_intent_id := v_settled_intent_id;
     v_amount := v_receipt.amount;
     v_currency := v_receipt.currency;
 
@@ -146,10 +174,16 @@ BEGIN
 
     -- ─── 4. Get payment intent ID (create if not exists) ────────────────────
     BEGIN
-        IF v_settled_intent_id IS NOT NULL THEN
-            v_settled_intent_id := v_settled_intent_id;
-        ELSE
-            -- Create payment intent if not exists (should exist from checkout)
+        IF v_settled_intent_id IS NULL THEN
+            -- The receipt must belong to an invoice: the intent (and every
+            -- settlement row below) is written against the invoice, and
+            -- payment_intents.invoice_id is NOT NULL with a foreign key.
+            IF v_invoice_id IS NULL THEN
+                RAISE EXCEPTION 'Receipt has no invoice: %', p_receipt_id;
+            END IF;
+
+            -- Create the payment intent if the receipt has none yet
+            -- (checkout normally creates it; a manual transfer may not).
             INSERT INTO public.payment_intents (
                 invoice_id,
                 attempt_number,
@@ -164,12 +198,12 @@ BEGIN
                 metadata
             )
             SELECT
-                $1,
+                v_invoice_id,
                 1,
                 true,
                 'instapay',
                 'MRX-' || EXTRACT(EPOCH FROM now())::bigint,
-                'INSTAPAY-' || $1,
+                'INSTAPAY-' || p_receipt_id::text,
                 (amount * 100)::int,
                 currency,
                 'live',
@@ -188,6 +222,8 @@ BEGIN
             SET payment_intent_id = v_settled_intent_id
             WHERE id = $1;
         END IF;
+
+        v_payment_intent_id := v_settled_intent_id;
     END;
 
     -- ─── 5. Execute the canonical settlement path ───────────────────────────
@@ -328,6 +364,7 @@ BEGIN
             v_reserve_share INT;
             v_beneficiary_id UUID;
             v_reserve_beneficiary_id UUID;
+            v_journal_entry_id UUID := gen_random_uuid();
         BEGIN
             -- Get beneficiary IDs
             SELECT id INTO v_beneficiary_id
@@ -351,30 +388,37 @@ BEGIN
             END IF;
 
             -- ─── Write financial ledger journal ──────────────────────────
+            -- The live table requires journal_entry_id / source_id /
+            -- source_event_type, has no `metadata` column and only accepts the
+            -- documented event_type vocabulary. Amounts must be > 0, so the
+            -- zero gateway-fee row of a manual transfer is not journaled.
+            IF v_net_minor < 10 THEN
+                RAISE EXCEPTION 'settlement_amount_too_small: %', v_net_minor;
+            END IF;
+
             INSERT INTO public.financial_ledger (
                 id,
+                journal_entry_id,
                 invoice_id,
                 payment_intent_id,
                 account,
                 amount_minor,
+                currency,
                 entry_type,
                 event_type,
+                source_id,
+                source_event_type,
                 description,
-                metadata,
                 created_at
             ) VALUES
-            -- Dr CUSTOMER_FUNDS (net)
-            (gen_random_uuid(), v_invoice_id, v_settled_intent_id, 'CUSTOMER_FUNDS', v_net_minor, 'DEBIT', 'SETTLEMENT', 'Customer funds (net)', '{}', now()),
-            -- Dr GATEWAY_FEES
-            (gen_random_uuid(), v_invoice_id, v_settled_intent_id, 'GATEWAY_FEES', 0, 'DEBIT', 'SETTLEMENT', 'Gateway fees', '{}', now()),
-            -- Cr BENEFICIARY_PAYABLE
-            (gen_random_uuid(), v_invoice_id, v_settled_intent_id, 'BENEFICIARY_PAYABLE', v_beneficiary_share, 'CREDIT', 'SETTLEMENT', 'Beneficiary payable (85%)', '{}', now()),
-            -- Cr PLATFORM_REVENUE
-            (gen_random_uuid(), v_invoice_id, v_settled_intent_id, 'PLATFORM_REVENUE', floor(v_net_minor * 0.10), 'CREDIT', 'SETTLEMENT', 'Platform revenue (10%)', '{}', now()),
-            -- Cr RESERVE
-            (gen_random_uuid(), v_invoice_id, v_settled_intent_id, 'RESERVE', v_reserve_share, 'CREDIT', 'SETTLEMENT', 'Reserve (5%)', '{}', now()),
-            -- Cr CUSTOMER_FUNDS (fee)
-            (gen_random_uuid(), v_invoice_id, v_settled_intent_id, 'CUSTOMER_FUNDS', 0, 'CREDIT', 'SETTLEMENT', 'Customer funds (fee offset)', '{}', now());
+            -- Dr CUSTOMER_FUNDS (net) — the money the customer transferred
+            (gen_random_uuid(), v_journal_entry_id, v_invoice_id, v_settled_intent_id, 'CUSTOMER_FUNDS', v_net_minor, v_currency, 'DEBIT', 'PAYMENT_CAPTURED', v_settled_intent_id::text, 'instapay_manual_transfer', 'Customer funds (net)', now()),
+            -- Cr BENEFICIARY_PAYABLE (85%)
+            (gen_random_uuid(), v_journal_entry_id, v_invoice_id, v_settled_intent_id, 'BENEFICIARY_PAYABLE', v_beneficiary_share, v_currency, 'CREDIT', 'SPLIT_ALLOCATED', v_settled_intent_id::text, 'instapay_manual_transfer', 'Beneficiary payable (85%)', now()),
+            -- Cr PLATFORM_REVENUE (10%)
+            (gen_random_uuid(), v_journal_entry_id, v_invoice_id, v_settled_intent_id, 'PLATFORM_REVENUE', v_platform_share, v_currency, 'CREDIT', 'SPLIT_ALLOCATED', v_settled_intent_id::text, 'instapay_manual_transfer', 'Platform revenue (10%)', now()),
+            -- Cr RESERVE (5%)
+            (gen_random_uuid(), v_journal_entry_id, v_invoice_id, v_settled_intent_id, 'RESERVE', v_reserve_share, v_currency, 'CREDIT', 'SPLIT_ALLOCATED', v_settled_intent_id::text, 'instapay_manual_transfer', 'Reserve (5%)', now());
 
             -- ─── 5e. Update invoice payment status ───────────────────────────
             UPDATE public.invoices
@@ -389,7 +433,7 @@ BEGIN
             SET
                 status = 'succeeded',
                 provider_status = 'approved',
-                provider_transaction_id = COALESCE($6, $7, v_receipt.transaction_reference),
+                provider_transaction_id = COALESCE($6, $5, v_receipt.transaction_reference),
                 updated_at = now()
             WHERE id = v_settled_intent_id;
 
