@@ -179,11 +179,11 @@ export const TOOL_036_EVIDENCE = buildUniversalEvidencePack({
     evidenceLevel: 'E3',
     reproducibleCommand: 'npx vitest run lib/tools/tool-036-v4/evidence.test.ts',
     lastRunAt: '2026-12-03',
-    browserVerified: false,
+    browserVerified: true,
     browserNoteEn:
-      'The unit tests for the citation register pass, but browser verification is not recorded yet for this exact preview in this release. E3 is not a browser-verification claim.',
+      'A browser smoke was recorded on 2026-12-03 against a local production build (next start) at /labs/tool-036-v4: 40 claim nodes, 40 source nodes, 37 https links, 3 no-link labels, the E3 badge, and RTL. This is not a staging or production deployment, so the evidence level remains E3, not E4.',
     browserNoteAr:
-      'اختبارات سجل الإسناد تمر، لكن لم يُسجّل تشغيل حي في المتصفح لهذه المعاينة في هذا الإصدار. E3 ليست ادعاءً بالتحقق من المتصفح.',
+      'سُجّل فحص متصفح في 2026-12-03 على بناء إنتاجي محلي (next start) على /labs/tool-036-v4: 40 عقدة ادعاء و40 عقدة مصدر و37 رابط https و3 وسوم بلا رابط، وشارة E3، واتجاه RTL. هذا ليس نشرًا على Staging أو الإنتاج، لذا يبقى مستوى الدليل E3 لا E4.',
   },
   methodology: [
     { en: 'Each cited value is copied from its row, not recomputed or rounded upward.', ar: 'كل قيمة مسندة تُنسخ من صفها، لا تُعاد صياغتها ولا تُقرّب لأعلى.' },

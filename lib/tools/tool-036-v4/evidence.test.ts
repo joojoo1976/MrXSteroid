@@ -50,12 +50,13 @@ describe('Tool 036 V4 evidence pack', () => {
     expect(TOOL_036_EVIDENCE_GROUPS.length).toBeGreaterThan(0);
   });
 
-  it('uses E3 with a reproducible command and no live-browser overclaim', () => {
+  it('records only a local production-mode browser smoke while keeping the level at E3', () => {
     expect(TOOL_036_EVIDENCE.verification.evidenceLevel).toBe('E3');
     expect(TOOL_036_EVIDENCE.verification.reproducibleCommand).toMatch(/vitest run/);
-    expect(TOOL_036_EVIDENCE.verification.browserVerified).toBe(false);
-    expect(TOOL_036_EVIDENCE.verification.browserNoteEn).toMatch(/not recorded/i);
-    expect(TOOL_036_EVIDENCE.verification.browserNoteAr).toContain('لم يُسجّل');
+    expect(TOOL_036_EVIDENCE.verification.browserVerified).toBe(true);
+    expect(TOOL_036_EVIDENCE.verification.browserNoteEn).toMatch(/local production build/i);
+    expect(TOOL_036_EVIDENCE.verification.browserNoteEn).toMatch(/not a staging or production deployment/i);
+    expect(TOOL_036_EVIDENCE.verification.browserNoteAr).toContain('ليس نشرًا على Staging أو الإنتاج');
   });
 
   it('states safety red flags and the no-injection-instruction boundary', () => {
