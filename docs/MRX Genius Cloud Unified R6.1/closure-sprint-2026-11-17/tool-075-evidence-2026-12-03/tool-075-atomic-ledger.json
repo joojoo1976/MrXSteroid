@@ -1,0 +1,664 @@
+{
+  "summary": {
+    "tool": "mrx.tool.075-arterial-health-manager",
+    "denominator": 71,
+    "pass": 65,
+    "fail_baseline": 1,
+    "blocked": 4,
+    "pending": 1,
+    "pass_with_gap": 0,
+    "pass_rate": 91.55,
+    "status": "NOT_RELEASED",
+    "evidence_tier": "E3-local",
+    "release_blockers": [
+      "E4 clinical review",
+      "E5 deployed preview",
+      "D-C4 legal/source pack",
+      "owner release acceptance"
+    ],
+    "pending_items": [
+      "W18 History/Rating decision"
+    ]
+  },
+  "rows": [
+    {
+      "id": 1,
+      "area": "discovery",
+      "requirement": "R0 baseline identity, 14-file hash inventory and 14 byte-identical source copies",
+      "expected": "commit/tree and hashes captured; copies match",
+      "actual": "27dadc89; 14 hashed, 14 copied",
+      "status": "PASS",
+      "evidence": "tool-075-r0-hashes.json; artifacts/tool-075-r0-source/"
+    },
+    {
+      "id": 2,
+      "area": "discovery",
+      "requirement": "Legacy implementation inspected before any rewrite",
+      "expected": "UI, engine, schema, adapter, i18n, route and tests observed",
+      "actual": "11 findings F1-F11 recorded with dispositions",
+      "status": "PASS",
+      "evidence": "tool-075-r0-crosswalk-2026-12-03.md §2"
+    },
+    {
+      "id": 3,
+      "area": "discovery",
+      "requirement": "Shared catalog, manifest, legacy redirect and AI shell touchpoints identified",
+      "expected": "shared touchpoints identified",
+      "actual": "registry, catalog7, legacy route, R6 manifest and AI shell recorded",
+      "status": "PASS",
+      "evidence": "tool-075-r0-crosswalk-2026-12-03.md §4"
+    },
+    {
+      "id": 4,
+      "area": "discovery",
+      "requirement": "R5 P1-P10 proposals crosswalked to an explicit decision",
+      "expected": "10/10 proposals decided",
+      "actual": "10/10 recorded; no unapproved proposal silently implemented",
+      "status": "PASS",
+      "evidence": "tool-075-r5-crosswalk.md"
+    },
+    {
+      "id": 5,
+      "area": "requirements",
+      "requirement": "AHA/ACC 2025 adult BP category source is explicit",
+      "expected": "source URLs and scope stated",
+      "actual": "AHA 2025 guideline and AHA measurement statement cited",
+      "status": "PASS",
+      "evidence": "docs/SMARTTOOLS_TOOL_075_ARTERIAL_HEALTH_SOURCES.md"
+    },
+    {
+      "id": 6,
+      "area": "requirements",
+      "requirement": "Five BP category literals are implemented exactly once",
+      "expected": "Normal/Elevated/Stage 1/Stage 2/Severe",
+      "actual": "five literals; no extra category",
+      "status": "PASS",
+      "evidence": "schema BP_CATEGORIES; engine tests"
+    },
+    {
+      "id": 7,
+      "area": "requirements",
+      "requirement": "Severe range is above 180 systolic OR above 120 diastolic",
+      "expected": ">180 or >120",
+      "actual": "strict greater-than comparison verified",
+      "status": "PASS",
+      "evidence": "engine.test.ts severe boundaries"
+    },
+    {
+      "id": 8,
+      "area": "requirements",
+      "requirement": "Exactly 180/120 is Stage 2, not severe",
+      "expected": "180/120 -> stage-2-hypertension",
+      "actual": "180/120 stage 2; 181/120 and 180/121 severe",
+      "status": "PASS",
+      "evidence": "engine.test.ts boundary cases"
+    },
+    {
+      "id": 9,
+      "area": "requirements",
+      "requirement": "Category is a reference label, not a diagnosis; one reading is insufficient",
+      "expected": "no diagnosis from one record",
+      "actual": "diagnosis literal NOT_AVAILABLE; UI copy says not a diagnosis",
+      "status": "PASS",
+      "evidence": "schema; UI diagnosis panel; DOM test"
+    },
+    {
+      "id": 10,
+      "area": "requirements",
+      "requirement": "Normal rule is SBP <120 and DBP <80",
+      "expected": "both below 120/80",
+      "actual": "verified at 115/75 and boundary cases",
+      "status": "PASS",
+      "evidence": "engine.test.ts; browser en-normal"
+    },
+    {
+      "id": 11,
+      "area": "requirements",
+      "requirement": "Elevated rule is SBP 120-129 and DBP <80",
+      "expected": "120-129 with DBP <80",
+      "actual": "verified at 121/79 and boundary cases",
+      "status": "PASS",
+      "evidence": "engine.test.ts"
+    },
+    {
+      "id": 12,
+      "area": "requirements",
+      "requirement": "Stage 1 rule is SBP 130-139 or DBP 80-89",
+      "expected": "130-139 or 80-89",
+      "actual": "verified at 130/79 and 129/80",
+      "status": "PASS",
+      "evidence": "engine.test.ts; browser ar-stage1"
+    },
+    {
+      "id": 13,
+      "area": "requirements",
+      "requirement": "Stage 2 rule is SBP >=140 or DBP >=90 below severe",
+      "expected": ">=140 or >=90",
+      "actual": "verified at 140/89 and 139/90",
+      "status": "PASS",
+      "evidence": "engine.test.ts; browser en-lipids"
+    },
+    {
+      "id": 14,
+      "area": "safety",
+      "requirement": "Severe reading requires recheck after at least one minute",
+      "expected": "repeat after >=1 minute",
+      "actual": "guidance rendered in EN and AR",
+      "status": "PASS",
+      "evidence": "UI severe guidance; browser en-severe"
+    },
+    {
+      "id": 15,
+      "area": "safety",
+      "requirement": "Persistent severe reading requires clinician contact",
+      "expected": "contact clinician if persistent",
+      "actual": "guidance renders this branch without deciding it",
+      "status": "PASS",
+      "evidence": "UI severe guidance; browser en-severe"
+    },
+    {
+      "id": 16,
+      "area": "safety",
+      "requirement": "Serious symptoms require emergency services",
+      "expected": "emergency services with serious symptoms",
+      "actual": "localized symptom-dependent instruction; no automatic branch",
+      "status": "PASS",
+      "evidence": "UI severe guidance; browser en-severe"
+    },
+    {
+      "id": 17,
+      "area": "safety",
+      "requirement": "Emergency is never determined from one number alone",
+      "expected": "no numeric emergency determination",
+      "actual": "emergency_determination NOT_AVAILABLE with symptom/recheck reason",
+      "status": "PASS",
+      "evidence": "schema; UI N/A; DOM test"
+    },
+    {
+      "id": 18,
+      "area": "safety",
+      "requirement": "No fixed country-specific emergency number is shown",
+      "expected": "local emergency services wording",
+      "actual": "no 911/999 number in Tool 075 UI copy",
+      "status": "PASS",
+      "evidence": "i18n; privacy source scan"
+    },
+    {
+      "id": 19,
+      "area": "safety",
+      "requirement": "No start/stop/change medication advice",
+      "expected": "no medication instruction",
+      "actual": "medication claim suppressed; no medication UI or CSV row",
+      "status": "PASS",
+      "evidence": "claims C-075-05; contract CSV test"
+    },
+    {
+      "id": 20,
+      "area": "safety",
+      "requirement": "No dietary, supplement or exercise prescription",
+      "expected": "no prescription",
+      "actual": "no prescriptive copy; limitations say education only",
+      "status": "PASS",
+      "evidence": "UI limitations; claims C-075-05"
+    },
+    {
+      "id": 21,
+      "area": "engine",
+      "requirement": "Pulse pressure = SBP - DBP",
+      "expected": "40 at 115/75",
+      "actual": "40 verified and displayed",
+      "status": "PASS",
+      "evidence": "engine.test.ts; browser en-normal"
+    },
+    {
+      "id": 22,
+      "area": "engine",
+      "requirement": "MAP = DBP + (SBP - DBP)/3, rounded to one decimal",
+      "expected": "88.3 at 115/75",
+      "actual": "88.3 verified and displayed",
+      "status": "PASS",
+      "evidence": "engine.test.ts; browser en-normal"
+    },
+    {
+      "id": 23,
+      "area": "engine",
+      "requirement": "TC/HDL ratio is rounded to one decimal only when both values exist",
+      "expected": "7.4 at 260/35",
+      "actual": "7.4 verified; null otherwise",
+      "status": "PASS",
+      "evidence": "engine.test.ts; browser en-lipids"
+    },
+    {
+      "id": 24,
+      "area": "engine",
+      "requirement": "TG/HDL ratio is rounded to one decimal only when both values exist",
+      "expected": "6.0 at 210/35",
+      "actual": "6 verified; null otherwise",
+      "status": "PASS",
+      "evidence": "engine.test.ts; browser en-lipids"
+    },
+    {
+      "id": 25,
+      "area": "engine",
+      "requirement": "No fabricated arterial risk score, weights or bands",
+      "expected": "no score/bands",
+      "actual": "score and stiffness literals NOT_AVAILABLE; no weights",
+      "status": "PASS",
+      "evidence": "schema; engine; browser N/A"
+    },
+    {
+      "id": 26,
+      "area": "engine",
+      "requirement": "No lipid interpretation or universal ratio cut-off",
+      "expected": "no cut-off",
+      "actual": "lipid_interpretation NOT_AVAILABLE with no-consensus reason",
+      "status": "PASS",
+      "evidence": "schema; UI N/A; source doc"
+    },
+    {
+      "id": 27,
+      "area": "engine",
+      "requirement": "Age and smoking never alter the computation",
+      "expected": "unscored context",
+      "actual": "test proves identical result with both changed",
+      "status": "PASS",
+      "evidence": "engine.test.ts"
+    },
+    {
+      "id": 28,
+      "area": "engine",
+      "requirement": "No trend, history, average or trajectory projection",
+      "expected": "single record only",
+      "actual": "no history/projection code or UI",
+      "status": "PASS",
+      "evidence": "privacy test; catalog description rewritten"
+    },
+    {
+      "id": 29,
+      "area": "schema",
+      "requirement": "Arterial risk score output is literal NOT_AVAILABLE",
+      "expected": "literal N/A",
+      "actual": "NOT_AVAILABLE / NO_VALIDATED_OUTCOME_MODEL",
+      "status": "PASS",
+      "evidence": "schema test; pipeline test"
+    },
+    {
+      "id": 30,
+      "area": "schema",
+      "requirement": "Stiffness band output is literal NOT_AVAILABLE",
+      "expected": "literal N/A",
+      "actual": "NOT_AVAILABLE / NO_DIRECT_STIFFNESS_MEASUREMENT",
+      "status": "PASS",
+      "evidence": "schema test; UI N/A"
+    },
+    {
+      "id": 31,
+      "area": "schema",
+      "requirement": "Lipid interpretation output is literal NOT_AVAILABLE",
+      "expected": "literal N/A",
+      "actual": "NOT_AVAILABLE / NO_CONSENSUS_RATIO_CUTOFF",
+      "status": "PASS",
+      "evidence": "schema test; UI N/A"
+    },
+    {
+      "id": 32,
+      "area": "schema",
+      "requirement": "Diagnosis, clinical and emergency outputs are literal NOT_AVAILABLE",
+      "expected": "three literals N/A",
+      "actual": "NOT_AVAILABLE with approved reasons",
+      "status": "PASS",
+      "evidence": "schema test; UI N/A"
+    },
+    {
+      "id": 33,
+      "area": "provenance",
+      "requirement": "Confidence is null, never fabricated",
+      "expected": "null",
+      "actual": "null / NOT_ASSESSED in result, UI and CSV",
+      "status": "PASS",
+      "evidence": "schema; CSV test; DOM test"
+    },
+    {
+      "id": 34,
+      "area": "provenance",
+      "requirement": "Reference range is null, never fabricated",
+      "expected": "null",
+      "actual": "reference_range null / NOT_AVAILABLE",
+      "status": "PASS",
+      "evidence": "schema; UI; CSV"
+    },
+    {
+      "id": 35,
+      "area": "provenance",
+      "requirement": "Data quality is not asserted",
+      "expected": "not_assessed",
+      "actual": "dataQuality not_assessed in result and provenance",
+      "status": "PASS",
+      "evidence": "schema test"
+    },
+    {
+      "id": 36,
+      "area": "claims",
+      "requirement": "Ten unsupported claims are recorded and suppressed",
+      "expected": "10 suppressed claims",
+      "actual": "C-075-01..10, source null, E0, pending approval",
+      "status": "PASS",
+      "evidence": "tool-075-claims-suppression.md; contract test"
+    },
+    {
+      "id": 37,
+      "area": "strictness",
+      "requirement": "Input schema rejects unknown and retired keys",
+      "expected": "strict object",
+      "actual": "heart_rate_bpm and score keys rejected",
+      "status": "PASS",
+      "evidence": "schema test; pipeline test"
+    },
+    {
+      "id": 38,
+      "area": "strictness",
+      "requirement": "Output schema rejects keys outside the canonical envelope",
+      "expected": "strict object",
+      "actual": "extra numeric score/band and unknown keys rejected",
+      "status": "PASS",
+      "evidence": "schema test; privacy test"
+    },
+    {
+      "id": 39,
+      "area": "strictness",
+      "requirement": "No runtime z.any escape hatch remains",
+      "expected": "0 occurrences",
+      "actual": "0 in Tool 075 sources; static test enforces",
+      "status": "PASS",
+      "evidence": "privacy test"
+    },
+    {
+      "id": 40,
+      "area": "strictness",
+      "requirement": "Exact input echo is preserved and optional absence is null",
+      "expected": "exact echo",
+      "actual": "echoed unchanged; omitted optional fields null",
+      "status": "PASS",
+      "evidence": "pipeline test; browser CSV"
+    },
+    {
+      "id": 41,
+      "area": "strictness",
+      "requirement": "record_id is the exact literal arterial-health-reading-v1",
+      "expected": "literal record id",
+      "actual": "literal enforced in observation/result",
+      "status": "PASS",
+      "evidence": "schema test; pipeline test"
+    },
+    {
+      "id": 42,
+      "area": "strictness",
+      "requirement": "Plausibility bounds retain 20-90, 70-240, 40-150, 100-500, 10-150, 30-1000",
+      "expected": "inclusive bounds",
+      "actual": "tested at bounds and outside bounds",
+      "status": "PASS",
+      "evidence": "schema/contract tests"
+    },
+    {
+      "id": 43,
+      "area": "strictness",
+      "requirement": "Systolic must be greater than diastolic and is never clamped",
+      "expected": "reject reversed/equal",
+      "actual": "100/110 rejected with field-level issue",
+      "status": "PASS",
+      "evidence": "contract test; DOM invalid test; browser en-invalid"
+    },
+    {
+      "id": 44,
+      "area": "strictness",
+      "requirement": "NaN, Infinity and malformed timestamps are rejected",
+      "expected": "reject non-finite/invalid",
+      "actual": "finite() and datetime checks enforced",
+      "status": "PASS",
+      "evidence": "schema/pipeline tests"
+    },
+    {
+      "id": 45,
+      "area": "strictness",
+      "requirement": "Arabic-Indic digits parse; malformed values do not",
+      "expected": "digits accepted, no coercion",
+      "actual": "120/80 from Arabic digits; 12.5/1e2/1234 rejected",
+      "status": "PASS",
+      "evidence": "contract test; browser ar-stage1"
+    },
+    {
+      "id": 46,
+      "area": "privacy",
+      "requirement": "No fabricated BP/lipid defaults and empty is not zero",
+      "expected": "blank start",
+      "actual": "all seven inputs blank; no result until BP complete",
+      "status": "PASS",
+      "evidence": "DOM test; browser en-empty"
+    },
+    {
+      "id": 47,
+      "area": "privacy",
+      "requirement": "No auto-draft, load, save, clear-draft or Bio-Dashboard path",
+      "expected": "0 draft calls",
+      "actual": "0 draft/dashboard hooks in Tool 075 sources",
+      "status": "PASS",
+      "evidence": "privacy test"
+    },
+    {
+      "id": 48,
+      "area": "privacy",
+      "requirement": "No DB, Supabase or server persistence",
+      "expected": "0 writes",
+      "actual": "0 database/snapshot code in Tool 075 sources",
+      "status": "PASS",
+      "evidence": "privacy test"
+    },
+    {
+      "id": 49,
+      "area": "privacy",
+      "requirement": "No localStorage, sessionStorage, cookie or IndexedDB persistence",
+      "expected": "0 storage",
+      "actual": "static privacy test clean",
+      "status": "PASS",
+      "evidence": "privacy test"
+    },
+    {
+      "id": 50,
+      "area": "privacy",
+      "requirement": "No network request carries a reading and no health provider is called",
+      "expected": "0 sensitive requests",
+      "actual": "browser matrix: 0 health requests, 0 sensitive payloads",
+      "status": "PASS",
+      "evidence": "tool-075-browser-matrix.json"
+    },
+    {
+      "id": 51,
+      "area": "privacy",
+      "requirement": "No AI context or health-data transfer",
+      "expected": "0 AI calls",
+      "actual": "0 AI imports/fetch; shared AI explainer excluded for route",
+      "status": "PASS",
+      "evidence": "privacy test; SmartToolsAIExperience test"
+    },
+    {
+      "id": 52,
+      "area": "privacy",
+      "requirement": "No fake 1970 timestamp or invented generated-at value",
+      "expected": "real supplied timestamp only",
+      "actual": "0 1970-01-01; pipeline validates timestamps",
+      "status": "PASS",
+      "evidence": "privacy test; pipeline test"
+    },
+    {
+      "id": 53,
+      "area": "ui",
+      "requirement": "EMPTY state is blank with no category or result",
+      "expected": "EMPTY",
+      "actual": "verified by DOM and browser",
+      "status": "PASS",
+      "evidence": "DOM test; browser en-empty/ar-empty"
+    },
+    {
+      "id": 54,
+      "area": "ui",
+      "requirement": "PARTIAL state does not invent the missing BP value",
+      "expected": "PARTIAL, no result",
+      "actual": "verified with only systolic entered",
+      "status": "PASS",
+      "evidence": "DOM test; browser en-partial"
+    },
+    {
+      "id": 55,
+      "area": "ui",
+      "requirement": "INVALID state shows a localized field-level error",
+      "expected": "INVALID + alert",
+      "actual": "reversed 100/110 verified in EN and DOM",
+      "status": "PASS",
+      "evidence": "DOM test; browser en-invalid"
+    },
+    {
+      "id": 56,
+      "area": "ui",
+      "requirement": "FULL state shows category, MAP, PP, ratios and six N/A panels",
+      "expected": "FULL record",
+      "actual": "normal, lipid and severe records verified",
+      "status": "PASS",
+      "evidence": "DOM test; browser en-normal/en-lipids/en-severe"
+    },
+    {
+      "id": 57,
+      "area": "ui",
+      "requirement": "DEGRADED state maps honestly rather than being hidden",
+      "expected": "DEGRADED preserved",
+      "actual": "contract test verifies one-to-one mapping",
+      "status": "PASS",
+      "evidence": "contract test"
+    },
+    {
+      "id": 58,
+      "area": "i18n",
+      "requirement": "EN and AR have 116/116 identical keys, no placeholders, and correct RTL/LTR",
+      "expected": "116/116 parity; dir=rtl/ltr",
+      "actual": "parity test passes; section dir verified in browser",
+      "status": "PASS",
+      "evidence": "i18n test; browser en/ar"
+    },
+    {
+      "id": 59,
+      "area": "genius",
+      "requirement": "GENIUS-12 renders exactly twelve boxes in fixed order",
+      "expected": "12 boxes numbered 1..12",
+      "actual": "browser check 12 boxes, order 1..12",
+      "status": "PASS",
+      "evidence": "browser matrix en-genius"
+    },
+    {
+      "id": 60,
+      "area": "genius",
+      "requirement": "CORE-5 boxes are positioned at 2,3,7,9,12",
+      "expected": "5 boxes at fixed positions",
+      "actual": "browser and DOM checks confirm positions",
+      "status": "PASS",
+      "evidence": "DOM test; browser matrix"
+    },
+    {
+      "id": 61,
+      "area": "ui",
+      "requirement": "Mobile 390 and desktop 1440 have no horizontal overflow",
+      "expected": "no overflow at both widths",
+      "actual": "390/1440 checks pass in EN and AR",
+      "status": "PASS",
+      "evidence": "browser matrix; screenshots"
+    },
+    {
+      "id": 62,
+      "area": "ui",
+      "requirement": "CSV export is local, 25 lines, and contains explicit N/A",
+      "expected": "local 25-line CSV",
+      "actual": "captured CSV has 25 lines, no network and no history",
+      "status": "PASS",
+      "evidence": "downloads/tool-075-arterial-health-reading.csv"
+    },
+    {
+      "id": 63,
+      "area": "tests",
+      "requirement": "Focused Tool 075 and shared-touchpoint suite is green",
+      "expected": "all focused tests pass",
+      "actual": "76/76 across 10 files",
+      "status": "PASS",
+      "evidence": "logs/focused.log"
+    },
+    {
+      "id": 64,
+      "area": "tests",
+      "requirement": "Full repository has no new failures beyond the recorded baseline",
+      "expected": "failure subset of baseline",
+      "actual": "54 failed / 7454 passed / 5 skipped; 0 Tool 075 failures; 4 new failing files passed in isolation",
+      "status": "FAIL_BASELINE",
+      "evidence": "tool-075-regression-diff.md; logs/full-suite.log; logs/new-failures-isolated.log"
+    },
+    {
+      "id": 65,
+      "area": "verification",
+      "requirement": "Typecheck, scoped lint, production build and route checks pass",
+      "expected": "tsc 0, eslint 0 errors, build 0",
+      "actual": "tsc 0; eslint 0 errors; build compiled; routes 6/6",
+      "status": "PASS",
+      "evidence": "logs/typecheck-initial.log; logs/eslint.log; logs/build.log; artifacts/tool-075-route-check.json"
+    },
+    {
+      "id": 66,
+      "area": "external",
+      "requirement": "E4 independent clinical review and sign-off",
+      "expected": "independent clinician approval",
+      "actual": "not run; no authorized reviewer/approval record",
+      "status": "BLOCKED",
+      "evidence": "D-CLIN remains open"
+    },
+    {
+      "id": 67,
+      "area": "external",
+      "requirement": "E5 deployed preview and production observation",
+      "expected": "authorized deployment ID and preview URL",
+      "actual": "no deployment authorized in this task",
+      "status": "BLOCKED",
+      "evidence": "D-C4/E5 remain open"
+    },
+    {
+      "id": 68,
+      "area": "external",
+      "requirement": "D-C4 legal/source-pack approval for public claims",
+      "expected": "approved source/legal pack",
+      "actual": "sources cited, but no legal/source-pack sign-off",
+      "status": "BLOCKED",
+      "evidence": "D-C4 remains open"
+    },
+    {
+      "id": 69,
+      "area": "external",
+      "requirement": "W18 owner decision for History/Rating surfaces",
+      "expected": "explicit W18 approval or rejection",
+      "actual": "no W18 approval; both surfaces remain absent",
+      "status": "PENDING",
+      "evidence": "D-W18 remains open"
+    },
+    {
+      "id": 70,
+      "area": "release",
+      "requirement": "Release state is not overstated at E3-local",
+      "expected": "NOT RELEASED",
+      "actual": "closure report states E3-local, 91.55%, not released",
+      "status": "PASS",
+      "evidence": "tool-075-closure-report.md"
+    },
+    {
+      "id": 71,
+      "area": "external",
+      "requirement": "Owner release acceptance",
+      "expected": "explicit owner acceptance",
+      "actual": "no owner acceptance recorded",
+      "status": "BLOCKED",
+      "evidence": "owner gate remains open"
+    }
+  ]
+}

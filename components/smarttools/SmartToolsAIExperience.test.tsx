@@ -117,6 +117,13 @@ expect(screen.getByText('Descriptive blood-pressure tool')).toBeInTheDocument();
 expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
 });
 
+it('does not render AI explainer for the descriptive Tool 075', () => {
+  pathname.value = '/smarttools/medical-monitoring/tool-075-arterial-health-manager';
+  render(<SmartToolsAIExperience><p>Descriptive arterial record</p></SmartToolsAIExperience>);
+  expect(screen.getByText('Descriptive arterial record')).toBeInTheDocument();
+  expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+});
+
 it('keeps the shared explainer available for other tool routes', () => {
     pathname.value = '/smarttools/body-composition/tool-149-physique-trajectory-simulator';
     render(<SmartToolsAIExperience><p>Other tool</p></SmartToolsAIExperience>);

@@ -1,0 +1,119 @@
+{
+  "tool": "mrx.tool.075-arterial-health-manager",
+  "baseline": "27dadc89d9dd2068369dc408819d91b4a7076e98",
+  "head_before_commit": "27dadc89d9dd2068369dc408819d91b4a7076e98",
+  "captured_at": "2026-12-03T02:19:44.649Z",
+  "file_count": 22,
+  "files": [
+    {
+      "file": "components/smarttools/SmartToolsAIExperience.test.tsx",
+      "bytes": 7755,
+      "sha256": "EB2EF2FFA90A7F766112AFC8EB3D0D781B5CE27A4938F38A111A87693945D893"
+    },
+    {
+      "file": "components/smarttools/SmartToolsAIExperience.tsx",
+      "bytes": 1864,
+      "sha256": "D2E370AFA1C463FC96C558DCC88E99F7275F5929BAF9AEB819B75779EFDAAEF9"
+    },
+    {
+      "file": "components/tools/tool-075-arterial-health-manager.dom.test.tsx",
+      "bytes": 8313,
+      "sha256": "DC00F607F9DB67C1F1F8F2FE82B2A7C7A66D5A59260CD05F44A217546915D3AE"
+    },
+    {
+      "file": "components/tools/tool-075-arterial-health-manager.genius.tsx",
+      "bytes": 5263,
+      "sha256": "79FA8DFA72D237FD6EA7FCC7F98B480B892634237F2B45598BCFDE6996927826"
+    },
+    {
+      "file": "components/tools/tool-075-arterial-health-manager.tsx",
+      "bytes": 17188,
+      "sha256": "27A223F3FEE7DA7763D9F6173D3519A7F1E87E9E7F639FE654973DBDA83386D0"
+    },
+    {
+      "file": "i18n/tool-075-arterial-health-manager.json",
+      "bytes": 16767,
+      "sha256": "AEB4577DFBE8B9AE9ACC964A81B2E851B006372B182E84E25F088947B78C8956"
+    },
+    {
+      "file": "lib/tools/adapters/tool-071-075-batch.test.ts",
+      "bytes": 3999,
+      "sha256": "3E54867F330094D224991DD1EEC249D109D806118A63DE3A6BD24F481D31C4DF"
+    },
+    {
+      "file": "lib/tools/adapters/tool-075-arterial-health-manager.ts",
+      "bytes": 765,
+      "sha256": "3A5E399A03C0823B5BD9217CACE73F61AFBFC75AD85D79AD9BF57EA5B8BC47FA"
+    },
+    {
+      "file": "lib/tools/engines/tool-075-arterial-health-manager.test.ts",
+      "bytes": 2795,
+      "sha256": "1FF76868BDFB06788260943B197950453D821BAFE648AB889F0C12321BD12936"
+    },
+    {
+      "file": "lib/tools/engines/tool-075-arterial-health-manager.ts",
+      "bytes": 2029,
+      "sha256": "777D9F6626D0B871880F7E0C2027715C73F9D64950763B34CB85DADCF08C3B1D"
+    },
+    {
+      "file": "lib/tools/r6/manifest.test.ts",
+      "bytes": 3575,
+      "sha256": "2DAC06CD107B29F2A91E23F4B1B9C2BBB16AFE0D96500871D5BE2F041F40CF42"
+    },
+    {
+      "file": "lib/tools/r6/manifest.ts",
+      "bytes": 8444,
+      "sha256": "9F86AABC9BBDCFB887CD64E19E17C9C96E0038682C079F830CEBF1569F1F126B"
+    },
+    {
+      "file": "lib/tools/r6/tool-075-arterial-health-manager-contract.test.ts",
+      "bytes": 4366,
+      "sha256": "65677E156CC4FC5EA6C811D99E6E9B194C44965FEB279586FE2EEA4271D5F365"
+    },
+    {
+      "file": "lib/tools/r6/tool-075-arterial-health-manager-contract.ts",
+      "bytes": 10823,
+      "sha256": "A5040C61763C72B22E9FC909AB174C23A750AAA3B0D505DE868D67A67BE81FFD"
+    },
+    {
+      "file": "lib/tools/r6/tool-075-arterial-health-manager-i18n.test.ts",
+      "bytes": 2781,
+      "sha256": "59632977EDEFE5812B6674DDFFEAF4CC12C4B861E03B12415586947C8E73C2E4"
+    },
+    {
+      "file": "lib/tools/r6/tool-075-arterial-health-manager-pipeline.test.ts",
+      "bytes": 4241,
+      "sha256": "8281A305B2DA382589C75156A10C4934B2DE1D40A1141F64F9CD971693EEAFA6"
+    },
+    {
+      "file": "lib/tools/r6/tool-075-arterial-health-manager-pipeline.ts",
+      "bytes": 7865,
+      "sha256": "0C107E440F25FFFD5D0FFF7B869CF0BCD8B9A4A81D558DEC95EBE665254C8E1A"
+    },
+    {
+      "file": "lib/tools/r6/tool-075-arterial-health-manager-privacy.test.ts",
+      "bytes": 2509,
+      "sha256": "FA8395371D38211B59C5C636E71FA3E5A969CE8A363BA57EB15B7A543162861B"
+    },
+    {
+      "file": "lib/tools/schemas/tool-075-arterial-health-manager.test.ts",
+      "bytes": 6669,
+      "sha256": "DD7A7EE37C13B942045429D66F7A334CB8BE0EC52EE353001DA1B62281035986"
+    },
+    {
+      "file": "lib/tools/schemas/tool-075-arterial-health-manager.ts",
+      "bytes": 6329,
+      "sha256": "850ADAA5CD7C714D3AA3C33FCB8CE3C6C15CD7B0B859C146F5A72577D17282DE"
+    },
+    {
+      "file": "lib/tools/smartToolsCatalog7.ts",
+      "bytes": 18991,
+      "sha256": "47F2C349146978335B331C12562838BD0E763D8A44E4D83868C5FB9AD1026261"
+    },
+    {
+      "file": "docs/SMARTTOOLS_TOOL_075_ARTERIAL_HEALTH_SOURCES.md",
+      "bytes": 4233,
+      "sha256": "CA27BB17E9B0714B6AF564990CCE86EF1571B15BA3C2F174C6F7D40F9C608BAA"
+    }
+  ]
+}

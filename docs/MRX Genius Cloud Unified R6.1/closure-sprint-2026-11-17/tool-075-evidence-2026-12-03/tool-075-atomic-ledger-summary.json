@@ -1,0 +1,21 @@
+{
+  "tool": "mrx.tool.075-arterial-health-manager",
+  "denominator": 71,
+  "pass": 65,
+  "fail_baseline": 1,
+  "blocked": 4,
+  "pending": 1,
+  "pass_with_gap": 0,
+  "pass_rate": 91.55,
+  "status": "NOT_RELEASED",
+  "evidence_tier": "E3-local",
+  "release_blockers": [
+    "E4 clinical review",
+    "E5 deployed preview",
+    "D-C4 legal/source pack",
+    "owner release acceptance"
+  ],
+  "pending_items": [
+    "W18 History/Rating decision"
+  ]
+}
