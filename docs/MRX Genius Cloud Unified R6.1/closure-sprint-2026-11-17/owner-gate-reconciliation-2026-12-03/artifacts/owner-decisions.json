@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "captured": "2026-12-03",
+  "source": "batch37-discovery-2026-12-03/owner-decision-request-2026-12-03.md",
+  "baseline": "e6d03c1917aa1ee988cc8ad1d7d455a57a2833cf",
+  "decisions": [
+    {
+      "id": "D-1",
+      "subject": "Batch 36 acceptance",
+      "status": "UNANSWERED",
+      "selectedOption": null,
+      "decision": null,
+      "owner": "product owner",
+      "approvalDate": null,
+      "scope": null,
+      "toolsAllowed": [],
+      "batchesAllowed": [],
+      "constraints": [
+        "B36 still requires per-tool evidence, batch implementation report, preview, open-defect list and owner acceptance",
+        "Tool 076 waiver is not Batch 36 acceptance",
+        "No release or clinical claim"
+      ],
+      "evidence": [
+        "owner-decision-request-2026-12-03.md#D-1",
+        "no signed decision record"
+      ]
+    },
+    {
+      "id": "D-2",
+      "subject": "Batch 37 acceptance",
+      "status": "UNANSWERED",
+      "selectedOption": null,
+      "decision": null,
+      "owner": "product owner",
+      "approvalDate": null,
+      "scope": null,
+      "toolsAllowed": [],
+      "batchesAllowed": [],
+      "constraints": [
+        "Batch 36 must be accepted first",
+        "074/075 remain E3-local and NOT RELEASED",
+        "076 remains under scoped waiver and NOT RELEASED",
+        "B37 implementation report, preview and open-defect list are missing"
+      ],
+      "evidence": [
+        "owner-decision-request-2026-12-03.md#D-2",
+        "batch37-acceptance-requirements-2026-12-03.md"
+      ]
+    },
+    {
+      "id": "D-3",
+      "subject": "Scoped waivers for Tools 077 and 078",
+      "status": "UNANSWERED",
+      "selectedOption": null,
+      "decision": null,
+      "owner": "product owner",
+      "approvalDate": null,
+      "scope": null,
+      "toolsAllowed": [],
+      "batchesAllowed": [],
+      "constraints": [
+        "No waiver names 077 or 078",
+        "Scores/bands and reference ranges must be removed or sourced",
+        "Bio-Dashboard, auto-draft and AI transfer must be removed or authorised",
+        "D-5 must define the engine contract"
+      ],
+      "evidence": [
+        "owner-decision-request-2026-12-03.md#D-3",
+        "no waiver record"
+      ]
+    },
+    {
+      "id": "D-4",
+      "subject": "Tool 079 and Batch 17 condition",
+      "status": "UNANSWERED",
+      "selectedOption": null,
+      "decision": null,
+      "owner": "product owner",
+      "approvalDate": null,
+      "scope": null,
+      "toolsAllowed": [],
+      "batchesAllowed": [],
+      "constraints": [
+        "B17 is not accepted",
+        "tool-236 and bodyfat have no R6 contract/pipeline",
+        "Hard-coded age 28 and unsourced 20-55 g/hr range are open defects",
+        "A 079 waiver would not accept B17 or open B18"
+      ],
+      "evidence": [
+        "owner-decision-request-2026-12-03.md#D-4",
+        "tool-079-r0-discovery-2026-12-03.md"
+      ]
+    },
+    {
+      "id": "D-5",
+      "subject": "Formula authority for Tools 077, 078 and 079",
+      "status": "UNANSWERED",
+      "selectedOption": null,
+      "decision": null,
+      "owner": "product owner",
+      "approvalDate": null,
+      "scope": null,
+      "toolsAllowed": [],
+      "batchesAllowed": [],
+      "constraints": [
+        "No source pack exists",
+        "No score/band/rate/reference range/confidence may be published without a source and independent verification",
+        "Descriptive-only path requires explicit removal and NOT_AVAILABLE output"
+      ],
+      "evidence": [
+        "owner-decision-request-2026-12-03.md#D-5",
+        "claims-suppression-2026-12-03.md"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "answered": 0,
+    "unanswered": 5,
+    "granted": 0
+  }
+}

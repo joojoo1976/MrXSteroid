@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "captured": "2026-12-03",
+  "baseline": "e6d03c1917aa1ee988cc8ad1d7d455a57a2833cf",
+  "sourcePlan": "docs/MrXSteroid_Genius_Intelligence_V4.0/R5_255_TOOL_EXECUTION_PLAN.md",
+  "sourceCriteria": "docs/MrXSteroid_Genius_Intelligence_V4.0/MRX_255_COMPREHENSIVE_REMEDIATION_MASTER_PROMPT.md",
+  "batches": [
+    {
+      "id": "B36",
+      "tools": [
+        "tool-071-antioxidant-manager",
+        "tool-072-systemic-inflammation-calculator",
+        "tool-073-immune-system-optimizer"
+      ],
+      "prerequisite": "Batch 35 accepted",
+      "prerequisiteSatisfied": false,
+      "ownerAcceptance": false,
+      "batchReport": false,
+      "preview": false,
+      "defectList": false,
+      "gate": "BLOCKED"
+    },
+    {
+      "id": "B37",
+      "tools": [
+        "tool-074-blood-pressure-tracker",
+        "tool-075-arterial-health-manager",
+        "tool-076-blood-viscosity-calculator"
+      ],
+      "prerequisite": "Batch 36 accepted",
+      "prerequisiteSatisfied": false,
+      "ownerAcceptance": false,
+      "batchReport": false,
+      "preview": false,
+      "defectList": false,
+      "gate": "BLOCKED",
+      "notes": [
+        "076 scoped waiver is not B36 acceptance",
+        "076 is NOT RELEASED"
+      ]
+    },
+    {
+      "id": "B38",
+      "tools": [
+        "tool-077-nitric-oxide-optimizer",
+        "tool-078-endothelial-health-manager",
+        "tool-080-mitochondrial-optimizer"
+      ],
+      "prerequisite": "Batch 37 accepted",
+      "prerequisiteSatisfied": false,
+      "ownerAcceptance": false,
+      "batchReport": false,
+      "preview": false,
+      "defectList": false,
+      "gate": "BLOCKED"
+    },
+    {
+      "id": "B17",
+      "tools": [
+        "tool-236-restaurant-macro-navigator",
+        "bodyfat",
+        "tool-014-water-retention"
+      ],
+      "prerequisite": "Batch 16 accepted",
+      "prerequisiteSatisfied": false,
+      "ownerAcceptance": false,
+      "batchReport": false,
+      "preview": false,
+      "defectList": false,
+      "gate": "BLOCKED_INCOMPLETE",
+      "technicalGaps": [
+        "tool-236-restaurant-macro-navigator: no R6 contract/pipeline",
+        "bodyfat: no R6 contract/pipeline"
+      ]
+    },
+    {
+      "id": "B18",
+      "tools": [
+        "tool-079-fat-metabolism-calculator",
+        "tool-238-fiber-type-adaptation-score",
+        "cycle"
+      ],
+      "prerequisite": "Batch 17 accepted",
+      "prerequisiteSatisfied": false,
+      "ownerAcceptance": false,
+      "batchReport": false,
+      "preview": false,
+      "defectList": false,
+      "gate": "BLOCKED"
+    }
+  ],
+  "dependencyChains": {
+    "to077or078": [
+      "B36 acceptance",
+      "B37 acceptance",
+      "B38 open",
+      "D-5 decision",
+      "scoped implementation authorisation"
+    ],
+    "to079": [
+      "B17 technical completion",
+      "B17 acceptance",
+      "B18 open",
+      "D-5 decision",
+      "scoped implementation authorisation"
+    ]
+  },
+  "openGates": 0,
+  "acceptedBatches": 0,
+  "statusChanges": 0
+}
