@@ -1,0 +1,4 @@
+$ npx eslint <8 production sources>
+exit=0
+
+(no output)

@@ -1,0 +1,37 @@
+$ npx vitest run <8 registry/manifest/loader/catalog files>
+exit=0
+
+
+ RUN  v4.1.10 E:/MrXSteroid-worktrees/tool076-build
+
+ ✓ |node| tests/unit/legacyRoutes.test.ts (3 tests) 28ms
+ ✓ |node| lib/tools/r6/phase2-manifest.test.ts (4 tests) 12ms
+ ✓ |node| lib/tools/loaders.r5.test.ts (3 tests) 1352ms
+     ✓ resolves bmi to a React component  968ms
+ ✓ |node| lib/tools/ai-registry.test.ts (4 tests) 119ms
+ ✓ |node| lib/tools/registry.test.ts (23 tests) 221ms
+ ✓ |node| tests/unit/smartToolsCatalog.test.ts (8 tests) 309ms
+ ✓ |node| lib/tools/loaders.r6.test.ts (3 tests) 2946ms
+     ✓ resolves tool-108 to the body-composition V6 pilot  431ms
+     ✓ resolves macro to the macro pilot (not legacy)  667ms
+     ✓ resolves all 18 former bespoke slugs to a component  1844ms
+ ✓ |node| lib/tools/r6/manifest.test.ts (7 tests) 6857ms
+     ✓ uses the published catalog total of 268  1493ms
+     ✓ uses the published catalog position for the progress index  905ms
+     ✓ gives every published tool a unique 1..268 progress index  958ms
+     ✓ freezes the already-upgraded tools with custom GENIUS boxes  898ms
+     ✓ freezes the recovered Tool 061 custom GENIUS boxes  826ms
+     ✓ returns null for an unknown slug  881ms
+     ✓ builds all twelve boxes in fixed order with honest sources  891ms
+
+ Test Files  8 passed (8)
+      Tests  55 passed (55)
+   Start at  06:48:21
+   Duration  9.27s (transform 8.86s, setup 0ms, import 7.46s, tests 11.84s, environment 4ms)
+
+6:48:22 AM [vite] (ssr) warning: invalid import "../../components/tools/${slug}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: E:/MrXSteroid-worktrees/tool076-build/lib/tools/loaders.ts
+Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
