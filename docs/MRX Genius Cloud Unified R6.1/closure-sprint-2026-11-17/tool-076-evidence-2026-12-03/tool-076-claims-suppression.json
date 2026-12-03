@@ -1,0 +1,116 @@
+{
+  "tool": "mrx.tool.076-blood-viscosity-calculator",
+  "baseline": "dfef7933e3524aad93a1bfafdb2331dc0ff678a1",
+  "claims": [
+    {
+      "id": "C-076-01",
+      "claim": "Blood viscosity can be estimated in cP from hematocrit alone.",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "evidenceLevel": "E0",
+      "specialistStatus": "PENDING_SPECIALIST_APPROVAL",
+      "state": "SUPPRESSED",
+      "reason": "No approved Tool 076 model/source pack; no clinical validation."
+    },
+    {
+      "id": "C-076-02",
+      "claim": "The equation 1.45 × exp(0.0225 × HCT) is a validated whole-blood viscosity model.",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "evidenceLevel": "E0",
+      "specialistStatus": "PENDING_SPECIALIST_APPROVAL",
+      "state": "SUPPRESSED",
+      "reason": "No approved Tool 076 model/source pack; no clinical validation."
+    },
+    {
+      "id": "C-076-03",
+      "claim": "Total protein above 7.5 g/dL raises whole-blood viscosity by 0.4 cP per g/dL.",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "evidenceLevel": "E0",
+      "specialistStatus": "PENDING_SPECIALIST_APPROVAL",
+      "state": "SUPPRESSED",
+      "reason": "No approved Tool 076 model/source pack; no clinical validation."
+    },
+    {
+      "id": "C-076-04",
+      "claim": "Self-reported dehydration raises whole-blood viscosity by 0.5 cP.",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "evidenceLevel": "E0",
+      "specialistStatus": "PENDING_SPECIALIST_APPROVAL",
+      "state": "SUPPRESSED",
+      "reason": "No approved Tool 076 model/source pack; no clinical validation."
+    },
+    {
+      "id": "C-076-05",
+      "claim": "A relative 0–100 viscosity score represents an individual risk level.",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "evidenceLevel": "E0",
+      "specialistStatus": "PENDING_SPECIALIST_APPROVAL",
+      "state": "SUPPRESSED",
+      "reason": "No approved Tool 076 model/source pack; no clinical validation."
+    },
+    {
+      "id": "C-076-06",
+      "claim": "Normal, borderline, significantly elevated and critical viscosity bands are clinically valid.",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "evidenceLevel": "E0",
+      "specialistStatus": "PENDING_SPECIALIST_APPROVAL",
+      "state": "SUPPRESSED",
+      "reason": "No approved Tool 076 model/source pack; no clinical validation."
+    },
+    {
+      "id": "C-076-07",
+      "claim": "A fixed 3.5–4.5 cP reference range applies to all whole-blood measurements.",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "evidenceLevel": "E0",
+      "specialistStatus": "PENDING_SPECIALIST_APPROVAL",
+      "state": "SUPPRESSED",
+      "reason": "No approved Tool 076 model/source pack; no clinical validation."
+    },
+    {
+      "id": "C-076-08",
+      "claim": "Androgen use with HCT ≥ 50 causes a thrombotic strain that can be inferred by this tool.",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "evidenceLevel": "E0",
+      "specialistStatus": "PENDING_SPECIALIST_APPROVAL",
+      "state": "SUPPRESSED",
+      "reason": "No approved Tool 076 model/source pack; no clinical validation."
+    },
+    {
+      "id": "C-076-09",
+      "claim": "The tool can identify hyperviscosity syndrome or a thrombotic emergency.",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "evidenceLevel": "E0",
+      "specialistStatus": "PENDING_SPECIALIST_APPROVAL",
+      "state": "SUPPRESSED",
+      "reason": "No approved Tool 076 model/source pack; no clinical validation."
+    },
+    {
+      "id": "C-076-10",
+      "claim": "A confidence value of 0.8 or 0.7 is a calibrated measure of this record’s accuracy.",
+      "source": null,
+      "publisher": null,
+      "reviewedOn": null,
+      "evidenceLevel": "E0",
+      "specialistStatus": "PENDING_SPECIALIST_APPROVAL",
+      "state": "SUPPRESSED",
+      "reason": "No approved Tool 076 model/source pack; no clinical validation."
+    }
+  ]
+}
