@@ -10,12 +10,13 @@ This directory is the independent evidence pack for Tool 074. It contains the R0
 ## Read in this order
 
 1. `tool-074-closure-report.md` — final verdict and open gates.
-2. `tool-074-atomic-ledger.md` — every requirement and status.
-3. `tool-074-r0-crosswalk-2026-12-03.md` — what the legacy tool did.
-4. `tool-074-r2-contract-pipeline.md`, `tool-074-r3-engine.md`, `tool-074-r4-ui.md`, `tool-074-r6-genius.md`.
-5. `tool-074-privacy-boundary.md`, `tool-074-claims-suppression.md`, `tool-074-release-gates.md`.
-6. `tool-074-test-matrix.md`, `tool-074-browser-verification.md`, `tool-074-regression-diff.md`.
-7. `tool-074-change-impact-matrix.md`, `tool-074-design-decisions.md`, `tool-074-i18n-parity.md`.
+2. `tool-074-merge-verification.md` — normal merge, parents and check status.
+3. `tool-074-atomic-ledger.md` — every requirement and status.
+4. `tool-074-r0-crosswalk-2026-12-03.md` — what the legacy tool did.
+5. `tool-074-r2-contract-pipeline.md`, `tool-074-r3-engine.md`, `tool-074-r4-ui.md`, `tool-074-r6-genius.md`.
+6. `tool-074-privacy-boundary.md`, `tool-074-claims-suppression.md`, `tool-074-release-gates.md`.
+7. `tool-074-test-matrix.md`, `tool-074-browser-verification.md`, `tool-074-regression-diff.md`.
+8. `tool-074-change-impact-matrix.md`, `tool-074-design-decisions.md`, `tool-074-i18n-parity.md`.
 
 ## Reproduce the local checks
 
