@@ -72,7 +72,7 @@
 | 62 | ui | CSV export is local, 25 lines, and contains explicit N/A | **PASS** | downloads/tool-075-arterial-health-reading.csv |
 | 63 | tests | Focused Tool 075 and shared-touchpoint suite is green | **PASS** | logs/focused.log |
 | 64 | tests | Full repository has no new failures beyond the recorded baseline | **FAIL_BASELINE** | tool-075-regression-diff.md; logs/full-suite.log; logs/new-failures-isolated.log |
-| 65 | verification | Typecheck, scoped lint, production build and route checks pass | **PASS** | logs/typecheck-initial.log; logs/eslint.log; logs/build.log; artifacts/tool-075-route-check.json |
+| 65 | verification | Typecheck, scoped lint, production build and route checks pass | **PASS** | logs/typecheck.log; logs/eslint.log; logs/build.log; artifacts/tool-075-route-check.json |
 | 66 | external | E4 independent clinical review and sign-off | **BLOCKED** | D-CLIN remains open |
 | 67 | external | E5 deployed preview and production observation | **BLOCKED** | D-C4/E5 remain open |
 | 68 | external | D-C4 legal/source-pack approval for public claims | **BLOCKED** | D-C4 remains open |

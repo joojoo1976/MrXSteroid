@@ -604,7 +604,7 @@
       "expected": "tsc 0, eslint 0 errors, build 0",
       "actual": "tsc 0; eslint 0 errors; build compiled; routes 6/6",
       "status": "PASS",
-      "evidence": "logs/typecheck-initial.log; logs/eslint.log; logs/build.log; artifacts/tool-075-route-check.json"
+      "evidence": "logs/typecheck.log; logs/eslint.log; logs/build.log; artifacts/tool-075-route-check.json"
     },
     {
       "id": 66,

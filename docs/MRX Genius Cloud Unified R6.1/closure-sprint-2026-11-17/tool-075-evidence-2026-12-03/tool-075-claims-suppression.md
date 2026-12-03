@@ -1,14 +1,20 @@
 # Tool 075 — Claims Suppression
 
-| Claim ID | Claim | Status | Approved model? | Evidence | Decision |
-| --- | --- | --- | --- | --- | --- |
-| C-075-01 | Arterial risk score / arterial age / cardiovascular event probability | SUPPRESSED | No | No approved model in scope | `arterial_risk_score` = NOT_AVAILABLE / NO_APPROVED_RISK_MODEL |
-| C-075-02 | Clinical arterial stiffness / PWV / augmentation index diagnosis | SUPPRESSED | No | No cuff/device/PWV data | `stiffness_risk_band` = NOT_AVAILABLE / NO_APPROVED_STIFFNESS_MODEL |
-| C-075-03 | Lipid interpretation / treatment target | SUPPRESSED | No | Ratios only, no targets | `lipid_interpretation` = NOT_AVAILABLE / NO_APPROVED_LIPID_INTERPRETATION |
-| C-075-04 | Diagnosis / clinical assessment / emergency determination | SUPPRESSED | No | Screening context only | all NOT_AVAILABLE with approved reasons |
-| C-075-05 | Medication start/stop/change advice | SUPPRESSED | No | No clinician/model | no medication UI/CSV/export field |
-| C-075-06 | Normal BP means no arterial risk | SUPPRESSED | No | Contradicted by safety rule | explicit limitation/disclaimer |
-| C-075-07 | Lipid ratios alone are sufficient for treatment decisions | SUPPRESSED | No | No approved target model | explicit limitation/disclaimer |
-| C-075-08 | Trend/history/trajectory from one record | SUPPRESSED | No | Single-record scope | no history storage/projection; CSV has one record |
+All ten claims are recorded with `source: null`, `publisher: null`, `reviewedOn: null`, `evidenceLevel: E0`, `status: PENDING_SPECIALIST_APPROVAL` and `suppressed: true`. None is evaluated or rendered as a confirmed fact.
 
-No suppressed claim is rendered as a confirmed fact. Any unavailable value is rendered as explicit N/A with reason.
+| Claim ID | Suppressed claim | Implementation consequence |
+| --- | --- | --- |
+| C-075-01 | One reading diagnoses arterial stiffness, hypertension or vascular disease. | diagnosis and clinical assessment are `NOT_AVAILABLE` |
+| C-075-02 | Pulse pressure is a direct measurement of arterial stiffness in this person. | stiffness band is `NOT_AVAILABLE`; PP shown only as arithmetic |
+| C-075-03 | TC/HDL or TG/HDL diagnoses dyslipidemia, insulin resistance or cardiovascular disease. | lipid interpretation is `NOT_AVAILABLE` |
+| C-075-04 | Universal ratio cut-offs apply to every population. | no ratio cut-off or target is shown |
+| C-075-05 | Age and smoking can be converted into fixed points in a validated arterial risk score. | context is echoed but never scored; no points model |
+| C-075-06 | A 0–100 arterial score predicts future cardiovascular events. | risk score is `NOT_AVAILABLE` / no validated outcome model |
+| C-075-07 | The legacy low/moderate/elevated stiffness band is a clinical classification. | no stiffness band; explicit N/A |
+| C-075-08 | A single record can be used to start, stop or change medication. | no medication advice; no medication UI/CSV field |
+| C-075-09 | These calculations replace a lipid panel, measured stiffness test or clinical assessment. | limitations state they do not replace tests or assessment |
+| C-075-10 | The tool determines whether this person is having a cardiac emergency. | emergency determination is `NOT_AVAILABLE`; symptoms trigger emergency guidance only |
+
+## Boundary
+
+The only public category is the AHA/ACC 2025 adult BP reference label. Every model-dependent outcome remains N/A with an approved reason. No suppressed claim is promoted to a fact by copy, CSV, tooltip or browser state.

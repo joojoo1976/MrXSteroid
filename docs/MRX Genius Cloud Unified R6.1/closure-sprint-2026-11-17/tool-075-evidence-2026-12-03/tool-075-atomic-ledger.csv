@@ -63,7 +63,7 @@
 "62","ui","CSV export is local, 25 lines, and contains explicit N/A","local 25-line CSV","captured CSV has 25 lines, no network and no history","PASS","downloads/tool-075-arterial-health-reading.csv"
 "63","tests","Focused Tool 075 and shared-touchpoint suite is green","all focused tests pass","76/76 across 10 files","PASS","logs/focused.log"
 "64","tests","Full repository has no new failures beyond the recorded baseline","failure subset of baseline","54 failed / 7454 passed / 5 skipped; 0 Tool 075 failures; 4 new failing files passed in isolation","FAIL_BASELINE","tool-075-regression-diff.md; logs/full-suite.log; logs/new-failures-isolated.log"
-"65","verification","Typecheck, scoped lint, production build and route checks pass","tsc 0, eslint 0 errors, build 0","tsc 0; eslint 0 errors; build compiled; routes 6/6","PASS","logs/typecheck-initial.log; logs/eslint.log; logs/build.log; artifacts/tool-075-route-check.json"
+"65","verification","Typecheck, scoped lint, production build and route checks pass","tsc 0, eslint 0 errors, build 0","tsc 0; eslint 0 errors; build compiled; routes 6/6","PASS","logs/typecheck.log; logs/eslint.log; logs/build.log; artifacts/tool-075-route-check.json"
 "66","external","E4 independent clinical review and sign-off","independent clinician approval","not run; no authorized reviewer/approval record","BLOCKED","D-CLIN remains open"
 "67","external","E5 deployed preview and production observation","authorized deployment ID and preview URL","no deployment authorized in this task","BLOCKED","D-C4/E5 remain open"
 "68","external","D-C4 legal/source-pack approval for public claims","approved source/legal pack","sources cited, but no legal/source-pack sign-off","BLOCKED","D-C4 remains open"

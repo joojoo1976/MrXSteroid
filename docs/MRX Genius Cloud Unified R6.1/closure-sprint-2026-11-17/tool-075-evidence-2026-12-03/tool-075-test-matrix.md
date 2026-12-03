@@ -26,7 +26,7 @@ Command: see `logs/focused.log`. Result: **10 files, 76/76 passed, 0 failed**.
 
 | Gate | Command | Result | Evidence |
 | --- | --- | --- | --- |
-| Typecheck | `npx tsc --noEmit` | exit 0 | `logs/typecheck-initial.log` |
+| Typecheck | `npx tsc --noEmit` | exit 0 | `logs/typecheck.log` |
 | Scoped lint | `npx eslint --no-warn-ignored ...` | exit 0, 0 errors | `logs/eslint.log` |
 | Production build | `npm run build` | exit 0; route present | `logs/build.log` |
 | Routes | route-check script | 6/6 | `artifacts/tool-075-route-check.json` |
