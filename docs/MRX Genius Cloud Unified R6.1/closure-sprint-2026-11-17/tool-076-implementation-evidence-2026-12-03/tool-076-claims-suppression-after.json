@@ -1,0 +1,78 @@
+{
+  "documentId": "TOOL-076-CLAIMS-SUPPRESSION-AFTER-2026-12-03",
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "Estimated viscosity in cP",
+      "status": "SUPPRESSED",
+      "mechanism": "No equation, no estimate field; UI/CSV show NOT_AVAILABLE",
+      "evidence": "pipeline.ts keyFindings VISCOSITY_ESTIMATE; schema BV_SUPPRESSED_FIELDS"
+    },
+    {
+      "id": "C02",
+      "claim": "Relative viscosity score 0–100",
+      "status": "SUPPRESSED",
+      "mechanism": "No score field, no score key finding",
+      "evidence": "schema; engine; DOM"
+    },
+    {
+      "id": "C03",
+      "claim": "Normal / borderline / elevated / critical band",
+      "status": "SUPPRESSED",
+      "mechanism": "Band panel is read-only NOT_AVAILABLE",
+      "evidence": "schema; component"
+    },
+    {
+      "id": "C04",
+      "claim": "Protein correction of viscosity",
+      "status": "SUPPRESSED",
+      "mechanism": "Total protein echoed; interpretation NOT_AVAILABLE",
+      "evidence": "engine protein_reason"
+    },
+    {
+      "id": "C05",
+      "claim": "Hydration correction of viscosity",
+      "status": "SUPPRESSED",
+      "mechanism": "Hydration echoed as self-report; interpretation NOT_AVAILABLE",
+      "evidence": "engine hydration_reason"
+    },
+    {
+      "id": "C06",
+      "claim": "Androgen correction or thrombotic warning",
+      "status": "SUPPRESSED",
+      "mechanism": "Androgen echoed as self-report; interpretation NOT_AVAILABLE",
+      "evidence": "engine androgen_reason"
+    },
+    {
+      "id": "C07",
+      "claim": "Thrombotic risk / hyperviscosity probability",
+      "status": "SUPPRESSED",
+      "mechanism": "Risk and probability suppressed, no inference",
+      "evidence": "schema; pipeline THROMBOTIC_RISK"
+    },
+    {
+      "id": "C08",
+      "claim": "Confidence value",
+      "status": "SUPPRESSED",
+      "mechanism": "confidence null; dataQuality not_assessed",
+      "evidence": "schema; provenance"
+    },
+    {
+      "id": "C09",
+      "claim": "Fixed 3.5–4.5 cP reference range",
+      "status": "SUPPRESSED",
+      "mechanism": "reference_range null; measured comparison NOT_AVAILABLE",
+      "evidence": "schema; engine"
+    },
+    {
+      "id": "C10",
+      "claim": "Clinical severity, diagnosis or treatment advice",
+      "status": "SUPPRESSED",
+      "mechanism": "clinical_assessment NOT_AVAILABLE; safety copy points to qualified care only",
+      "evidence": "engine; component; GENIUS box 11"
+    }
+  ],
+  "count": 10,
+  "resultSuppressedOutputs": 6,
+  "interpretations": "NOT_AVAILABLE"
+}

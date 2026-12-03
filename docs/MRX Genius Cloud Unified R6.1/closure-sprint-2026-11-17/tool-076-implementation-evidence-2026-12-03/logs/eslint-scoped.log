@@ -1,0 +1,33 @@
+$ npx eslint <16 Tool 076 files>
+exit=0
+
+
+E:\MrXSteroid-worktrees\tool076-build\components\tools\tool-076-blood-viscosity-calculator.dom.test.tsx
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\tool076-build\lib\tools\adapters\tool-076-080-batch.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\tool076-build\lib\tools\engines\tool-076-blood-viscosity-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\tool076-build\lib\tools\r6\tool-076-blood-viscosity-calculator-contract.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\tool076-build\lib\tools\r6\tool-076-blood-viscosity-calculator-i18n.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\tool076-build\lib\tools\r6\tool-076-blood-viscosity-calculator-p03.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\tool076-build\lib\tools\r6\tool-076-blood-viscosity-calculator-pipeline.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\tool076-build\lib\tools\r6\tool-076-blood-viscosity-calculator-privacy.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+E:\MrXSteroid-worktrees\tool076-build\lib\tools\schemas\tool-076-blood-viscosity-calculator.test.ts
+  0:0  warning  File ignored because of a matching ignore pattern. Use "--no-ignore" to disable file ignore settings or use "--no-warn-ignored" to suppress this warning
+
+✖ 9 problems (0 errors, 9 warnings)
+

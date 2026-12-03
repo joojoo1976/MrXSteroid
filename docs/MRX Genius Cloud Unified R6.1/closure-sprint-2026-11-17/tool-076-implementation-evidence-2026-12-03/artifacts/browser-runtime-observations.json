@@ -1,0 +1,93 @@
+{
+  "toolId": "mrx.tool.076-blood-viscosity-calculator",
+  "date": "2026-12-03",
+  "server": "next start -p 3016",
+  "checks": [
+    {
+      "view": "EN empty",
+      "width": 1440,
+      "dir": "ltr",
+      "state": "EMPTY",
+      "fields": 12,
+      "geniusBoxes": 12,
+      "core": [
+        "c2",
+        "c3",
+        "c7",
+        "c9",
+        "c12"
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hScroll": false,
+      "consoleEntries": 0,
+      "networkEntries": 0
+    },
+    {
+      "view": "EN full",
+      "width": 1440,
+      "dir": "ltr",
+      "state": "FULL",
+      "hematocrit": "44 %",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hScroll": false,
+      "consoleEntries": 0,
+      "networkEntries": 0
+    },
+    {
+      "view": "EN full",
+      "width": 390,
+      "dir": "ltr",
+      "state": "FULL",
+      "fields": 12,
+      "geniusBoxes": 12,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hScroll": false
+    },
+    {
+      "view": "AR empty",
+      "width": 390,
+      "dir": "rtl",
+      "state": "EMPTY",
+      "lang": "ar",
+      "htmlDir": "rtl",
+      "title": "حاسبة لزوجة الدم",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hScroll": false,
+      "consoleEntries": 0,
+      "networkEntries": 0
+    },
+    {
+      "view": "AR full",
+      "width": 390,
+      "dir": "rtl",
+      "state": "FULL",
+      "inputArabicIndic": "٥٢",
+      "hematocrit": "52 %",
+      "clinical": "NOT_AVAILABLE",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "hScroll": false
+    },
+    {
+      "view": "AR full",
+      "width": 1440,
+      "dir": "rtl",
+      "state": "FULL",
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "hScroll": false,
+      "consoleEntries": 0,
+      "networkEntries": 0
+    }
+  ],
+  "routes": {
+    "canonicalEn": 200,
+    "canonicalAr": 200,
+    "legacy": 308,
+    "unknown": 404
+  }
+}

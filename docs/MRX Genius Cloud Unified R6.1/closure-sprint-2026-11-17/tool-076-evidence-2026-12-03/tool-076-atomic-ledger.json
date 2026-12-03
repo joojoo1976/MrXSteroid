@@ -1,0 +1,213 @@
+{
+  "summary": {
+    "tool": "mrx.tool.076-blood-viscosity-calculator",
+    "baseline": "dfef7933e3524aad93a1bfafdb2331dc0ff678a1",
+    "date": "2026-12-03",
+    "status": "BLOCKED_CYCLE",
+    "pass": 0,
+    "applicable": 28,
+    "pass_with_gap": 0,
+    "blocked": 28,
+    "pending": 0,
+    "percent": 0,
+    "note": "No implementation authorized. Process documents are not credited as product PASS."
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "requirement": "Stable ID, slug, category and canonical routes preserved",
+      "source": "Identity must not change",
+      "status": "BLOCKED",
+      "evidence": "No implementation authorized; no route probe executed"
+    },
+    {
+      "id": "A02",
+      "requirement": "EMPTY initial state; no HCT 44 / TP 7.0 / hydration / androgen defaults",
+      "source": "Directive §6",
+      "status": "BLOCKED",
+      "evidence": "Legacy defaults remain in component"
+    },
+    {
+      "id": "A03",
+      "requirement": "Remove auto-draft, loadDraft/saveDraft/clearDraft",
+      "source": "Directive §6",
+      "status": "BLOCKED",
+      "evidence": "Legacy calls remain"
+    },
+    {
+      "id": "A04",
+      "requirement": "Remove Bio-Dashboard persistence",
+      "source": "Directive §6",
+      "status": "BLOCKED",
+      "evidence": "Legacy commitDashboardSnapshot remains"
+    },
+    {
+      "id": "A05",
+      "requirement": "Remove AI context with health observations",
+      "source": "Directive §6",
+      "status": "BLOCKED",
+      "evidence": "Legacy buildAiContext remains"
+    },
+    {
+      "id": "A06",
+      "requirement": "Remove fake 1970 timestamp",
+      "source": "Directive §6",
+      "status": "BLOCKED",
+      "evidence": "Legacy hard-coded timestamp remains"
+    },
+    {
+      "id": "A07",
+      "requirement": "No local health-data persistence, DB, Supabase, RLS, migration or cloud sync",
+      "source": "Directive §6",
+      "status": "BLOCKED",
+      "evidence": "No removal authorized"
+    },
+    {
+      "id": "A08",
+      "requirement": "Strict input schema with units, bounds and optional fields",
+      "source": "Directive §7",
+      "status": "BLOCKED",
+      "evidence": "No new schema"
+    },
+    {
+      "id": "A09",
+      "requirement": "Strict result schema; no z.any() for findings/provenance",
+      "source": "Directive §7",
+      "status": "BLOCKED",
+      "evidence": "Legacy output schema uses z.any()"
+    },
+    {
+      "id": "A10",
+      "requirement": "Deterministic descriptive engine; exact echo and record_id",
+      "source": "Directive §§3–5",
+      "status": "BLOCKED",
+      "evidence": "No descriptive engine"
+    },
+    {
+      "id": "A11",
+      "requirement": "No relative viscosity score 0–100",
+      "source": "Directive §5",
+      "status": "BLOCKED",
+      "evidence": "Legacy score remains"
+    },
+    {
+      "id": "A12",
+      "requirement": "No normal/borderline/elevated/critical bands",
+      "source": "Directive §5",
+      "status": "BLOCKED",
+      "evidence": "Legacy bands remain"
+    },
+    {
+      "id": "A13",
+      "requirement": "No synthetic cP estimate",
+      "source": "Directive §5",
+      "status": "BLOCKED",
+      "evidence": "Legacy estimated_viscosity_cp remains"
+    },
+    {
+      "id": "A14",
+      "requirement": "No arbitrary protein/hydration corrections",
+      "source": "Directive §5",
+      "status": "BLOCKED",
+      "evidence": "Legacy corrections remain"
+    },
+    {
+      "id": "A15",
+      "requirement": "No androgen-derived thrombotic warning",
+      "source": "Directive §5",
+      "status": "BLOCKED",
+      "evidence": "Legacy warning remains"
+    },
+    {
+      "id": "A16",
+      "requirement": "No uncalibrated confidence or fixed 3.5–4.5 cP range",
+      "source": "Directive §5",
+      "status": "BLOCKED",
+      "evidence": "Legacy confidence/range remain"
+    },
+    {
+      "id": "A17",
+      "requirement": "clinical_assessment NOT_AVAILABLE; reference_range null; confidence null; dataQuality not_assessed",
+      "source": "Directive §5",
+      "status": "BLOCKED",
+      "evidence": "Not implemented"
+    },
+    {
+      "id": "A18",
+      "requirement": "Guarded pipeline: strict input → validated → deterministic engine → result validation → descriptive validation → canonical ToolOutput",
+      "source": "Directive §7",
+      "status": "BLOCKED",
+      "evidence": "No pipeline file"
+    },
+    {
+      "id": "A19",
+      "requirement": "Every failure returns { ok:false, error }; no raw engine passthrough",
+      "source": "Directive §7",
+      "status": "BLOCKED",
+      "evidence": "Legacy adapter is direct passthrough"
+    },
+    {
+      "id": "A20",
+      "requirement": "Five UI states EMPTY/PARTIAL/INVALID/FULL/DEGRADED",
+      "source": "Directive §8",
+      "status": "BLOCKED",
+      "evidence": "No state contract"
+    },
+    {
+      "id": "A21",
+      "requirement": "GENIUS-12 with CORE-5 [2,3,7,9,12]",
+      "source": "Directive §8",
+      "status": "BLOCKED",
+      "evidence": "No GENIUS renderer"
+    },
+    {
+      "id": "A22",
+      "requirement": "EN/AR and RTL/LTR result copy",
+      "source": "Directive §8",
+      "status": "BLOCKED",
+      "evidence": "No new i18n or browser proof"
+    },
+    {
+      "id": "A23",
+      "requirement": "Accessibility and 390/1440 px layouts",
+      "source": "Directive §8",
+      "status": "BLOCKED",
+      "evidence": "No browser proof"
+    },
+    {
+      "id": "A24",
+      "requirement": "Local CSV only on explicit user action",
+      "source": "Directive §6",
+      "status": "BLOCKED",
+      "evidence": "Legacy has no CSV"
+    },
+    {
+      "id": "A25",
+      "requirement": "Privacy: no storage, database, cloud sync or AI transfer",
+      "source": "Directive §6",
+      "status": "BLOCKED",
+      "evidence": "Legacy persistence remains"
+    },
+    {
+      "id": "A26",
+      "requirement": "Focused Tool 076 tests for schema, echo, provenance, states, score/cP rejection, pipeline, privacy, CSV, i18n, RTL, GENIUS",
+      "source": "Directive §10",
+      "status": "BLOCKED",
+      "evidence": "No tests written"
+    },
+    {
+      "id": "A27",
+      "requirement": "Browser EN/AR desktop/mobile evidence",
+      "source": "Directive §§8,10",
+      "status": "BLOCKED",
+      "evidence": "No browser run"
+    },
+    {
+      "id": "A28",
+      "requirement": "TypeScript, scoped ESLint, production build and route probes",
+      "source": "Directive §10",
+      "status": "BLOCKED",
+      "evidence": "No implementation to validate"
+    }
+  ]
+}

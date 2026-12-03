@@ -1,0 +1,62 @@
+{
+  "tool": "mrx.tool.076-blood-viscosity-calculator",
+  "baseline": "dfef7933e3524aad93a1bfafdb2331dc0ff678a1",
+  "date": "2026-12-03",
+  "files": [
+    {
+      "path": "components/tools/tool-076-blood-viscosity-calculator.tsx",
+      "bytes": 10408,
+      "sha256": "578C059EC976D9691F64E4B24E5AE0BDE52FF83148ABFFE80861AEEAFF72B71F"
+    },
+    {
+      "path": "i18n/tool-076-blood-viscosity-calculator.json",
+      "bytes": 1759,
+      "sha256": "78553E956E456632DA62CA68BDF4D8BAC88566959EACDE6B95AC554360113C7B"
+    },
+    {
+      "path": "lib/tools/adapters/tool-076-080-batch.test.ts",
+      "bytes": 3673,
+      "sha256": "2552AFA39EB29AB1D4D49DB4FE54F7AD4B94285808A2816B06E42288886BB931"
+    },
+    {
+      "path": "lib/tools/adapters/tool-076-blood-viscosity-calculator.ts",
+      "bytes": 3275,
+      "sha256": "A0F0621F49830F3C883CFBE4F2F29756989BFFCB2AC2253D737E0A73A15ABC03"
+    },
+    {
+      "path": "lib/tools/engines/tool-076-blood-viscosity-calculator.test.ts",
+      "bytes": 1261,
+      "sha256": "EE48F32256165746A453E13CB40A866382B166BD1CDF357B082AD43390BF848B"
+    },
+    {
+      "path": "lib/tools/engines/tool-076-blood-viscosity-calculator.ts",
+      "bytes": 3259,
+      "sha256": "7048477492C75BBA9E8D60E0F80875EE9C697880DD4169F857D113AC7B6B3560"
+    },
+    {
+      "path": "lib/tools/schemas/tool-076-blood-viscosity-calculator.ts",
+      "bytes": 1224,
+      "sha256": "1627A917DC0A3F9DEE36186BEA6C41B62AE43B49F7314DF54EB82FF0B90BE5D7"
+    },
+    {
+      "path": "lib/tools/registry.ts",
+      "bytes": 107157,
+      "sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638"
+    },
+    {
+      "path": "lib/tools/smartToolsCatalog8.ts",
+      "bytes": 17919,
+      "sha256": "A3CBE1CF57316F17948DACDDF958D61397D77DB3D82CE65770D10FABC23A181E"
+    },
+    {
+      "path": "lib/tools/categories.ts",
+      "bytes": 23042,
+      "sha256": "43F6AFB05417DD8182482CDA12374DB12DB45DE86DDCFE60679FD6C62B4E2938"
+    },
+    {
+      "path": "lib/legacy-routes.ts",
+      "bytes": 27187,
+      "sha256": "77AABC42C935231CA00E42690BE1576298F5CCA6D36B796B516E09F72569BECE"
+    }
+  ]
+}

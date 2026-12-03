@@ -1,0 +1,23 @@
+$ npx vitest run tool-076
+exit=0
+
+
+ RUN  v4.1.10 E:/MrXSteroid-worktrees/tool076-build
+
+ ✓ |node| lib/tools/schemas/tool-076-blood-viscosity-calculator.test.ts (6 tests) 41ms
+ ✓ |node| lib/tools/engines/tool-076-blood-viscosity-calculator.test.ts (5 tests) 63ms
+ ✓ |node| lib/tools/r6/tool-076-blood-viscosity-calculator-i18n.test.ts (6 tests) 63ms
+ ✓ |node| lib/tools/r6/tool-076-blood-viscosity-calculator-pipeline.test.ts (5 tests) 122ms
+ ✓ |node| lib/tools/r6/tool-076-blood-viscosity-calculator-contract.test.ts (6 tests) 39ms
+ ✓ |node| lib/tools/adapters/tool-076-080-batch.test.ts (5 tests) 55ms
+ ✓ |node| lib/tools/r6/tool-076-blood-viscosity-calculator-p03.test.ts (1 test) 25ms
+ ✓ |node| lib/tools/r6/tool-076-blood-viscosity-calculator-privacy.test.ts (6 tests) 1503ms
+     ✓ renders its own boxes so the generic shell must stay off  1468ms
+ ✓ |jsdom| components/tools/tool-076-blood-viscosity-calculator.dom.test.tsx (7 tests) 1480ms
+     ✓ starts EMPTY with twelve blank fields, no defaults, no result and no persistence  651ms
+
+ Test Files  9 passed (9)
+      Tests  47 passed (47)
+   Start at  06:48:09
+   Duration  7.29s (transform 5.40s, setup 273ms, import 9.39s, tests 3.39s, environment 3.51s)
+

@@ -2,7 +2,7 @@
  * Tools #076–#080 — adapter envelope verification.
  */
 import { describe, it, expect } from 'vitest';
-import { buildBloodViscosityOutput } from './tool-076-blood-viscosity-calculator';
+import { runBloodViscosityOutput } from './tool-076-blood-viscosity-calculator';
 import { buildNitricOxideOutput } from './tool-077-nitric-oxide-optimizer';
 import { buildEndothelialHealthOutput } from './tool-078-endothelial-health-manager';
 import { buildFatMetabolismOutput } from './tool-079-fat-metabolism-calculator';
@@ -18,17 +18,22 @@ const OPTS = {
 };
 
 describe('tools 076-080 adapters — canonical envelope', () => {
-  it('076 wraps blood viscosity calculator with registry identity', () => {
-    const out = buildBloodViscosityOutput({
+  it('076 returns the descriptive record with registry identity and no legacy score', () => {
+    const run = runBloodViscosityOutput({
       hematocrit_pct: 44,
       total_protein_g_dl: 7.0,
       hydration_status: 'adequate',
-      androgen_use: false,
+      androgen_exposure: 'no',
     }, OPTS);
-    expect(out.toolId).toBe('mrx.tool.076-blood-viscosity-calculator');
-    expect(out.result.viscosity_band).toBe('normal');
-    expect(out.keyFindings.some((f) => f.code === 'VISCOSITY_SCORE')).toBe(true);
-    expect(out.provenance.unit).toBe('cP');
+    expect(run.ok).toBe(true);
+    if (!run.ok) return;
+    expect(run.output.toolId).toBe('mrx.tool.076-blood-viscosity-calculator');
+    expect(run.output.result.hematocrit_interpretation).toBe('NOT_AVAILABLE');
+    expect(run.output.result.clinical_assessment).toBe('NOT_AVAILABLE');
+    expect(run.output.keyFindings.some((f) => f.code === 'VISCOSITY_SCORE')).toBe(false);
+    expect(run.output.keyFindings.some((f) => f.code === 'THROMBOTIC_RISK')).toBe(true);
+    expect(run.output.provenance.unit).toBe('mixed');
+    expect(run.output.result).not.toHaveProperty('viscosity_band');
   });
 
   it('077 wraps nitric oxide optimizer with registry identity', () => {

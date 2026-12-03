@@ -1,150 +1,537 @@
 'use client';
-/** Tool #076 — Blood Viscosity Calculator (dynamic UI, 2gpt MASTER v3.0).
- * useMemo instant recompute, Zod validation, auto-draft, Bio-Dashboard save, AR/EN RTL/LTR. */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+/**
+ * Tool #076 — Blood Viscosity Calculator.
+ * A descriptive blood-rheology observation record, not a viscosity calculator.
+ * No defaults, calculated cP, score, bands, confidence, reference range,
+ * persistence, dashboard write, external request or AI health-data transfer.
+ */
+import React, { useMemo, useState } from 'react';
 import { useToolDisplayPreferences } from './useToolDisplayPreferences';
-import { calculateBloodViscosity, type BloodViscosityResult } from '@/lib/tools/engines/tool-076-blood-viscosity-calculator';
-import { buildBloodViscosityOutput } from '@/lib/tools/adapters/tool-076-blood-viscosity-calculator';
-import { AUTO_DRAFT_DEBOUNCE_MS, buildAiContext, clearDraft, commitDashboardSnapshot, loadDraft, saveDraft } from '@/lib/tools/adapters/toolLogAdapter';
-import { getToolNeighbors, requireTool } from '@/lib/tools/registry';
-import { BloodViscosityInputSchema } from '@/lib/tools/schemas/tool-076-blood-viscosity-calculator';
+import {
+  TOOL_076_CSV_FILENAME,
+  TOOL_076_CROSS_TOOL_LINKS,
+  TOOL_076_EMPTY_DRAFT,
+  TOOL_076_FIELD_CONTRACT,
+  buildBloodViscosityCsv,
+  evaluateBloodRheologyDraft,
+  type Tool076Draft,
+  type Tool076Field,
+  type Tool076IssueCode,
+} from '@/lib/tools/r6/tool-076-blood-viscosity-calculator-contract';
+import { runBloodViscosityCalculator } from '@/lib/tools/r6/tool-076-blood-viscosity-calculator-pipeline';
+import { toHierarchicalHref } from '@/lib/tools/categories';
+import Tool076Genius from './tool-076-blood-viscosity-calculator.genius';
 import i18nJson from '@/i18n/tool-076-blood-viscosity-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
-const TOOL_SLUG = 'tool-076-blood-viscosity-calculator';
-type HydrationStatus = 'dehydrated' | 'adequate' | 'well_hydrated';
-interface DraftInputs {
-  hematocrit_pct: number;
-  total_protein_g_dl: string;
-  hydration_status: HydrationStatus;
-  androgen_use: boolean;
-}
-
-const BAND_COLOR: Record<string, string> = {
-  'normal': 'text-lime-400',
-  'borderline-elevated': 'text-amber-400',
-  'significantly-elevated': 'text-orange-400',
-  'critical-hyperviscosity-risk': 'text-red-400',
+const ISSUE_KEY: Record<Tool076IssueCode, string> = {
+  invalid_number: 'error_invalid_number',
+  out_of_range: 'error_range',
+  incomplete_measurement: 'error_incomplete_measurement',
+  invalid_date: 'error_invalid_date',
+  schema_mismatch: 'error_schema',
 };
 
+const STATE_KEY: Record<string, string> = {
+  EMPTY: 'state_empty',
+  PARTIAL: 'state_partial',
+  INVALID: 'state_invalid',
+  FULL: 'state_full',
+  DEGRADED: 'state_degraded',
+};
+
+const HYDRATION_KEY: Record<string, string> = {
+  dehydrated: 'hydration_dehydrated',
+  adequate: 'hydration_adequate',
+  well_hydrated: 'hydration_well_hydrated',
+  unknown: 'hydration_unknown',
+};
+
+const ANDROGEN_KEY: Record<string, string> = {
+  yes: 'androgen_yes',
+  no: 'androgen_no',
+  unknown: 'androgen_unknown',
+};
+
+const SPECIMEN_KEY: Record<string, string> = {
+  whole_blood: 'specimen_whole_blood',
+  plasma: 'specimen_plasma',
+  serum: 'specimen_serum',
+};
+
+const UNIT_KEY: Record<string, string> = {
+  cP: 'unit_cp',
+  mPa_s: 'unit_mpa_s',
+};
+
+function NumericField({
+  field,
+  labelKey,
+  helpKey,
+  unit,
+  min,
+  max,
+  maxLength,
+  optional,
+  value,
+  issue,
+  t,
+  onChange,
+}: {
+  field: Tool076Field;
+  labelKey: string;
+  helpKey: string;
+  unit: string;
+  min: number;
+  max: number;
+  maxLength: number;
+  optional: boolean;
+  value: string;
+  issue?: string;
+  t: Record<string, unknown>;
+  onChange: (value: string) => void;
+}) {
+  const fieldId = 'tool-076-' + field;
+  const helpId = fieldId + '-help';
+  const errorId = fieldId + '-error';
+  return (
+    <div>
+      <label htmlFor={fieldId} className="mb-1 block text-xs font-semibold">
+        {String(t[labelKey])}
+        {optional ? <span className="ms-1 text-[10px] font-normal text-zinc-500">({String(t.optional)})</span> : null}
+        <span className="ms-1 text-[10px] font-normal text-zinc-500">{unit}</span>
+      </label>
+      <p id={helpId} className="mb-1 text-[10px] text-zinc-500">{String(t[helpKey])}</p>
+      <input
+        id={fieldId}
+        data-r6-field={field}
+        data-r6-input={field}
+        type="text"
+        inputMode="decimal"
+        autoComplete="off"
+        maxLength={maxLength}
+        value={value}
+        aria-describedby={issue ? helpId + ' ' + errorId : helpId}
+        aria-invalid={issue ? true : undefined}
+        placeholder={min + '–' + max}
+        onChange={(event) => onChange(event.target.value)}
+        className="w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-700"
+      />
+      {issue ? <p id={errorId} className="mt-1 text-[10px] text-red-600 dark:text-red-400">{issue}</p> : null}
+    </div>
+  );
+}
+
 export default function Tool076BloodViscosityCalculator() {
-  const tool = requireTool(TOOL_SLUG);
-  const neighbors = getToolNeighbors(TOOL_SLUG);
-  const { locale, unitSystem } = useToolDisplayPreferences();
-  const [inputs, setInputs] = useState<DraftInputs>({
-    hematocrit_pct: 44,
-    total_protein_g_dl: '7.0',
-    hydration_status: 'adequate',
-    androgen_use: false,
-  });
-  const [isSaving, setIsSaving] = useState(false);
-  const [saveStatus, setSaveStatus] = useState('');
-  const [validationError, setValidationError] = useState<string | null>(null);
-  const t = pickToolI18n(i18nJson, locale);
+  const { locale } = useToolDisplayPreferences();
+  const t = pickToolI18n(i18nJson, locale) as Record<string, unknown>;
   const isRtl = locale === 'ar';
-  const prevDraftKey = useRef('');
+  const [draft, setDraft] = useState<Tool076Draft>(TOOL_076_EMPTY_DRAFT);
+  const [exportError, setExportError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const draft = loadDraft<DraftInputs>(TOOL_SLUG);
-    if (draft?.inputs) setInputs((prev) => ({ ...prev, ...draft.inputs }));
-  }, []);
-
-  const parsedInput = useMemo(() => {
-    const protVal = inputs.total_protein_g_dl !== '' ? parseFloat(inputs.total_protein_g_dl) : undefined;
-    return BloodViscosityInputSchema.safeParse({
-      hematocrit_pct: inputs.hematocrit_pct,
-      total_protein_g_dl: protVal !== undefined && !isNaN(protVal) ? protVal : undefined,
-      hydration_status: inputs.hydration_status,
-      androgen_use: inputs.androgen_use,
+  const evaluation = useMemo(() => evaluateBloodRheologyDraft(draft), [draft]);
+  const run = useMemo(() => {
+    if (!evaluation.input) return null;
+    const now = new Date().toISOString();
+    return runBloodViscosityCalculator(evaluation.input, {
+      calculatedAt: now,
+      recordedAt: now,
+      locale,
+      unitSystem: 'metric',
+      snapshotType: 'draft',
+      timezone: 'UTC',
     });
-  }, [inputs]);
+  }, [evaluation.input, locale]);
+  const result = run?.ok ? run.output.result : null;
+  const state = run && !run.ok ? 'DEGRADED' : evaluation.state;
 
-  const result = useMemo<BloodViscosityResult | null>(() => (parsedInput.success ? calculateBloodViscosity(parsedInput.data) : null), [parsedInput]);
-
-  const aiContext = useMemo(() => {
-    if (!result || !parsedInput.success) return null;
-    const now = '1970-01-01T00:00:00.000Z';
-    const output = buildBloodViscosityOutput(parsedInput.data, { locale, unitSystem, snapshotType: 'draft', calculatedAt: now, recordedAt: now, timezone: 'UTC' });
-    return buildAiContext({ ...output, result });
-  }, [result, parsedInput, locale, unitSystem]);
-
-  useEffect(() => { setValidationError(parsedInput.success ? null : parsedInput.error.issues[0]?.message ?? 'Invalid input'); }, [parsedInput]);
-
-  useEffect(() => {
-    const key = JSON.stringify(inputs) + locale + unitSystem;
-    if (prevDraftKey.current === key) return;
-    prevDraftKey.current = key;
-    const timer = setTimeout(() => { saveDraft(TOOL_SLUG, inputs, { locale, unitSystem, savedAt: new Date().toISOString() }); }, AUTO_DRAFT_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [inputs, locale, unitSystem]);
-
-  const handleSave = async () => {
-    if (!parsedInput.success || !result) { setSaveStatus(isRtl ? 'أصلح أخطاء الإدخال أولاً' : 'Fix input errors first'); return; }
-    setIsSaving(true);
-    try {
-      const now = new Date().toISOString();
-      const output = buildBloodViscosityOutput(parsedInput.data, { locale, unitSystem, snapshotType: 'dashboard_projection', calculatedAt: now, recordedAt: now, timezone: 'UTC' });
-      const { submitted, projection } = await commitDashboardSnapshot(output, parsedInput.data);
-      if (submitted.ok && projection.ok) { await clearDraft(TOOL_SLUG); setSaveStatus(isRtl ? 'تم الحفظ في لوحة القيادة الحيوية' : 'Saved to Bio-Dashboard'); }
-      else setSaveStatus(isRtl ? 'فشل الحفظ — سجل الدخول أولاً' : 'Save failed — sign in first');
-    } finally { setIsSaving(false); }
+  const update = <K extends keyof Tool076Draft>(key: K, value: Tool076Draft[K]) => {
+    setExportError(null);
+    setDraft((previous) => ({ ...previous, [key]: value }));
   };
 
+  const issueFor = (field: Tool076Field): string | undefined => {
+    const issue = evaluation.issues.find((item) => item.field === field);
+    return issue ? String(t[ISSUE_KEY[issue.code]]) : undefined;
+  };
+
+  const exportCsv = () => {
+    if (!run?.ok || !evaluation.input) return;
+    try {
+      const csv = buildBloodViscosityCsv(evaluation.input, run.output.result, run.output.calculatedAt);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = TOOL_076_CSV_FILENAME;
+      link.click();
+      URL.revokeObjectURL(url);
+      setExportError(null);
+    } catch {
+      setExportError(String(t.export_error));
+    }
+  };
+
+  const naItems = [
+    ['estimated_viscosity_cp', t.na_estimated],
+    ['relative_viscosity_score', t.na_score],
+    ['viscosity_band', t.na_band],
+    ['thrombotic_risk', t.na_thrombotic],
+    ['hyperviscosity_probability', t.na_hyperviscosity],
+    ['clinical_severity', t.na_severity],
+  ] as const;
+
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6" dir={isRtl ? 'rtl' : 'ltr'}>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-black text-zinc-900 dark:text-white">{t.tool_name}</h1>
-        <div className="flex gap-2">
+    <section
+      aria-label={String(t.aria_title)}
+      dir={isRtl ? 'rtl' : 'ltr'}
+      data-r6-state={state}
+      className="space-y-5"
+    >
+      <header className="space-y-1">
+        <h1 className="text-2xl font-semibold">{String(t.title)}</h1>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">{String(t.subtitle)}</p>
+        <p className="text-xs text-zinc-500" data-r6-state-label>
+          {String(t.state_label)}: <strong data-r6-state-value>{String(t[STATE_KEY[state]])}</strong>
+          {' · '}{evaluation.completeCount}/{evaluation.totalCount}
+        </p>
+      </header>
 
-
-        </div>
+      <div className="rounded-lg border border-amber-300 bg-amber-50/60 p-3 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/20 dark:text-amber-100">
+        {String(t.disclaimer)}
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-        <label className="text-[10px] font-bold text-zinc-500">{t.hematocrit}
-          <input type="number" min={30} max={65} step={0.5} value={inputs.hematocrit_pct} onChange={(e) => setInputs((p) => ({ ...p, hematocrit_pct: Number(e.target.value || 30) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-        <label className="text-[10px] font-bold text-zinc-500">{t.total_protein}
-          <input type="number" min={4.5} max={10.0} step={0.1} placeholder="optional" value={inputs.total_protein_g_dl} onChange={(e) => setInputs((p) => ({ ...p, total_protein_g_dl: e.target.value }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-        <label className="text-[10px] font-bold text-zinc-500">{t.hydration_status}
-          <select value={inputs.hydration_status} onChange={(e) => setInputs((p) => ({ ...p, hydration_status: e.target.value as HydrationStatus }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono">
-            <option value="dehydrated">{t.hydration_dehydrated}</option>
-            <option value="adequate">{t.hydration_adequate}</option>
-            <option value="well_hydrated">{t.hydration_well}</option>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <NumericField
+          field="hematocrit"
+          labelKey="field_hematocrit"
+          helpKey="help_hematocrit"
+          unit={String(t.unit_percent)}
+          min={TOOL_076_FIELD_CONTRACT[0].min}
+          max={TOOL_076_FIELD_CONTRACT[0].max}
+          maxLength={TOOL_076_FIELD_CONTRACT[0].maxLength}
+          optional={false}
+          value={draft.hematocrit}
+          issue={issueFor('hematocrit')}
+          t={t}
+          onChange={(value) => update('hematocrit', value)}
+        />
+        <NumericField
+          field="totalProtein"
+          labelKey="field_total_protein"
+          helpKey="help_total_protein"
+          unit={String(t.unit_g_dl)}
+          min={TOOL_076_FIELD_CONTRACT[1].min}
+          max={TOOL_076_FIELD_CONTRACT[1].max}
+          maxLength={TOOL_076_FIELD_CONTRACT[1].maxLength}
+          optional
+          value={draft.totalProtein}
+          issue={issueFor('totalProtein')}
+          t={t}
+          onChange={(value) => update('totalProtein', value)}
+        />
+        <div>
+          <label htmlFor="tool-076-hydration" className="mb-1 block text-xs font-semibold">
+            {String(t.field_hydration)} <span className="ms-1 text-[10px] font-normal text-zinc-500">({String(t.optional)})</span>
+          </label>
+          <p className="mb-1 text-[10px] text-zinc-500">{String(t.help_hydration)}</p>
+          <select
+            id="tool-076-hydration"
+            data-r6-field="hydration"
+            data-r6-input="hydration"
+            value={draft.hydration}
+            onChange={(event) => update('hydration', event.target.value as Tool076Draft['hydration'])}
+            className="w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-700"
+          >
+            <option value="">{String(t.option_select)}</option>
+            {Object.entries(HYDRATION_KEY).map(([value, key]) => (
+              <option key={value} value={value}>{String(t[key])}</option>
+            ))}
           </select>
-        </label>
-        <label className="flex items-center gap-2 text-[10px] font-bold text-zinc-500 pt-4">
-          <input type="checkbox" checked={inputs.androgen_use} onChange={(e) => setInputs((p) => ({ ...p, androgen_use: e.target.checked }))} className="rounded" />
-          {t.androgen_use}
-        </label>
+        </div>
+        <div>
+          <label htmlFor="tool-076-androgen" className="mb-1 block text-xs font-semibold">
+            {String(t.field_androgen)} <span className="ms-1 text-[10px] font-normal text-zinc-500">({String(t.optional)})</span>
+          </label>
+          <p className="mb-1 text-[10px] text-zinc-500">{String(t.help_androgen)}</p>
+          <select
+            id="tool-076-androgen"
+            data-r6-field="androgen"
+            data-r6-input="androgen"
+            value={draft.androgen}
+            onChange={(event) => update('androgen', event.target.value as Tool076Draft['androgen'])}
+            className="w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-700"
+          >
+            <option value="">{String(t.option_select)}</option>
+            {Object.entries(ANDROGEN_KEY).map(([value, key]) => (
+              <option key={value} value={value}>{String(t[key])}</option>
+            ))}
+          </select>
+        </div>
       </div>
-      {validationError && (<p className="mb-3 text-xs font-bold text-red-400">⚠ {validationError}</p>)}
-      {result && (
-        <div className="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-5 mb-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-center mb-4">
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.viscosity_score}</span><span className="text-3xl font-black font-mono text-white">{result.relative_viscosity_score}</span><span className="text-[10px] text-zinc-400 block">/100</span></div>
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.viscosity_cp}</span><span className="text-2xl font-bold font-mono text-zinc-200">{result.estimated_viscosity_cp} cP</span></div>
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.viscosity_band}</span><span className={`text-xs font-bold font-mono ${BAND_COLOR[result.viscosity_band] ?? 'text-white'}`}>{result.viscosity_band}</span></div>
+
+      <fieldset className="space-y-3 rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+        <legend className="px-1 text-sm font-semibold">{String(t.measurement_title)}</legend>
+        <p className="text-xs text-zinc-500">{String(t.measurement_intro)}</p>
+        <div className="grid gap-4 md:grid-cols-2">
+          <NumericField
+            field="measuredValue"
+            labelKey="field_measured_value"
+            helpKey="help_measured_value"
+            unit={String(t.unit_viscosity)}
+            min={TOOL_076_FIELD_CONTRACT[2].min}
+            max={TOOL_076_FIELD_CONTRACT[2].max}
+            maxLength={TOOL_076_FIELD_CONTRACT[2].maxLength}
+            optional
+            value={draft.measuredValue}
+            issue={issueFor('measuredValue')}
+            t={t}
+            onChange={(value) => update('measuredValue', value)}
+          />
+          <div>
+            <label htmlFor="tool-076-unit" className="mb-1 block text-xs font-semibold">{String(t.field_measured_unit)}</label>
+            <select
+              id="tool-076-unit"
+              data-r6-field="measuredUnit"
+              value={draft.measuredUnit}
+              onChange={(event) => update('measuredUnit', event.target.value as Tool076Draft['measuredUnit'])}
+              className="w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-700"
+            >
+              <option value="">{String(t.option_select)}</option>
+              <option value="cP">{String(t.unit_cp)}</option>
+              <option value="mPa_s">{String(t.unit_mpa_s)}</option>
+            </select>
           </div>
-          {result.warnings.length > 0 && (
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 mb-3">
-              <span className="text-[10px] font-bold text-amber-400 block mb-1">{t.warnings}</span>
-              <ul className="space-y-0.5 text-xs text-amber-300">{result.warnings.map((w, i) => (<li key={i}>• {w}</li>))}</ul>
-            </div>
-          )}
-          {aiContext && (<details className="mt-3 text-[11px] text-zinc-500"><summary className="cursor-pointer font-bold">AI context (structured values — no external model call)</summary><pre className="mt-2 overflow-auto rounded-lg bg-zinc-950 p-3 font-mono" dir="ltr">{JSON.stringify({ provenanceLine: aiContext.provenanceLine, findings: aiContext.findings }, null, 2)}</pre></details>)}
-          <p className="text-[10px] text-zinc-500">{t.disclaimer}</p>
-          <div className="flex flex-col md:flex-row justify-between items-center pt-3 mt-3 border-t border-zinc-800 gap-3">
-            <span className="text-xs text-zinc-500 font-mono">{saveStatus}</span>
-            <button type="button" onClick={handleSave} disabled={isSaving} className="w-full md:w-auto px-5 py-2 text-xs font-bold bg-lime-500 hover:bg-lime-400 text-slate-950 rounded-lg transition disabled:opacity-50">{isSaving ? (isRtl ? 'جاري الحفظ...' : 'Saving...') : (isRtl ? 'حفظ في لوحة القيادة الحيوية (Save Snapshot)' : 'Save to Bio-Dashboard')}</button>
+          <div>
+            <label htmlFor="tool-076-specimen" className="mb-1 block text-xs font-semibold">{String(t.field_specimen)}</label>
+            <select
+              id="tool-076-specimen"
+              data-r6-field="specimen"
+              value={draft.specimen}
+              onChange={(event) => update('specimen', event.target.value as Tool076Draft['specimen'])}
+              className="w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-700"
+            >
+              <option value="">{String(t.option_select)}</option>
+              {Object.entries(SPECIMEN_KEY).map(([value, key]) => (
+                <option key={value} value={value}>{String(t[key])}</option>
+              ))}
+            </select>
+          </div>
+          <NumericField
+            field="shear"
+            labelKey="field_shear"
+            helpKey="help_shear"
+            unit={String(t.unit_shear)}
+            min={TOOL_076_FIELD_CONTRACT[3].min}
+            max={TOOL_076_FIELD_CONTRACT[3].max}
+            maxLength={TOOL_076_FIELD_CONTRACT[3].maxLength}
+            optional
+            value={draft.shear}
+            issue={issueFor('shear')}
+            t={t}
+            onChange={(value) => update('shear', value)}
+          />
+          <div>
+            <label htmlFor="tool-076-method" className="mb-1 block text-xs font-semibold">{String(t.field_method)} <span className="ms-1 text-[10px] font-normal text-zinc-500">({String(t.optional)})</span></label>
+            <input
+              id="tool-076-method"
+              data-r6-field="method"
+              type="text"
+              autoComplete="off"
+              maxLength={120}
+              value={draft.method}
+              onChange={(event) => update('method', event.target.value)}
+              className="w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-700"
+            />
+          </div>
+          <NumericField
+            field="temperature"
+            labelKey="field_temperature"
+            helpKey="help_temperature"
+            unit={String(t.unit_celsius)}
+            min={TOOL_076_FIELD_CONTRACT[4].min}
+            max={TOOL_076_FIELD_CONTRACT[4].max}
+            maxLength={TOOL_076_FIELD_CONTRACT[4].maxLength}
+            optional
+            value={draft.temperature}
+            issue={issueFor('temperature')}
+            t={t}
+            onChange={(value) => update('temperature', value)}
+          />
+          <div>
+            <label htmlFor="tool-076-measured-on" className="mb-1 block text-xs font-semibold">{String(t.field_measured_on)} <span className="ms-1 text-[10px] font-normal text-zinc-500">({String(t.optional)})</span></label>
+            <input
+              id="tool-076-measured-on"
+              data-r6-field="measuredOn"
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              maxLength={10}
+              placeholder="YYYY-MM-DD"
+              value={draft.measuredOn}
+              onChange={(event) => update('measuredOn', event.target.value)}
+              aria-invalid={issueFor('measuredOn') ? true : undefined}
+              className="w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-700"
+            />
+            {issueFor('measuredOn') ? <p className="mt-1 text-[10px] text-red-600 dark:text-red-400">{issueFor('measuredOn')}</p> : null}
+          </div>
+          <div>
+            <label htmlFor="tool-076-source" className="mb-1 block text-xs font-semibold">{String(t.field_source)} <span className="ms-1 text-[10px] font-normal text-zinc-500">({String(t.optional)})</span></label>
+            <input
+              id="tool-076-source"
+              data-r6-field="source"
+              type="text"
+              autoComplete="off"
+              maxLength={120}
+              value={draft.source}
+              onChange={(event) => update('source', event.target.value)}
+              className="w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-700"
+            />
           </div>
         </div>
-      )}
-      <div className="mt-6 pt-4 border-t border-zinc-800 flex flex-col md:flex-row justify-between items-center text-xs gap-4">
-        <a href={requireTool(neighbors.prevTool.slug).href} rel="prev" className="flex items-center gap-2 text-zinc-400 hover:text-lime-400 transition"><span>←</span><span>{isRtl ? `الأداة السابقة: ${neighbors.prevTool.titleAr}` : `Prev Tool: ${neighbors.prevTool.titleEn}`}</span></a>
-        <a href={requireTool(neighbors.nextTool.slug).href} rel="next" className="flex items-center gap-2 text-zinc-400 hover:text-lime-400 transition"><span>{isRtl ? `الأداة التالية: ${neighbors.nextTool.titleAr}` : `Next Tool: ${neighbors.nextTool.titleEn}`}</span><span>→</span></a>
+      </fieldset>
+
+      {evaluation.issues.length > 0 ? (
+        <div role="alert" className="rounded border border-red-300 p-3 text-xs text-red-700 dark:border-red-800 dark:text-red-300">
+          <p className="font-semibold">{String(t.invalid_heading)}</p>
+          <ul className="mt-1 list-inside list-disc">
+            {evaluation.issues.map((issue) => (
+              <li key={issue.field + '-' + issue.code} data-r6-issue={issue.field}>
+                {String(t[ISSUE_KEY[issue.code]])}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {run && !run.ok ? (
+        <div role="alert" className="rounded border border-amber-300 p-3 text-xs text-amber-800 dark:border-amber-800 dark:text-amber-200">
+          {String(t.pipeline_error)}
+        </div>
+      ) : null}
+
+      {result && run?.ok ? (
+        <div data-r6-result="full" className="space-y-4">
+          <div className="rounded-lg border border-zinc-300 p-4 dark:border-zinc-700">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-zinc-500">{String(t.primary_observation)}</p>
+            <p className="mt-1 text-2xl font-semibold" data-r6-hematocrit>{result.hematocrit_pct} %</p>
+            <dl className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
+              <div>
+                <dt className="text-zinc-500">{String(t.echo_total_protein)}</dt>
+                <dd data-r6-total-protein>{result.total_protein_g_dl === null ? String(t.not_provided) : result.total_protein_g_dl + ' g/dL'}</dd>
+              </div>
+              <div>
+                <dt className="text-zinc-500">{String(t.echo_hydration)}</dt>
+                <dd data-r6-hydration>{result.hydration_status === null ? String(t.not_provided) : String(t[HYDRATION_KEY[result.hydration_status]])}</dd>
+              </div>
+              <div>
+                <dt className="text-zinc-500">{String(t.echo_androgen)}</dt>
+                <dd data-r6-androgen>{result.androgen_exposure === null ? String(t.not_provided) : String(t[ANDROGEN_KEY[result.androgen_exposure]])}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="rounded-lg border border-zinc-300 p-4 dark:border-zinc-700" data-r6-measured>
+            <h2 className="text-sm font-semibold">{String(t.measured_title)}</h2>
+            {result.measured_viscosity ? (
+              <>
+                <p className="mt-1 text-xl font-semibold">
+                  {result.measured_viscosity.value} {String(t[UNIT_KEY[result.measured_viscosity.unit]])}
+                  <span className="ms-2 text-xs font-normal text-zinc-500">({String(t[SPECIMEN_KEY[result.measured_viscosity.specimen]])})</span>
+                </p>
+                <p className="mt-1 text-xs" data-r6-provenance={result.measured_viscosity.provenance_status}>
+                  {String(t.provenance_label)}: <strong>{String(t['provenance_' + result.measured_viscosity.provenance_status.toLowerCase()])}</strong>
+                </p>
+                <p className="mt-1 text-xs text-zinc-500">
+                  {result.measured_viscosity.comparison_reason === 'INCOMPLETE_MEASUREMENT_CONTEXT'
+                    ? String(t.reason_incomplete_measurement)
+                    : String(t.reason_no_interval)}
+                </p>
+                <dl className="mt-3 grid gap-2 text-[11px] sm:grid-cols-2">
+                  <div><dt className="text-zinc-500">{String(t.field_shear)}</dt><dd>{result.measured_viscosity.shear_rate_s ?? String(t.not_provided)}</dd></div>
+                  <div><dt className="text-zinc-500">{String(t.field_method)}</dt><dd>{result.measured_viscosity.method ?? String(t.not_provided)}</dd></div>
+                  <div><dt className="text-zinc-500">{String(t.field_temperature)}</dt><dd>{result.measured_viscosity.temperature_c ?? String(t.not_provided)}</dd></div>
+                  <div><dt className="text-zinc-500">{String(t.field_measured_on)}</dt><dd>{result.measured_viscosity.measured_on ?? String(t.not_provided)}</dd></div>
+                  <div><dt className="text-zinc-500">{String(t.field_source)}</dt><dd>{result.measured_viscosity.source ?? String(t.not_provided)}</dd></div>
+                </dl>
+              </>
+            ) : (
+              <p className="mt-1 text-xs text-zinc-500" data-r6-measured-missing>{String(t.measured_none)}</p>
+            )}
+          </div>
+
+          <div className="rounded-lg border border-zinc-300 p-4 dark:border-zinc-700">
+            <h2 className="text-sm font-semibold">{String(t.na_heading)}</h2>
+            <p className="mt-1 text-xs text-zinc-500">{String(t.na_intro)}</p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {naItems.map(([key, label]) => (
+                <div key={key} data-r6-na={key} className="rounded border border-zinc-200 p-2 text-xs dark:border-zinc-800">
+                  <p className="font-medium">{String(label)}</p>
+                  <p className="text-zinc-500">{String(t.na_value)} — {String(t.reason_model)}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 rounded border border-zinc-200 p-2 text-xs dark:border-zinc-800" data-r6-clinical>
+              <p className="font-medium">{String(t.clinical_assessment)}</p>
+              <p className="text-zinc-500">{result.clinical_assessment} — {String(t.reason_model)}</p>
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-zinc-300 p-4 text-xs dark:border-zinc-700">
+            <h2 className="text-sm font-semibold">{String(t.limits_title)}</h2>
+            <ul className="mt-2 list-inside list-disc space-y-1 text-zinc-600 dark:text-zinc-400">
+              <li>{String(t.limit_1)}</li>
+              <li>{String(t.limit_2)}</li>
+              <li>{String(t.limit_3)}</li>
+              <li>{String(t.limit_4)}</li>
+              <li>{String(t.limit_5)}</li>
+            </ul>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-r6-export
+              onClick={exportCsv}
+              className="rounded border border-zinc-400 px-3 py-1.5 text-xs font-semibold"
+            >
+              {String(t.button_export)}
+            </button>
+            <span className="text-[10px] text-zinc-500">{String(t.csv_local_note)}</span>
+          </div>
+          {exportError ? <p role="alert" className="text-xs text-red-600">{exportError}</p> : null}
+        </div>
+      ) : null}
+
+      <div className="text-xs text-zinc-600 dark:text-zinc-400">
+        <h2 className="text-sm font-semibold">{String(t.evidence_title)}</h2>
+        <p className="mt-1">{String(t.evidence_note)}</p>
+        <ul className="mt-1 list-inside list-disc">
+          <li><a className="underline" href="https://pubmed.ncbi.nlm.nih.gov/16830959/" target="_blank" rel="noreferrer">Rosencranz &amp; Bogen 2006</a></li>
+          <li><a className="underline" href="https://doi.org/10.1111/ejh.13594" target="_blank" rel="noreferrer">Valério de Arruda et al. 2021</a></li>
+          <li><a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6842957/" target="_blank" rel="noreferrer">Nader et al. 2019</a></li>
+          <li><a className="underline" href="https://doi.org/10.1093/clinchem/42.8.1189" target="_blank" rel="noreferrer">Rosenson et al. 1996</a></li>
+          <li><a className="underline" href="https://doi.org/10.3233/CH-1986-6510" target="_blank" rel="noreferrer">ICSH 1986</a></li>
+        </ul>
       </div>
-      <p className="mt-2 text-[10px] text-zinc-600">{tool.toolId} · v{tool.version}</p>
-    </div>
+
+      <div className="flex flex-wrap gap-3 text-xs" data-r6-cross-tools>
+        {TOOL_076_CROSS_TOOL_LINKS.map((link) => (
+          <a key={link.targetSlug} className="underline" href={toHierarchicalHref(link.targetSlug) ?? '/smarttools'}>
+            {String(t[link.labelKey])}
+          </a>
+        ))}
+      </div>
+
+      <Tool076Genius
+        result={result}
+        state={state}
+        completeCount={evaluation.completeCount}
+        t={t}
+        isRtl={isRtl}
+        onExport={exportCsv}
+        canExport={Boolean(result && run?.ok)}
+      />
+    </section>
   );
 }

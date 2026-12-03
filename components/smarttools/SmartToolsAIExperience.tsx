@@ -26,7 +26,8 @@ export default function SmartToolsAIExperience({ children }: { children: ReactNo
     && toolSlug !== 'tool-072-systemic-inflammation-calculator'
     && toolSlug !== 'tool-073-immune-system-optimizer'
 && toolSlug !== 'tool-074-blood-pressure-tracker'
-    && toolSlug !== 'tool-075-arterial-health-manager';
+    && toolSlug !== 'tool-075-arterial-health-manager'
+    && toolSlug !== 'tool-076-blood-viscosity-calculator';
 
   return (
     <AIInsightProvider>

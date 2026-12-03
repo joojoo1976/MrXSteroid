@@ -1,0 +1,253 @@
+{
+  "tool": "mrx.tool.076-blood-viscosity-calculator",
+  "preWorkCommit": "ad5a76b069e67f0491e7c11da7296e2d793bedc6",
+  "date": "2026-12-03",
+  "files": [
+    {
+      "path": "components/tools/tool-076-blood-viscosity-calculator.tsx",
+      "before": {
+        "bytes": 10408,
+        "sha256": "578C059EC976D9691F64E4B24E5AE0BDE52FF83148ABFFE80861AEEAFF72B71F"
+      },
+      "after": {
+        "bytes": 23746,
+        "sha256": "DE784A71A19689914A204938390FA57990FB7802E3E67D3265BC9B0E2D42395A"
+      },
+      "change": "MODIFIED"
+    },
+    {
+      "path": "components/tools/tool-076-blood-viscosity-calculator.genius.tsx",
+      "before": null,
+      "after": {
+        "bytes": 4776,
+        "sha256": "D3168393F4948EF34983CE82688B9F46AC3556C16CD7CDD5C53A881ED1274547"
+      },
+      "change": "ADDED"
+    },
+    {
+      "path": "components/tools/tool-076-blood-viscosity-calculator.dom.test.tsx",
+      "before": null,
+      "after": {
+        "bytes": 7013,
+        "sha256": "1F5D098F5773F552CBCE6D5172B19C30556846EB15CA6D91010092E5A6FDB5C0"
+      },
+      "change": "ADDED"
+    },
+    {
+      "path": "i18n/tool-076-blood-viscosity-calculator.json",
+      "before": {
+        "bytes": 1759,
+        "sha256": "78553E956E456632DA62CA68BDF4D8BAC88566959EACDE6B95AC554360113C7B"
+      },
+      "after": {
+        "bytes": 20231,
+        "sha256": "C4D81A504C603D37D508E85014A60121FC70580A337DDF1232B7C49FF1E99286"
+      },
+      "change": "MODIFIED"
+    },
+    {
+      "path": "lib/tools/adapters/tool-076-080-batch.test.ts",
+      "before": {
+        "bytes": 3673,
+        "sha256": "2552AFA39EB29AB1D4D49DB4FE54F7AD4B94285808A2816B06E42288886BB931"
+      },
+      "after": {
+        "bytes": 4027,
+        "sha256": "7580C537FEEF58A021BF0A0E476DAC88F9897F3AC8B611F3103AC9721200FC4C"
+      },
+      "change": "MODIFIED"
+    },
+    {
+      "path": "lib/tools/adapters/tool-076-blood-viscosity-calculator.ts",
+      "before": {
+        "bytes": 3275,
+        "sha256": "A0F0621F49830F3C883CFBE4F2F29756989BFFCB2AC2253D737E0A73A15ABC03"
+      },
+      "after": {
+        "bytes": 754,
+        "sha256": "DADDC13AA78F6C696D758C1BCA05E07BF0456311E65D43381B2200EB0EA38CA8"
+      },
+      "change": "MODIFIED"
+    },
+    {
+      "path": "lib/tools/engines/tool-076-blood-viscosity-calculator.test.ts",
+      "before": {
+        "bytes": 1261,
+        "sha256": "EE48F32256165746A453E13CB40A866382B166BD1CDF357B082AD43390BF848B"
+      },
+      "after": {
+        "bytes": 3771,
+        "sha256": "DA0AD3372BB86E2034750C9D007B74E8B4F864D4C1424EDDA7FD83849BA48C07"
+      },
+      "change": "MODIFIED"
+    },
+    {
+      "path": "lib/tools/engines/tool-076-blood-viscosity-calculator.ts",
+      "before": {
+        "bytes": 3259,
+        "sha256": "7048477492C75BBA9E8D60E0F80875EE9C697880DD4169F857D113AC7B6B3560"
+      },
+      "after": {
+        "bytes": 2937,
+        "sha256": "AC13E0EB1F18093DC470F7B1D4A487AB67CF457A64ABE0ADDC83898D04089B83"
+      },
+      "change": "MODIFIED"
+    },
+    {
+      "path": "lib/tools/schemas/tool-076-blood-viscosity-calculator.ts",
+      "before": {
+        "bytes": 1224,
+        "sha256": "1627A917DC0A3F9DEE36186BEA6C41B62AE43B49F7314DF54EB82FF0B90BE5D7"
+      },
+      "after": {
+        "bytes": 8279,
+        "sha256": "E0F8B3C96D14FA46BF8025B0B8D04E35691D7C979C815AC0920FA665ACB29B9B"
+      },
+      "change": "MODIFIED"
+    },
+    {
+      "path": "lib/tools/schemas/tool-076-blood-viscosity-calculator.test.ts",
+      "before": null,
+      "after": {
+        "bytes": 5314,
+        "sha256": "77098886F29D057B782EE73DB0B71C5556898D8094783B04B9403FF5480FC7AB"
+      },
+      "change": "ADDED"
+    },
+    {
+      "path": "lib/tools/r6/tool-076-blood-viscosity-calculator-contract.ts",
+      "before": null,
+      "after": {
+        "bytes": 13287,
+        "sha256": "40C145741873AE274A5BB521C38EFACC94072357BB70BA3258175C69D0CA3E83"
+      },
+      "change": "ADDED"
+    },
+    {
+      "path": "lib/tools/r6/tool-076-blood-viscosity-calculator-contract.test.ts",
+      "before": null,
+      "after": {
+        "bytes": 3914,
+        "sha256": "2A90BC8F28DB22FF6C029E76F6DAD9A19CBDB3551F5BA3CB202AB5983FEF97EC"
+      },
+      "change": "ADDED"
+    },
+    {
+      "path": "lib/tools/r6/tool-076-blood-viscosity-calculator-pipeline.ts",
+      "before": null,
+      "after": {
+        "bytes": 6050,
+        "sha256": "EC6477A66EB6901B0A16B2EBE51EC9A820CCFAEAF4C104292A4660D594B475F4"
+      },
+      "change": "ADDED"
+    },
+    {
+      "path": "lib/tools/r6/tool-076-blood-viscosity-calculator-pipeline.test.ts",
+      "before": null,
+      "after": {
+        "bytes": 3682,
+        "sha256": "AC15FCEA8CEA8FC639B1BAFBDC55C13CF9DA24DA7726653BF58B039ED08BAAC4"
+      },
+      "change": "ADDED"
+    },
+    {
+      "path": "lib/tools/r6/tool-076-blood-viscosity-calculator-p03.test.ts",
+      "before": null,
+      "after": {
+        "bytes": 1130,
+        "sha256": "3A69CB1F47FAAC0236D110F750A5BE1E60A11C76085ADA757B19F70E2D1C1A8B"
+      },
+      "change": "ADDED"
+    },
+    {
+      "path": "lib/tools/r6/tool-076-blood-viscosity-calculator-privacy.test.ts",
+      "before": null,
+      "after": {
+        "bytes": 2668,
+        "sha256": "05170F0B611EA9CBA3B78A835CD430F4BB108A81A907305C27BDC79DC7F4599C"
+      },
+      "change": "ADDED"
+    },
+    {
+      "path": "lib/tools/r6/tool-076-blood-viscosity-calculator-i18n.test.ts",
+      "before": null,
+      "after": {
+        "bytes": 2923,
+        "sha256": "2AD30535C4541E2D36A1FF2BFFE7F4064FED894998737A040A84485DC31523F1"
+      },
+      "change": "ADDED"
+    },
+    {
+      "path": "lib/tools/r6/manifest.ts",
+      "before": {
+        "bytes": 8444,
+        "sha256": "9F86AABC9BBDCFB887CD64E19E17C9C96E0038682C079F830CEBF1569F1F126B"
+      },
+      "after": {
+        "bytes": 8648,
+        "sha256": "245997FA6365589D21027109B41C7AE7DF647D17856ED971A020DB9B406592A0"
+      },
+      "change": "MODIFIED"
+    },
+    {
+      "path": "lib/tools/smartToolsCatalog8.ts",
+      "before": {
+        "bytes": 17919,
+        "sha256": "A3CBE1CF57316F17948DACDDF958D61397D77DB3D82CE65770D10FABC23A181E"
+      },
+      "after": {
+        "bytes": 17991,
+        "sha256": "C5C58A5F8889D06863EB39840544CFF105792AB83A6BE6F62FA5A456FCC0550F"
+      },
+      "change": "MODIFIED"
+    },
+    {
+      "path": "components/smarttools/SmartToolsAIExperience.tsx",
+      "before": {
+        "bytes": 1864,
+        "sha256": "D2E370AFA1C463FC96C558DCC88E99F7275F5929BAF9AEB819B75779EFDAAEF9"
+      },
+      "after": {
+        "bytes": 1922,
+        "sha256": "B4605CBA9A0AC76F637C30E89A1A72E95EF82E8D6320739A736D12B403E369CA"
+      },
+      "change": "MODIFIED"
+    },
+    {
+      "path": "lib/tools/registry.ts",
+      "before": {
+        "bytes": 107157,
+        "sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638"
+      },
+      "after": {
+        "bytes": 107157,
+        "sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638"
+      },
+      "change": "UNCHANGED"
+    },
+    {
+      "path": "lib/tools/categories.ts",
+      "before": {
+        "bytes": 23042,
+        "sha256": "43F6AFB05417DD8182482CDA12374DB12DB45DE86DDCFE60679FD6C62B4E2938"
+      },
+      "after": {
+        "bytes": 23042,
+        "sha256": "43F6AFB05417DD8182482CDA12374DB12DB45DE86DDCFE60679FD6C62B4E2938"
+      },
+      "change": "UNCHANGED"
+    },
+    {
+      "path": "lib/legacy-routes.ts",
+      "before": {
+        "bytes": 27187,
+        "sha256": "77AABC42C935231CA00E42690BE1576298F5CCA6D36B796B516E09F72569BECE"
+      },
+      "after": {
+        "bytes": 27187,
+        "sha256": "77AABC42C935231CA00E42690BE1576298F5CCA6D36B796B516E09F72569BECE"
+      },
+      "change": "UNCHANGED"
+    }
+  ]
+}

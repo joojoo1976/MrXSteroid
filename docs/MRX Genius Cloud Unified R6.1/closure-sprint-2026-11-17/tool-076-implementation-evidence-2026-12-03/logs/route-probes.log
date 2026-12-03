@@ -1,0 +1,10 @@
+# 2026-12-03 local production server, port 3016
+
+== canonical EN ==
+status=200 effective=http://127.0.0.1:3016/smarttools/medical-monitoring/tool-076-blood-viscosity-calculator
+== canonical AR ==
+status=200 effective=http://127.0.0.1:3016/ar/smarttools/medical-monitoring/tool-076-blood-viscosity-calculator
+== legacy ==
+status=308 redirect=http://127.0.0.1:3016/smarttools/medical-monitoring/tool-076-blood-viscosity-calculator
+== unknown control ==
+status=404
