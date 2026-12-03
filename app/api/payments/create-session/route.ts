@@ -113,6 +113,18 @@ export async function POST(req: NextRequest) {
             }
         }
 
+        if (body.userId !== undefined && body.userId !== null && typeof body.userId !== 'string') {
+            return NextResponse.json({ error: 'Invalid userId format.' }, { status: 400 });
+        }
+        const userResolution = await resolveEffectiveUserId(req, body.userId);
+        if (!userResolution.success) {
+            return NextResponse.json(
+                { error: userResolution.error },
+                { status: userResolution.status }
+            );
+        }
+
+ const effectiveUserId = userResolution.effectiveUserId;
         let tierId: TierId = body.tierId;
 
         // Support canonical product ID resolution (§60.1)
@@ -144,22 +156,13 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        // IDOR Defense: verify caller identity and forbid creating sessions for another user
-        const userResolution = await resolveEffectiveUserId(req, body.userId);
-        if (!userResolution.success) {
-            return NextResponse.json(
-                { error: userResolution.error },
-                { status: userResolution.status }
-            );
-        }
-        const effectiveUserId = userResolution.effectiveUserId;
 
         const session = await createCheckoutSession({
             tierId,
             email: body.email,
             fullName: body.fullName,
             country: body.country,
-            userId: effectiveUserId,
+ userId: effectiveUserId,
             locale: body.locale,
             quantity: body.quantity,
             shippingProviderId: body.shippingProviderId,

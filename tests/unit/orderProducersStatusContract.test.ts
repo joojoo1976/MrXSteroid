@@ -58,10 +58,10 @@ describe('Order producer status contract (static)', () => {
         expect(src).toContain("patch.payment_status = 'paid'");
     });
 
-    it('payment-receipts admin settle writes payment_status paid/failed alongside the order status', () => {
+    it('payment-receipts admin settle uses the atomic approval RPC and marks orders failed on rejection', () => {
         const src = read('app/api/admin/payment-receipts/[id]/route.ts');
-        expect(src).toContain("paymentStatus = status === 'verified' ? 'paid' : status === 'rejected' ? 'failed' : null;");
-        expect(src).toContain("orderPatch['payment_status'] = paymentStatus;");
+ expect(src).toContain(".rpc('approve_instapay_receipt'");
+ expect(src).toContain("payment_status: 'failed'");
     });
 
     it('InstaPay carries the full M1A checkout context on insert', () => {

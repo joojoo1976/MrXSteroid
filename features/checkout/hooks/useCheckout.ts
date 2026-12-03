@@ -13,6 +13,7 @@ import type { ContentStrings, Language, ProductVariant, PricingTier } from '@/sh
 import { buildCheckoutSchema } from '../lib/checkoutSchema';
 import { calculateCheckoutTotals } from '../lib/checkoutTotals';
 import { usePromoCode } from './usePromoCode';
+import { useCheckoutSubmit } from './useCheckoutSubmit';
 import { usePreferences } from '../../../context/PreferencesContext';
 
 export interface CheckoutFormData {
@@ -313,190 +314,34 @@ export const useCheckout = (options: useCheckoutOptions) => {
 
     const formattedTotal = formatAmount(finalTotal);
 
-    const onSubmit = async (data: CheckoutFormData) => {
-        const activeSelectionSignature = currentSelectionSignature;
-        if (submissionCount >= 5) {
-            setPaymentError(isAr ? "لقد تجاوزت عدد محاولات الدفع المسموح بها. يرجى المحاولة لاحقاً." : "Too many payment attempts. Please try again later.");
-            return;
-        }
-
-        setIsProcessing(true);
-        setPaymentError(null);
-        setSubmissionCount(prev => prev + 1);
-        setRedirectUrl(null);
-
-        const idempotencyKey = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
-            ? crypto.randomUUID()
-            : `mrx-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-
-        try {
-            // ── INSTAPAY: canonical manual-review flow ───────────────────────
-            // The customer uploads their transfer receipt; the server creates the
-            // Order + PaymentReceipt and queues it for admin verification.
-            // NOTE: this deliberately bypasses the legacy create-invoice path.
-            if (paymobMethod === 'instapay') {
-                if (!instapayFile) {
-                    setPaymentError(isAr ? 'يرجى رفع صورة أو ملف PDF لإيصال التحويل أولاً (مطلوب للتأكيد).' : 'Please upload your transfer receipt (image or PDF) first — required for confirmation.');
-                    setIsProcessing(false);
-                    return;
-                }
-                if (!data.phoneNumber || data.phoneNumber.trim().length < 8) {
-                    setPaymentError(isAr ? 'رقم الهاتف مطلوب لتأكيد طلب إنستاباي.' : 'A valid phone number is required for InstaPay orders.');
-                    setIsProcessing(false);
-                    return;
-                }
-
-                const result = await paymentService.submitInstaPay({
-                    receipt: instapayFile,
-                    idempotencyKey,
-                    data: {
-                        tierId: selectedTier.id,
-                        quantity: quantity ?? 1,
-                        customerName: data.fullName,
-                        email: data.email,
-                        phoneNumber: data.phoneNumber.trim(),
-                        transactionRef: instapayRef?.trim() || undefined,
-                        shippingAddress: isPhysical
-                            ? {
-                                  address: data.address,
-                                  city: data.city,
-                                  zipCode: data.zipCode,
-                                  country: 'EG',
-                              }
-                            : undefined,
-                        promoCode: promoCode?.trim() || undefined,
-                        userId: data.userId || userId || undefined,
-                        locale: isAr ? 'ar' : 'en',
-                    },
-                });
-
-                if (activeSelectionSignature !== selectionSignatureRef.current) {
-                    setIsProcessing(false);
-                    return;
-                }
-
-                if (result.success && result.orderRef) {
-                    console.log('🚀 InstaPay order recorded:', result.orderRef);
-                    setIsRedirecting(true);
-                    onInstaPaySuccess?.(result.orderRef);
-                    return;
-                }
-                throw new Error(result.error || (isAr ? 'فشل تسجيل طلب إنستاباي' : 'InstaPay submission failed'));
-            }
-
-            const integrationIdsMap: Record<PaymobMethod, number> = {
-                card: 5573815,
-                wallet: 5792309,
-                kiosk: 5792311,
-                paypal: 5792310,
-                stripe: 0,
-                instapay: 0,
-                kashier: 0,
-            };
-
-            const isStripeFlow = paymobMethod === 'stripe';
-            const activeIntegrationId = (isStripeFlow || paymobMethod === 'kashier') ? undefined : (integrationIdsMap[paymobMethod] || (isEg ? 5573815 : 5792310));
-
-            console.log('🚀 Initiating Payment Gateway Invoice...', {
-                tierId: selectedTier.id,
-                regionOption,
-                paymobMethod,
-                integrationId: activeIntegrationId,
-                country: isEg ? 'EG' : data.country,
-                email: data.email,
-                amount: finalTotal,
-            });
-
-            const result = await paymentService.createInvoice({
-                userId: data.userId || userId || '',
-                tierId: selectedTier.id as string,
-                amount: finalTotal,
-                currency: isStripeFlow ? 'USD' : (isEg ? 'EGP' : 'USD'),
-                country: isStripeFlow ? (data.country || 'US') : (isEg ? 'EG' : (data.country || 'US')),
-                email: data.email,
-                fullName: data.fullName,
-                locale: isAr ? 'ar' : 'en',
-                paymentMethod: paymobMethod,
-                integrationId: activeIntegrationId,
-                phoneNumber: data.phoneNumber || '',
-                quantity: quantity ?? 1,
-                shippingCost: selectedShipping?.price || 0,
-                discount: discountAmount,
-                idempotencyKey,
-                metadata: {
-                    tierName: selectedTier.name as string,
-                    isPhysical,
-                    lang: selectedTier.selectedLanguage,
-                    shippingCost: selectedShipping?.price || 0,
-                    shippingProvider: selectedShipping?.name,
-                    shippingProviderId: selectedShipping?.id,
-                    discount: discountAmount,
-                    promoCode,
-                    address: data.address,
-                    city: data.city,
-                    zipCode: data.zipCode,
-                    paymobMethod,
-                    integrationId: activeIntegrationId,
-                },
-            });
-
-            if (activeSelectionSignature !== selectionSignatureRef.current) {
-                setIsProcessing(false);
-                return;
-            }
-
-            // Stripe embedded flow: keep client secret for PaymentElement, no redirect
-            if (isStripeFlow && result.success && result.clientSecret) {
-                setStripeClientSecret(result.clientSecret);
-                setStripeInvoiceId(result.invoiceId || null);
-                setIsStripeReady(false);
-                setIsProcessing(false);
-                return;
-            }
-
-            // Multi-leg checkout flow: coordinator handles sequential gateway sessions
-            if (result.success && result.isMultiLeg && result.paymentLegs && result.paymentLegs.length > 1) {
-                if (typeof window !== 'undefined') {
-                    const sessionPayload = {
-                        invoiceId: result.invoiceId || '',
-                        resumeToken: result.resumeToken,
-                    };
-                    window.localStorage.setItem('mrx_active_multileg_invoice', JSON.stringify(sessionPayload));
-                    window.localStorage.setItem(`mrx_multileg_${result.invoiceId}`, JSON.stringify(result.paymentLegs));
-                }
-                setMultiLegSession({
-                    invoiceId: result.invoiceId || '',
-                    resumeToken: result.resumeToken,
-                    legs: result.paymentLegs,
-                });
-                setIsProcessing(false);
-                setIsRedirecting(false);
-                return;
-            }
-
-            if (result.success && (result.redirectUrl || result.sessionUrl)) {
-                const targetUrl = result.redirectUrl || result.sessionUrl;
-                console.log('🚀 Redirecting to Payment Gateway URL:', targetUrl);
-                setIsRedirecting(true);
-                setTimeout(() => {
-                    window.location.assign(targetUrl!);
-                }, 100);
-            } else {
-                throw new Error(result.error || (isAr ? 'فشل إنشاء عملية الدفع' : 'Payment initiation failed'));
-            }
-
-        } catch (error) {
-            if (activeSelectionSignature !== selectionSignatureRef.current) {
-                setIsProcessing(false);
-                return;
-            }
-            console.error('❌ Payment error:', error);
-            const msg = (error as Error).message;
-            setPaymentError(isAr ? (msg || "حدث خطأ أثناء بدء الدفع.") : (msg || "Error initiating payment."));
-            setIsProcessing(false);
-            setIsRedirecting(false);
-        }
-    };
+ const onSubmit = useCheckoutSubmit({
+ currentSelectionSignature,
+ submissionCount,
+ setSubmissionCount,
+ isAr,
+ paymobMethod,
+ instapayFile,
+ selectedTier,
+ quantity,
+ isPhysical,
+ instapayRef,
+ promoCode,
+ userId,
+ selectionSignatureRef,
+ setPaymentError,
+ setRedirectUrl,
+ setIsProcessing,
+ setIsRedirecting,
+ setStripeClientSecret,
+ setStripeInvoiceId,
+ setIsStripeReady,
+ setMultiLegSession,
+ onInstaPaySuccess,
+ isEg,
+ finalTotal,
+ selectedShipping,
+ discountAmount,
+ });
 
     return {
         form,

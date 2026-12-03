@@ -160,6 +160,12 @@ describe('InstaPay canonical payment chain', () => {
         expect(String(receipt.invoice_id)).not.toMatch(/^MRX-/);
     });
 
+    it('stores only a private storage reference, never a public receipt URL', async () => {
+        await submit();
+        expect(inserts.payment_receipts[0].receipt_url).toBe('storage://payment-receipts/p/receipt.png');
+        expect(String(inserts.payment_receipts[0].receipt_url)).not.toMatch(/^https?:/i);
+    });
+
     it('keeps the human MRX- reference in metadata.orderRef', async () => {
         await submit();
         const meta = inserts.payment_receipts[0].metadata as Record<string, unknown>;
@@ -192,9 +198,9 @@ describe('InstaPay canonical payment chain', () => {
         expect(inserts.orders[0].payment_status).toBe('pending');
     });
 
-    it('keeps the receipt pending_review, not verified', async () => {
+    it('queues the receipt in submitted_for_review, not a non-reviewable legacy state', async () => {
         await submit();
-        expect(inserts.payment_receipts[0].status).toBe('pending_review');
+        expect(inserts.payment_receipts[0].status).toBe('submitted_for_review');
     });
 
     it('returns the invoice id and intent id to the client', async () => {

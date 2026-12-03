@@ -73,7 +73,8 @@ describe('P1 Payment Security & Integrity Fixes', () => {
             );
             const content = fs.readFileSync(routePath, 'utf-8');
 
-            expect(content).toContain('submittedAmount < receipt.amount - 0.01');
+            expect(content).toContain('submittedMinor < expectedMinor');
+ expect(content).toContain('Submitted amount must exactly match');
             expect(content).toContain('status: 422');
             expect(content).toContain('Underpayment blocked');
         });

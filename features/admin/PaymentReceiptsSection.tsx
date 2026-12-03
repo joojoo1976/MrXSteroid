@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { adminFetch } from './adminFetch';
 
-type ReceiptStatus = 'pending_review' | 'under_review' | 'verified' | 'rejected' | 'expired';
+type ReceiptStatus = 'pending_review' | 'awaiting_payment' | 'submitted_for_review' | 'under_review' | 'approved' | 'verified' | 'rejected' | 'expired';
 
 interface PaymentReceipt {
     id: string;
@@ -51,12 +51,15 @@ interface PaymentReceipt {
 const STATUS_STYLES: Record<string, { label: string; badge: string; dot: string }> = {
     pending_review: { label: 'في انتظار المراجعة', badge: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/30', dot: 'bg-yellow-500' },
     under_review: { label: 'قيد المراجعة', badge: 'bg-blue-500/10 text-blue-400 border-blue-500/30', dot: 'bg-blue-500' },
+    approved: { label: 'تم التأكيد', badge: 'bg-green-500/10 text-green-400 border-green-500/30', dot: 'bg-green-500' },
     verified: { label: 'تم التأكيد', badge: 'bg-green-500/10 text-green-400 border-green-500/30', dot: 'bg-green-500' },
+    awaiting_payment: { label: 'في انتظار الدفع', badge: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/30', dot: 'bg-yellow-500' },
+    submitted_for_review: { label: 'في انتظار المراجعة', badge: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/30', dot: 'bg-yellow-500' },
     rejected: { label: 'مرفوض', badge: 'bg-red-500/10 text-red-400 border-red-500/30', dot: 'bg-red-500' },
     expired: { label: 'منتهي', badge: 'bg-zinc-500/10 text-zinc-400 border-zinc-500/30', dot: 'bg-zinc-500' },
 };
 
-const ALL_STATUSES: ReceiptStatus[] = ['pending_review', 'under_review', 'verified', 'rejected', 'expired'];
+const ALL_STATUSES: ReceiptStatus[] = ['awaiting_payment', 'submitted_for_review', 'under_review', 'approved', 'verified', 'rejected', 'expired'];
 
 const formatDate = (iso: string) =>
     new Intl.DateTimeFormat('en-GB', {
@@ -73,7 +76,7 @@ export const PaymentReceiptsSection: React.FC = () => {
     const [receipts, setReceipts] = useState<PaymentReceipt[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-    const [filter, setFilter] = useState<ReceiptStatus | 'all'>('pending_review');
+    const [filter, setFilter] = useState<ReceiptStatus | 'all'>('submitted_for_review');
     const [searchTerm, setSearchTerm] = useState('');
     const [selected, setSelected] = useState<PaymentReceipt | null>(null);
 
@@ -263,17 +266,28 @@ const ReviewModal: React.FC<{
     onUpdated: (r: PaymentReceipt) => void;
 }> = ({ receipt, onClose, onUpdated }) => {
     const [busy, setBusy] = useState(false);
-    const [action, setAction] = useState<'verified' | 'rejected' | ''>('');
+    const [action, setAction] = useState<'approved' | 'rejected' | ''>('');
     const [notes, setNotes] = useState('');
     const [reason, setReason] = useState('');
+    const [submittedAmount, setSubmittedAmount] = useState('');
+    const [submittedCurrency, setSubmittedCurrency] = useState(receipt.currency);
+    const [instapayReference, setInstapayReference] = useState('');
     const [error, setError] = useState('');
 
-    const isTerminal = receipt.status === 'verified' || receipt.status === 'rejected' || receipt.status === 'expired';
+    const isTerminal = receipt.status === 'approved' || receipt.status === 'verified' || receipt.status === 'rejected' || receipt.status === 'expired';
 
     const submit = async () => {
         if (!action) return;
         if (action === 'rejected' && !reason.trim()) {
             setError('سبب الرفض مطلوب / Rejection reason is required');
+            return;
+        }
+        if (action === 'approved' && (!submittedAmount || !Number.isFinite(Number(submittedAmount)) || Number(submittedAmount) <= 0)) {
+            setError('المبلغ المرصود للتحويل مطلوب وصحيح / Enter the observed transfer amount');
+            return;
+        }
+        if (action === 'approved' && !instapayReference.trim()) {
+            setError('مرجع التحويل مطلوب / Transfer reference is required');
             return;
         }
         setBusy(true);
@@ -286,6 +300,9 @@ const ReviewModal: React.FC<{
                     status: action,
                     reviewNotes: notes.trim() || undefined,
                     rejectionReason: action === 'rejected' ? reason.trim() || undefined : undefined,
+                    submittedAmount: action === 'approved' ? Number(submittedAmount) : undefined,
+                    submittedCurrency: action === 'approved' ? submittedCurrency : undefined,
+                    instapayReference: action === 'approved' ? instapayReference.trim() : undefined,
                 }),
             }
         );
@@ -333,6 +350,43 @@ const ReviewModal: React.FC<{
                     </span>
                 </div>
 
+                {action === 'approved' && (
+                    <div className="grid grid-cols-2 gap-3 mb-4">
+                        <label className="block text-[11px] font-black text-zinc-400 uppercase">
+                            المبلغ المرصود / Observed amount
+                            <input
+                                type="number"
+                                min="0.01"
+                                step="0.01"
+                                inputMode="decimal"
+                                value={submittedAmount}
+                                onChange={e => setSubmittedAmount(e.target.value)}
+                                className="mt-1 w-full bg-black/60 border border-zinc-700 rounded-xl p-3 text-xs text-zinc-200 focus:border-gold-500 outline-none"
+                            />
+                        </label>
+                        <label className="block text-[11px] font-black text-zinc-400 uppercase">
+                            العملة / Currency
+                            <select
+                                value={submittedCurrency}
+                                onChange={e => setSubmittedCurrency(e.target.value)}
+                                className="mt-1 w-full bg-black/60 border border-zinc-700 rounded-xl p-3 text-xs text-zinc-200 focus:border-gold-500 outline-none"
+                            >
+                                <option value="EGP">EGP</option>
+                                <option value="USD">USD</option>
+                            </select>
+                        </label>
+                        <label className="col-span-2 block text-[11px] font-black text-zinc-400 uppercase">
+                            مرجع التحويل / Transfer reference
+                            <input
+                                value={instapayReference}
+                                onChange={e => setInstapayReference(e.target.value)}
+                                maxLength={200}
+                                className="mt-1 w-full bg-black/60 border border-zinc-700 rounded-xl p-3 text-xs text-zinc-200 focus:border-gold-500 outline-none"
+                            />
+                        </label>
+                    </div>
+                )}
+
                 {/* Review notes */}
                 <label className="block text-[11px] font-black text-zinc-400 uppercase mb-1">ملاحظات المراجعة / Review notes</label>
                 <textarea
@@ -376,13 +430,13 @@ const ReviewModal: React.FC<{
                             className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-black transition-all ${
                                 action === 'rejected'
                                     ? 'bg-red-500/20 text-red-400 border border-red-500/40 hover:bg-red-500/30'
-                                    : action === 'verified'
+                                    : action === 'approved'
                                         ? 'bg-green-500/20 text-green-400 border border-green-500/40 hover:bg-green-500/30'
                                         : 'bg-zinc-800 text-zinc-500 border border-zinc-700'
                             }`}
                         >
-                            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : action === 'verified' ? <CheckCircle2 className="w-4 h-4" /> : action === 'rejected' ? <XCircle className="w-4 h-4" /> : null}
-                            {action === 'verified' ? 'تأكيد الدفع (تفعيل الطلب)' : action === 'rejected' ? 'رفض الإيصال (إلغاء الطلب)' : 'اختر الإجراء أولاً'}
+                            {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : action === 'approved' ? <CheckCircle2 className="w-4 h-4" /> : action === 'rejected' ? <XCircle className="w-4 h-4" /> : null}
+                            {action === 'approved' ? 'تأكيد الدفع (تفعيل الطلب)' : action === 'rejected' ? 'رفض الإيصال (إلغاء الطلب)' : 'اختر الإجراء أولاً'}
                         </button>
                     </div>
                 )}
@@ -390,7 +444,7 @@ const ReviewModal: React.FC<{
                 {/* Select action first */}
                 {!isTerminal && !action && (
                     <div className="flex flex-col sm:flex-row gap-2 mt-3">
-                        <button onClick={() => setAction('verified')} className="flex-1 px-4 py-3 rounded-xl bg-green-500/15 border border-green-500/40 text-sm font-black text-green-400 hover:bg-green-500/25">
+                        <button onClick={() => setAction('approved')} className="flex-1 px-4 py-3 rounded-xl bg-green-500/15 border border-green-500/40 text-sm font-black text-green-400 hover:bg-green-500/25">
                             ✅ موافق عليه
                         </button>
                         <button onClick={() => setAction('rejected')} className="flex-1 px-4 py-3 rounded-xl bg-red-500/15 border border-red-500/40 text-sm font-black text-red-400 hover:bg-red-500/25">

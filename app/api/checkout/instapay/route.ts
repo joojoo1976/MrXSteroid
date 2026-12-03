@@ -207,18 +207,11 @@ async function uploadReceipt(
         throw new Error('Failed to upload receipt');
     }
 
-    // Generate a temporary signed URL (1 hour) — never generate an unauthenticated publicUrl
-    const { data: signedData, error: signedError } = await supabase.storage
-        .from(RECEIPT_BUCKET)
-        .createSignedUrl(path, 60 * 60);
-
-    if (signedError || !signedData?.signedUrl) {
-        console.error('[InstaPay] Signed URL generation error:', signedError);
-        throw new Error('Failed to generate secure receipt URL');
-    }
-
-    return {
-        url: signedData.signedUrl,
+ // `payment-receipts` is private. Keep only an internal storage reference in
+ // the legacy NOT NULL receipt_url column; admins obtain a short-lived URL
+ // through /api/admin/payment-receipts/[id]/receipt after authorization.
+ return {
+ url: `storage://${RECEIPT_BUCKET}/${data.path}`,
         path: data.path,
     };
 }
@@ -558,7 +551,7 @@ export async function POST(req: NextRequest) {
                 receipt_filename: receiptFile.name,
                 receipt_mime_type: receiptFile.type,
                 receipt_size_bytes: receiptFile.size,
-                status: 'pending_review',
+                status: 'submitted_for_review',
                 metadata: {
                     orderRef,
                     invoiceId: invoice.id,

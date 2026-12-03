@@ -486,8 +486,7 @@ return { code: 'unresolved' };
                 .from('invoices')
                 .update({
                     metadata: persistedMetadata,
-                    payment_status: legVerdictRes.consolidatedStatus,
-                    updated_at: nowIso(),
+                                       updated_at: nowIso(),
                 })
                 .eq('id', invoiceId);
 

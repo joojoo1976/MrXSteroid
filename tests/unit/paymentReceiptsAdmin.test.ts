@@ -101,6 +101,32 @@ const makePatchReq = (body: unknown) =>
         body: JSON.stringify(body),
     });
 
+function configureApprovalAttempt() {
+    configTable('payment_receipts', () => ({
+        select: vi.fn(() => ({
+            eq: vi.fn(() => ({
+                maybeSingle: vi.fn(async () => ({
+                    data: {
+                        id: 'rc-1', order_id: 'o-1', status: 'under_review',
+                        payment_method: 'instapay', amount: 1150, currency: 'EGP',
+                    },
+                    error: null,
+                })),
+            })),
+        })),
+    }));
+    const rpc = vi.fn(async () => ({ data: { success: true }, error: null }));
+    (createClient as unknown as ReturnType<typeof vi.fn>).mockReturnValue({
+        from: vi.fn((table: string) => {
+            const b = tableBehaviors.get(table);
+            return b ? b() : {};
+        }),
+        rpc,
+        storage: { from: vi.fn() },
+    });
+    return rpc;
+}
+
 describe('Payment Receipts Admin API', () => {
     it('returns 401 when the caller is not an admin', async () => {
         const { requireAdmin: ra } = await import('../../server/auth/require-admin');
@@ -141,6 +167,46 @@ describe('Payment Receipts Admin API', () => {
             params: Promise.resolve({ id: 'rc-1' }),
         });
         expect(res.status).toBe(409);
+    });
+
+    it('requires the observed amount and currency before approval', async () => {
+        const rpc = configureApprovalAttempt();
+        const res = await PATCH(makePatchReq({
+            status: 'approved',
+            instapayReference: 'IP-REF-MISSING-AMOUNT',
+        }), { params: Promise.resolve({ id: 'rc-1' }) });
+
+        expect(res.status).toBe(400);
+        expect(rpc).not.toHaveBeenCalled();
+        const body = await res.json();
+        expect(body.details.submittedAmount).toBeTruthy();
+        expect(body.details.submittedCurrency).toBeTruthy();
+    });
+
+    it('rejects an underpayment before the atomic approval RPC', async () => {
+        const rpc = configureApprovalAttempt();
+        const res = await PATCH(makePatchReq({
+            status: 'approved',
+            instapayReference: 'IP-REF-UNDERPAID',
+            submittedAmount: 1149.99,
+            submittedCurrency: 'EGP',
+        }), { params: Promise.resolve({ id: 'rc-1' }) });
+
+        expect(res.status).toBe(422);
+        expect(rpc).not.toHaveBeenCalled();
+    });
+
+    it('rejects a mismatched submitted currency before the atomic approval RPC', async () => {
+        const rpc = configureApprovalAttempt();
+        const res = await PATCH(makePatchReq({
+            status: 'approved',
+            instapayReference: 'IP-REF-WRONG-CURRENCY',
+            submittedAmount: 1150,
+            submittedCurrency: 'USD',
+        }), { params: Promise.resolve({ id: 'rc-1' }) });
+
+        expect(res.status).toBe(422);
+        expect(rpc).not.toHaveBeenCalled();
     });
 
     it('approves a submitted receipt via the atomic RPC and reports the settled order', async () => {
@@ -189,6 +255,7 @@ describe('Payment Receipts Admin API', () => {
             reviewNotes: 'looks good',
             instapayReference: 'IP-REF-1',
             submittedAmount: 1150,
+            submittedCurrency: 'EGP',
         }), {
             params: Promise.resolve({ id: 'rc-1' }),
         });
@@ -201,6 +268,8 @@ describe('Payment Receipts Admin API', () => {
             p_receipt_id: 'rc-1',
             p_admin_id: 'admin-1',
             p_instapay_reference: 'IP-REF-1',
+            p_submitted_amount: 1150,
+            p_submitted_currency: 'EGP',
             p_review_notes: 'looks good',
         });
     });
@@ -241,7 +310,12 @@ describe('Payment Receipts Admin API', () => {
             storage: { from: vi.fn() },
         });
 
-        const res = await PATCH(makePatchReq({ status: 'approved', instapayReference: 'IP-REF-1' }), {
+        const res = await PATCH(makePatchReq({
+            status: 'approved',
+            instapayReference: 'IP-REF-1',
+            submittedAmount: 1150,
+            submittedCurrency: 'EGP',
+        }), {
             params: Promise.resolve({ id: 'rc-1' }),
         });
 

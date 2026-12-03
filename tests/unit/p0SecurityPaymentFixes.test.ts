@@ -50,12 +50,13 @@ describe('P0 Payment Security Fixes', () => {
         });
     });
 
-    describe('PAY-001: InstaPay Secure Receipt Storage (No getPublicUrl)', () => {
-        it('ensures app/api/checkout/instapay/route.ts uses createSignedUrl and does NOT use getPublicUrl', () => {
+    describe('PAY-001: InstaPay Secure Receipt Storage (No getPublicUrl / no signed URL persisted)', () => {
+        it('keeps only an internal private storage reference so admins mint short-lived URLs after authorization', () => {
             const filePath = path.resolve(process.cwd(), 'app/api/checkout/instapay/route.ts');
             const fileContent = fs.readFileSync(filePath, 'utf-8');
 
-            expect(fileContent).toContain('createSignedUrl(path, 60 * 60)');
+            expect(fileContent).toContain('storage://${RECEIPT_BUCKET}/${data.path}');
+ expect(fileContent).not.toContain('createSignedUrl(');
             expect(fileContent).not.toContain('.getPublicUrl(');
         });
     });
