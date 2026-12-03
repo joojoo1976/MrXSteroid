@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "package": "batch37-discovery-2026-12-03",
+  "toolId": "mrx.tool-079-fat-metabolism-calculator",
+  "toolSlug": "tool-079-fat-metabolism-calculator",
+  "baseline": {
+    "commit": "dcc58096ce64c4315efcd080d23e76012bfa4d95",
+    "tree": "a82731387d7452595703a950faf4bb0a763fa214",
+    "capturedAt": "2026-12-03",
+    "mode": "read-only discovery; no source edits, resets or reconstruction"
+  },
+  "short": "tool-079",
+  "batch": "B18",
+  "gate": "Batch 17 accepted",
+  "highRisk": true,
+  "sourceCopiesDirectory": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-079-r0-source",
+  "files": [
+    {
+      "role": "component",
+      "path": "components/tools/tool-079-fat-metabolism-calculator.tsx",
+      "bytes": 12030,
+      "lines": 164,
+      "sha256": "9765EC16062E91EF0A2ED8DA578F3F151937AC1BA75E6E72C931119F29B6B71A"
+    },
+    {
+      "role": "engine",
+      "path": "lib/tools/engines/tool-079-fat-metabolism-calculator.ts",
+      "bytes": 3304,
+      "lines": 98,
+      "sha256": "958643F8856AF38F6EF7A77A8A160719F9DF4D8B7FC69763E23C5F4F62D14330"
+    },
+    {
+      "role": "engine-test",
+      "path": "lib/tools/engines/tool-079-fat-metabolism-calculator.test.ts",
+      "bytes": 1069,
+      "lines": 32,
+      "sha256": "246A11064F5A8299544933F5D079BE00BEFA6DA2D048F97F12ED1467D4F50B5F"
+    },
+    {
+      "role": "schema",
+      "path": "lib/tools/schemas/tool-079-fat-metabolism-calculator.ts",
+      "bytes": 1369,
+      "lines": 41,
+      "sha256": "693BCADA6109DF49F7C1DB6EB8156ECDF83EE73AD491374BC35BACA020D020FE"
+    },
+    {
+      "role": "adapter",
+      "path": "lib/tools/adapters/tool-079-fat-metabolism-calculator.ts",
+      "bytes": 3272,
+      "lines": 101,
+      "sha256": "D20DDAA834CA7258A5FCEE79DD673CB8985A5DE9EB56A5175DF9781AF9DA4F50"
+    },
+    {
+      "role": "i18n",
+      "path": "i18n/tool-079-fat-metabolism-calculator.json",
+      "bytes": 2064,
+      "lines": 33,
+      "sha256": "B647FE656AA941B3326E70D469E58966F576DE7F81B47334D3FC223C782BA3CE"
+    },
+    {
+      "role": "flat-route",
+      "path": "app/smarttools/tool-079-fat-metabolism-calculator/page.tsx",
+      "bytes": 377,
+      "lines": 10,
+      "sha256": "072F0FBE64469F5F2365148D664ABEA8F87919C780AFC320524CFBC0A352ECAE"
+    },
+    {
+      "role": "registry",
+      "path": "lib/tools/registry.ts",
+      "bytes": 107157,
+      "lines": 511,
+      "sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638"
+    },
+    {
+      "role": "categories",
+      "path": "lib/tools/categories.ts",
+      "bytes": 23042,
+      "lines": 387,
+      "sha256": "43F6AFB05417DD8182482CDA12374DB12DB45DE86DDCFE60679FD6C62B4E2938"
+    },
+    {
+      "role": "catalog8",
+      "path": "lib/tools/smartToolsCatalog8.ts",
+      "bytes": 17991,
+      "lines": 36,
+      "sha256": "C5C58A5F8889D06863EB39840544CFF105792AB83A6BE6F62FA5A456FCC0550F"
+    },
+    {
+      "role": "legacy-routes",
+      "path": "lib/legacy-routes.ts",
+      "bytes": 27187,
+      "lines": 378,
+      "sha256": "77AABC42C935231CA00E42690BE1576298F5CCA6D36B796B516E09F72569BECE"
+    },
+    {
+      "role": "r6-manifest",
+      "path": "lib/tools/r6/manifest.ts",
+      "bytes": 8648,
+      "lines": 204,
+      "sha256": "245997FA6365589D21027109B41C7AE7DF647D17856ED971A020DB9B406592A0"
+    },
+    {
+      "role": "ai-experience",
+      "path": "components/smarttools/SmartToolsAIExperience.tsx",
+      "bytes": 1922,
+      "lines": 42,
+      "sha256": "B4605CBA9A0AC76F637C30E89A1A72E95EF82E8D6320739A736D12B403E369CA"
+    },
+    {
+      "role": "generic-route",
+      "path": "app/smarttools/[category]/[tool]/page.tsx",
+      "bytes": 6036,
+      "lines": 129,
+      "sha256": "351E7CBEA48F863AFB0305CFFB3E950E814F91C00319B4CEBDA982AF8026F4C3"
+    }
+  ],
+  "sourceCopies": [
+    {
+      "role": "component",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-079-r0-source/component-tool-tool-079.tsx",
+      "bytes": 12030,
+      "sha256": "9765EC16062E91EF0A2ED8DA578F3F151937AC1BA75E6E72C931119F29B6B71A",
+      "originalSha256": "9765EC16062E91EF0A2ED8DA578F3F151937AC1BA75E6E72C931119F29B6B71A",
+      "match": true
+    },
+    {
+      "role": "engine",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-079-r0-source/engine-tool-tool-079.ts",
+      "bytes": 3304,
+      "sha256": "958643F8856AF38F6EF7A77A8A160719F9DF4D8B7FC69763E23C5F4F62D14330",
+      "originalSha256": "958643F8856AF38F6EF7A77A8A160719F9DF4D8B7FC69763E23C5F4F62D14330",
+      "match": true
+    },
+    {
+      "role": "engine-test",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-079-r0-source/engine-test-tool-tool-079.test.ts",
+      "bytes": 1069,
+      "sha256": "246A11064F5A8299544933F5D079BE00BEFA6DA2D048F97F12ED1467D4F50B5F",
+      "originalSha256": "246A11064F5A8299544933F5D079BE00BEFA6DA2D048F97F12ED1467D4F50B5F",
+      "match": true
+    },
+    {
+      "role": "schema",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-079-r0-source/schema-tool-tool-079.ts",
+      "bytes": 1369,
+      "sha256": "693BCADA6109DF49F7C1DB6EB8156ECDF83EE73AD491374BC35BACA020D020FE",
+      "originalSha256": "693BCADA6109DF49F7C1DB6EB8156ECDF83EE73AD491374BC35BACA020D020FE",
+      "match": true
+    },
+    {
+      "role": "adapter",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-079-r0-source/adapter-tool-tool-079.ts",
+      "bytes": 3272,
+      "sha256": "D20DDAA834CA7258A5FCEE79DD673CB8985A5DE9EB56A5175DF9781AF9DA4F50",
+      "originalSha256": "D20DDAA834CA7258A5FCEE79DD673CB8985A5DE9EB56A5175DF9781AF9DA4F50",
+      "match": true
+    },
+    {
+      "role": "i18n",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-079-r0-source/i18n-tool-tool-079.json",
+      "bytes": 2064,
+      "sha256": "B647FE656AA941B3326E70D469E58966F576DE7F81B47334D3FC223C782BA3CE",
+      "originalSha256": "B647FE656AA941B3326E70D469E58966F576DE7F81B47334D3FC223C782BA3CE",
+      "match": true
+    },
+    {
+      "role": "flat-route",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-079-r0-source/route-tool-tool-079-page.tsx",
+      "bytes": 377,
+      "sha256": "072F0FBE64469F5F2365148D664ABEA8F87919C780AFC320524CFBC0A352ECAE",
+      "originalSha256": "072F0FBE64469F5F2365148D664ABEA8F87919C780AFC320524CFBC0A352ECAE",
+      "match": true
+    },
+    {
+      "role": "generic-route",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-079-r0-source/route-shell-page.tsx",
+      "bytes": 6036,
+      "sha256": "351E7CBEA48F863AFB0305CFFB3E950E814F91C00319B4CEBDA982AF8026F4C3",
+      "originalSha256": "351E7CBEA48F863AFB0305CFFB3E950E814F91C00319B4CEBDA982AF8026F4C3",
+      "match": true
+    }
+  ],
+  "allCopiesMatch": true,
+  "presence": {
+    "component": true,
+    "engine": true,
+    "schema": true,
+    "adapter": true,
+    "toolI18n": true,
+    "flatRedirectRoute": true,
+    "genericDynamicRoute": true,
+    "dedicatedCanonicalCategoryRoute": false,
+    "r6Contract": false,
+    "r6Pipeline": false,
+    "r6ManifestExemption": false,
+    "r6OwnBoxes": false
+  },
+  "baselineTests": {
+    "command": "npx vitest run lib/tools/engines/tool-077... lib/tools/engines/tool-078... lib/tools/engines/tool-079... lib/tools/adapters/tool-076-080-batch.test.ts --reporter=verbose",
+    "result": "4 files / 11 tests PASS",
+    "log": "artifacts/logs/r0-focused-tests.log",
+    "typecheck": "npx tsc --noEmit exit 0",
+    "typecheckLog": "artifacts/logs/r0-tsc.log"
+  }
+}

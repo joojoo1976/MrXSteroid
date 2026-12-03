@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "package": "batch37-discovery-2026-12-03",
+  "baseline": {
+    "commit": "dcc58096ce64c4315efcd080d23e76012bfa4d95",
+    "tree": "a82731387d7452595703a950faf4bb0a763fa214"
+  },
+  "execution": {
+    "discoveryWorktree": "E:\\MrXSteroid-worktrees\\batch37-discovery-2026-12-03",
+    "testWorktree": "E:\\MrXSteroid-worktrees\\tool076-build",
+    "reason": "discovery worktree intentionally has no node_modules; tests run in the populated sibling after all six 077-079 component/engine files matched by SHA-256"
+  },
+  "commands": [
+    {
+      "id": "R0-TEST",
+      "command": "npx vitest run lib/tools/engines/tool-077-nitric-oxide-optimizer.test.ts lib/tools/engines/tool-078-endothelial-health-manager.test.ts lib/tools/engines/tool-079-fat-metabolism-calculator.test.ts lib/tools/adapters/tool-076-080-batch.test.ts --reporter=verbose",
+      "exitCode": 0,
+      "result": "4 files / 11 tests PASS",
+      "log": "artifacts/logs/r0-focused-tests.log"
+    },
+    {
+      "id": "R0-TSC",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0,
+      "result": "no diagnostics",
+      "log": "artifacts/logs/r0-tsc.log"
+    }
+  ],
+  "sourceHashVerification": {
+    "files": 6,
+    "allMatch": true,
+    "scope": [
+      "components/tools/tool-077-nitric-oxide-optimizer.tsx",
+      "components/tools/tool-078-endothelial-health-manager.tsx",
+      "components/tools/tool-079-fat-metabolism-calculator.tsx",
+      "lib/tools/engines/tool-077-nitric-oxide-optimizer.ts",
+      "lib/tools/engines/tool-078-endothelial-health-manager.ts",
+      "lib/tools/engines/tool-079-fat-metabolism-calculator.ts"
+    ]
+  },
+  "limitations": [
+    "focused baseline only",
+    "not a full-repository green claim",
+    "not E4/E5",
+    "no source changes"
+  ]
+}
