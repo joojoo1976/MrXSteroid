@@ -1,0 +1,77 @@
+{
+  "tool": "mrx.tool.074-blood-pressure-tracker",
+  "baseline": "d0e64696e9921bfc46d6460ad44aaea3c46607cb",
+  "captured_at": "2026-12-02T23:03:49.214Z",
+  "files": [
+    {
+      "file": "components/tools/tool-074-blood-pressure-tracker.tsx",
+      "bytes": 9886,
+      "sha256": "D080C520F5651706B7A4D3F149CE5F62352560705BA30D263CDE2879CCAB72FF"
+    },
+    {
+      "file": "components/tools/tool-074-blood-pressure-tracker.dom.test.tsx",
+      "bytes": 2416,
+      "sha256": "F20550D62CA5A7CA1748238659185D62BB579C884470FA9540C3E9BFC010746D"
+    },
+    {
+      "file": "lib/tools/engines/tool-074-blood-pressure-tracker.ts",
+      "bytes": 2439,
+      "sha256": "B1D02B5909C0770828F18C20B749357F8C8183384E67978E696CFAD454981DA7"
+    },
+    {
+      "file": "lib/tools/engines/tool-074-blood-pressure-tracker.test.ts",
+      "bytes": 2638,
+      "sha256": "831AB87EE0B573FD33984FEE4716B5C14284F5343EC5078C95A815B4C3C73E35"
+    },
+    {
+      "file": "lib/tools/schemas/tool-074-blood-pressure-tracker.ts",
+      "bytes": 1411,
+      "sha256": "03DA951A4022DCED7BD9672D9B7C30F87F097FD34DDB3645724981145931F55A"
+    },
+    {
+      "file": "lib/tools/adapters/tool-074-blood-pressure-tracker.ts",
+      "bytes": 3240,
+      "sha256": "44D90A54A9A2BB2DA93F020606CAE004DFC753126BA0D25C8ED13C26264CEFDE"
+    },
+    {
+      "file": "i18n/tool-074-blood-pressure-tracker.json",
+      "bytes": 4299,
+      "sha256": "70882B15954B34AF80F2D5C2FE21412703249721D9912F5B3C16CC8CDFB0FF89"
+    },
+    {
+      "file": "lib/tools/registry.ts",
+      "bytes": 107157,
+      "sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638"
+    },
+    {
+      "file": "lib/tools/categories.ts",
+      "bytes": 23042,
+      "sha256": "43F6AFB05417DD8182482CDA12374DB12DB45DE86DDCFE60679FD6C62B4E2938"
+    },
+    {
+      "file": "lib/tools/smartToolsCatalog7.ts",
+      "bytes": 18552,
+      "sha256": "4BE497B22F7BE35682FDF0872A486D4572648643751AD3F898EBE4507C670BA1"
+    },
+    {
+      "file": "lib/legacy-routes.ts",
+      "bytes": 27187,
+      "sha256": "77AABC42C935231CA00E42690BE1576298F5CCA6D36B796B516E09F72569BECE"
+    },
+    {
+      "file": "lib/tools/r6/manifest.ts",
+      "bytes": 7918,
+      "sha256": "BE310DD764B3BD7F5A4F4B05442BF0DDC99B9507BB3A6616087C02B7073AF81C"
+    },
+    {
+      "file": "components/smarttools/SmartToolsAIExperience.tsx",
+      "bytes": 1760,
+      "sha256": "3DFC50824A7664DAB779C7419643AAB9B0459CFD28B1F27B2232EBC43069FBE7"
+    },
+    {
+      "file": "app/smarttools/tool-074-blood-pressure-tracker/page.tsx",
+      "bytes": 374,
+      "sha256": "72EE7B6526244C4F45C4673BF0AA07878532A304C00EC4D4E00352508956EA42"
+    }
+  ]
+}

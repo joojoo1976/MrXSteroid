@@ -1,0 +1,16 @@
+field,value
+tool_id,mrx.tool.074-blood-pressure-tracker
+systolic_mmhg,181
+diastolic_mmhg,121
+category,severe-range
+mean_arterial_pressure_mmhg,141
+pulse_pressure_mmhg,60
+follow_up_needed,yes
+diagnosis,NOT_AVAILABLE
+clinical_assessment,NOT_AVAILABLE
+emergency_determination,NOT_AVAILABLE
+reference_range,NOT_AVAILABLE
+confidence,NOT_ASSESSED
+data_quality,not_assessed
+claims_suppressed,8
+calculated_at,2026-12-03T00:37:27.307Z

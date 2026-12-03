@@ -1,0 +1,49 @@
+﻿{
+    "tool":  "mrx.tool.074-blood-pressure-tracker",
+    "base":  "http://127.0.0.1:3474",
+    "cases":  [
+                  {
+                      "name":  "canonical-en",
+                      "path":  "/smarttools/medical-monitoring/tool-074-blood-pressure-tracker",
+                      "status":  200,
+                      "expected":  200,
+                      "location":  null,
+                      "pass":  true
+                  },
+                  {
+                      "name":  "canonical-ar",
+                      "path":  "/ar/smarttools/medical-monitoring/tool-074-blood-pressure-tracker",
+                      "status":  200,
+                      "expected":  200,
+                      "location":  null,
+                      "pass":  true
+                  },
+                  {
+                      "name":  "legacy-en",
+                      "path":  "/smarttools/tool-074-blood-pressure-tracker",
+                      "status":  308,
+                      "expected":  308,
+                      "location":  "/smarttools/medical-monitoring/tool-074-blood-pressure-tracker",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "legacy-ar",
+                      "path":  "/ar/smarttools/tool-074-blood-pressure-tracker",
+                      "status":  308,
+                      "expected":  308,
+                      "location":  "/smarttools/medical-monitoring/tool-074-blood-pressure-tracker",
+                      "pass":  true
+                  },
+                  {
+                      "name":  "next-tool",
+                      "path":  "/smarttools/medical-monitoring/tool-075-arterial-health-manager",
+                      "status":  200,
+                      "expected":  200,
+                      "location":  null,
+                      "pass":  true
+                  }
+              ],
+    "passed":  5,
+    "total":  5,
+    "exit":  0
+}
