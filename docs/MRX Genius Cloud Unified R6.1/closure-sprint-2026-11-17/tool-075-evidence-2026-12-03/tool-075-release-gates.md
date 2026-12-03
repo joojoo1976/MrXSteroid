@@ -10,6 +10,7 @@
 | E5 deployed preview + production observation | **BLOCKED** | no authorized deployment | cannot release |
 | D-C4 legal/source pack | **BLOCKED** | sources cited; no legal sign-off | cannot release public claims |
 | W18 History/Rating decision | **PENDING** | no owner decision; surfaces absent | default remains absent |
+| GitHub Pages docs build | **FAIL_BASELINE** | baseline `27dadc89` and post-merge run both fail at pre-existing R5 doc; Tool 075 marker fixed | not E5; cannot be called green |
 | Owner release acceptance | **BLOCKED** | no acceptance | **NOT RELEASED** |
 
 ## Release statement

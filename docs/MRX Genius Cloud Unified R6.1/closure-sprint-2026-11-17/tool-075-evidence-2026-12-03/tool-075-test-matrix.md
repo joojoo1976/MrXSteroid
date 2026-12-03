@@ -31,6 +31,7 @@ Command: see `logs/focused.log`. Result: **10 files, 76/76 passed, 0 failed**.
 | Production build | `npm run build` | exit 0; route present | `logs/build.log` |
 | Routes | route-check script | 6/6 | `artifacts/tool-075-route-check.json` |
 | Full suite | `npx vitest run` | 54 failed / 7454 passed / 5 skipped; 0 Tool 075 failures | `logs/full-suite.log`; `tool-075-regression-diff.md` |
+| GitHub Pages docs workflow | GitHub Actions | post-merge **FAIL_BASELINE**; Tool 075 marker fixed, remaining R5 failure matches baseline | `tool-075-merge-verification.md` |
 
 ## Full-suite caveat
 
