@@ -116,6 +116,9 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
 // arterial-risk/stiffness/lipid/diagnosis/emergency panels; the generic shell
 // would duplicate them and add an AI explainer outside the no-transfer scope.
 'tool-075-arterial-health-manager',
+  // Tool 076 renders its own descriptive GENIUS-12 boxes with explicit N/A
+  // clinical, score, band and synthetic-cP panels; the shell must not duplicate them.
+  'tool-076-blood-viscosity-calculator',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;
