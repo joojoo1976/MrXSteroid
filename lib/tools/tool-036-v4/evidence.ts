@@ -162,6 +162,7 @@ const AR_GROUP: Readonly<Record<EvidenceDomain, { en: string; ar: string }>> = {
   nutrition: { en: 'Nutrition evidence', ar: 'أدلة التغذية' },
   training: { en: 'Training evidence', ar: 'أدلة التدريب' },
   governance: { en: 'Governance and reporting', ar: 'الحوكمة والإبلاغ' },
+  contract: { en: 'Contract claim inventory (suppressed)', ar: 'سجل ادعاءات العقد (موقوف)' },
 };
 
 export const TOOL_036_EVIDENCE = buildUniversalEvidencePack({

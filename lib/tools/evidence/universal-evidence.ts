@@ -75,6 +75,10 @@ export interface EvidenceClaim {
   confidence: EvidenceConfidence;
   uncertaintyEn: string;
   uncertaintyAr: string;
+  /** Recorded but never evaluated or used by the engine or the UI. */
+  suppressed?: boolean;
+  /** Contract status for a suppressed claim. */
+  status?: string;
 }
 
 export type EvidenceDomain =
@@ -86,7 +90,8 @@ export type EvidenceDomain =
   | 'nutrition'
   | 'training'
   | 'monitoring'
-  | 'governance';
+  | 'governance'
+  | 'contract';
 
 export interface EvidenceGroup {
   domain: EvidenceDomain;
@@ -148,6 +153,10 @@ const SOURCES: readonly TrustedSource[] = [
   { id: 'merck-vaccine', titleEn: 'Merck Manual — vaccine administration', titleAr: 'دليل ميرك — إعطاء اللقاحات', publisherEn: 'Merck Manuals', publisherAr: 'دليل ميرك', url: 'https://www.merckmanuals.com/professional/infectious-diseases/immunization/vaccine-administration', year: '2024', kind: 'reference', tier: 'B', accessedAt: UNIVERSAL_REVIEWED_AT, scopeEn: 'Professional reference on vaccine route and site technique.', scopeAr: 'مرجع مهني عن طريق إعطاء اللقاح وتقنية الموقع.' },
   { id: 'drugbank', titleEn: 'DrugBank', titleAr: 'DrugBank', publisherEn: 'DrugBank', publisherAr: 'DrugBank', url: 'https://go.drugbank.com/', year: '2025', kind: 'reference', tier: 'B', accessedAt: UNIVERSAL_REVIEWED_AT, scopeEn: 'Drug monograph index; secondary to the approved label.', scopeAr: 'فهرس أدوية؛ ثانوي بالنسبة للملصق المعتمد.' },
   { id: 'nlm-bookshelf', titleEn: 'NCBI Bookshelf', titleAr: 'NCBI Bookshelf', publisherEn: 'US National Library of Medicine', publisherAr: 'المكتبة الوطنية الأمريكية للطب', url: 'https://www.ncbi.nlm.nih.gov/books/', year: '2025', kind: 'reference', tier: 'B', accessedAt: UNIVERSAL_REVIEWED_AT, scopeEn: 'Biomedical books and reviews; check the edition and date.', scopeAr: 'كتب ومراجعات طبية حيوية؛ تحقق من الإصدار والتاريخ.' },
+ { id: 'aha-acc-2017-bp', titleEn: '2017 ACC/AHA guideline for high blood pressure in adults', titleAr: 'دليل ACC/AHA لعام 2017 لضغط الدم المرتفع عند البالغين', publisherEn: 'American College of Cardiology / American Heart Association', publisherAr: 'الكلية الأمريكية لأمراض القلب / جمعية القلب الأمريكية', url: 'https://www.ahajournals.org/doi/10.1161/HYP.0000000000000065', year: '2018', kind: 'guideline', tier: 'A', accessedAt: UNIVERSAL_REVIEWED_AT, scopeEn: 'Adult blood-pressure categories and measurement definitions used by the engine.', scopeAr: 'فئات ضغط الدم عند البالغين وتعريفات القياس المستخدمة في المحرك.' },
+ { id: 'cdc-high-blood-pressure', titleEn: 'High blood pressure — about', titleAr: 'ضغط الدم المرتفع — نظرة عامة', publisherEn: 'US Centers for Disease Control and Prevention', publisherAr: 'مراكز السيطرة على الأمراض والوقاية منها الأمريكية', url: 'https://www.cdc.gov/high-blood-pressure/about/index.html', year: '2025', kind: 'guideline', tier: 'A', accessedAt: UNIVERSAL_REVIEWED_AT, scopeEn: 'Population-level blood-pressure categories, measurement, and follow-up education.', scopeAr: 'تعليم فئات ضغط الدم والقياس والمتابعة على مستوى السكان.' },
+ { id: 'nice-hypertension', titleEn: 'Hypertension in adults: diagnosis and management (NG136)', titleAr: 'ارتفاع ضغط الدم عند البالغين: التشخيص والتدبير (NG136)', publisherEn: 'National Institute for Health and Care Excellence', publisherAr: 'المعهد الوطني للصحة والتميز في الرعاية', url: 'https://www.nice.org.uk/guidance/ng136', year: '2023', kind: 'guideline', tier: 'A', accessedAt: UNIVERSAL_REVIEWED_AT, scopeEn: 'Clinical measurement, confirmation, and management principles for adult hypertension.', scopeAr: 'مبادئ القياس السريري والتأكيد والتدبير لارتفاع ضغط الدم عند البالغين.' },
+ { id: 'statpearls-mean-arterial-pressure', titleEn: 'Physiology, Mean Arterial Pressure', titleAr: 'الفسيولوجيا: الضغط الشرياني المتوسط', publisherEn: 'NCBI Bookshelf / StatPearls', publisherAr: 'NCBI Bookshelf / StatPearls', url: 'https://www.ncbi.nlm.nih.gov/books/NBK538232/', year: '2023', kind: 'peer_review', tier: 'B', accessedAt: UNIVERSAL_REVIEWED_AT, scopeEn: 'Definition and arithmetic approximation of mean arterial pressure.', scopeAr: 'تعريف الضغط الشرياني المتوسط وتقريبه الحسابي.' },
 ];
 
 export const TRUSTED_SOURCES: readonly TrustedSource[] = SOURCES;

@@ -117,7 +117,12 @@ export default async function ToolPage({
           toolTitleEn={entry.titleEn}
           toolTitleAr={entry.titleAr}
           categorySlug={cat.slug}
-          pack={getToolEvidencePack(entry.slug)}
+          pack={getToolEvidencePack(entry.slug, {
+  toolId: entry.slug,
+  toolTitleEn: entry.titleEn,
+  toolTitleAr: entry.titleAr,
+  categorySlug: cat.slug,
+ })}
         />
         {r6 && <R6Progress index={r6.index} total={r6.total} locale={locale} />}
         <nav className="mt-8 flex items-center justify-between text-sm" aria-label={isAr ? 'التنقل بين الأدوات' : 'Tool navigation'}>

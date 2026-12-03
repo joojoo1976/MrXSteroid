@@ -37,6 +37,7 @@ const DOMAIN_ORDER: readonly EvidenceDomain[] = [
   'nutrition',
   'training',
   'governance',
+  'contract',
 ];
 
 const DOMAIN_TITLE: Readonly<Record<EvidenceDomain, { en: string; ar: string }>> = {
@@ -49,6 +50,7 @@ const DOMAIN_TITLE: Readonly<Record<EvidenceDomain, { en: string; ar: string }>>
   nutrition: { en: 'Nutrition evidence', ar: 'أدلة التغذية' },
   training: { en: 'Training evidence', ar: 'أدلة التدريب' },
   governance: { en: 'Governance and reporting', ar: 'الحوكمة والإبلاغ' },
+  contract: { en: 'Contract claim inventory (suppressed)', ar: 'سجل ادعاءات العقد (موقوف)' },
 };
 
 const KIND_LABEL: Readonly<Record<TrustedSource['kind'], { en: string; ar: string }>> = {
@@ -96,6 +98,10 @@ export function UniversalEvidencePanel({
   const evidence = pack ?? buildUniversalEvidencePack({ toolId, toolTitleEn, toolTitleAr, categorySlug });
   const level = evidenceLevelDefinition(evidence.verification.evidenceLevel);
   const stats = sourceCompleteness(evidence);
+ const suppressedClaims = evidence.claims.filter((claim) => claim.suppressed === true).length;
+ const unresolvedClaims = evidence.claims.filter(
+ (claim) => claim.suppressed !== true && claimSources(claim, evidence.sources).length === 0,
+ ).length;
   const headingId = safeAnchorId(toolId) + '-heading';
   const toolTitle = isAr ? evidence.toolTitleAr : evidence.toolTitleEn;
   const groups = DOMAIN_ORDER
@@ -191,13 +197,20 @@ export function UniversalEvidencePanel({
                   : 'No claim-level health claims are registered for this tool yet. The sources below are category references, not a citation for every sentence in the interface.'}
               </p>
             ) : null}
-            {stats.claimsWithoutSources > 0 ? (
-              <p className="mt-2 rounded-lg border border-rose-300 bg-rose-50 p-2 text-xs leading-6 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
-                {isAr
-                  ? 'تحذير: ' + stats.claimsWithoutSources + ' ادعاء بلا مصدر مطابق. يظهر كـ NOT_VERIFIED ولا يُعامَل كدليل.'
-                  : 'Warning: ' + stats.claimsWithoutSources + ' claim(s) have no matching source. They are shown as NOT_VERIFIED, not as evidence.'}
-              </p>
-            ) : null}
+            {unresolvedClaims > 0 ? (
+ <p className="mt-2 rounded-lg border border-rose-300 bg-rose-50 p-2 text-xs leading-6 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
+ {isAr
+ ? 'تحذير: ' + unresolvedClaims + ' ادعاء بلا مصدر مطابق. يظهر كـ NOT_VERIFIED ولا يُعامَل كدليل.'
+ : 'Warning: ' + unresolvedClaims + ' claim(s) have no matching source. They are shown as NOT_VERIFIED, not as evidence.'}
+ </p>
+ ) : null}
+ {suppressedClaims > 0 ? (
+ <p className="mt-2 rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+ {isAr
+ ? suppressedClaims + ' ادعاءً موقوفًا من عقد الأداة معروض للشفافية فقط، ولا يُستخدم في المحرك ولا يُعد دليلًا.'
+ : suppressedClaims + ' suppressed contract claim(s) are listed for transparency only. They are not used by the engine and are not evidence.'}
+ </p>
+ ) : null}
             <p className="mt-2 text-xs leading-6 text-zinc-600 dark:text-zinc-400">
               {isAr
                 ? 'درجة المصدر لا تعني أن كل جملة فيه صحيحة؛ تعني نوع المصدر وطبقته.'
@@ -291,13 +304,15 @@ export function UniversalEvidencePanel({
                   </h3>
                   <ul className="mt-2 space-y-2">
                     {group.claims.map((claim) => (
-                      <li key={claim.id} data-testid="evidence-claim" data-claim-id={claim.id} className="rounded-lg border border-zinc-200 p-3 dark:border-zinc-800">
+                      <li key={claim.id} data-testid="evidence-claim" data-claim-id={claim.id} data-suppressed={claim.suppressed ? 'true' : 'false'} className="rounded-lg border border-zinc-200 p-3 dark:border-zinc-800">
                         <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
                           <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">{claim.id}</span>
                           <span className={CONFIDENCE_CLASS[claim.confidence] + ' rounded-full border px-2 py-0.5'}>
                             {isAr ? 'الثقة:' : 'Confidence:'} {claim.confidence}
                           </span>
-                          {claimSources(claim, evidence.sources).length === 0 ? (
+                          {claim.suppressed ? (
+ <span className="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">SUPPRESSED</span>
+ ) : claimSources(claim, evidence.sources).length === 0 ? (
                             <span className="rounded-full border border-rose-300 bg-rose-50 px-2 py-0.5 text-rose-800 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300">NOT_VERIFIED</span>
                           ) : null}
                         </div>
@@ -310,6 +325,13 @@ export function UniversalEvidencePanel({
                           <span className="font-semibold">{isAr ? 'عدم اليقين:' : 'Uncertainty:'}</span>{' '}
                           {isAr ? claim.uncertaintyAr : claim.uncertaintyEn}
                         </p>
+ {claim.suppressed ? (
+ <p className="mt-1 text-xs leading-6 text-amber-800 dark:text-amber-300">
+ {isAr
+ ? 'هذا الادعاء مسجّل في عقد الأداة لكنه موقوف، ولا يُستخدم في المحرك ولا في الواجهة، ولا يُعد دليلًا.'
+ : 'This claim is recorded in the tool contract but suppressed. It is not used by the engine or the UI, and it is not evidence.'}
+ </p>
+ ) : null}
                         <ul className="mt-2 flex flex-wrap gap-2 text-xs">
                           {claimSources(claim, evidence.sources).map((source) => {
                             const href = sourceHref(source);
