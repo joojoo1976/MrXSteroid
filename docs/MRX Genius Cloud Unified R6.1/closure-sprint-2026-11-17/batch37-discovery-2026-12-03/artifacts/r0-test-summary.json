@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "package": "batch37-discovery-2026-12-03",
+  "command": "npx vitest run tool-077 tool-078 tool-079 tool-076-080-batch --reporter=verbose",
+  "summary": {
+    "files": 4,
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "engine077": 2,
+    "engine078": 2,
+    "engine079": 2,
+    "adapters076to080": 5
+  },
+  "status": "PASS_BASELINE_ONLY",
+  "notes": [
+    "legacy numeric tests only",
+    "no strict-contract, boundary, privacy, persistence, route or AI-consent tests at baseline",
+    "passing tests do not validate legacy formulas"
+  ]
+}

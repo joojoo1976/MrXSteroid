@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "package": "batch37-discovery-2026-12-03",
+  "baselineCommit": "dcc58096ce64c4315efcd080d23e76012bfa4d95",
+  "result": {
+    "executableImplementationCandidates": 0,
+    "readOnlyCandidates": 9,
+    "statusChangesApplied": 0
+  },
+  "candidates": [
+    {
+      "tool": "tool-071-antioxidant-manager",
+      "batch": "B36",
+      "gate": "Batch 35 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false
+    },
+    {
+      "tool": "tool-072-systemic-inflammation-calculator",
+      "batch": "B36",
+      "gate": "Batch 35 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false
+    },
+    {
+      "tool": "tool-073-immune-system-optimizer",
+      "batch": "B36",
+      "gate": "Batch 35 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false
+    },
+    {
+      "tool": "tool-074-blood-pressure-tracker",
+      "batch": "B37",
+      "gate": "Batch 36 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false
+    },
+    {
+      "tool": "tool-075-arterial-health-manager",
+      "batch": "B37",
+      "gate": "Batch 36 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false
+    },
+    {
+      "tool": "tool-076-blood-viscosity-calculator",
+      "batch": "B37",
+      "gate": "Batch 36 accepted",
+      "gateState": "SCOPED_WAIVER_ONLY",
+      "implementationAllowed": false,
+      "note": "already implemented and merged; no new work authorised"
+    },
+    {
+      "tool": "tool-077-nitric-oxide-optimizer",
+      "batch": "B38",
+      "gate": "Batch 37 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false,
+      "blockedBy": [
+        "B37",
+        "B36"
+      ]
+    },
+    {
+      "tool": "tool-078-endothelial-health-manager",
+      "batch": "B38",
+      "gate": "Batch 37 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false,
+      "blockedBy": [
+        "B37",
+        "B36"
+      ]
+    },
+    {
+      "tool": "tool-079-fat-metabolism-calculator",
+      "batch": "B18",
+      "gate": "Batch 17 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false,
+      "blockedBy": [
+        "B17"
+      ]
+    },
+    {
+      "tool": "tool-080-mitochondrial-optimizer",
+      "batch": "B38",
+      "gate": "Batch 37 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false
+    },
+    {
+      "tool": "tool-236-restaurant-macro-navigator",
+      "batch": "B17",
+      "gate": "Batch 16 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false,
+      "note": "no R6 contract/pipeline"
+    },
+    {
+      "tool": "bodyfat",
+      "batch": "B17",
+      "gate": "Batch 16 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false,
+      "note": "no R6 contract/pipeline"
+    },
+    {
+      "tool": "tool-014-water-retention",
+      "batch": "B17",
+      "gate": "Batch 16 accepted",
+      "gateState": "BLOCKED",
+      "implementationAllowed": false,
+      "note": "R6 contract/pipeline present; batch gate absent"
+    }
+  ],
+  "baselineEvidence": {
+    "focusedTests": "4 files / 11 tests PASS",
+    "typecheck": "tsc --noEmit exit 0",
+    "fullRepositoryGreen": false,
+    "fullRepositoryNote": "pre-existing unrelated failures remain; no Tool 076 failures"
+  }
+}

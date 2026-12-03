@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "package": "batch37-discovery-2026-12-03",
+  "toolId": "mrx.tool-078-endothelial-health-manager",
+  "toolSlug": "tool-078-endothelial-health-manager",
+  "baseline": {
+    "commit": "dcc58096ce64c4315efcd080d23e76012bfa4d95",
+    "tree": "a82731387d7452595703a950faf4bb0a763fa214",
+    "capturedAt": "2026-12-03",
+    "mode": "read-only discovery; no source edits, resets or reconstruction"
+  },
+  "short": "tool-078",
+  "batch": "B38",
+  "gate": "Batch 37 accepted",
+  "highRisk": true,
+  "sourceCopiesDirectory": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-078-r0-source",
+  "files": [
+    {
+      "role": "component",
+      "path": "components/tools/tool-078-endothelial-health-manager.tsx",
+      "bytes": 11261,
+      "lines": 159,
+      "sha256": "39EF19EF07C12ECE3AEACB31209841EACD12E246387B0E4C48ABB9742412A9C2"
+    },
+    {
+      "role": "engine",
+      "path": "lib/tools/engines/tool-078-endothelial-health-manager.ts",
+      "bytes": 3039,
+      "lines": 99,
+      "sha256": "ED87188E5C3E058475CC6A6CDEA6AA0C6CB0A5B8732204EAB197CCE941B1FA58"
+    },
+    {
+      "role": "engine-test",
+      "path": "lib/tools/engines/tool-078-endothelial-health-manager.test.ts",
+      "bytes": 1344,
+      "lines": 35,
+      "sha256": "C1B79EB7E01A4B26454131E87A825F44EB3E3679693E699BBF61BE4F9A20DB4B"
+    },
+    {
+      "role": "schema",
+      "path": "lib/tools/schemas/tool-078-endothelial-health-manager.ts",
+      "bytes": 1336,
+      "lines": 39,
+      "sha256": "9B21364F820258D76DE513314587932C0F1C2C33407EF5F3FD0D89BF1C152CEF"
+    },
+    {
+      "role": "adapter",
+      "path": "lib/tools/adapters/tool-078-endothelial-health-manager.ts",
+      "bytes": 3126,
+      "lines": 87,
+      "sha256": "13DC560919531ABFBDA72828459F6ECFBF5F21A74F19F9DF53CD353F72B3ABCB"
+    },
+    {
+      "role": "i18n",
+      "path": "i18n/tool-078-endothelial-health-manager.json",
+      "bytes": 1770,
+      "lines": 29,
+      "sha256": "9DFE863034996953BF7F484CBA4C071D8D864A46FDC8727ED4042FE18F179585"
+    },
+    {
+      "role": "flat-route",
+      "path": "app/smarttools/tool-078-endothelial-health-manager/page.tsx",
+      "bytes": 378,
+      "lines": 10,
+      "sha256": "0B1607F507B5F80871656C37E2FF4A5048603B7E05BEF8917378615DFA7EBEED"
+    },
+    {
+      "role": "registry",
+      "path": "lib/tools/registry.ts",
+      "bytes": 107157,
+      "lines": 511,
+      "sha256": "39891CB920E35838C93F899E6EB6EA5461AC4B1567AB55814957178F74B2F638"
+    },
+    {
+      "role": "categories",
+      "path": "lib/tools/categories.ts",
+      "bytes": 23042,
+      "lines": 387,
+      "sha256": "43F6AFB05417DD8182482CDA12374DB12DB45DE86DDCFE60679FD6C62B4E2938"
+    },
+    {
+      "role": "catalog8",
+      "path": "lib/tools/smartToolsCatalog8.ts",
+      "bytes": 17991,
+      "lines": 36,
+      "sha256": "C5C58A5F8889D06863EB39840544CFF105792AB83A6BE6F62FA5A456FCC0550F"
+    },
+    {
+      "role": "legacy-routes",
+      "path": "lib/legacy-routes.ts",
+      "bytes": 27187,
+      "lines": 378,
+      "sha256": "77AABC42C935231CA00E42690BE1576298F5CCA6D36B796B516E09F72569BECE"
+    },
+    {
+      "role": "r6-manifest",
+      "path": "lib/tools/r6/manifest.ts",
+      "bytes": 8648,
+      "lines": 204,
+      "sha256": "245997FA6365589D21027109B41C7AE7DF647D17856ED971A020DB9B406592A0"
+    },
+    {
+      "role": "ai-experience",
+      "path": "components/smarttools/SmartToolsAIExperience.tsx",
+      "bytes": 1922,
+      "lines": 42,
+      "sha256": "B4605CBA9A0AC76F637C30E89A1A72E95EF82E8D6320739A736D12B403E369CA"
+    },
+    {
+      "role": "generic-route",
+      "path": "app/smarttools/[category]/[tool]/page.tsx",
+      "bytes": 6036,
+      "lines": 129,
+      "sha256": "351E7CBEA48F863AFB0305CFFB3E950E814F91C00319B4CEBDA982AF8026F4C3"
+    }
+  ],
+  "sourceCopies": [
+    {
+      "role": "component",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-078-r0-source/component-tool-tool-078.tsx",
+      "bytes": 11261,
+      "sha256": "39EF19EF07C12ECE3AEACB31209841EACD12E246387B0E4C48ABB9742412A9C2",
+      "originalSha256": "39EF19EF07C12ECE3AEACB31209841EACD12E246387B0E4C48ABB9742412A9C2",
+      "match": true
+    },
+    {
+      "role": "engine",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-078-r0-source/engine-tool-tool-078.ts",
+      "bytes": 3039,
+      "sha256": "ED87188E5C3E058475CC6A6CDEA6AA0C6CB0A5B8732204EAB197CCE941B1FA58",
+      "originalSha256": "ED87188E5C3E058475CC6A6CDEA6AA0C6CB0A5B8732204EAB197CCE941B1FA58",
+      "match": true
+    },
+    {
+      "role": "engine-test",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-078-r0-source/engine-test-tool-tool-078.test.ts",
+      "bytes": 1344,
+      "sha256": "C1B79EB7E01A4B26454131E87A825F44EB3E3679693E699BBF61BE4F9A20DB4B",
+      "originalSha256": "C1B79EB7E01A4B26454131E87A825F44EB3E3679693E699BBF61BE4F9A20DB4B",
+      "match": true
+    },
+    {
+      "role": "schema",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-078-r0-source/schema-tool-tool-078.ts",
+      "bytes": 1336,
+      "sha256": "9B21364F820258D76DE513314587932C0F1C2C33407EF5F3FD0D89BF1C152CEF",
+      "originalSha256": "9B21364F820258D76DE513314587932C0F1C2C33407EF5F3FD0D89BF1C152CEF",
+      "match": true
+    },
+    {
+      "role": "adapter",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-078-r0-source/adapter-tool-tool-078.ts",
+      "bytes": 3126,
+      "sha256": "13DC560919531ABFBDA72828459F6ECFBF5F21A74F19F9DF53CD353F72B3ABCB",
+      "originalSha256": "13DC560919531ABFBDA72828459F6ECFBF5F21A74F19F9DF53CD353F72B3ABCB",
+      "match": true
+    },
+    {
+      "role": "i18n",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-078-r0-source/i18n-tool-tool-078.json",
+      "bytes": 1770,
+      "sha256": "9DFE863034996953BF7F484CBA4C071D8D864A46FDC8727ED4042FE18F179585",
+      "originalSha256": "9DFE863034996953BF7F484CBA4C071D8D864A46FDC8727ED4042FE18F179585",
+      "match": true
+    },
+    {
+      "role": "flat-route",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-078-r0-source/route-tool-tool-078-page.tsx",
+      "bytes": 378,
+      "sha256": "0B1607F507B5F80871656C37E2FF4A5048603B7E05BEF8917378615DFA7EBEED",
+      "originalSha256": "0B1607F507B5F80871656C37E2FF4A5048603B7E05BEF8917378615DFA7EBEED",
+      "match": true
+    },
+    {
+      "role": "generic-route",
+      "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03/artifacts/tool-078-r0-source/route-shell-page.tsx",
+      "bytes": 6036,
+      "sha256": "351E7CBEA48F863AFB0305CFFB3E950E814F91C00319B4CEBDA982AF8026F4C3",
+      "originalSha256": "351E7CBEA48F863AFB0305CFFB3E950E814F91C00319B4CEBDA982AF8026F4C3",
+      "match": true
+    }
+  ],
+  "allCopiesMatch": true,
+  "presence": {
+    "component": true,
+    "engine": true,
+    "schema": true,
+    "adapter": true,
+    "toolI18n": true,
+    "flatRedirectRoute": true,
+    "genericDynamicRoute": true,
+    "dedicatedCanonicalCategoryRoute": false,
+    "r6Contract": false,
+    "r6Pipeline": false,
+    "r6ManifestExemption": false,
+    "r6OwnBoxes": false
+  },
+  "baselineTests": {
+    "command": "npx vitest run lib/tools/engines/tool-077... lib/tools/engines/tool-078... lib/tools/engines/tool-079... lib/tools/adapters/tool-076-080-batch.test.ts --reporter=verbose",
+    "result": "4 files / 11 tests PASS",
+    "log": "artifacts/logs/r0-focused-tests.log",
+    "typecheck": "npx tsc --noEmit exit 0",
+    "typecheckLog": "artifacts/logs/r0-tsc.log"
+  }
+}

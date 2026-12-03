@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "package": "batch37-discovery-2026-12-03",
+  "baseline": {
+    "commit": "dcc58096ce64c4315efcd080d23e76012bfa4d95",
+    "tree": "a82731387d7452595703a950faf4bb0a763fa214"
+  },
+  "sourceOfTruth": "docs/MrXSteroid_Genius_Intelligence_V4.0/R5_255_TOOL_EXECUTION_PLAN.md",
+  "sourceLines": {
+    "B17": 67,
+    "B18": 68,
+    "B36": 86,
+    "B37": 87,
+    "B38": 88
+  },
+  "batches": [
+    {
+      "batch": "B17",
+      "line": 67,
+      "members": [
+        "tool-236-restaurant-macro-navigator",
+        "bodyfat",
+        "tool-014-water-retention"
+      ],
+      "requires": "Batch 16 accepted",
+      "state": "BLOCKED_INCOMPLETE",
+      "membersMissingR6": [
+        "tool-236-restaurant-macro-navigator",
+        "bodyfat"
+      ]
+    },
+    {
+      "batch": "B18",
+      "line": 68,
+      "members": [
+        "tool-079-fat-metabolism-calculator",
+        "tool-238-fiber-type-adaptation-score",
+        "cycle"
+      ],
+      "requires": "Batch 17 accepted",
+      "state": "BLOCKED"
+    },
+    {
+      "batch": "B36",
+      "line": 86,
+      "members": [
+        "tool-071-antioxidant-manager",
+        "tool-072-systemic-inflammation-calculator",
+        "tool-073-immune-system-optimizer"
+      ],
+      "requires": "Batch 35 accepted",
+      "state": "BLOCKED"
+    },
+    {
+      "batch": "B37",
+      "line": 87,
+      "members": [
+        "tool-074-blood-pressure-tracker",
+        "tool-075-arterial-health-manager",
+        "tool-076-blood-viscosity-calculator"
+      ],
+      "requires": "Batch 36 accepted",
+      "state": "BLOCKED"
+    },
+    {
+      "batch": "B38",
+      "line": 88,
+      "members": [
+        "tool-077-nitric-oxide-optimizer",
+        "tool-078-endothelial-health-manager",
+        "tool-080-mitochondrial-optimizer"
+      ],
+      "requires": "Batch 37 accepted",
+      "state": "BLOCKED"
+    }
+  ],
+  "edges": [
+    {
+      "from": "B36 acceptance",
+      "to": "B37",
+      "satisfied": false,
+      "evidence": "no Batch 36 acceptance record; only D-BATCH36-TOOL076-SCOPED-WAIVER-2026-12-03 for Tool 076"
+    },
+    {
+      "from": "B37 acceptance",
+      "to": "B38",
+      "satisfied": false,
+      "evidence": "B37 cannot open while B36 is unaccepted"
+    },
+    {
+      "from": "B17 acceptance",
+      "to": "B18",
+      "satisfied": false,
+      "evidence": "no Batch 17 acceptance; two of three B17 members lack R6 contract/pipeline"
+    }
+  ],
+  "batchAcceptanceCriteria": {
+    "source": "docs/MrXSteroid_Genius_Intelligence_V4.0/MRX_255_COMPREHENSIVE_REMEDIATION_MASTER_PROMPT.md",
+    "lines": "1319-1385",
+    "items": [
+      "max three tools per batch",
+      "tools named by name and ID",
+      "no tool outside scope changed",
+      "independent tests per tool",
+      "per-batch implementation report",
+      "per-batch reviewable Preview",
+      "per-batch open-defect list",
+      "next batch must not start before owner acceptance of previous batch",
+      "final acceptance items 1-9 (calculation/input/result/report/language/measurement/accessibility/domain/test-defect documentation)",
+      "owner preview (item 10)",
+      "explicit owner acceptance (item 11)"
+    ],
+    "b37Outstanding": [
+      "per-batch implementation report as a unit",
+      "per-batch reviewable Preview",
+      "per-batch open-defect list",
+      "explicit owner acceptance"
+    ]
+  },
+  "tools": [
+    {
+      "toolId": "mrx.tool.077-nitric-oxide-optimizer",
+      "batch": "B38",
+      "blockedBy": [
+        "B37 acceptance",
+        "B36 acceptance"
+      ],
+      "scopedWaiver": null,
+      "status": "BLOCKED"
+    },
+    {
+      "toolId": "mrx.tool.078-endothelial-health-manager",
+      "batch": "B38",
+      "blockedBy": [
+        "B37 acceptance",
+        "B36 acceptance"
+      ],
+      "scopedWaiver": null,
+      "status": "BLOCKED"
+    },
+    {
+      "toolId": "mrx.tool.079-fat-metabolism-calculator",
+      "batch": "B18",
+      "blockedBy": [
+        "B17 acceptance"
+      ],
+      "scopedWaiver": null,
+      "status": "BLOCKED"
+    },
+    {
+      "toolId": "mrx.tool.076-blood-viscosity-calculator",
+      "batch": "B37",
+      "scopedWaiver": "D-BATCH36-TOOL076-SCOPED-WAIVER-2026-12-03",
+      "status": "IMPLEMENTED_NOT_RELEASED",
+      "note": "scoped waiver is not a Batch 36 acceptance"
+    }
+  ],
+  "statusesChanged": 0,
+  "decisionsAssumed": 0
+}
