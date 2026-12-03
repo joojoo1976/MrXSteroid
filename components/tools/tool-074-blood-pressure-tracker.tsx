@@ -1,31 +1,38 @@
 'use client';
-/** Tool #074 — Blood Pressure Tracker (dynamic UI, GPT2 spec).
- * useMemo instant recompute, Zod validation, auto-draft, Bio-Dashboard save, AR/EN. */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+/**
+ * Tool #074 — Blood Pressure Tracker.
+ * One adult reading. Strict entry, deterministic AHA/ACC category, MAP and
+ * pulse pressure. No defaults, diagnosis, emergency rule, persistence,
+ * history or AI.
+ */
+import React, { useMemo, useState } from 'react';
 import { useToolDisplayPreferences } from './useToolDisplayPreferences';
-import { trackBloodPressure, type BloodPressureResult } from '@/lib/tools/engines/tool-074-blood-pressure-tracker';
-import { buildBloodPressureOutput } from '@/lib/tools/adapters/tool-074-blood-pressure-tracker';
-import { AUTO_DRAFT_DEBOUNCE_MS, buildAiContext, clearDraft, commitDashboardSnapshot, loadDraft, saveDraft } from '@/lib/tools/adapters/toolLogAdapter';
-import { getToolNeighbors, requireTool } from '@/lib/tools/registry';
-import { BloodPressureInputSchema } from '@/lib/tools/schemas/tool-074-blood-pressure-tracker';
+import {
+  TOOL_074_CSV_FILENAME,
+  TOOL_074_EMPTY_DRAFT,
+  TOOL_074_FIELD_CONTRACT,
+  buildBloodPressureCsv,
+  evaluateBloodPressureDraft,
+  type Tool074Draft,
+  type Tool074Issue,
+} from '@/lib/tools/r6/tool-074-blood-pressure-tracker-contract';
+import {
+  runBloodPressureCalculator,
+  type BloodPressureBuildOptions,
+} from '@/lib/tools/r6/tool-074-blood-pressure-tracker-pipeline';
+import type { BloodPressureCategory } from '@/lib/tools/schemas/tool-074-blood-pressure-tracker';
+import Tool074Genius from './tool-074-blood-pressure-tracker.genius';
 import i18nJson from '@/i18n/tool-074-blood-pressure-tracker.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
-const TOOL_SLUG = 'tool-074-blood-pressure-tracker';
-interface DraftInputs {
-  systolic_mmhg: number;
-  diastolic_mmhg: number;
-}
-
-const CATEGORY_COLOR: Record<string, string> = {
-  normal: 'text-lime-400',
-  elevated: 'text-cyan-400',
-  'stage-1-hypertension': 'text-amber-400',
-  'stage-2-hypertension': 'text-orange-400',
-  'severe-range': 'text-red-500 font-black',
+const ISSUE_KEY: Record<Tool074Issue | 'schema_mismatch', string> = {
+  invalid_number: 'error_invalid_number',
+  out_of_range: 'error_range',
+  systolic_not_above_diastolic: 'error_relationship',
+  schema_mismatch: 'error_schema',
 };
 
-const CATEGORY_I18N_KEY: Record<BloodPressureResult['category'], string> = {
+const CATEGORY_KEY: Record<BloodPressureCategory, string> = {
   normal: 'category_normal',
   elevated: 'category_elevated',
   'stage-1-hypertension': 'category_stage_1',
@@ -33,111 +40,239 @@ const CATEGORY_I18N_KEY: Record<BloodPressureResult['category'], string> = {
   'severe-range': 'category_severe_range',
 };
 
+const STATE_KEY: Record<string, string> = {
+  EMPTY: 'state_empty',
+  PARTIAL: 'state_partial',
+  INVALID: 'state_invalid',
+  FULL: 'state_full',
+  DEGRADED: 'state_degraded',
+};
+
+const GUIDANCE_KEY: Record<BloodPressureCategory, string> = {
+  normal: 'guidance_normal',
+  elevated: 'guidance_elevated',
+  'stage-1-hypertension': 'guidance_stage_1',
+  'stage-2-hypertension': 'guidance_stage_2',
+  'severe-range': 'guidance_severe',
+};
+
+function NumericField({
+  fieldId,
+  label,
+  help,
+  unit,
+  min,
+  max,
+  value,
+  issue,
+  onChange,
+}: {
+  fieldId: string;
+  label: string;
+  help: string;
+  unit: string;
+  min: number;
+  max: number;
+  value: string;
+  issue?: string;
+  onChange: (value: string) => void;
+}) {
+  const helpId = 'tool-074-' + fieldId + '-help';
+  const errorId = 'tool-074-' + fieldId + '-error';
+  return (
+    <div>
+      <label htmlFor={fieldId} className="mb-1 block text-xs font-semibold">
+        {label}
+        <span className="ms-1 text-[10px] font-normal text-zinc-500">{unit}</span>
+      </label>
+      <p id={helpId} className="mb-1 text-[10px] text-zinc-500">{help}</p>
+      <input
+        id={fieldId}
+        data-r6-field={fieldId}
+        data-r6-input={fieldId}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        maxLength={3}
+        value={value}
+        minLength={0}
+        aria-describedby={issue ? helpId + ' ' + errorId : helpId}
+        aria-invalid={issue ? true : undefined}
+        placeholder={min + '–' + max}
+        onChange={(event) => onChange(event.target.value)}
+        className="w-full rounded border border-zinc-300 bg-transparent px-2 py-1.5 text-sm dark:border-zinc-700"
+      />
+      {issue ? <p id={errorId} role="alert" className="mt-1 text-[10px] text-red-600 dark:text-red-400">{issue}</p> : null}
+    </div>
+  );
+}
+
 export default function Tool074BloodPressureTracker() {
-  const tool = requireTool(TOOL_SLUG);
-  const neighbors = getToolNeighbors(TOOL_SLUG);
-  const { locale, unitSystem } = useToolDisplayPreferences();
-  const [inputs, setInputs] = useState<DraftInputs>({
-    systolic_mmhg: 120,
-    diastolic_mmhg: 80,
-  });
-  const [isSaving, setIsSaving] = useState(false);
-  const [saveStatus, setSaveStatus] = useState('');
-  const [validationError, setValidationError] = useState<string | null>(null);
+  const { locale } = useToolDisplayPreferences();
   const t = pickToolI18n(i18nJson, locale);
   const isRtl = locale === 'ar';
-  const prevDraftKey = useRef('');
+  const [draft, setDraft] = useState<Tool074Draft>(TOOL_074_EMPTY_DRAFT);
+  const [exportError, setExportError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const draft = loadDraft<DraftInputs>(TOOL_SLUG);
-    if (draft?.inputs) setInputs({
-      systolic_mmhg: draft.inputs.systolic_mmhg,
-      diastolic_mmhg: draft.inputs.diastolic_mmhg,
-    });
-  }, []);
+  const evaluation = useMemo(() => evaluateBloodPressureDraft(draft), [draft]);
+  const run = useMemo(() => {
+    if (!evaluation.input) return null;
+    const now = new Date().toISOString();
+    const options: BloodPressureBuildOptions = {
+      calculatedAt: now,
+      recordedAt: now,
+      locale,
+      unitSystem: 'metric',
+      snapshotType: 'draft',
+      timezone: 'UTC',
+    };
+    return runBloodPressureCalculator(evaluation.input, options);
+  }, [evaluation.input, locale]);
 
-  const parsedInput = useMemo(() => BloodPressureInputSchema.safeParse(inputs), [inputs]);
-  const result = useMemo<BloodPressureResult | null>(() => (parsedInput.success ? trackBloodPressure(parsedInput.data) : null), [parsedInput]);
+  const output = run && run.ok ? run.output : null;
+  const result = output?.result ?? null;
+  const uiState = run && !run.ok ? 'DEGRADED' : evaluation.state;
+  const issue = evaluation.issue
+    ? String(t[ISSUE_KEY[evaluation.issue]])
+    : run && !run.ok
+      ? String(t[ISSUE_KEY.schema_mismatch])
+      : null;
 
-  const aiContext = useMemo(() => {
-    if (!result || !parsedInput.success) return null;
-    const now = '1970-01-01T00:00:00.000Z';
-    const output = buildBloodPressureOutput(parsedInput.data, { locale, unitSystem, snapshotType: 'draft', calculatedAt: now, recordedAt: now, timezone: 'UTC' });
-    return buildAiContext({ ...output, result });
-  }, [result, parsedInput, locale, unitSystem]);
-
-  useEffect(() => { setValidationError(parsedInput.success ? null : parsedInput.error.issues[0]?.message ?? 'Invalid input'); }, [parsedInput]);
-
-  useEffect(() => {
-    const key = JSON.stringify(inputs) + locale + unitSystem;
-    if (prevDraftKey.current === key) return;
-    prevDraftKey.current = key;
-    const timer = setTimeout(() => { saveDraft(TOOL_SLUG, inputs, { locale, unitSystem, savedAt: new Date().toISOString() }); }, AUTO_DRAFT_DEBOUNCE_MS);
-    return () => clearTimeout(timer);
-  }, [inputs, locale, unitSystem]);
-
-  const handleSave = async () => {
-    if (!parsedInput.success || !result) { setSaveStatus(isRtl ? 'أصلح أخطاء الإدخال أولاً' : 'Fix input errors first'); return; }
-    setIsSaving(true);
+  const exportCsv = () => {
+    if (!output || !evaluation.input) return;
     try {
-      const now = new Date().toISOString();
-      const output = buildBloodPressureOutput(parsedInput.data, { locale, unitSystem, snapshotType: 'dashboard_projection', calculatedAt: now, recordedAt: now, timezone: 'UTC' });
-      const { submitted, projection } = await commitDashboardSnapshot(output, parsedInput.data);
-      if (submitted.ok && projection.ok) { await clearDraft(TOOL_SLUG); setSaveStatus(isRtl ? 'تم الحفظ في لوحة القيادة الحيوية' : 'Saved to Bio-Dashboard'); }
-      else setSaveStatus(isRtl ? 'فشل الحفظ — سجل الدخول أولاً' : 'Save failed — sign in first');
-    } finally { setIsSaving(false); }
+      const csv = buildBloodPressureCsv(evaluation.input, {
+        calculated_at: output.calculatedAt,
+        category: output.result.category,
+        mean_arterial_pressure: output.result.mean_arterial_pressure,
+        pulse_pressure: output.result.pulse_pressure,
+        follow_up_needed: output.result.follow_up_needed,
+        claims_suppressed: output.result.claims_suppressed,
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = TOOL_074_CSV_FILENAME;
+      anchor.rel = 'noopener';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+      setExportError(null);
+    } catch {
+      setExportError(String(t.export_error));
+    }
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-6" dir={isRtl ? 'rtl' : 'ltr'}>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-black text-zinc-900 dark:text-white">{t.tool_name}</h1>
-        <div className="flex gap-2">
+    <section dir={isRtl ? 'rtl' : 'ltr'} className="space-y-5" data-r6-tool="074">
+      <header className="space-y-1">
+        <h1 className="text-2xl font-bold">{String(t.tool_name)}</h1>
+        <p className="max-w-2xl text-xs text-zinc-500">{String(t.tool_subtitle)}</p>
+        <p className="inline-block rounded border border-amber-300 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:border-amber-700 dark:text-amber-300">
+          {String(t.badge)}
+        </p>
+      </header>
 
+      <section aria-label={String(t.aria_status)} className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {TOOL_074_FIELD_CONTRACT.map((field) => (
+            <NumericField
+              key={field.fieldId}
+              fieldId={field.fieldId}
+              label={String(t[field.labelKey])}
+              help={String(t[field.helpKey])}
+              unit={String(t.unit_mmhg)}
+              min={field.min}
+              max={field.max}
+              value={draft[field.fieldId as keyof Tool074Draft]}
+              issue={evaluation.issueField === field.fieldId && issue ? issue : undefined}
+              onChange={(value) => setDraft((current) => ({ ...current, [field.fieldId]: value }))}
+            />
+          ))}
+        </div>
+        <p data-r6-state={uiState} className="mt-3 text-[11px] text-zinc-500" aria-live="polite">
+          {String(t.state_label)}: {String(t[STATE_KEY[uiState] ?? 'state_degraded'])}
+        </p>
+        {issue && !evaluation.issueField && uiState === 'INVALID' ? (
+          <p role="alert" className="mt-1 text-[11px] text-red-600 dark:text-red-400">{issue}</p>
+        ) : null}
+        {exportError ? <p role="alert" className="mt-1 text-[11px] text-red-600">{exportError}</p> : null}
+      </section>
 
-        </div>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-        <label className="text-[10px] font-bold text-zinc-500">{t.systolic}
-          <input type="number" min={70} max={240} step={1} value={inputs.systolic_mmhg} onChange={(e) => setInputs((p) => ({ ...p, systolic_mmhg: Number(e.target.value || 0) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-        <label className="text-[10px] font-bold text-zinc-500">{t.diastolic}
-          <input type="number" min={40} max={150} step={1} value={inputs.diastolic_mmhg} onChange={(e) => setInputs((p) => ({ ...p, diastolic_mmhg: Number(e.target.value || 0) }))} className="mt-0.5 w-full rounded-lg bg-zinc-950 border border-zinc-700 px-2 py-1.5 text-xs text-white font-mono" />
-        </label>
-      </div>
-      {validationError && (<p className="mb-3 text-xs font-bold text-red-400">⚠ {validationError}</p>)}
-      {result && (
-        <div className="rounded-2xl bg-zinc-900/70 border border-zinc-800 p-5 mb-4">
-          <div className="grid grid-cols-3 gap-3 text-center mb-4">
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.category}</span><span className={`text-xs font-bold ${CATEGORY_COLOR[result.category] ?? 'text-white'}`}>{t[CATEGORY_I18N_KEY[result.category] as keyof typeof t]}</span></div>
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.map}</span><span className="text-2xl font-black font-mono text-white">{result.mean_arterial_pressure}</span><span className="text-[10px] text-zinc-400 block">mmHg</span></div>
-            <div className="bg-zinc-950 p-3 rounded-lg border border-zinc-800"><span className="text-[10px] text-zinc-400 block">{t.pulse_pressure}</span><span className="text-2xl font-black font-mono text-zinc-200">{result.pulse_pressure}</span><span className="text-[10px] text-zinc-400 block">mmHg</span></div>
-          </div>
-          {result.follow_up_needed && (
-            <div className="rounded-lg border border-red-500/30 bg-red-500/20 p-3 mb-3 text-center">
-              <span className="text-xs font-black text-red-300 block">{t.severe_range_guidance}</span>
+      {result ? (
+        <section data-r6-result="full" className="space-y-4">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+              <p className="text-[10px] uppercase text-zinc-500">{String(t.category_label)}</p>
+              <p data-r6-category={result.category} className="text-lg font-bold">{String(t[CATEGORY_KEY[result.category]])}</p>
+              <p className="text-[10px] text-zinc-500">{result.category}</p>
             </div>
-          )}
-          {result.warnings.length > 0 && (
-            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 mb-3">
-              <span className="text-[10px] font-bold text-amber-400 block mb-1">{t.warnings}</span>
-              <ul className="space-y-0.5 text-xs text-amber-300">{result.warnings.map((w, i) => (<li key={i}>• {t[(`warning_${w}`) as keyof typeof t] ?? t.generic_warning}</li>))}</ul>
+            <div className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+              <p className="text-[10px] uppercase text-zinc-500">{String(t.map_label)}</p>
+              <p className="text-lg font-bold" data-r6-map>{result.mean_arterial_pressure} mmHg</p>
+              <p className="text-[10px] text-zinc-500">{String(t.map_help)}</p>
             </div>
-          )}
-          {aiContext && (<details className="mt-3 text-[11px] text-zinc-500"><summary className="cursor-pointer font-bold">AI context (structured values — no external model call)</summary><pre className="mt-2 overflow-auto rounded-lg bg-zinc-950 p-3 font-mono" dir="ltr">{JSON.stringify({ provenanceLine: aiContext.provenanceLine, findings: aiContext.findings }, null, 2)}</pre></details>)}
-          <p className="text-[10px] text-zinc-500">{t.disclaimer}</p>
-          <a className="mt-2 inline-block text-[10px] text-cyan-400 underline" href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/when-to-call-911-for-high-blood-pressure" rel="noreferrer" target="_blank">{t.source_label}</a>
-          <div className="flex flex-col md:flex-row justify-between items-center pt-3 mt-3 border-t border-zinc-800 gap-3">
-            <span className="text-xs text-zinc-500 font-mono">{saveStatus}</span>
-            <button type="button" onClick={handleSave} disabled={isSaving} className="w-full md:w-auto px-5 py-2 text-xs font-bold bg-lime-500 hover:bg-lime-400 text-slate-950 rounded-lg transition disabled:opacity-50">{isSaving ? (isRtl ? 'جاري الحفظ...' : 'Saving...') : (isRtl ? 'حفظ في لوحة القيادة الحيوية (Save Snapshot)' : 'Save to Bio-Dashboard')}</button>
+            <div className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+              <p className="text-[10px] uppercase text-zinc-500">{String(t.pulse_pressure_label)}</p>
+              <p className="text-lg font-bold" data-r6-pp>{result.pulse_pressure} mmHg</p>
+              <p className="text-[10px] text-zinc-500">{String(t.pp_help)}</p>
+            </div>
           </div>
-        </div>
-      )}
-      <div className="mt-6 pt-4 border-t border-zinc-800 flex flex-col md:flex-row justify-between items-center text-xs gap-4">
-        <a href={requireTool(neighbors.prevTool.slug).href} rel="prev" className="flex items-center gap-2 text-zinc-400 hover:text-lime-400 transition"><span>←</span><span>{isRtl ? `الأداة السابقة: ${neighbors.prevTool.titleAr}` : `Prev Tool: ${neighbors.prevTool.titleEn}`}</span></a>
-        <a href={requireTool(neighbors.nextTool.slug).href} rel="next" className="flex items-center gap-2 text-zinc-400 hover:text-lime-400 transition"><span>{isRtl ? `الأداة التالية: ${neighbors.nextTool.titleAr}` : `Next Tool: ${neighbors.nextTool.titleEn}`}</span><span>→</span></a>
+
+          <div className="rounded-lg border border-zinc-300 p-3 dark:border-zinc-700">
+            <h2 className="mb-1 text-sm font-semibold">{String(t.guidance_title)}</h2>
+            <p data-r6-guidance={result.category} className="text-xs leading-relaxed">{String(t[GUIDANCE_KEY[result.category]])}</p>
+          </div>
+
+          <dl className="grid gap-2 sm:grid-cols-3">
+            {[
+              ['diagnosis', 'diagnosis_label', 'reason_diagnosis'],
+              ['clinical_assessment', 'clinical_label', 'reason_clinical'],
+              ['emergency_determination', 'emergency_label', 'reason_emergency'],
+            ].map(([code, labelKey, reasonKey]) => (
+              <div key={code} data-r6-na={code} data-r6-value="NOT_AVAILABLE" className="rounded border border-zinc-300 p-2 dark:border-zinc-700">
+                <dt className="text-[10px] uppercase text-zinc-500">{String(t[labelKey])}</dt>
+                <dd className="text-xs font-semibold">{String(t.not_available)}</dd>
+                <dd className="mt-1 text-[10px] text-zinc-500">{String(t[reasonKey])}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="flex flex-wrap items-center gap-3 text-[10px] text-zinc-500">
+            <span>{String(t.confidence_label)}: {String(t.confidence_na)}</span>
+            <span>{String(t.reference_label)}: NOT_AVAILABLE</span>
+            <button type="button" onClick={exportCsv} data-r6-action="export" className="rounded border border-zinc-300 px-2 py-1 text-[10px] dark:border-zinc-700">
+              {String(t.export_button)}
+            </button>
+          </div>
+          <p className="text-[10px] text-zinc-500">{String(t.export_note)}</p>
+        </section>
+      ) : null}
+
+      <p className="text-[10px] leading-relaxed text-zinc-500">{String(t.disclaimer)}</p>
+      <div className="text-[10px]">
+        <a
+          href="https://www.heart.org/en/health-topics/high-blood-pressure"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline"
+        >
+          {String(t.source_label)}
+        </a>
+        <p className="mt-1 text-zinc-500">{String(t.source_note)}</p>
       </div>
-      <p className="mt-2 text-[10px] text-zinc-600">{tool.toolId} · v{tool.version}</p>
-    </div>
+
+      <Tool074Genius
+        result={result}
+        state={uiState}
+        completeCount={evaluation.completeCount}
+        t={t}
+        isRtl={isRtl}
+        canExport={Boolean(output)}
+        onExport={exportCsv}
+      />
+    </section>
   );
 }

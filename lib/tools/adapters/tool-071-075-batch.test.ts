@@ -67,10 +67,10 @@ describe('tools 071-075 adapters — canonical envelope', () => {
     const out = buildBloodPressureOutput({
       systolic_mmhg: 120,
       diastolic_mmhg: 80,
-      on_antihypertensive_medication: false,
-    }, OPTS);
+          }, OPTS);
     expect(out.toolId).toBe('mrx.tool.074-blood-pressure-tracker');
-    expect(out.result.mean_arterial_pressure).toBe(93.3);
+    expect(out.result.category).toBe('stage-1-hypertension');
+ expect(out.result.mean_arterial_pressure).toBe(93.3);
     expect(out.keyFindings.some((f) => f.code === 'BP_CATEGORY')).toBe(true);
     expect(out.provenance.unit).toBe('mmHg');
   });

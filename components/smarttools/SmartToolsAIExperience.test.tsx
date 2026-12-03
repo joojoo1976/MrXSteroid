@@ -110,7 +110,14 @@ describe('SmartToolsAIExperience tool-specific availability', () => {
     expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
   });
 
-  it('keeps the shared explainer available for other tool routes', () => {
+  it('does not render AI explainer for the descriptive Tool 074', () => {
+pathname.value = '/smarttools/medical-monitoring/tool-074-blood-pressure-tracker';
+render(<SmartToolsAIExperience><p>Descriptive blood-pressure tool</p></SmartToolsAIExperience>);
+expect(screen.getByText('Descriptive blood-pressure tool')).toBeInTheDocument();
+expect(screen.queryByText('AI explainer panel')).not.toBeInTheDocument();
+});
+
+it('keeps the shared explainer available for other tool routes', () => {
     pathname.value = '/smarttools/body-composition/tool-149-physique-trajectory-simulator';
     render(<SmartToolsAIExperience><p>Other tool</p></SmartToolsAIExperience>);
     expect(screen.getByText('AI explainer panel')).toBeInTheDocument();
