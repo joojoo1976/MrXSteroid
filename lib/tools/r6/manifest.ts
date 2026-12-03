@@ -108,6 +108,10 @@ export const R6_EXEMPT_SLUGS = new Set<string>([
   // NOT_AVAILABLE score/band/vitamin-D-context/priority/warning/clinical panels;
   // the shell must not add them.
   'tool-073-immune-system-optimizer',
+// Tool 074 renders its own twelve GENIUS boxes with explicit NOT_AVAILABLE
+// diagnosis/clinical/emergency panels; the generic shell would duplicate them
+// and add an AI explainer outside the approved no-transfer scope.
+'tool-074-blood-pressure-tracker',
 ]);
 
 let cache: { bySlug: Map<string, R6ManifestEntry>; total: number } | null = null;
