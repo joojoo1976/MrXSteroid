@@ -19,6 +19,7 @@ import { CheckoutInstapayMethod } from './components/CheckoutInstapayMethod';
 import { CheckoutHiddenPaypalMethod } from './components/CheckoutHiddenPaypalMethod';
 import { CheckoutGlobalMethods } from './components/CheckoutGlobalMethods';
 import { CheckoutPaymentFooter } from './components/CheckoutPaymentFooter';
+import { MultiLegCheckoutCoordinator } from './MultiLegCheckoutCoordinator';
 import type { CheckoutFormProps } from './checkoutFormTypes';
 
 export type { NewPricingTier, CheckoutFormProps } from './checkoutFormTypes';
@@ -64,7 +65,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
         },
     });
 
-    const { form, paymobMethod, setPaymobMethod, selectedShipping, stripeClientSecret, stripeInvoiceId, isStripeReady, setIsStripeReady, setPaymentError } = checkout;
+    const { form, paymobMethod, setPaymobMethod, selectedShipping, stripeClientSecret, stripeInvoiceId, isStripeReady, setIsStripeReady, setPaymentError, multiLegSession, clearMultiLegSession } = checkout;
     const { watch, setValue } = form;
     const stripePaymentRef = useRef<StripePaymentElementHandle>(null);
     const stripePublishableKey = env.STRIPE_PUBLISHABLE_KEY || '';
@@ -99,7 +100,22 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
     }, [selectedShipping, onShippingChange]);
 
     return (
-        <form onSubmit={checkout.onSubmit} className="space-y-8" dir={isAr ? 'rtl' : 'ltr'}>
+        <>
+            {/* ── Multi-leg checkout coordinator overlay ── */}
+            {multiLegSession && (
+                <MultiLegCheckoutCoordinator
+                    invoiceId={multiLegSession.invoiceId}
+                    resumeToken={multiLegSession.resumeToken}
+                    initialLegs={multiLegSession.legs}
+                    isAr={isAr}
+                    onCompleted={() => {
+                        clearMultiLegSession();
+                        onSuccess?.();
+                    }}
+                    onCancel={clearMultiLegSession}
+                />
+            )}
+            <form onSubmit={checkout.onSubmit} className="space-y-8" dir={isAr ? 'rtl' : 'ltr'}>
 
             {/* ════════════════════════════════════════════════════════════
                 1. REGION / LOCATION TOGGLE (داخل مصر 🇪🇬 / خارج مصر 🌍)
@@ -273,6 +289,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
                 </Card>
             </div>
         </form>
+        </>
     );
 };
 

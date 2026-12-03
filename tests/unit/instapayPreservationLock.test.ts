@@ -39,7 +39,7 @@ describe('InstaPay preservation lock (static)', () => {
         expect(src).toContain('validateReceiptFile');
         expect(src).toContain('status: \'pending_manual_review\''); // order held for admin review
         expect(src).toContain('.from(\'payment_receipts\')');
-        expect(src).toContain("status: 'pending_review'"); // receipt queued for admin review
+        expect(src).toContain("status: 'submitted_for_review'"); // receipt queued in the canonical admin review state
     });
 
     it('InstaPay checkout keeps existing protections (rate limit) and storage upload', () => {
@@ -85,7 +85,7 @@ describe('InstaPay preservation lock (static)', () => {
         const src = read(RECEIPT_ROUTE);
 
         // Current approved vocabulary: submitted_for_review -> rejected (or under_review).
-        expect(src).toContain("submitted_for_review: ['under_review', 'rejected', 'expired']");
+        expect(src).toContain("submitted_for_review: ['under_review', 'approved', 'rejected', 'expired']");
         expect(src).toContain("under_review: ['approved', 'rejected', 'expired']");
         expect(src).toContain("const TERMINAL_STATUSES = new Set(['approved', 'rejected', 'expired'])");
 

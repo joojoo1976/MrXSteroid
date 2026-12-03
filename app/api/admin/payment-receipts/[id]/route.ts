@@ -13,7 +13,7 @@ const TERMINAL_STATUSES = new Set(['approved', 'rejected', 'expired']);
 /** Valid transitions from each source state */
 const VALID_TRANSITIONS: Record<string, string[]> = {
     awaiting_payment: ['submitted_for_review'],
-    submitted_for_review: ['under_review', 'rejected', 'expired'],
+    submitted_for_review: ['under_review', 'approved', 'rejected', 'expired'],
     under_review: ['approved', 'rejected', 'expired'],
     approved: [],
     rejected: [],
@@ -39,11 +39,18 @@ const ReviewSchema = z
             });
         }
         if (data.status === 'approved') {
-            if (data.submittedAmount !== undefined && data.submittedAmount <= 0) {
+            if (data.submittedAmount === undefined) {
                 ctx.addIssue({
                     code: z.ZodIssueCode.custom,
                     path: ['submittedAmount'],
-                    message: 'Submitted amount must be positive',
+                    message: 'Observed transfer amount is required for approval',
+                });
+            }
+            if (data.submittedCurrency === undefined) {
+                ctx.addIssue({
+                    code: z.ZodIssueCode.custom,
+                    path: ['submittedCurrency'],
+                    message: 'Observed transfer currency is required for approval',
                 });
             }
             if (!data.instapayReference?.trim() && !data.instapayTransactionId?.trim()) {
@@ -147,13 +154,41 @@ export async function PATCH(
 
         // ─── 3. Validate approval-specific requirements ──────────────────────
         if (status === 'approved') {
-            // Server amount is authoritative - customer submitted amount is recorded but not trusted
-            if (submittedAmount !== undefined && Math.abs(submittedAmount - receipt.amount) > 0.01) {
-                // Record mismatch but don't block - admin can still approve with note
-                console.warn(
-                    `[PaymentReceipts] Amount mismatch: server=${receipt.amount} ${receipt.currency}, submitted=${submittedAmount} ${submittedCurrency || receipt.currency}`
+ // PAY-008: Hard block on underpayment (prohibit approving less than required amount)
+ if (submittedAmount !== undefined) {
+ const expectedMinor = Math.round(Number(receipt.amount) * 100);
+ const submittedMinor = Math.round(submittedAmount * 100);
+ if (!Number.isFinite(expectedMinor) || expectedMinor <= 0 || !Number.isFinite(submittedMinor)) {
+ return NextResponse.json(
+ { error: 'Invalid submitted amount.' },
+ { status: 422 }
+ );
+ }
+ if (submittedMinor < expectedMinor) {
+ console.error(
+ `[PaymentReceipts] Underpayment blocked: server=${receipt.amount} ${receipt.currency}, submitted=${submittedAmount} ${submittedCurrency || receipt.currency}`
+ );
+ return NextResponse.json(
+ {
+ error: `Underpayment blocked: submitted amount (${submittedAmount} ${submittedCurrency || receipt.currency}) is less than required invoice amount (${receipt.amount} ${receipt.currency}). Approval is prohibited.`,
+ },
+ { status: 422 }
+ );
+ }
+ if (submittedMinor !== expectedMinor) {
+ return NextResponse.json(
+ { error: 'Submitted amount must exactly match the required receipt amount.' },
+ { status: 422 }
+ );
+ }
+ }
+ if (submittedCurrency !== undefined && submittedCurrency.toUpperCase() !== String(receipt.currency).toUpperCase()) {
+ return NextResponse.json(
+ { error: 'Submitted currency must match the required receipt currency.' },
+                    { status: 422 }
                 );
             }
+
             // InstaPay reference/transaction ID is required for audit trail
             if (!instapayReference?.trim() && !instapayTransactionId?.trim()) {
                 return NextResponse.json(

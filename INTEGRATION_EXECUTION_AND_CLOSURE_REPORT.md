@@ -99,7 +99,11 @@
 
 ---
 
-## 6) Billing Backfill — Invoice `e9cb6c33-cdc1-4ff1-9260-497fbc014289` (Task 4-a Preview)
+## 6) Billing Backfill — Invoice `e9cb6c33-cdc1-4ff1-9260-497fbc014289`
+
+### 6.1 Historical Record — Task 4-a Preview (2026-12-01, preserved; pre-apply state)
+
+> Historical state preserved as recorded. At this point no write had been executed and owner approval was pending.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -111,7 +115,7 @@
 | Existing invoice_lines for target | 0 | read-only query |
 | 82 no-linked-order invoices | **Known unresolved / no backfill** | owner decision confirmed; no writes |
 
-### Dry-run Preview (exact output summary)
+#### Dry-run Preview (exact output summary, historical)
 
 ```json
 {
@@ -176,7 +180,65 @@
 }
 ```
 
-**Awaiting explicit owner approval before any `--apply`.** After approval: single atomic INSERT for this invoice only; then rerun `scripts/backfill-invoice-lines.ts` dry-run and report (expected deviations=0, order_items_total_mismatch=0).
+**Historical note (preserved):** "Awaiting explicit owner approval before any `--apply`." After approval: single atomic INSERT for this invoice only; then rerun `scripts/backfill-invoice-lines.ts` dry-run and report (expected deviations=0, order_items_total_mismatch=0).
+
+### 6.2 State Transition (dated, append-only)
+| Date (UTC) | From | To | Reason / Evidence |
+|---|---|---|---|
+| 2026-12-01 (preview) | `order_items_total_mismatch` / NOT VERIFIED for write | `OWNER REVIEW PENDING` (dry-run preview ready) | Dry-run preview produced; blocking checks all true; no write executed. |
+| 2026-12-01 (owner-approved execution, outside agent session) | `OWNER REVIEW PENDING` | Executed correction (single INSERT) | Owner confirmed execution; agent did not re-execute apply. |
+| 2026-12-01 (read-only post-check) | Executed correction | `PASS — VERIFIED (READ-ONLY POST-CHECK)` | DB read-only verification: line `f616bbfc-3900-4176-bfca-c1e39ee0a17d` present, count=1, sum=499, deviation=0; post-correction dry-run `inserted_rows=0`, `deviations=0`, no `order_items_total_mismatch`. |
+
+### 6.3 Executed Correction (owner-confirmed, verified read-only)
+| Field | Value |
+|---|---|
+| Invoice | `e9cb6c33-cdc1-4ff1-9260-497fbc014289` |
+| Order | `e9f8f64a-fc0e-4a05-ab7c-32bc90ea8799` |
+| Inserted line ID | `f616bbfc-3900-4176-bfca-c1e39ee0a17d` |
+| created_at | `2026-12-01T15:57:53.336688+00:00` |
+| line_type / qty / unit_price / line_total | product / 1 / 499 EGP / 499 EGP |
+| discount / tax / currency | 0 / 0 / EGP |
+| source | `manual_correction:authoritative_pricing_snapshot` |
+| Operation scope | Single INSERT into `invoice_lines` only; no invoice/order status/payment change; no financial charge/refund |
+
+### 6.4 Read-only Post-correction Verification (2026-12-01)
+| Check | Result |
+|---|---|
+| invoice_lines row count for target | 1 |
+| Inserted line present | `f616bbfc-3900-4176-bfca-c1e39ee0a17d` |
+| Sum(line_total) | 499 EGP |
+| Deviation vs invoice amount | 0 |
+| Invoice status/payment_status | pending / pending (unchanged) |
+
+### 6.5 Backfill DRY-RUN after correction (2026-12-01)
+Command: `npx tsx scripts/backfill-invoice-lines.ts` (default DRY-RUN, no `--apply`)
+
+```json
+{
+  "mode": "dry-run",
+  "summary": {
+    "invoices_total": 83,
+    "skipped_existing": 1,
+    "covered_from_order_items": 0,
+    "covered_from_invoice_total": 82,
+    "incomplete": 82,
+    "line_rows": 82,
+    "deviations": 0
+  },
+  "inserted_rows": 0,
+  "reasons": {
+    "invoice already has lines": 1,
+    "no_linked_order": 82
+  }
+}
+```
+
+**Result:** target invoice no longer appears as `order_items_total_mismatch`; now `skipped_existing / invoice already has lines`. `inserted_rows=0`, `deviations=0`.
+
+### 6.6 82 no-linked-order invoices
+Remain **Known Exceptions / no write**. No invented orders/items/prices. Read-only investigation can continue; no backfill apply.
+
+Separate record: `reports/billing/invoice-e9cb6c33-correction-record.md` (proposed for commit with this report update).
 
 ---
 
@@ -214,7 +276,7 @@
 | Kashier sandbox | BLOCKED | Awaiting test key | — | **BLOCKED** | Sandbox multi-product test | Notify when test key updated in main worktree `.env.local` |
 | Shippo carriers | PASS (5, no DHL) | Prior GET confirmed | 5 active carriers | **PASS (partial)** | DHL rates/shipment test | Link DHL; approve rates-only shipment test |
 | DHL rates | BLOCKED | Awaiting DHL link | — | **BLOCKED** | GET carrier accounts + one rates-only shipment | Confirm DHL linked |
-| Billing invoice e9cb6c33 | NOT VERIFIED for write | Dry-run preview only, no write | script output above, checks all true | **BLOCKED pending approval** | Owner approval to apply single-row correction | **Approve or reject preview** |
+| Billing invoice e9cb6c33 | NOT VERIFIED for write (historical) | Owner-approved single INSERT already executed; agent verified read-only | line `f616bbfc-3900-4176-bfca-c1e39ee0a17d`, count=1, sum=499, dry-run inserted_rows=0, no order_items_total_mismatch | **PASS — VERIFIED (read-only post-check)** | None for this invoice; 82 no-linked-order remain known exceptions | No |
 | 82 no-linked-order invoices | Known unresolved | No backfill | dry-run rationale | **BLOCKED/KNOWN** | No authoritative source | Accept as known exception |
 | Supabase PAT ops | BLOCKED | Not used | — | **BLOCKED** | PAT-required admin ops | Provide valid PAT securely if needed |
 
@@ -225,17 +287,19 @@
 | Item | Value |
 |---|---|
 | New code commit | `8518f015176b8a82867b7171d57c909b5f8dd6b7` — `fourthwall-auth-alignment` |
-| Pushed | `origin/main` (80fac5f9..8518f015) |
-| Vercel deployment | `dpl_B2TVqgCTcpFiuWoJ5uw4NXEfomXD` — **Ready** (production) |
-| New/updated files in main worktree | `server/payments/gateways/FourthwallGateway.ts`, 6 Fourthwall-related tests, `scripts/correct-invoice-e9cb6c33.ts` (untracked, dry-run preview script), `INTEGRATION_EXECUTION_AND_CLOSURE_REPORT.md` (this report, to be committed as docs-only per Task 5) |
-| Not committed | `scripts/correct-invoice-e9cb6c33.ts` (pending owner direction; preview already delivered), `supabase/.temp/*` |
-| No secrets committed | Verified by review of changed files; no `.env.local`, no tokens/keys |
+| Docs commit | `6588e224c5e4dc1909b3d7bbbdbf1096bafc65a5` — `docs: integration closure report` |
+| Pushed | `origin/main` (80fac5f9..6588e224) |
+| Vercel deployments | `dpl_B2TVqgCTcpFiuWoJ5uw4NXEfomXD` Ready (8518f015); `dpl_EYG8Hn9GKZXHv3dmtsSkWFRwF1NX` Ready (6588e224) |
+| Proposed uncommitted doc updates (pending owner approval before commit/push) | `INTEGRATION_EXECUTION_AND_CLOSURE_REPORT.md` (updated to reflect verified invoice correction), `reports/billing/invoice-e9cb6c33-correction-record.md` (new separate record) |
+| Not committed | `scripts/correct-invoice-e9cb6c33.ts` (untracked; dry-run utility), `supabase/.temp/*` |
+| No secrets committed | Verified by diff review; no `.env.local`, no tokens/keys |
 
 ---
 
 ## 11) Stop Points (awaiting owner)
 
-1. **Invoice correction apply approval:** review 4-a dry-run preview above; if approved, I will run `scripts/correct-invoice-e9cb6c33.ts --apply --confirm-invoice=e9cb6c33-cdc1-4ff1-9260-497fbc014289` (single atomic INSERT), then rerun `backfill-invoice-lines.ts` dry-run and report. No write before explicit approval.
+1. **Invoice correction e9cb6c33:** **CLOSED / PASS — VERIFIED (read-only post-check).** Single line `f616bbfc-3900-4176-bfca-c1e39ee0a17d` verified; post-correction dry-run `inserted_rows=0`, `deviations=0`, no `order_items_total_mismatch`. No further apply.
 2. **Kashier sandbox:** notify when Test `KASHIER_SECRET_KEY` is updated in `E:\MrXSteroid-main-main\app\.env.local`.
 3. **DHL:** notify when linked in Shippo.
-4. **Fourthwall live read-only:** confirm runtime env mapping/credentials are complete in Vercel for read-only verification.
+4. **Fourthwall live read-only:** confirm runtime env mapping/credentials complete in Vercel (SHOP_ID/STOREFRONT_TOKEN/SHOP_DOMAIN/WEBHOOK_SECRET visible names still not confirmed by `vercel env ls` in this session); then safe read-only product/auth check.
+5. **82 no-linked-order invoices:** Known exceptions; no write without authoritative source.

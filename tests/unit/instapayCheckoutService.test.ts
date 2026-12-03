@@ -11,7 +11,7 @@ const successResponse = {
     orderId: 'order-1',
     orderRef: 'MRX-INSTAPAY-1',
     receiptId: 'receipt-1',
-    status: 'pending_review',
+    status: 'submitted_for_review',
     amount: 1150,
     currency: 'EGP',
 };
@@ -77,7 +77,7 @@ describe('PaymentService.submitInstaPay', () => {
             orderId: 'order-1',
             orderRef: 'MRX-INSTAPAY-1',
             receiptId: 'receipt-1',
-            status: 'pending_review',
+            status: 'submitted_for_review',
         });
     });
 

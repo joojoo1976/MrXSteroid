@@ -2,11 +2,21 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
 const sessionMock = vi.hoisted(() => vi.fn());
+const legacySessionMock = vi.hoisted(() => vi.fn());
+const resolveUserMock = vi.hoisted(() => vi.fn());
 
 vi.mock('../../server/payments/checkout/checkoutSessionService', async (importOriginal) => {
     const actual = await importOriginal<typeof import('../../server/payments/checkout/checkoutSessionService')>();
-    return { ...actual, createSessionFromInvoice: sessionMock };
+    return {
+        ...actual,
+        createCheckoutSession: legacySessionMock,
+        createSessionFromInvoice: sessionMock,
+    };
 });
+
+vi.mock('../../server/auth/resolveUser', () => ({
+    resolveEffectiveUserId: resolveUserMock,
+}));
 
 import { POST } from '../../app/api/payments/create-session/route';
 
@@ -25,6 +35,9 @@ const request = (body: unknown, ip = '10.42.0.1') =>
 describe('POST /api/payments/create-session — invoice-first branch', () => {
     beforeEach(() => {
         sessionMock.mockReset();
+        legacySessionMock.mockReset();
+        resolveUserMock.mockReset();
+        resolveUserMock.mockResolvedValue({ success: true, effectiveUserId: 'verified-user-1' });
         sessionMock.mockResolvedValue({
             invoiceId: INVOICE_ID,
             orderRef: 'ord-1',
@@ -67,5 +80,36 @@ describe('POST /api/payments/create-session — invoice-first branch', () => {
         const res = await POST(request({ invoiceId: 'not-a-uuid' }, '10.42.0.2'));
         expect(res.status).toBe(400);
         expect(sessionMock).not.toHaveBeenCalled();
+    });
+
+    it('binds legacy checkout sessions to the verified user, not the body userId', async () => {
+        legacySessionMock.mockResolvedValue({ success: true });
+        const res = await POST(request({
+            tierId: 'digital',
+            email: 'buyer@example.com',
+            fullName: 'Verified Buyer',
+            userId: 'verified-user-1',
+        }, '10.42.0.3'));
+
+        expect(res.status).toBe(200);
+        expect(resolveUserMock).toHaveBeenCalledTimes(1);
+        expect(legacySessionMock.mock.calls[0][0].userId).toBe('verified-user-1');
+    });
+
+    it('rejects a forged legacy userId before creating a checkout session', async () => {
+        resolveUserMock.mockResolvedValueOnce({
+            success: false,
+            status: 403,
+            error: 'Forbidden: Cannot create invoice for another user',
+        });
+        const res = await POST(request({
+            tierId: 'digital',
+            email: 'buyer@example.com',
+            fullName: 'Forged Buyer',
+            userId: 'victim-user-id',
+        }, '10.42.0.4'));
+
+        expect(res.status).toBe(403);
+        expect(legacySessionMock).not.toHaveBeenCalled();
     });
 });
