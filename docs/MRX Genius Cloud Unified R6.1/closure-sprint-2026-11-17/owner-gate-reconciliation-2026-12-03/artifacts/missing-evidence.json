@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "captured": "2026-12-03",
+  "ownerDecisions": [
+    "D-1 Batch 36 acceptance",
+    "D-2 Batch 37 acceptance",
+    "D-3 scoped waivers for 077/078",
+    "D-4 Tool 079 / Batch 17 condition",
+    "D-5 formula authority"
+  ],
+  "batchEvidence": {
+    "B36": [
+      "batch implementation report",
+      "reviewable preview",
+      "open-defect list",
+      "explicit owner acceptance",
+      "Batch 35 acceptance record"
+    ],
+    "B37": [
+      "batch implementation report",
+      "reviewable preview",
+      "open-defect list",
+      "explicit owner acceptance"
+    ],
+    "B38": [
+      "implementation and contracts for 077/078/080",
+      "reviewable preview",
+      "open-defect list",
+      "explicit owner acceptance"
+    ],
+    "B17": [
+      "tool-236 R6 contract/pipeline",
+      "bodyfat R6 contract/pipeline",
+      "batch report",
+      "preview",
+      "defect list",
+      "owner acceptance"
+    ],
+    "B18": [
+      "implementation evidence for 079/238/cycle",
+      "Batch 17 acceptance",
+      "preview",
+      "defect list",
+      "owner acceptance"
+    ]
+  },
+  "toolGaps": {
+    "077": [
+      "source pack",
+      "strict schema",
+      "typed report",
+      "persistence approval",
+      "Bio-Dashboard approval",
+      "AI consent",
+      "R6 contract/pipeline",
+      "canonical route",
+      "E4/E5"
+    ],
+    "078": [
+      "source pack",
+      "0-100 vs 0-25 range resolution",
+      "strict schema",
+      "typed report",
+      "persistence approval",
+      "Bio-Dashboard approval",
+      "AI consent",
+      "R6 contract/pipeline",
+      "canonical route",
+      "E4/E5"
+    ],
+    "079": [
+      "source pack",
+      "age input",
+      "precision evidence",
+      "strict schema",
+      "typed report",
+      "persistence approval",
+      "Bio-Dashboard approval",
+      "AI consent",
+      "R6 contract/pipeline",
+      "canonical route",
+      "E4/E5"
+    ]
+  },
+  "verificationTiers": {
+    "E3": "legacy baseline only",
+    "E4": "NOT_ATTEMPTED",
+    "E5": "NOT_ATTEMPTED",
+    "ownerAcceptance": "NOT_RECORDED",
+    "release": "NOT_PERFORMED"
+  }
+}

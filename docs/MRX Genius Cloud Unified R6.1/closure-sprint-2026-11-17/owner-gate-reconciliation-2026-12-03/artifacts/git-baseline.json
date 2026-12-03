@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "phase": "owner-decision-and-gate-reconciliation",
+  "captured": "2026-12-03",
+  "repository": {
+    "worktree": "E:\\MrXSteroid-worktrees\\owner-gate-reconciliation-2026-12-03",
+    "branch": "docs/owner-gate-reconciliation-2026-12-03",
+    "head": "e6d03c1917aa1ee988cc8ad1d7d455a57a2833cf",
+    "originMain": "e6d03c1917aa1ee988cc8ad1d7d455a57a2833cf",
+    "parentBaseline": "dcc58096ce64c4315efcd080d23e76012bfa4d95",
+    "clean": true,
+    "trackedModifications": 0,
+    "untrackedFiles": 0
+  },
+  "merge": {
+    "pr": 20,
+    "mergeCommit": "e6d03c1917aa1ee988cc8ad1d7d455a57a2833cf",
+    "parents": [
+      "dcc58096ce64c4315efcd080d23e76012bfa4d95",
+      "0e030509da318bee78575c8123f74d4d43835407"
+    ],
+    "tree": "b4a3afe744a3a067c6491549ed4e0ec394271648",
+    "featureTree": "b4a3afe744a3a067c6491549ed4e0ec394271648",
+    "treesIdentical": true,
+    "subject": "Merge pull request #20 from joojoo1976/docs/batch36-37-discovery-2026-12-03"
+  },
+  "preservedState": {
+    "discoveryWorktree": {
+      "path": "E:\\MrXSteroid-worktrees\\batch37-discovery-2026-12-03",
+      "branch": "docs/batch36-37-discovery-2026-12-03",
+      "head": "0e030509da318bee78575c8123f74d4d43835407",
+      "trackedModifications": 0,
+      "untrackedHelperFiles": [
+        "merge-body.json",
+        "merge-response.json",
+        "pr-body.json",
+        "pr-response.json"
+      ],
+      "action": "none; preserved"
+    },
+    "mainWorktrees": [
+      "E:\\MrXSteroid-main: untouched",
+      "E:\\MrXSteroid-main-main: untouched"
+    ],
+    "historicalTool076Evidence": "untouched"
+  },
+  "operationsProhibitedApplied": {
+    "reset": false,
+    "clean": false,
+    "rebase": false,
+    "forcePush": false,
+    "squash": false,
+    "sourceEdits": false,
+    "databaseChanges": false,
+    "supabaseChanges": false,
+    "productionChanges": false,
+    "release": false
+  },
+  "result": "clean baseline verified"
+}

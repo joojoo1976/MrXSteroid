@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "package": "batch37-discovery-2026-12-03",
+  "path": "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/batch37-discovery-2026-12-03",
+  "mergeCommit": "e6d03c1917aa1ee988cc8ad1d7d455a57a2833cf",
+  "hashManifest": {
+    "expected": 52,
+    "actual": 52,
+    "verified": 52,
+    "failures": 0
+  },
+  "sourceImmutability": {
+    "from": "dcc58096ce64c4315efcd080d23e76012bfa4d95",
+    "to": "e6d03c1917aa1ee988cc8ad1d7d455a57a2833cf",
+    "sourceFilesChanged": 0,
+    "historicalTool076FilesChanged": 0,
+    "verifiedPaths": [
+      "components",
+      "lib",
+      "app",
+      "i18n",
+      "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-076-implementation-evidence-2026-12-03",
+      "docs/MRX Genius Cloud Unified R6.1/closure-sprint-2026-11-17/tool-076-evidence-2026-12-03"
+    ]
+  },
+  "batchEvidence": {
+    "B36": {
+      "toolFiles": [
+        47,
+        44,
+        55
+      ],
+      "batchReport": false,
+      "preview": false,
+      "defectList": false,
+      "ownerAcceptance": false
+    },
+    "B37": {
+      "toolFiles": [
+        57,
+        68,
+        31
+      ],
+      "batchReport": false,
+      "preview": false,
+      "defectList": false,
+      "ownerAcceptance": false,
+      "note": "20 files are the 076 implementation-evidence wrapper; 31 are Tool 076 implementation evidence"
+    },
+    "B17": {
+      "tool014R6": true,
+      "tool236R6": false,
+      "bodyfatR6": false,
+      "batchReport": false,
+      "preview": false,
+      "ownerAcceptance": false
+    }
+  },
+  "verificationCommands": [
+    {
+      "command": "git rev-parse HEAD origin/main",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --name-only dcc58096 e6d03c19 -- components lib app i18n",
+      "exitCode": 0,
+      "result": "0 files"
+    },
+    {
+      "command": "SHA-256 verification of batch37-discovery SHA256SUMS.txt",
+      "exitCode": 0,
+      "result": "52/52 verified, 0 failures"
+    }
+  ]
+}
