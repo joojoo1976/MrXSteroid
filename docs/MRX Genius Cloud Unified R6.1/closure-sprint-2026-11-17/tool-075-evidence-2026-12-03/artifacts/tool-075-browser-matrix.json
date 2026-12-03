@@ -1,0 +1,444 @@
+{
+  "toolId": "mrx.tool.075-arterial-health-manager",
+  "baseUrl": "http://127.0.0.1:3015",
+  "route": "/smarttools/medical-monitoring/tool-075-arterial-health-manager",
+  "browser": "Chrome headless via CDP",
+  "viewport": {
+    "desktop": "1440x900",
+    "mobile": "390x844"
+  },
+  "scenarios": [
+    "en-empty",
+    "en-partial",
+    "en-invalid",
+    "en-normal",
+    "en-export",
+    "en-lipids",
+    "en-severe",
+    "en-genius",
+    "en-network",
+    "en-privacy",
+    "en-mobile",
+    "ar-empty",
+    "ar-stage1",
+    "ar-mobile"
+  ],
+  "scenarioCount": 14,
+  "checks": 66,
+  "passed": 66,
+  "failed": 0,
+  "consoleErrors": [],
+  "requestCount": 54,
+  "apiRequests": [
+    {
+      "url": "http://127.0.0.1:3015/api/seo/keywords?lang=ar",
+      "method": "GET",
+      "postData": null
+    },
+    {
+      "url": "http://127.0.0.1:3015/api/geo",
+      "method": "GET",
+      "postData": null
+    }
+  ],
+  "healthRequests": [],
+  "sensitiveRequests": [],
+  "results": [
+    {
+      "scenario": "en-empty",
+      "name": "state is EMPTY",
+      "pass": true,
+      "actual": "EMPTY"
+    },
+    {
+      "scenario": "en-empty",
+      "name": "English title rendered",
+      "pass": true,
+      "actual": "Arterial Health Manager"
+    },
+    {
+      "scenario": "en-empty",
+      "name": "tool dir is ltr",
+      "pass": true,
+      "actual": "ltr"
+    },
+    {
+      "scenario": "en-empty",
+      "name": "no result card",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-empty",
+      "name": "systolic blank, not 120",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-empty",
+      "name": "diastolic blank, not 78",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-empty",
+      "name": "seven inputs, no hidden defaults",
+      "pass": true,
+      "actual": 7
+    },
+    {
+      "scenario": "en-empty",
+      "name": "export hidden before a reading",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-partial",
+      "name": "state is PARTIAL",
+      "pass": true,
+      "actual": "PARTIAL"
+    },
+    {
+      "scenario": "en-partial",
+      "name": "no result rendered",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-partial",
+      "name": "diastolic still blank",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-invalid",
+      "name": "state is INVALID",
+      "pass": true,
+      "actual": "INVALID"
+    },
+    {
+      "scenario": "en-invalid",
+      "name": "relationship error shown",
+      "pass": true,
+      "actual": "Systolic must be greater than diastolic."
+    },
+    {
+      "scenario": "en-invalid",
+      "name": "aria-invalid set",
+      "pass": true,
+      "actual": "true"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "state is FULL",
+      "pass": true,
+      "actual": "FULL"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "category is normal",
+      "pass": true,
+      "actual": "normal"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "MAP is 88.3",
+      "pass": true,
+      "actual": "88.3 mmHg"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "pulse pressure is 40",
+      "pass": true,
+      "actual": "40 mmHg"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "six N/A panels",
+      "pass": true,
+      "actual": 6
+    },
+    {
+      "scenario": "en-normal",
+      "name": "N/A arterial_risk_score",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "N/A stiffness_risk_band",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "N/A lipid_interpretation",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "N/A diagnosis",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "N/A clinical_assessment",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "N/A emergency_determination",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-normal",
+      "name": "lipid ratio not available",
+      "pass": true,
+      "actual": "Total cholesterol / HDL: Not available — enter both values."
+    },
+    {
+      "scenario": "en-normal",
+      "name": "export enabled",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-normal",
+      "name": "no horizontal overflow at 1440px",
+      "pass": true,
+      "actual": "1440 / 1440"
+    },
+    {
+      "scenario": "en-export",
+      "name": "CSV has 25 rows",
+      "pass": true,
+      "actual": 25
+    },
+    {
+      "scenario": "en-export",
+      "name": "CSV contains exact reading",
+      "pass": true,
+      "actual": "field,value | tool_id,mrx.tool.075-arterial-health-manager | record_id,arterial-health-reading-v1 | age_years,NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-export",
+      "name": "CSV score N/A",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-export",
+      "name": "CSV stiffness N/A",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-lipids",
+      "name": "TC/HDL is 7.4",
+      "pass": true,
+      "actual": "Total cholesterol / HDL: 7.4"
+    },
+    {
+      "scenario": "en-lipids",
+      "name": "TG/HDL is 6",
+      "pass": true,
+      "actual": "Triglycerides / HDL: 6"
+    },
+    {
+      "scenario": "en-lipids",
+      "name": "category is stage-2",
+      "pass": true,
+      "actual": "stage-2-hypertension"
+    },
+    {
+      "scenario": "en-lipids",
+      "name": "age and smoking are context only",
+      "pass": true,
+      "actual": "Age: 52 years · Smoking: Current smoker"
+    },
+    {
+      "scenario": "en-lipids",
+      "name": "score remains N/A with all inputs",
+      "pass": true,
+      "actual": "NOT_AVAILABLE"
+    },
+    {
+      "scenario": "en-severe",
+      "name": "category is severe-range",
+      "pass": true,
+      "actual": "severe-range"
+    },
+    {
+      "scenario": "en-severe",
+      "name": "repeat after at least one minute",
+      "pass": true,
+      "actual": "The reading is above 180 systolic or above 120 diastolic. Wait at least one minute and repeat. If it remains severe, con"
+    },
+    {
+      "scenario": "en-severe",
+      "name": "symptom-dependent emergency advice",
+      "pass": true,
+      "actual": "re serious symptoms such as chest pain, shortness of breath, weakness, confusion or vision change. This tool does not assess symptoms or determine an emergency."
+    },
+    {
+      "scenario": "en-severe",
+      "name": "does not claim emergency",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-severe",
+      "name": "source link present",
+      "pass": true,
+      "actual": "Source: American Heart Association (2025)"
+    },
+    {
+      "scenario": "en-severe",
+      "name": "no false emergency finding heading",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-genius",
+      "name": "12 boxes",
+      "pass": true,
+      "actual": 12
+    },
+    {
+      "scenario": "en-genius",
+      "name": "5 core boxes",
+      "pass": true,
+      "actual": 5
+    },
+    {
+      "scenario": "en-genius",
+      "name": "box order 1..12",
+      "pass": true,
+      "actual": "1,2,3,4,5,6,7,8,9,10,11,12"
+    },
+    {
+      "scenario": "en-genius",
+      "name": "CORE positions 2,3,7,9,12",
+      "pass": true,
+      "actual": "2,3,7,9,12"
+    },
+    {
+      "scenario": "en-network",
+      "name": "no reading payload to any API",
+      "pass": true,
+      "actual": "[]"
+    },
+    {
+      "scenario": "en-network",
+      "name": "no health/AI provider request",
+      "pass": true,
+      "actual": "[]"
+    },
+    {
+      "scenario": "en-privacy",
+      "name": "no history UI",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-privacy",
+      "name": "no AI explainer",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-privacy",
+      "name": "no save/draft/dashboard controls",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "en-mobile",
+      "name": "no horizontal overflow at 390px",
+      "pass": true,
+      "actual": "390 / 390"
+    },
+    {
+      "scenario": "en-mobile",
+      "name": "state is FULL",
+      "pass": true,
+      "actual": "FULL"
+    },
+    {
+      "scenario": "ar-empty",
+      "name": "Arabic title rendered",
+      "pass": true,
+      "actual": "مدير صحة الشرايين"
+    },
+    {
+      "scenario": "ar-empty",
+      "name": "tool dir is rtl",
+      "pass": true,
+      "actual": "rtl"
+    },
+    {
+      "scenario": "ar-empty",
+      "name": "state is EMPTY",
+      "pass": true,
+      "actual": "EMPTY"
+    },
+    {
+      "scenario": "ar-empty",
+      "name": "Arabic source label present",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "ar-stage1",
+      "name": "state is FULL",
+      "pass": true,
+      "actual": "FULL"
+    },
+    {
+      "scenario": "ar-stage1",
+      "name": "Arabic stage-1 category",
+      "pass": true,
+      "actual": "stage-1-hypertension"
+    },
+    {
+      "scenario": "ar-stage1",
+      "name": "Arabic category text",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "ar-stage1",
+      "name": "Arabic N/A text",
+      "pass": true,
+      "actual": true
+    },
+    {
+      "scenario": "ar-stage1",
+      "name": "no horizontal overflow at 1440px",
+      "pass": true,
+      "actual": "1440 / 1440"
+    },
+    {
+      "scenario": "ar-mobile",
+      "name": "no horizontal overflow at 390px",
+      "pass": true,
+      "actual": "390 / 390"
+    },
+    {
+      "scenario": "ar-mobile",
+      "name": "state is FULL",
+      "pass": true,
+      "actual": "FULL"
+    },
+    {
+      "scenario": "ar-mobile",
+      "name": "Arabic severe category",
+      "pass": true,
+      "actual": "severe-range"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ export default function SmartToolsAIExperience({ children }: { children: ReactNo
   const pathname = usePathname() ?? '';
   const finalSegment = pathname.split('/').filter(Boolean).at(-1) ?? '';
   const toolSlug = /^tool-\d{3}-[a-z0-9-]+$/.test(finalSegment) ? finalSegment : null;
-  // Tools 061–074 handle health data and have no approved AI transfer path or
+  // Tools 061–075 handle health data and have no approved AI transfer path or
   // AI control in their R6.1 scope.
   const aiExplanationAllowed = toolSlug !== 'tool-150-ai-performance-command-center'
     && toolSlug !== 'tool-061-hair-loss-tracker'
@@ -25,7 +25,8 @@ export default function SmartToolsAIExperience({ children }: { children: ReactNo
     && toolSlug !== 'tool-071-antioxidant-manager'
     && toolSlug !== 'tool-072-systemic-inflammation-calculator'
     && toolSlug !== 'tool-073-immune-system-optimizer'
-&& toolSlug !== 'tool-074-blood-pressure-tracker';
+&& toolSlug !== 'tool-074-blood-pressure-tracker'
+    && toolSlug !== 'tool-075-arterial-health-manager';
 
   return (
     <AIInsightProvider>

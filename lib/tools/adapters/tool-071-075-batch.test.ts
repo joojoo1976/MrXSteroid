@@ -86,8 +86,11 @@ describe('tools 071-075 adapters — canonical envelope', () => {
       smoker: false,
     }, OPTS);
     expect(out.toolId).toBe('mrx.tool.075-arterial-health-manager');
-    expect(out.result.arterial_risk_score).toBe(10);
-    expect(out.keyFindings.some((f) => f.code === 'ARTERIAL_RISK_SCORE')).toBe(true);
-    expect(out.provenance.unit).toBe('score');
+    expect(out.result.arterial_risk_score).toBe('NOT_AVAILABLE');
+  expect(out.result.stiffness_risk_band).toBe('NOT_AVAILABLE');
+  expect(out.result.tc_to_hdl_ratio).toBe(3.6);
+  expect(out.result.tg_to_hdl_ratio).toBe(1.8);
+    expect(out.keyFindings.some((f) => f.code === 'ARTERIAL_RISK')).toBe(true);
+    expect(out.provenance.unit).toBe('mixed');
   });
 });

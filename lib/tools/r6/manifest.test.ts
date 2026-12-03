@@ -44,6 +44,7 @@ describe('R6 manifest', () => {
     expect(R6_EXEMPT_SLUGS).toContain('tool-072-systemic-inflammation-calculator');
     expect(R6_EXEMPT_SLUGS).toContain('tool-073-immune-system-optimizer');
 expect(R6_EXEMPT_SLUGS).toContain('tool-074-blood-pressure-tracker');
+    expect(R6_EXEMPT_SLUGS).toContain('tool-075-arterial-health-manager');
     for (const slug of R6_EXEMPT_SLUGS) {
       expect(getR6ManifestEntry(slug)?.hasOwnBoxes).toBe(true);
     }
