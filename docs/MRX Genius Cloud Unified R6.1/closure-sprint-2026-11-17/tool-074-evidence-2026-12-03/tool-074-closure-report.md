@@ -101,4 +101,8 @@ D-CLIN, D-C4, D-C5 `and` D-W18 all remain **OPEN**. No production, database, RLS
 - Checksums: `SHA256SUMS`
 - Merge: `tool-074-merge-verification.md` (added after the normal merge)
 
+## 8. Merge record
+
+PR #16 was merged normally into `main` as merge commit `7f5c1ca76b406f59f268a428812f16cf5541ad18` (parents `d0e64696` + `c08382a5`). The pre-merge tree passed 96/96 focused tests and `tsc --noEmit`. Full details and check status are in `tool-074-merge-verification.md`. Merging is not a release; E4/E5 remain blocked.
+
 **Verdict:** Tool 074 is complete at **E3-local** with **91.55% PASS**, and is **not released**. E4/E5, D-C4, D-CLIN, D-C5, D-W18 and owner acceptance remain open.

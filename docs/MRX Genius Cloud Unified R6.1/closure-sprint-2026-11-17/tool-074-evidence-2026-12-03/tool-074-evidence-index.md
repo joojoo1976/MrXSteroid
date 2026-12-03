@@ -19,4 +19,4 @@
 - `tool-074-design-decisions.md` — scope and safety rationale.
 - `tool-074-i18n-parity.md` — 98/98 keys and RTL.
 - `tool-074-merge-verification.md` — added after the normal merge.
-- `logs/focused-final.log`, `logs/typecheck-final.log`, `logs/eslint-final.log`, `logs/build-final.log`, `logs/regression-final.log`, `logs/regression-rerun.log`, `logs/browser-final.log`.
+- `logs/focused-final.log`, `logs/typecheck-final.log`, `logs/eslint-final.log`, `logs/build-final.log`, `logs/regression-final.log`, `logs/regression-rerun.log`, `logs/browser-final.log`, `logs/merge-tree-focused.log`, `logs/merge-tree-tsc.log`.
