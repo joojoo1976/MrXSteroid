@@ -25,6 +25,7 @@
 
 ## Evidence assets
 
+- `screenshots/tool-074-en-empty.png`
 - `screenshots/tool-074-en-normal.png`
 - `screenshots/tool-074-en-severe.png`
 - `screenshots/tool-074-en-mobile-full.png`

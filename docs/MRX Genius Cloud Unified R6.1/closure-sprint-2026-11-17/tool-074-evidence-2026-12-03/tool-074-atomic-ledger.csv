@@ -1,6 +1,6 @@
 #,area,requirement,expected,actual,status,evidence
 "1","discovery","R0 baseline identity, 14-file hash inventory and 8 byte-identical source copies","commit/tree and hashes captured; copies match","d0e64696 / 8317c667; 14 hashed, 8 copied","PASS","tool-074-r0-hashes.json; artifacts/tool-074-r0-source/"
-"2","discovery","Seven legacy implementation files inspected before any rewrite","UI, engine, schema, adapter, i18n and route observed","12 findings F1-F11 recorded with dispositions","PASS","tool-074-r0-crosswalk-2026-12-03.md §2"
+"2","discovery","Seven legacy implementation files inspected before any rewrite","UI, engine, schema, adapter, i18n and route observed","11 findings F1-F11 recorded with dispositions","PASS","tool-074-r0-crosswalk-2026-12-03.md §2"
 "3","discovery","Shared catalog, manifest, legacy redirect and AI shell touchpoints identified","shared touchpoints identified","registry, catalog7, legacy route, R6 manifest and AI shell recorded","PASS","tool-074-change-impact-matrix.md"
 "4","discovery","R5 P1-P10 proposals crosswalked to an explicit decision","10/10 proposals decided","10/10 recorded; no unapproved proposal silently implemented","PASS","tool-074-r5-crosswalk.md"
 "5","requirements","AHA/ACC 2025 ordinary adult category source is explicit","source URL and reviewed date shown","AHA 2025 guideline and AHA 911 page linked in UI and docs","PASS","docs/SMARTTOOLS_TOOL_074_BP_TRACKER_SOURCES.md; UI source links"
