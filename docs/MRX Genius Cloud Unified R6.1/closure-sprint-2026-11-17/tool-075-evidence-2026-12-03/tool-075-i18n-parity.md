@@ -2,7 +2,7 @@
 
 - Keys: **116 EN / 116 AR**, identical sets.
 - Empty values: **0**.
-- Placeholder markers (`TODO`, `TBD`, `PLACEHOLDER`, `{{`): **0**.
+- Placeholder markers (`TODO`, `TBD`, `PLACEHOLDER`, or an unterminated opening double brace): **0**.
 - Category labels and guidance: five each.
 - Six N/A labels and five limitation lines: present in both locales.
 - Field labels/help, states, errors, smoker options and three cross-tool links: present in both locales.
