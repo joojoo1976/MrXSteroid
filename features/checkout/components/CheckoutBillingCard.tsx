@@ -58,7 +58,7 @@ export function CheckoutBillingCard({
                             <User className="absolute start-3 top-3 w-4 h-4 text-zinc-500" />
                             <Input
                                 {...register("fullName")}
-                                className={cn("ps-10 bg-black/40 border-zinc-800 focus:border-gold-500 transition-all text-sm", errors.fullName && "border-red-500")}
+                                className={cn("h-11 ps-10 rounded-xl bg-black/40 border-zinc-800 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-all text-sm", errors.fullName && "border-red-500 focus:border-red-500 focus:ring-red-500/20")}
                                 placeholder={content.checkout.placeholders.fullName}
                             />
                         </div>
@@ -73,7 +73,7 @@ export function CheckoutBillingCard({
                             <Input
                                 {...register("email")}
                                 type="email"
-                                className={cn("ps-10 bg-black/40 border-zinc-800 focus:border-gold-500 transition-all text-sm", errors.email && "border-red-500")}
+                                className={cn("h-11 ps-10 rounded-xl bg-black/40 border-zinc-800 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-all text-sm", errors.email && "border-red-500 focus:border-red-500 focus:ring-red-500/20")}
                                 placeholder={content.checkout.placeholders.email}
                             />
                         </div>
@@ -145,7 +145,7 @@ export function CheckoutBillingCard({
                                         <Globe className="absolute start-3 top-3 w-4 h-4 text-gold-500 z-10" />
                                         <select
                                             {...register("country")}
-                                            className="w-full ps-10 h-11 rounded-xl bg-black/60 border border-zinc-800 text-white focus:border-gold-500 text-sm appearance-none font-bold cursor-pointer"
+                                            className="w-full ps-10 h-11 rounded-xl bg-black/60 border border-zinc-800 text-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 text-sm appearance-none font-bold cursor-pointer transition-all"
                                         >
                                             {WORLD_COUNTRIES.map(country => (
                                                 <option key={country.code} value={country.code} className="bg-zinc-900 text-white">
@@ -162,7 +162,7 @@ export function CheckoutBillingCard({
                                     <Label className="text-zinc-300">{isAr ? "العنوان بالتفصيل (اسم الشارع، رقم المبنى، الشقة)" : "Full Street Address"}</Label>
                                     <Input
                                         {...register("address")}
-                                        className={cn("bg-black/40 border-zinc-800 focus:border-gold-500 text-sm", errors.address && "border-red-500")}
+                                        className={cn("h-11 rounded-xl bg-black/40 border-zinc-800 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 text-sm", errors.address && "border-red-500 focus:border-red-500 focus:ring-red-500/20")}
                                         placeholder={content.checkout.placeholders.address}
                                     />
                                     {errors.address && <p className="text-xs text-red-500 font-bold">{errors.address.message}</p>}
@@ -188,7 +188,7 @@ export function CheckoutBillingCard({
                                                 <select
                                                     {...register("city")}
                                                     className={cn(
-                                                        "w-full ps-10 h-10 rounded-md bg-black/60 border border-zinc-800 text-white focus:border-gold-500 text-sm appearance-none font-bold cursor-pointer",
+                                                        "w-full ps-10 h-11 rounded-xl bg-black/60 border border-zinc-800 text-white focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 text-sm appearance-none font-bold cursor-pointer transition-all",
                                                         errors.city && "border-red-500"
                                                     )}
                                                 >
@@ -206,7 +206,7 @@ export function CheckoutBillingCard({
                                             /* International City Input */
                                             <Input
                                                 {...register("city")}
-                                                className={cn("bg-black/40 border-zinc-800 focus:border-gold-500", errors.city && "border-red-500")}
+                                                className={cn("h-11 rounded-xl bg-black/40 border-zinc-800 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20", errors.city && "border-red-500 focus:border-red-500 focus:ring-red-500/20")}
                                                 placeholder={isAr ? "أدخل اسم المدينة أو الولاية" : "City / State / Region"}
                                             />
                                         )}
@@ -229,7 +229,7 @@ export function CheckoutBillingCard({
                                         </Label>
                                         <Input
                                             {...register("zipCode")}
-                                            className={cn("bg-black/40 border-zinc-800 focus:border-gold-500", errors.zipCode && "border-red-500")}
+                                            className={cn("h-11 rounded-xl bg-black/40 border-zinc-800 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20", errors.zipCode && "border-red-500 focus:border-red-500 focus:ring-red-500/20")}
                                             placeholder={isEg ? (isAr ? "غير إجباري داخل مصر" : "Optional in Egypt") : "10001"}
                                         />
                                         {errors.zipCode && <p className="text-xs text-red-500 font-bold">{errors.zipCode.message}</p>}
@@ -305,7 +305,7 @@ export function CheckoutBillingCard({
                                     </label>
                                     <input
                                         {...register('weight')}
-                                        className="w-full bg-black/40 border border-zinc-800 rounded-lg py-2.5 px-4 text-sm"
+                                        className="w-full h-11 bg-black/40 border border-zinc-800 rounded-xl py-2.5 px-4 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-all"
                                         placeholder={isImperial ? "180" : "85"}
                                     />
                                 </div>
@@ -315,7 +315,7 @@ export function CheckoutBillingCard({
                                     </label>
                                     <input
                                         {...register('height')}
-                                        className="w-full bg-black/40 border border-zinc-800 rounded-lg py-2.5 px-4 text-sm"
+                                        className="w-full h-11 bg-black/40 border border-zinc-800 rounded-xl py-2.5 px-4 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-all"
                                         placeholder={isImperial ? "70" : "180"}
                                     />
                                 </div>
@@ -327,7 +327,7 @@ export function CheckoutBillingCard({
                                     </label>
                                     <input
                                         {...register('age')}
-                                        className="w-full bg-black/40 border border-zinc-800 rounded-lg py-2.5 px-4 text-sm"
+                                        className="w-full h-11 bg-black/40 border border-zinc-800 rounded-xl py-2.5 px-4 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-all"
                                     />
                                 </div>
                                 <div>
@@ -336,7 +336,7 @@ export function CheckoutBillingCard({
                                     </label>
                                     <select
                                         {...register('goal')}
-                                        className="w-full bg-black/40 border border-zinc-800 rounded-lg py-2.5 px-4 text-sm"
+                                        className="w-full h-11 bg-black/40 border border-zinc-800 rounded-xl py-2.5 px-4 text-sm focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 transition-all"
                                     >
                                         <option value="bulking">Bulking / ضخامة</option>
                                         <option value="cutting">Cutting / تنشيف</option>

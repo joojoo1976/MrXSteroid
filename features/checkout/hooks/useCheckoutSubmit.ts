@@ -5,6 +5,7 @@ import { paymentService, type ClientPaymentLeg } from '../../../shared/lib/payme
 import type { ShippingProvider } from '../../../shared/lib/logic';
 import type { PricingTier } from '@/shared/types/types';
 import type { CheckoutFormData, PaymobMethod } from './useCheckout';
+import type { CartLinePayload } from '../cart/useCart';
 
 type SelectedCheckoutTier = PricingTier & {
  requiresShipping?: boolean;
@@ -44,6 +45,8 @@ interface UseCheckoutSubmitOptions {
  finalTotal: number;
  selectedShipping: ShippingProvider | undefined;
  discountAmount: number;
+ lines?: CartLinePayload[];
+ bookLanguage?: 'ar' | 'en';
 }
 
 /**
@@ -79,6 +82,8 @@ export function useCheckoutSubmit(options: UseCheckoutSubmitOptions) {
  finalTotal,
  selectedShipping,
  discountAmount,
+ lines,
+ bookLanguage,
  } = options;
 
  const onSubmit = async (data: CheckoutFormData) => {
@@ -132,6 +137,8 @@ export function useCheckoutSubmit(options: UseCheckoutSubmitOptions) {
  country: 'EG',
  }
  : undefined,
+ lines,
+ bookLanguage,
  promoCode: promoCode?.trim() || undefined,
  userId: data.userId || userId || undefined,
  locale: isAr ? 'ar' : 'en',
@@ -150,6 +157,75 @@ export function useCheckoutSubmit(options: UseCheckoutSubmitOptions) {
  return;
  }
  throw new Error(result.error || (isAr ? 'فشل تسجيل طلب إنستاباي' : 'InstaPay submission failed'));
+ }
+
+ // ── COMBINED CART: ONE invoice for the whole cart ─────────────────
+ // The website builds the invoice; the gateway only collects its total.
+ // Server re-prices every line, so no amount is sent from the browser.
+ if (lines && lines.length > 0) {
+ const result = await paymentService.createCombinedCheckout({
+ email: data.email,
+ fullName: data.fullName,
+ country: isEg ? 'EG' : (data.country || 'US'),
+ userId: data.userId || userId || undefined,
+ locale: isAr ? 'ar' : 'en',
+ phoneNumber: data.phoneNumber || undefined,
+ shippingProviderId: selectedShipping?.id,
+ promoCode: promoCode?.trim() || undefined,
+ shippingAddress: {
+ address: data.address,
+ city: data.city,
+ zipCode: data.zipCode,
+ phone: data.phoneNumber || undefined,
+ },
+ lines,
+ idempotencyKey,
+ metadata: {
+ tierName: selectedTier.name as string,
+ isPhysical,
+ lang: bookLanguage || selectedTier.selectedLanguage,
+ shippingProvider: selectedShipping?.name,
+ shippingProviderId: selectedShipping?.id,
+ promoCode,
+ address: data.address,
+ city: data.city,
+ zipCode: data.zipCode,
+ paymobMethod,
+ cartLines: lines,
+ },
+ });
+
+ if (activeSelectionSignature !== selectionSignatureRef.current) {
+ setIsProcessing(false);
+ return;
+ }
+
+ if (result.success && result.isMultiLeg && result.paymentLegs && result.paymentLegs.length > 1) {
+ if (typeof window !== 'undefined') {
+ window.localStorage.setItem('mrx_active_multileg_invoice', JSON.stringify({
+ invoiceId: result.invoiceId || '',
+ resumeToken: result.resumeToken,
+ }));
+ window.localStorage.setItem(`mrx_multileg_${result.invoiceId}`, JSON.stringify(result.paymentLegs));
+ }
+ setMultiLegSession({
+ invoiceId: result.invoiceId || '',
+ resumeToken: result.resumeToken,
+ legs: result.paymentLegs,
+ });
+ setIsProcessing(false);
+ setIsRedirecting(false);
+ return;
+ }
+
+ if (result.success && (result.redirectUrl || result.sessionUrl)) {
+ setIsRedirecting(true);
+ const target = result.redirectUrl || result.sessionUrl;
+ setTimeout(() => window.location.assign(target!), 100);
+ return;
+ }
+
+ throw new Error(result.error || (isAr ? 'فشل إنشاء الفاتورة المجمعة' : 'Combined invoice creation failed'));
  }
 
  const integrationIdsMap: Record<PaymobMethod, number> = {

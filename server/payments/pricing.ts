@@ -44,6 +44,30 @@ export interface PricingConfig {
 export const DEFAULT_EGYPT_SHIPPING_PROVIDER = 'eg_standard';
 
 /**
+ * Global (international) shipping switch.
+ *
+ * The rate table and the provider ids already existed but the outcome was
+ * withheld because no carrier rate card was integrated. The storefront owner
+ * approved selling physical copies internationally, so global physical orders
+ * are priced from the configured provider table when this flag is on
+ * (`GLOBAL_SHIPPING_MODE=flat`). It stays OFF unless explicitly enabled, so a
+ * deployment without an agreed rate card cannot silently ship for free or at a
+ * guessed price.
+ */
+export function isGlobalShippingEnabled(): boolean {
+    const mode = (process.env.GLOBAL_SHIPPING_MODE || '').trim().toLowerCase();
+    if (['flat', 'on', 'enabled', 'true', '1'].includes(mode)) return true;
+    if (['off', 'disabled', 'false', '0', ''].includes(mode)) return false;
+    return false;
+}
+
+/** Provider used when the customer expresses no international carrier preference. */
+export function defaultGlobalShippingProvider(): string {
+    const requested = (process.env.GLOBAL_SHIPPING_DEFAULT_PROVIDER || '').trim();
+    return requested || 'dhl_global';
+}
+
+/**
  * APPROVED BUSINESS PRICE — local (Egypt) flat shipping = 199 EGP.
  *
  * This is the single literal for the Egypt shipping rate. `shared/lib/
@@ -84,8 +108,10 @@ export const DEFAULT_PRICING: PricingConfig = {
         digital_plus:  { usd: 349.99, egp: 9999 },
     },
     services: {
-        // GLOBAL/USD-only direct services. Egypt does not sell them separately.
-        consultation: { usd: 30, egp: 0 },
+        // Direct consultation service. The owner approved the Egypt price at
+        // 299 EGP (the Kashier payment link amount) and 30 USD globally, so the
+        // service can now be sold as its own invoice line in both regions.
+        consultation: { usd: 30, egp: 299 },
         // Phase 5: VIP Coaching is a standalone service, not an add-on. The
         // amount matches the historical Kashier coaching link so no price
         // changes for customers during the invoice-first conversion.
@@ -531,6 +557,26 @@ export function resolveShippingForCheckout(
     // + rate-card change, not a redesign. Only the outcome is withheld.
     //
     // No fallback to 0, no client-supplied price, and no partial fulfilment.
+    // 3b. International physical orders: priced from the configured provider
+    //     table once the owner has enabled global shipping. The client may name
+    //     a carrier but never a price, and an unknown carrier is rejected.
+    if (isGlobalShippingEnabled()) {
+        const requested = (input.requestedProviderId || '').trim() || defaultGlobalShippingProvider();
+        if (!available.includes(requested)) {
+            throw new ShippingConfigurationError(
+                `Shipping provider "${requested}" is not configured for ${String(cur).toUpperCase()}. ` +
+                `Available: ${available.join(', ') || '(none configured)'}.`
+            );
+        }
+        const configured = cfg.shipping[requested]?.[cur];
+        if (configured === undefined) {
+            throw new ShippingConfigurationError(
+                `No configured shipping price for "${requested}" in ${String(cur).toUpperCase()}.`
+            );
+        }
+        return { amount: configured, providerId: requested, currency: cur };
+    }
+
     const requestedGlobal = (input.requestedProviderId || '').trim();
     throw new ShippingConfigurationError(
         `Shipping is not available for ${String(cur).toUpperCase()} orders yet. ` +

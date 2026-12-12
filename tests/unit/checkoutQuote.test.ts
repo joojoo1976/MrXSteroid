@@ -226,14 +226,20 @@ describe('POST /api/checkout/quote (Phase 3)', () => {
         expect(body.code).toBe('GLOBAL_PHYSICAL_SHIPPING_BLOCKED');
     });
 
-    it('rejects consultation in the Egypt region', async () => {
+    it('quotes the consultation in the Egypt region at 299 EGP', async () => {
         const res = await POST(request({
             region: 'EG',
             lines: [{ sku: 'MRX-CONSULTATION' }],
         }));
-        expect(res.status).toBe(400);
+        expect(res.status).toBe(200);
         const body = await res.json();
-        expect(body.code).toBe('SERVICE_NOT_AVAILABLE_IN_EGYPT');
+        expect(body.currency).toBe('EGP');
+        expect(body.lines[0]).toMatchObject({
+            line_type: 'service',
+            unit_price: 299,
+            line_total: 299,
+        });
+        expect(body.total).toBe(299);
     });
 
     it('rejects an invalid shipping provider instead of silently dropping it', async () => {

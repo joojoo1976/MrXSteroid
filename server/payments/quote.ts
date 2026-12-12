@@ -32,6 +32,7 @@ import {
     ShippingConfigurationError,
     basePricing,
     computePromoDiscount,
+    isGlobalShippingEnabled,
     isShippableTier,
     resolveShippingForCheckout,
     type PricingConfig,
@@ -370,12 +371,6 @@ export function buildQuote(input: QuoteRequest, options: BuildQuoteOptions = {})
         }
 
         if (resolved.kind === 'service') {
-            if (region === 'EGYPT') {
-                throw new QuoteValidationError(
-                    'SERVICE_NOT_AVAILABLE_IN_EGYPT',
-                    'Services are only available in the GLOBAL/USD checkout.'
-                );
-            }
             services.push({
                 serviceId: resolved.serviceId,
                 name: PRODUCT_NAMES[resolved.serviceId],
@@ -415,17 +410,17 @@ export function buildQuote(input: QuoteRequest, options: BuildQuoteOptions = {})
     }
 
     const shippableProduct = products.find((product) => product.shippable);
-    if (shippableProduct && region === 'GLOBAL') {
+    if (shippableProduct && region === 'GLOBAL' && !isGlobalShippingEnabled()) {
         throw new QuoteValidationError(
             'GLOBAL_PHYSICAL_SHIPPING_BLOCKED',
             'Physical products are currently limited to Egypt; no international carrier is configured.'
         );
     }
 
-    if (shippableProduct && region === 'EGYPT' && !input.shippingAddress) {
+    if (shippableProduct && !input.shippingAddress) {
         throw new QuoteValidationError(
             'SHIPPING_ADDRESS_REQUIRED',
-            'A shipping address is required for physical orders in Egypt.'
+            'A shipping address is required for physical orders.'
         );
     }
 
@@ -502,18 +497,26 @@ export function buildQuote(input: QuoteRequest, options: BuildQuoteOptions = {})
                 requestedProviderId: input.shippingProviderId ?? null,
                 legacyClientShippingCost: 0,
             });
-            const provider = new FlatRateProvider({
-                providerId: resolved.providerId ?? DEFAULT_EGYPT_SHIPPING_PROVIDER,
-                amount: resolved.amount,
-            });
-            const flatQuote = provider.quote({
-                region,
-                currency,
-                requestedProviderId: input.shippingProviderId ?? null,
-            });
-            shipping = flatQuote.amount;
-            shippingProviderId = flatQuote.providerId;
-            shippingServiceCode = flatQuote.serviceCode;
+            shippingProviderId = resolved.providerId ?? DEFAULT_EGYPT_SHIPPING_PROVIDER;
+            shipping = resolved.amount;
+            if (region === 'EGYPT') {
+                // The flat-rate provider exists only for the local Egypt bucket.
+                const provider = new FlatRateProvider({
+                    providerId: shippingProviderId,
+                    amount: shipping,
+                });
+                const flatQuote = provider.quote({
+                    region,
+                    currency,
+                    requestedProviderId: input.shippingProviderId ?? null,
+                });
+                shipping = flatQuote.amount;
+                shippingProviderId = flatQuote.providerId;
+                shippingServiceCode = flatQuote.serviceCode;
+            } else {
+                // International rates come from the configured carrier table.
+                shippingServiceCode = null;
+            }
         } catch (error) {
             if (error instanceof ShippingConfigurationError) {
                 throw new QuoteValidationError('SHIPPING_UNAVAILABLE', error.message);

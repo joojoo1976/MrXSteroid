@@ -32,7 +32,7 @@ import {
     type MerchantRegion,
     type PaymentMethodId,
 } from '../merchantResolver';
-import { loadPricing } from '../pricing';
+import { loadPricing, PRICING_VERSION } from '../pricing';
 import { createPaymentIntentAttempt } from '../paymentIntentService';
 import {
     computeCombinedOrder,
@@ -52,6 +52,9 @@ import {
     type PaymentLeg,
     type ConsolidatedInvoicePlan,
 } from '../multiLegPaymentService';
+import { writeInvoiceLinesForExistingInvoice } from '../invoice/invoiceLinePayload';
+import type { QuoteLine } from '../quote';
+import { PRODUCT_NAMES } from '../quote';
 
 export type { CombinedLineInput };
 
@@ -69,6 +72,13 @@ export interface CombinedCheckoutSessionInput {
     promoCode?: string;
     idempotencyKey?: string;
     metadata?: Record<string, unknown>;
+    /** Server-resolved affiliate attribution (DB first, cookie fallback). */
+    attribution?: {
+        affiliateId?: string | null;
+        referralCode?: string | null;
+        attributionTimestamp?: string | null;
+        attributionExpiresAt?: string | null;
+    } | null;
     /** Optional client claim, checked against the server total and never trusted. */
     clientReportedTotal?: number;
 }
@@ -245,6 +255,81 @@ async function buildIdempotentResult(
     };
 }
 
+const ADDON_LINE_NAME = '1-on-1 Online Coaching';
+
+/**
+ * Build the `invoice_lines` payload from the authoritative combined totals.
+ * Line totals sum to the invoice amount by construction: goods + services +
+ * shipping − discount. Tax is inclusive and informational, so it never moves a
+ * line total.
+ */
+export function buildCombinedInvoiceLines(
+    totals: CombinedOrderTotals,
+    currency: string
+): QuoteLine[] {
+    const source = `pricing:${PRICING_VERSION}:combined`;
+    let position = 0;
+    const lines: QuoteLine[] = totals.lines.map((line) => ({
+        line_type: line.kind === 'consultation' ? 'service' : line.kind,
+        sku: line.tierId,
+        name_snapshot:
+            line.kind === 'addon'
+                ? ADDON_LINE_NAME
+                : PRODUCT_NAMES[line.tierId] || line.tierId,
+        language: line.kind === 'product' ? line.language : null,
+        edition: null,
+        qty: line.quantity,
+        unit_price: line.unitAmount,
+        discount_amount: 0,
+        tax_amount: line.taxAmount ?? 0,
+        line_total: line.amount,
+        currency: currency as QuoteLine['currency'],
+        source,
+        position: position++,
+        metadata: { combined: true },
+    }));
+
+    if (totals.shippingCost > 0) {
+        lines.push({
+            line_type: 'shipping',
+            sku: null,
+            name_snapshot: 'Shipping',
+            language: null,
+            edition: null,
+            qty: 1,
+            unit_price: totals.shippingCost,
+            discount_amount: 0,
+            tax_amount: totals.shippingTaxAmount,
+            line_total: totals.shippingCost,
+            currency: currency as QuoteLine['currency'],
+            source: `shipping:${totals.shippingProviderId ?? 'eg_standard'}`,
+            position: position++,
+            metadata: { combined: true, provider_id: totals.shippingProviderId },
+        });
+    }
+
+    if (totals.discount > 0) {
+        lines.push({
+            line_type: 'discount',
+            sku: null,
+            name_snapshot: 'Discount',
+            language: null,
+            edition: null,
+            qty: 1,
+            unit_price: totals.discount,
+            discount_amount: 0,
+            tax_amount: 0,
+            line_total: -totals.discount,
+            currency: currency as QuoteLine['currency'],
+            source: 'promo',
+            position: position++,
+            metadata: { combined: true },
+        });
+    }
+
+    return lines;
+}
+
 export async function createCombinedCheckoutSession(
     input: CombinedCheckoutSessionInput,
     deps: CombinedCheckoutDeps = {}
@@ -289,12 +374,14 @@ export async function createCombinedCheckoutSession(
         throw error;
     }
 
-    // Physical Egypt orders require shipping details.
-    if (region === 'EGYPT' && totals.requiresShipping) {
+    // A physical order — local or international — requires shipping details.
+    if (totals.requiresShipping) {
         const addr = input.shippingAddress;
         if (!addr?.address || !addr?.city) {
             throw new CheckoutValidationError(
-                'Egypt physical orders require a shipping address and city.'
+                region === 'EGYPT'
+                    ? 'Egypt physical orders require a shipping address and city.'
+                    : 'International physical orders require a shipping address and city.'
             );
         }
     }
@@ -389,6 +476,10 @@ export async function createCombinedCheckoutSession(
                 customer_name: input.fullName,
                 phone_number: input.shippingAddress?.phone || null,
                 idempotency_key: idempotencyKey,
+                affiliate_id: input.attribution?.affiliateId || null,
+                referral_code: input.attribution?.referralCode || null,
+                attribution_timestamp: input.attribution?.attributionTimestamp || null,
+                attribution_expires_at: input.attribution?.attributionExpiresAt || null,
                 metadata: {
                     ...(input.metadata || {}),
                     guest_resume_token: guestResumeToken,
@@ -464,6 +555,28 @@ export async function createCombinedCheckoutSession(
             await supabase.from('invoices').delete().eq('id', invoiceId);
             throw new Error(`[CombinedCheckout] Failed to create order: ${orderError.message}`);
         }
+    }
+
+    // ── 5.1 Persist the frozen accounting lines ──────────────────────────────
+    // `invoice_lines` is what fulfillment/entitlements read. Without these rows a
+    // combined order could only ever grant the primary product, so the whole
+    // cart is written here exactly as it was priced.
+    const invoiceLines = buildCombinedInvoiceLines(totals, currency);
+    try {
+        await writeInvoiceLinesForExistingInvoice(supabase, {
+            invoiceId,
+            orderId,
+            amount,
+            lines: invoiceLines,
+        });
+    } catch (lineError) {
+        await supabase.from('orders').delete().eq('id', orderId);
+        await supabase.from('invoices').delete().eq('id', invoiceId);
+        throw new Error(
+            `[CombinedCheckout] Failed to persist invoice lines: ${
+                lineError instanceof Error ? lineError.message : String(lineError)
+            }`
+        );
     }
 
     // ── 5.5 Bind payment legs to authoritative invoice and persist ───────────
