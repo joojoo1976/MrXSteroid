@@ -68,9 +68,10 @@ const CheckoutSchema = z.object({
     }).optional(),
     lines: z.array(z.object({
         kind: z.enum(['product', 'addon', 'consultation']),
-        tierId: z.enum(['digital', 'bundle', 'coaching', 'coaching_plus', 'bundle_plus', 'digital_plus', 'pdf', 'paperback']),
+        tierId: z.enum(['digital', 'bundle', 'coaching', 'coaching_plus', 'bundle_plus', 'digital_plus', 'pdf', 'paperback', 'consultation']),
         quantity: z.number().int().min(1).optional(),
-    })).optional(),
+        language: z.enum(['ar', 'en']).optional(),
+    })).max(20).optional(),
     metadata: z.record(z.string(), z.unknown()).optional(),
     idempotencyKey: z.string().min(1).max(200).optional(),
 });
@@ -182,14 +183,26 @@ export async function POST(req: Request) {
                     shippingAddress: input.shippingAddress || (input.phoneNumber ? { phone: input.phoneNumber } : undefined),
                     promoCode: input.promoCode,
                     idempotencyKey,
+                    attribution,
                     metadata: input.metadata,
                 },
                 {
                     supabase: getSupabaseAdmin(),
-                    pricingRows: async () => [],
+                    // No pricingRows override: the service reads `admin_settings`
+                    // through its own loader so admin price edits are honoured.
                     generateIdempotencyKey: () => crypto.randomUUID(),
                 }
             );
+
+            // Stamp the affiliate attribution as used once it is on the invoice.
+            if (effectiveUserId && source === 'db' && attribution?.affiliateId) {
+                const { markAttributionUsed } = await import('../../../../../server/affiliate/attributionService');
+                await markAttributionUsed({
+                    userId: effectiveUserId,
+                    affiliateId: attribution.affiliateId,
+                    invoiceId: result.invoiceId,
+                });
+            }
 
             const activeGateway = result.region === 'EGYPT'
                 ? 'kashier'

@@ -295,14 +295,27 @@ describe('computeCombinedOrder — line shape and primary tier', () => {
         expect(r.primaryTierId).toBe('bundle');
     });
 
-    it('keeps the consultation line addressable for the D6 decision', () => {
-        // D6 is still OPEN, so the consultation is REFUSED rather than priced
-        // from a neighbouring tier. It previously resolved to the 849 EGP
-        // coaching tier, which silently charged a different product's price.
-        expect(() => egp([{ kind: 'consultation', tierId: 'coaching' }]))
-            .toThrow(CombinedOrderValidationError);
-        expect(() => egp([{ kind: 'consultation', tierId: 'coaching' }]))
-            .toThrow(/D6 is still open/);
+    it('prices the consultation from its own canonical service entry', () => {
+        // Owner decision 2026-12-12: the consultation is sold as its own line in
+        // both regions, at 299 EGP locally and 30 USD globally. It is never
+        // priced from a neighbouring book tier.
+        const local = egp([{ kind: 'consultation', tierId: 'consultation' }]);
+        expect(local.subtotal).toBe(299);
+        expect(local.lines[0]).toMatchObject({
+            kind: 'consultation',
+            unitAmount: 299,
+            amount: 299,
+            shippable: false,
+        });
+        expect(local.primaryTierId).toBe('consultation');
+
+        const global = computeCombinedOrder(DEFAULT_PRICING, {
+            lines: [{ kind: 'consultation', tierId: 'consultation' }],
+            region: 'GLOBAL',
+            currency: 'USD',
+        });
+        expect(global.subtotal).toBe(30);
+        expect(global.shippingCost).toBe(0);
     });
 });
 

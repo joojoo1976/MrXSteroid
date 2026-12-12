@@ -289,6 +289,84 @@ class PaymentService {
     }
 
     /**
+     * Creates ONE combined invoice for a multi-line cart and opens the
+     * region-appropriate payment session (Kashier inside Egypt, Fourthwall /
+     * multi-leg outside it). The server re-prices every line; no amount from
+     * the browser is used as an accounting input.
+     */
+    public async createCombinedCheckout(request: {
+        email: string;
+        fullName: string;
+        country: string;
+        userId?: string;
+        locale?: 'ar' | 'en';
+        phoneNumber?: string;
+        shippingProviderId?: string;
+        promoCode?: string;
+        shippingAddress?: { address?: string; city?: string; zipCode?: string; phone?: string };
+        lines: Array<{ kind: 'product' | 'addon' | 'consultation'; tierId: string; quantity?: number }>;
+        metadata?: Record<string, unknown>;
+        idempotencyKey?: string;
+    }): Promise<CreateInvoiceResponse> {
+        try {
+            const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+            if (request.idempotencyKey) headers['Idempotency-Key'] = request.idempotencyKey;
+
+            const firstProduct = request.lines.find((line) => line.kind === 'product');
+            const response = await fetch('/api/checkout/kashier/session', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({
+                    // The route requires a primary tier; the full line set is authoritative.
+                    tierId: firstProduct?.tierId || 'digital',
+                    email: request.email,
+                    fullName: request.fullName,
+                    country: request.country,
+                    userId: request.userId,
+                    locale: request.locale,
+                    phoneNumber: request.phoneNumber,
+                    shippingProviderId: request.shippingProviderId,
+                    promoCode: request.promoCode,
+                    shippingAddress: request.shippingAddress,
+                    lines: request.lines,
+                    metadata: request.metadata,
+                    idempotencyKey: request.idempotencyKey,
+                }),
+            });
+
+            let data: Record<string, unknown>;
+            try {
+                data = await response.json();
+            } catch {
+                return { success: false, error: `Checkout failed (${response.status})` };
+            }
+
+            if (!response.ok || !data.success) {
+                return {
+                    success: false,
+                    error: (data.error || 'Checkout failed') as string,
+                    details: data.details as Record<string, string[]>,
+                };
+            }
+
+            return {
+                success: true,
+                invoiceId: data.invoiceId as string | undefined,
+                redirectUrl: (data.redirectUrl || data.sessionUrl) as string | undefined,
+                sessionUrl: (data.sessionUrl || data.redirectUrl) as string | undefined,
+                gateway: data.gateway as string | undefined,
+                isMultiLeg: Boolean(data.isMultiLeg),
+                paymentLegs: (data.paymentLegs as ClientPaymentLeg[]) || [],
+                resumeToken: data.resumeToken as string | undefined,
+            };
+        } catch (error) {
+            const message = error instanceof Error ? error.message : 'Unknown error';
+            errorHandler.handle(error, 'PaymentService.createCombinedCheckout');
+            return { success: false, error: message };
+        }
+    }
+
+    /**
      * Checks the authoritative multi-leg settlement status of an invoice.
      * Supports secure guest token and authenticated Bearer authorization (P0).
      */

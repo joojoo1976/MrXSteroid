@@ -41,9 +41,12 @@ import { corsPreflightResponse } from '../../../../server/cors/corsConfig';
 import {
     loadPricing,
     computeAmount,
-        resolveShippingForCheckout,
+    resolveShippingForCheckout,
     computePromoDiscount,
 } from '../../../../server/payments/pricing';
+import { computeCombinedOrder, type CombinedOrderTotals } from '../../../../server/payments/combinedOrder';
+import { buildCombinedInvoiceLines } from '../../../../server/payments/checkout/combinedCheckoutSessionService';
+import { writeInvoiceLinesForExistingInvoice } from '../../../../server/payments/invoice/invoiceLinePayload';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -78,8 +81,20 @@ const InstaPaySchema = z.object({
         'digital_plus',
         'pdf',
         'paperback',
-    ]),
+    ]).optional(),
     quantity: z.number().int().min(1).max(10).default(1),
+    /** Combined cart: all lines are priced by the server into ONE invoice. */
+    lines: z.array(z.object({
+        kind: z.enum(['product', 'addon', 'consultation']),
+        tierId: z.enum([
+            'digital', 'bundle', 'coaching',
+            'coaching_plus', 'bundle_plus', 'digital_plus',
+            'pdf', 'paperback', 'consultation',
+        ]),
+        quantity: z.number().int().min(1).max(10).optional(),
+        language: z.enum(['ar', 'en']).optional(),
+    })).max(20).optional(),
+    bookLanguage: z.enum(['ar', 'en']).optional(),
 
     // Customer information
     customerName: z.string().min(2).max(200),
@@ -324,35 +339,80 @@ export async function POST(req: NextRequest) {
         const pricing = await loadPricing(rowLoader);
 
         const quantity = Math.max(1, Math.floor(input.quantity || 1));
-        const baseAmount = computeAmount(pricing, {
-            tierId: input.tierId,
-            quantity,
-            currency: 'EGP', // InstaPay is Egypt-only
-        });
 
-        // SECURITY: single canonical shipping resolver, identical to every other
-        // gateway. A digital tier resolves to 0 without any provider lookup; a
-        // physical tier is priced from server config (199 EGP local). The former
-        // unconditional `resolveShippingCost(pricing, 'eg_standard', ...)` charged
-        // shipping on digital downloads.
-        //
-        // InstaPay is Egypt-only and its request schema does not accept
-        // `shippingProviderId` / `shippingCost`, so there is no client shipping
-        // intent to honour here — the resolver picks the canonical local rate.
-        const shippingCost = resolveShippingForCheckout(pricing, {
-            tierId: input.tierId,
-            region: 'EGYPT',
-            currency: 'EGP',
-        }).amount;
-
+        // InstaPay is Egypt/EGP only. A combined cart is priced by the SAME
+        // canonical combined-order resolver every other gateway uses, so the
+        // receipt amount and the invoice lines can never drift apart.
+        let baseAmount = 0;
+        let shippingCost = 0;
         let discountAmount = 0;
         let discountPct = 0;
-        if (input.promoCode) {
-            discountAmount = computePromoDiscount(input.promoCode, baseAmount, 'EGP');
-            discountPct = baseAmount > 0 ? (discountAmount / baseAmount) * 100 : 0;
-        }
+        let finalAmount = 0;
+        let taxAmount = 0;
+        let primaryTierId: string = input.tierId || 'digital';
+        let combinedTotals: CombinedOrderTotals | null = null;
+        let orderItems: Array<Record<string, unknown>> = [
+            { tierId: input.tierId, quantity: input.quantity },
+        ];
 
-        const finalAmount = baseAmount + shippingCost - discountAmount;
+        if (input.lines && input.lines.length > 0) {
+            let totals: CombinedOrderTotals;
+            try {
+                totals = computeCombinedOrder(pricing, {
+                    lines: input.lines.map((line) => ({
+                        kind: line.kind,
+                        tierId: line.tierId as never,
+                        quantity: line.quantity,
+                        language: line.language,
+                    })),
+                    region: 'EGYPT',
+                    currency: 'EGP',
+                    shippingProviderId: 'eg_standard',
+                    promoCode: input.promoCode,
+                });
+            } catch (error) {
+                const message = error instanceof Error ? error.message : 'Invalid cart';
+                return NextResponse.json({ success: false, error: message }, { status: 400 });
+            }
+            combinedTotals = totals;
+            baseAmount = totals.subtotal;
+            shippingCost = totals.shippingCost;
+            discountAmount = totals.discount;
+            discountPct = baseAmount > 0 ? (discountAmount / baseAmount) * 100 : 0;
+            finalAmount = totals.total;
+            taxAmount = totals.tax;
+            primaryTierId = totals.primaryTierId;
+            orderItems = totals.lines.map((line) => ({
+                kind: line.kind,
+                tierId: line.tierId,
+                quantity: line.quantity,
+                language: line.language,
+                unitAmount: line.unitAmount,
+                amount: line.amount,
+                taxAmount: line.taxAmount ?? 0,
+                shippable: line.shippable,
+            }));
+        } else {
+            baseAmount = computeAmount(pricing, {
+                tierId: input.tierId!,
+                quantity,
+                currency: 'EGP',
+            });
+
+            // Canonical shipping resolver: digital → 0, physical Egypt → 199 EGP.
+            shippingCost = resolveShippingForCheckout(pricing, {
+                tierId: input.tierId!,
+                region: 'EGYPT',
+                currency: 'EGP',
+            }).amount;
+
+            if (input.promoCode) {
+                discountAmount = computePromoDiscount(input.promoCode, baseAmount, 'EGP');
+                discountPct = baseAmount > 0 ? (discountAmount / baseAmount) * 100 : 0;
+            }
+
+            finalAmount = baseAmount + shippingCost - discountAmount;
+        }
 
         if (finalAmount <= 0) {
             return NextResponse.json(
@@ -411,7 +471,7 @@ export async function POST(req: NextRequest) {
                 gateway: 'instapay',
                 status: 'pending',
                 payment_status: 'pending',
-                tier_id: input.tierId,
+                tier_id: primaryTierId,
                 amount: finalAmount,
                 currency: 'EGP',
                 region: 'eg',
@@ -422,12 +482,17 @@ export async function POST(req: NextRequest) {
                 shipping_cost: shippingCost,
                 discount_amount: discountAmount,
                 promo_code: input.promoCode || null,
-                product_name_snapshot: input.tierId,
+                product_name_snapshot: primaryTierId,
                 metadata: {
                     source: 'instapay_manual_transfer',
+                    order_kind: input.lines && input.lines.length > 0 ? 'combined' : 'single',
                     orderRef,
                     locale: input.locale,
                     attribution: input.attribution,
+                    lines: orderItems,
+                    subtotal: baseAmount,
+                    tax: taxAmount,
+                    book_language: input.bookLanguage,
                 },
             })
             .select('id')
@@ -487,7 +552,7 @@ export async function POST(req: NextRequest) {
                 postalcode: input.shippingAddress?.zipCode ?? null,
                 amount: finalAmount,
                 status: 'pending_manual_review',
-                items: [{ tierId: input.tierId, quantity: input.quantity }],
+                items: orderItems,
                 // M1A compatibility fields (server-resolved checkout context)
                 region: 'EG',
                 currency: 'EGP',
@@ -505,6 +570,26 @@ export async function POST(req: NextRequest) {
                 { success: false, error: 'Failed to create order' },
                 { status: 500 }
             );
+        }
+
+        // 7b. Freeze the accounting lines so fulfilment/entitlements can read
+        //     every product on a combined InstaPay order, not just the primary.
+        if (combinedTotals) {
+            try {
+                await writeInvoiceLinesForExistingInvoice(supabase, {
+                    invoiceId: invoice.id,
+                    orderId,
+                    amount: finalAmount,
+                    lines: buildCombinedInvoiceLines(combinedTotals, 'EGP'),
+                });
+            } catch (lineError) {
+                await supabase.from('orders').delete().eq('id', orderId);
+                await supabase.from('invoices').delete().eq('id', invoice.id);
+                return NextResponse.json(
+                    { success: false, error: 'Failed to persist invoice lines' },
+                    { status: 500 }
+                );
+            }
         }
 
         // ─────────────────────────────────────────────────────────────────────
@@ -556,8 +641,10 @@ export async function POST(req: NextRequest) {
                     orderRef,
                     invoiceId: invoice.id,
                     paymentIntentId,
-                    tierId: input.tierId,
+                    tierId: primaryTierId,
                     quantity: input.quantity,
+                    lines: orderItems,
+                    bookLanguage: input.bookLanguage,
                     baseAmount,
                     shippingCost,
                     discountAmount,

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, CreditCard, Lock } from 'lucide-react';
+import { CheckCircle2, CreditCard, Globe, Lock } from 'lucide-react';
 import { Card, CardContent } from '../../shared/ui/card';
 import { cn } from '../../shared/lib/utils';
 import { usePreferences } from '../../context/PreferencesContext';
@@ -36,7 +36,11 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
     totalAmount,
     quantity,
     onSuccess,
-    openLegal
+    openLegal,
+    lines,
+    cartSignature,
+    hasPhysicalItems,
+    bookLanguage,
 }) => {
     const { unitSystem, language: prefLang, formatPrice } = usePreferences();
     const isAr = prefLang === 'ar';
@@ -55,6 +59,10 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
         onLocationChange,
         onDiscountChange,
         quantity,
+        lines,
+        cartSignature,
+        hasPhysicalItems,
+        bookLanguage,
         userId: user?.id,
         userEmail: user?.email,
         userName: profileData?.full_name || user?.user_metadata?.full_name || user?.user_metadata?.name,
@@ -70,6 +78,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
     const stripePaymentRef = useRef<StripePaymentElementHandle>(null);
     const stripePublishableKey = env.STRIPE_PUBLISHABLE_KEY || '';
     const isStripeSelected = paymobMethod === 'stripe';
+    const isCartMode = Boolean(lines && lines.length > 0);
 
     // Auto-fill authenticated user data
     useEffect(() => {
@@ -222,12 +231,38 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
                                     <CheckoutHiddenPaypalMethod isAr={isAr} checkout={checkout} id="checkout-method-paypal" />
                                 )}
 
-                                <CheckoutGlobalMethods isAr={isAr} checkout={checkout} />
+                                {isCartMode ? (
+                                    <div
+                                        id="checkout-method-global"
+                                        className="p-4 rounded-2xl border-2 border-[#635bff]/40 bg-[#635bff]/5 flex items-center justify-between gap-4"
+                                    >
+                                        <div className="flex items-center gap-3.5">
+                                            <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-[#635bff] text-white">
+                                                <Globe className="w-5 h-5" />
+                                            </div>
+                                            <div>
+                                                <p className="font-black text-white text-sm">
+                                                    {isAr ? "الدفع الدولي — متجر Fourthwall (بالدولار)" : "Global checkout — Fourthwall storefront (USD)"}
+                                                </p>
+                                                <p className="text-xs text-zinc-400 font-medium">
+                                                    {isAr
+                                                        ? "فاتورة واحدة من الموقع تُحصَّل عبر متجر Fourthwall، مع شحن دولي عبر DHL/Shippo."
+                                                        : "One site-built invoice collected by the Fourthwall storefront, with DHL/Shippo international shipping."}
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <span className="text-[10px] font-black text-[#635bff] bg-[#635bff]/10 px-2 py-0.5 rounded-full border border-[#635bff]/20 shrink-0">
+                                            Fourthwall
+                                        </span>
+                                    </div>
+                                ) : (
+                                    <CheckoutGlobalMethods isAr={isAr} checkout={checkout} />
+                                )}
                             </div>
                         )}
 
                         {/* Stripe PaymentElement — shown after client secret is generated */}
-                        {isStripeSelected && (
+                        {isStripeSelected && !isCartMode && (
                             <div id="checkout-stripe-element" className="pt-2 border-t border-zinc-800">
                                 {stripeClientSecret ? (
                                     stripePublishableKey ? (
@@ -253,6 +288,15 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({
                                     </p>
                                 )}
                             </div>
+                        )}
+
+                        {/* Cart-mode gateway note (test-parsed notice below is untouched). */}
+                        {isCartMode && !isEgProp && (
+                            <p className="text-[11px] text-zinc-400 font-bold leading-relaxed">
+                                {isAr
+                                    ? 'الفاتورة المجمعة تُنشأ على الموقع ثم تُحصَّل عبر متجر Fourthwall المشفّر بالدولار.'
+                                    : 'The combined invoice is built here, then collected by the encrypted Fourthwall storefront in USD.'}
+                            </p>
                         )}
 
                         {/* Security Notice */}
