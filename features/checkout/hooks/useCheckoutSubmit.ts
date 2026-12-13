@@ -335,8 +335,21 @@ export function useCheckoutSubmit(options: UseCheckoutSubmitOptions) {
  return;
  }
  console.error('❌ Payment error:', error);
- const msg = (error as Error).message;
- setPaymentError(isAr ? (msg || "حدث خطأ أثناء بدء الدفع.") : (msg || "Error initiating payment."));
+ const raw = (error as Error)?.message || '';
+ // A raw server/config string must never reach the shopper. The server already
+ // returns a friendly message + reference; this is the last line of defence for
+ // network errors and older endpoints.
+ const unsafe = /internal server error|missing .*key|supabase_service_role|econn|failed to fetch|networkerror/i.test(raw);
+ if (unsafe) {
+ const reference = `MRX-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+ setPaymentError(
+ isAr
+ ? `تعذّر إتمام الدفع الآن. جرّب مرة أخرى أو اختر وسيلة دفع أخرى. المرجع: ${reference}`
+ : `We could not complete the payment. Try again or choose another method. Reference: ${reference}`
+ );
+ } else {
+ setPaymentError(isAr ? (raw || "حدث خطأ أثناء بدء الدفع.") : (raw || "Error initiating payment."));
+ }
  setIsProcessing(false);
  setIsRedirecting(false);
  }

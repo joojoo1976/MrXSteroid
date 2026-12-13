@@ -44,6 +44,7 @@ import {
     resolveShippingForCheckout,
     computePromoDiscount,
 } from '../../../../server/payments/pricing';
+import { toPaymentError } from '../../../../server/payments/paymentError';
 import { computeCombinedOrder, type CombinedOrderTotals } from '../../../../server/payments/combinedOrder';
 import { buildCombinedInvoiceLines } from '../../../../server/payments/checkout/combinedCheckoutSessionService';
 import { writeInvoiceLinesForExistingInvoice } from '../../../../server/payments/invoice/invoiceLinePayload';
@@ -255,6 +256,8 @@ export async function POST(req: NextRequest) {
         );
     }
 
+    let localeHint: string | null = null;
+
     try {
         // ─────────────────────────────────────────────────────────────────────
         // 1. PARSE MULTIPART FORM DATA
@@ -313,6 +316,7 @@ export async function POST(req: NextRequest) {
         }
 
         const input = parsed.data;
+        localeHint = input.locale ?? null;
         const idempotencyKey = input.idempotencyKey || randomUUID();
 
         // ─────────────────────────────────────────────────────────────────────
@@ -690,11 +694,10 @@ export async function POST(req: NextRequest) {
             { status: 201 }
         );
     } catch (error) {
-        console.error('[InstaPay] Unexpected error:', error);
-        const message = error instanceof Error ? error.message : 'Internal server error';
-        return NextResponse.json(
-            { success: false, error: message },
-            { status: 500 }
-        );
+        const { status, body } = toPaymentError(error, {
+            locale: localeHint,
+            scope: 'instapay:unhandled',
+        });
+        return NextResponse.json(body, { status });
     }
 }

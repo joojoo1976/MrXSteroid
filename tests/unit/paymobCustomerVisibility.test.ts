@@ -38,42 +38,26 @@ function noticeBlock(): string {
     return checkout.slice(start, end);
 }
 
-describe('checkout security notice names the gateway actually being used', () => {
-    it('has an explicit InstaPay branch', () => {
-        // The whole bug: InstaPay fell through to the Paymob catch-all.
-        expect(noticeBlock()).toContain("paymobMethod === 'instapay'");
+describe('checkout payment copy stays gateway-neutral and never exposes Paymob', () => {
+    it('uses one neutral security line instead of per-gateway processor names', () => {
+        const marker = isArabic(checkout) ? 'لا نحتفظ ببيانات بطاقتك' : 'We never store your card details';
+        const at = checkout.indexOf(marker);
+        expect(at).toBeGreaterThan(-1);
+        const block = checkout.slice(Math.max(0, at - 200), at + 400);
+        expect(block).not.toMatch(/Paymob|Stripe|Kashier|InstaPay/);
     });
 
-    it('the InstaPay copy says InstaPay and never says Paymob', () => {
-        const notice = noticeBlock();
-        const branch = notice.slice(notice.indexOf("paymobMethod === 'instapay'"));
-        // The English string inside the InstaPay branch.
-        const enMatch = branch.match(/"([^"]*InstaPay[^"]*)"/);
-        expect(enMatch).not.toBeNull();
-        expect(enMatch![1]).toContain('InstaPay');
-        expect(enMatch![1]).not.toContain('Paymob');
-    });
-
-    it('the Arabic InstaPay copy never says Paymob', () => {
-        const notice = noticeBlock();
-        const branch = notice.slice(notice.indexOf("paymobMethod === 'instapay'"));
-        // Arabic InstaPay is written إنستاباي; Paymob is Paymob.
-        expect(branch).toContain('إنستاباي');
-        const arSegment = branch.split('Paymob')[0];
-        // Everything before the Paymob fallback must not itself name Paymob.
-        expect(arSegment).not.toContain('Paymob');
-    });
-
-    it('keeps a Paymob notice only as the innermost unreachable fallback', () => {
-        // Retained so re-enabling Paymob later still has accurate copy, but it
-        // sits after the instapay branch, so it is only reached by the
-        // card/wallet/kiosk options that are not rendered.
-        const notice = noticeBlock();
-        expect(notice.lastIndexOf('Paymob')).toBeGreaterThan(
-            notice.indexOf("paymobMethod === 'instapay'")
-        );
+    it('keeps an explicit InstaPay method whose visible copy never says Paymob', () => {
+        const instapay = read('features/checkout/components/CheckoutInstapayMethod.tsx');
+        expect(instapay).toContain('إنستاباي');
+        // Identifiers may still be called paymobMethod; no visible copy may name Paymob.
+        expect(instapay).not.toMatch(/Paymob\s+(SSL|payment|checkout|gateway)/i);
     });
 });
+
+function isArabic(source: string) {
+    return source.includes('نحتفظ') || source.includes('الدفع');
+}
 
 describe('the Paymob payment options are not rendered to customers', () => {
     it('wraps the Paymob method blocks in a hard-off guard', () => {

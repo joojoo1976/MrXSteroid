@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { QrCode, CheckCircle2, Copy, Check, Upload } from 'lucide-react';
 import { Input } from '../../../shared/ui/input';
 import { Label } from '../../../shared/ui/label';
@@ -35,9 +34,8 @@ export function CheckoutInstapayMethod({ isAr, checkout, receipt }: CheckoutInst
     };
 
     return (
-                                <motion.div
+                                <div
                                     id="checkout-method-instapay"
-                                    whileHover={{ scale: 1.01 }}
                                     onClick={() => setPaymobMethod('instapay')}
                                     className={cn(
                                         "p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col gap-3",
@@ -171,6 +169,6 @@ export function CheckoutInstapayMethod({ isAr, checkout, receipt }: CheckoutInst
                                             </div>
                                         </div>
                                     )}
-                                </motion.div>
+                                </div>
     );
 }
