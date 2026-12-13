@@ -5,6 +5,7 @@
  * SECURITY: Requires SUPABASE_SERVICE_ROLE_KEY — never falls back to anon key.
  */
 import { createClient } from '@supabase/supabase-js';
+import { toPaymentError } from '../../../../server/payments/paymentError';
 import { z } from 'zod';
 import { PaymentFactory } from '../../../../server/payments/gateways/PaymentFactory';
 import { loadPricing, computeAmount, computePromoDiscount, resolveShippingForCheckout, ShippingConfigurationError, isAmountValid, PRICING_VERSION } from '../../../../server/payments/pricing';
@@ -696,12 +697,17 @@ export async function POST(req: Request) {
 
         } catch (error) {
             const message = error instanceof Error ? error.message : 'Unknown error';
-            console.error('❌ [CreateInvoice] Unhandled error:', message);
-            return json({ success: false, error: 'Internal server error' }, 500, req);
+            const { status, body } = toPaymentError(error, {
+                locale: req.headers.get('x-locale'),
+                scope: 'create-invoice:unhandled',
+            });
+            return json(body, status, req);
         }
     } catch (topLevelError) {
-        const msg = topLevelError instanceof Error ? topLevelError.message : String(topLevelError);
-        console.error('💥 [CreateInvoice] TOP-LEVEL CRASH:', msg);
-        return json({ success: false, error: 'Internal server error' }, 500, req);
+        const { status, body } = toPaymentError(topLevelError, {
+            locale: req.headers.get('x-locale'),
+            scope: 'create-invoice:top-level',
+        });
+        return json(body, status, req);
     }
 }

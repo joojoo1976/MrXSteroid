@@ -25,6 +25,7 @@ import {
 } from '../../../../../server/payments/checkout/checkoutSessionService';
 import { BlockedGateError, type MerchantRegion } from '../../../../../server/payments/merchantResolver';
 import { KashierSessionError } from '../../../../../server/payments/gateways/KashierGateway';
+import { toPaymentError } from '../../../../../server/payments/paymentError';
 import { enforceRateLimit, clientIp } from '../../../../../lib/ratelimit';
 import { corsPreflightResponse } from '../../../../../server/cors/corsConfig';
 import { resolveEffectiveUserId } from '../../../../../server/auth/resolveUser';
@@ -283,7 +284,12 @@ export async function POST(req: Request) {
         }
     } catch (error) {
         if (error instanceof CheckoutValidationError) {
-            return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+            const { status, body } = toPaymentError(error, {
+                locale: input?.locale,
+                scope: 'kashier-session:validation',
+                kind: 'validation',
+            });
+            return NextResponse.json(body, { status });
         }
         if (error instanceof CheckoutConflictError) {
             return NextResponse.json(
@@ -298,14 +304,17 @@ export async function POST(req: Request) {
             );
         }
         if (error instanceof KashierSessionError) {
-            console.error(`[CheckoutSession] payment_start_failed: ${error.message}`);
-            return NextResponse.json(
-                { success: false, error: 'Payment could not be started. Please try again.' },
-                { status: 502 },
-            );
+            const { status, body } = toPaymentError(error, {
+                locale: input?.locale,
+                scope: 'kashier-session:gateway',
+                kind: 'gateway',
+            });
+            return NextResponse.json(body, { status });
         }
-        const message = error instanceof Error ? error.message : 'Unknown error';
-        console.error('❌ [CheckoutSession] Unhandled error:', message);
-        return NextResponse.json({ success: false, error: 'Internal server error' }, { status: 500 });
+        const { status, body } = toPaymentError(error, {
+            locale: input?.locale,
+            scope: 'kashier-session:unhandled',
+        });
+        return NextResponse.json(body, { status });
     }
 }
