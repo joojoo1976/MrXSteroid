@@ -53,10 +53,17 @@ import {
     type ConsolidatedInvoicePlan,
 } from '../multiLegPaymentService';
 import { writeInvoiceLinesForExistingInvoice } from '../invoice/invoiceLinePayload';
+import {
+    assertLegsCoverInvoice,
+    discountIsCollectible,
+    reportGatewayAmount,
+} from '../amountIntegrity';
 import type { QuoteLine } from '../quote';
 import { PRODUCT_NAMES } from '../quote';
 
 export type { CombinedLineInput };
+
+const round2Safe = (value: number) => Math.round((Number.isFinite(value) ? value : 0) * 100) / 100;
 
 export interface CombinedCheckoutSessionInput {
     lines: CombinedLineInput[];
@@ -390,6 +397,29 @@ export async function createCombinedCheckoutSession(
     const idempotencyKey = input.idempotencyKey
         || (deps.generateIdempotencyKey ? deps.generateIdempotencyKey() : randomUUID());
 
+    // A discount the destination gateways cannot collect must never reach the
+    // invoice: the customer would be charged more than the invoice promises
+    // (Fourthwall carts carry no discount field, service payment links are fixed).
+    const collectibility = discountIsCollectible({
+        region: region === 'EGYPT' ? 'EGYPT' : 'GLOBAL',
+        discount: totals.discount,
+        merchandiseSubtotal: round2Safe(
+            totals.lines.filter((line) => !isDirectServiceTier(line.tierId))
+                .reduce((sum, line) => sum + line.amount, 0)
+        ),
+        serviceSubtotal: round2Safe(
+            totals.lines.filter((line) => isDirectServiceTier(line.tierId))
+                .reduce((sum, line) => sum + line.amount, 0)
+        ),
+    });
+    if (!collectibility.collectible) {
+        throw new CheckoutValidationError(
+            `This discount cannot be applied to the services in this cart ` +
+            `(${collectibility.uncollectible.toFixed(2)} ${currency} of the discount has nothing ` +
+            'to be taken from). Remove a service from the cart or use a smaller discount.'
+        );
+    }
+
     // ── 3. Idempotency: never mint a second payable session ──────────────────
     const { data: existing, error: lookupError } = await supabase
         .from('invoices')
@@ -439,6 +469,19 @@ export async function createCombinedCheckoutSession(
         lines: orderLines,
         shippingCost: totals.shippingCost,
         discount: totals.discount,
+    });
+
+    // The legs are what the gateways will collectively collect. If they do not
+    // add up to the invoice total, stop here — before a payable invoice exists.
+    assertLegsCoverInvoice({
+        invoiceAmount: amount,
+        currency,
+        legs: legPlan.legs.map((leg) => ({
+            provider: leg.provider,
+            amount: leg.amount,
+            currency: leg.currency,
+        })),
+        context: 'combined_checkout.leg_plan',
     });
 
     // ── 4. ONE invoice for the entire combined order ─────────────────────────
@@ -643,6 +686,12 @@ export async function createCombinedCheckoutSession(
                             legIndex: leg.legIndex,
                         },
                     });
+                    reportGatewayAmount({
+                        context: `combined_checkout.multi_leg.fourthwall.leg_${leg.legIndex}`,
+                        invoiceAmount: leg.amount,
+                        gatewayAmount: fwRes.amount,
+                        currency: leg.currency,
+                    });
                     leg.sessionUrl = fwRes.sessionUrl;
                     leg.providerReference = fwRes.sessionId || fwRes.orderId || null;
                     if (!primarySessionUrl) primarySessionUrl = fwRes.sessionUrl;
@@ -660,6 +709,12 @@ export async function createCombinedCheckoutSession(
                             legId: leg.id,
                             legIndex: leg.legIndex,
                         },
+                    });
+                    reportGatewayAmount({
+                        context: `combined_checkout.multi_leg.kashier.leg_${leg.legIndex}`,
+                        invoiceAmount: leg.amount,
+                        gatewayAmount: kashierRes.amount,
+                        currency: leg.currency,
                     });
                     leg.sessionUrl = kashierRes.sessionUrl;
                     leg.providerReference = kashierRes.sessionId || null;
@@ -718,6 +773,12 @@ export async function createCombinedCheckoutSession(
                     idempotencyKey,
                 },
             });
+            reportGatewayAmount({
+                context: `combined_checkout.single_gateway.${gatewayName}`,
+                invoiceAmount: amount,
+                gatewayAmount: session.amount,
+                currency,
+            });
             if (finalLegs.length === 1) {
                 finalLegs[0].sessionUrl = session.sessionUrl;
                 finalLegs[0].providerReference = session.sessionId;
@@ -751,11 +812,16 @@ export async function createCombinedCheckoutSession(
                 order_kind: 'combined',
                 lines: orderLines,
                 subtotal: totals.subtotal,
+                shipping_cost: totals.shippingCost,
+                discount: totals.discount,
+                promo_code: input.promoCode || null,
                 tax: totals.tax,
                 shipping_tax_amount: totals.shippingTaxAmount,
                 tax_policy_version: totals.taxPolicyVersion,
                 shipping_provider_id: totals.shippingProviderId,
                 is_multi_leg: isMultiLegOrder,
+                invoice_total: amount,
+                currency,
                 payment_legs: finalLegs,
             },
             updated_at: new Date().toISOString(),

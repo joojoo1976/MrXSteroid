@@ -9,6 +9,7 @@
  *   digital 499 · bundle 749 · coaching 849 · shipping 199
  *   coaching add-on 9,999 (applies once to any `_plus` tier)
  */
+import { issueIqCode } from '../../shared/lib/iqCode';
 import { describe, it, expect } from 'vitest';
 import { computeCombinedOrder, CombinedOrderValidationError } from '../../server/payments/combinedOrder';
 import { DEFAULT_PRICING, basePricing } from '../../server/payments/pricing';
@@ -184,15 +185,23 @@ describe('computeCombinedOrder — discount', () => {
         expect(r.total).toBe(BUNDLE + COACHING + SHIPPING - 1);
     });
 
-    it('applies a percentage promo to the combined subtotal', () => {
+    it('applies a percentage promo to the combined subtotal using the code the challenge issued today', () => {
         const r = egp(
             [
                 { kind: 'product', tierId: 'bundle' },
                 { kind: 'product', tierId: 'coaching' },
             ],
-            { promoCode: 'IQ1P-ABCD' }
+            { promoCode: issueIqCode('IQ1P') }
         );
         expect(r.discount).toBeCloseTo((BUNDLE + COACHING) * 0.01, 2);
+    });
+
+    it('refuses a quiz-shaped code that the challenge never issued', () => {
+        const r = egp(
+            [{ kind: 'product', tierId: 'bundle' }],
+            { promoCode: 'IQ1P-ABCD' }
+        );
+        expect(r.discount).toBe(0);
     });
 
     it('ignores an unknown promo code', () => {

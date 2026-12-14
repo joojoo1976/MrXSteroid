@@ -10,6 +10,7 @@ const DailyIQChallenge: React.FC<{ content: ContentStrings, onWin: () => void }>
         answered,
         correct,
         question,
+        reward,
         handleOption,
         copyToClipboard
     } = useDailyIQChallenge({ content, onWin });
@@ -45,11 +46,11 @@ const DailyIQChallenge: React.FC<{ content: ContentStrings, onWin: () => void }>
                                     <h3 className="text-2xl font-bold text-green-500 mb-2">{content.dailyIQ.winTitle}</h3>
                                     <p className="text-zinc-400 mb-6">{content.dailyIQ.winDesc}</p>
                                     <div className="bg-zinc-900 p-4 rounded-xl border border-zinc-700 flex items-center justify-between mb-6">
-                                        <code className="text-gold-500 font-mono font-bold tracking-widest">STEROIDMASTERY25</code>
+                                        <code className="text-gold-500 font-mono font-bold tracking-widest">{reward.code}</code>
                                         <button
                                             aria-label="Copy discount code"
                                             title="Copy discount code"
-                                            onClick={() => copyToClipboard('STEROIDMASTERY25')}
+                                            onClick={() => copyToClipboard(reward.code)}
                                             className="p-2 hover:bg-zinc-800 rounded-lg transition-colors"
                                         >
                                             <Copy className="w-5 h-5 text-zinc-500 hover:text-white" />

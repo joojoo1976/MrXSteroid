@@ -11,6 +11,8 @@
 //                              DEFAULTS
 // ═══════════════════════════════════════════════════════════════════════════
 
+import { verifyIqCode } from '../../shared/lib/iqCode';
+
 export type TierId = 'digital' | 'bundle' | 'coaching' | 'coaching_plus' | 'bundle_plus' | 'digital_plus' | 'pdf' | 'paperback';
 export type CurrencyKey = 'usd' | 'egp';
 export type ServiceId = 'consultation' | 'vip_coaching';
@@ -593,9 +595,16 @@ export function resolveShippingForCheckout(
 
 /**
  * Authoritative promo-code validation — mirrors the storefront rules:
- *   STEROIDIQ           → fixed $1 discount (in the target currency)
- *   IQ1P-XXXX / IQ05-XXXX → 1% / 0.5% off (unit×qty + add-on + shipping)
+ *   STEROIDIQ             → fixed $1 discount (in the target currency)
+ *   STEROIDMASTERY25      → the Daily Steroid IQ challenge reward (pct, default 1%)
+ *   IQ1P-XXXX / IQ05-XXXX → 1% / 0.5% off, ONLY when the code was actually
+ *                          issued by the challenge for today or yesterday
  * Returns the discount amount in the target currency, or 0 for unknown/invalid codes.
+ *
+ * WHY THE ISSUED-CODE CHECK: the pattern alone used to be enough, so anyone who
+ * typed `IQ1P-AAAA` (never issued to anyone) got a discount. The codes are now
+ * derived from the business day (see `shared/lib/iqCode.ts`), so only the codes
+ * the challenge actually displays work, and they expire.
  */
 export function computePromoDiscount(
     code: string | undefined,
@@ -610,13 +619,10 @@ export function computePromoDiscount(
     if (normalized === 'STEROIDIQ') {
         return 1; // fixed $1 off (mirrors the storefront exactly, independent of currency)
     }
-    if (/^IQ1P-[A-Z0-9]{4}$/.test(normalized)) {
-        return round2(base * 0.01);
-    }
-    if (/^IQ05-[A-Z0-9]{4}$/.test(normalized)) {
-        return round2(base * 0.005);
-    }
-    return 0;
+
+    const iq = verifyIqCode(normalized);
+    if (!iq.valid) return 0;
+    return round2(base * (iq.pct / 100));
 }
 
 /**
