@@ -1,3 +1,6 @@
+// This suite pins the opt-out policy; the checkout default is enabled.
+process.env.GLOBAL_SHIPPING_MODE = 'off';
+
 import { describe, it, expect, beforeAll } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
