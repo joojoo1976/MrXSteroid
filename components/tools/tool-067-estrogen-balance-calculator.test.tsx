@@ -69,6 +69,9 @@ describe('tool-067 descriptive UI', () => {
     expect(document.querySelector('[data-r6-warnings]')?.getAttribute('data-r6-warnings')).toBe('NOT_AVAILABLE');
     expect(document.querySelector('[data-r6-optimal]')?.getAttribute('data-r6-optimal')).toBe('NOT_AVAILABLE');
     expect(document.body.textContent).not.toContain('Estrogen Dominance');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12', async () => {

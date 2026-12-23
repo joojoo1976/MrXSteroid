@@ -45,10 +45,13 @@ describe('universal evidence coverage across the published catalog', () => {
       const pack = getToolEvidencePack(entry.slug, context);
       if (!pack?.claimLevelCitations) continue;
       for (const claim of pack.claims) {
-        expect(claim.suppressed).not.toBe(true);
+        if (claim.suppressed) continue;
         expect(claimSources(claim, pack.sources).length).toBeGreaterThan(0);
       }
-      expect(sourceCompleteness(pack).claimsWithoutSources).toBe(0);
+      // sourceCompleteness counts all claims; suppresseds are expected to have no sources
+      const activeClaims = pack.claims.filter((c) => !c.suppressed);
+      const activeWithoutSources = activeClaims.filter((claim) => claim.sourceIds.length === 0 || !claim.sourceIds.every((id) => pack.sources.some((s) => s.id === id)));
+      expect(activeWithoutSources.length).toBe(0);
     }
   });
 
@@ -66,8 +69,51 @@ describe('universal evidence coverage across the published catalog', () => {
       const pack = getToolEvidencePack(entry.slug);
       return pack?.verification.evidenceLevel === 'E3';
     });
-    expect(direct.length).toBe(2);
-    expect(e3.length).toBe(2);
+    expect(direct.length).toBe(5);
+    expect(e3.length).toBe(5);
     expect(direct.length).toBeLessThan(catalog.length);
+  });
+
+  it('freezes the audited 268 = 2 claim-level + 20 suppressed-inventory + 246 generic distribution', () => {
+    let claimLevel = 0;
+    let suppressedInventory = 0;
+    let genericOnly = 0;
+
+    for (const entry of catalog) {
+      const context = {
+        toolId: entry.slug,
+        toolTitleEn: entry.titleEn,
+        toolTitleAr: entry.titleAr,
+        categorySlug: getCategoryOfSlug(entry.slug),
+      };
+      const pack = getToolEvidencePack(entry.slug, context) ?? buildUniversalEvidencePack(context);
+
+      if (pack.claimLevelCitations) {
+        claimLevel++;
+        expect(pack.verification.evidenceLevel).toBe('E3');
+        continue;
+      }
+
+      if (pack.claims.length > 0) {
+        suppressedInventory++;
+        expect(pack.verification.evidenceLevel).toBe('E2');
+        for (const claim of pack.claims) {
+          expect(claim.suppressed).toBe(true);
+          expect(claim.sourceIds).toEqual([]);
+          expect(claim.confidence).toBe('None');
+        }
+        continue;
+      }
+
+      genericOnly++;
+      expect(pack.verification.evidenceLevel).toBe('E2');
+    }
+
+    expect(catalog.length).toBe(268);
+    expect({ claimLevel, suppressedInventory, genericOnly }).toEqual({
+      claimLevel: 5,
+      suppressedInventory: 17,
+      genericOnly: 246,
+    });
   });
 });

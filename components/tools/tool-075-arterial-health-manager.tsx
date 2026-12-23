@@ -24,6 +24,7 @@ import {
 import { toHierarchicalHref } from '@/lib/tools/categories';
 import type { ArterialHealthCategory } from '@/lib/tools/schemas/tool-075-arterial-health-manager';
 import Tool075Genius from './tool-075-arterial-health-manager.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-075-arterial-health-manager.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -382,6 +383,8 @@ export default function Tool075ArterialHealthManager() {
         </a>
         <p className="mt-1 text-zinc-500">{String(t.source_note)}</p>
       </div>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool075Genius
         result={result}

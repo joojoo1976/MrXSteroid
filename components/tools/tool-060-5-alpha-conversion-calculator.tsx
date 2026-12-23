@@ -19,6 +19,7 @@ import {
   type DhtRatioBuildOptions,
 } from '@/lib/tools/r6/tool-060-5-alpha-conversion-calculator-pipeline';
 import Tool060Genius from './tool-060-5-alpha-conversion-calculator.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-060-5-alpha-conversion-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -198,6 +199,8 @@ export default function Tool060FiveAlphaConversionCalculator() {
           <li>{String(t.limitation_5)}</li>
         </ul>
       </section>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool060Genius
         locale={locale}

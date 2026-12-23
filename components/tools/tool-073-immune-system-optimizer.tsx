@@ -25,6 +25,7 @@ import {
   type ImmuneSystemRun,
 } from '@/lib/tools/r6/tool-073-immune-system-optimizer-pipeline';
 import Tool073Genius from './tool-073-immune-system-optimizer.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-073-immune-system-optimizer.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -423,6 +424,8 @@ export default function Tool073ImmuneSystemOptimizer() {
         </button>
         <span className="text-[10px] text-zinc-500">{canExport ? String(t.export_note) : String(t.export_disabled)}</span>
       </div>
+
+      {run?.ok ? <EngineOutputAudit output={run.output} locale={locale} /> : null}
 
       <Tool073Genius
         result={result}

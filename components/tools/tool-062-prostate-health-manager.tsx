@@ -19,6 +19,7 @@ import {
   type ProstateHealthBuildOptions,
 } from '@/lib/tools/r6/tool-062-prostate-health-manager-pipeline';
 import Tool062Genius from './tool-062-prostate-health-manager.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-062-prostate-health-manager.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -252,6 +253,8 @@ export default function Tool062ProstateHealthManager() {
         </ul>
         <p className="mt-2 text-[11px] text-zinc-500">{String(t.privacy_note)}</p>
       </section>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool062Genius
         locale={locale}

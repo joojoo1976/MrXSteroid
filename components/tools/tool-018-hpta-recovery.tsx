@@ -8,8 +8,12 @@ import { useToolI18n } from '@/lib/tools/i18nHelper';
 import { useToolDisplayPreferences } from '@/components/tools/useToolDisplayPreferences';
 import { requireTool } from '@/lib/tools/registry';
 
+import EngineOutputAudit from '@/components/tools/r6/EngineOutputAudit';
+import ToolQa from '@/components/tools/r6/ToolQa';
+
 export default function Tool018HPTARecovery() {
   const i18nData = useToolI18n(i18nJson);
+  const { unitSystem, locale } = useToolDisplayPreferences();
   const { data: savedState, isLoading: stateLoading } = useUserToolState('user-id');
   const { mutate: updateToolState, isPending } = useUpdateToolState();
   const debouncedSave = useDebounce(updateToolState, 1000);
@@ -80,7 +84,7 @@ export default function Tool018HPTARecovery() {
   };
 
   return (
-    <div className="pct-timing-tool p-6" dir={i18nData.dir}>
+    <div className="pct-timing-tool p-6" dir={i18nData.dir} data-r6-tool="tool-018-hpta-recovery">
       <h2 className="text-2xl font-bold mb-6">{i18nData.tool_name}</h2>
       <div className="space-y-4">
         {/* R6 Pipeline Result */}
@@ -90,11 +94,15 @@ export default function Tool018HPTARecovery() {
           </div>
         )}
         {pipelineStatus === 'done' && pipelineResult && (
-          <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4">
-            <p className="font-semibold text-green-100">✓ تم التحليل عبر R6 Pipeline</p>
-            <p className="mt-1 text-sm text-green-200">المسرح: {pipelineResult.result.stage}</p>
-            <p className="mt-1 text-sm text-green-200">معدل التحسن: {pipelineResult.result.improvement_rate}</p>
-            <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance.source}</p>
+          <div className="space-y-4">
+            <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4">
+              <p className="font-semibold text-green-100">✓ تم التحليل عبر R6 Pipeline</p>
+              <p className="mt-1 text-sm text-green-200">المسرح: {pipelineResult.result.stage}</p>
+              <p className="mt-1 text-sm text-green-200">معدل التحسن: {pipelineResult.result.improvement_rate}</p>
+              <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance.source}</p>
+            </div>
+            <EngineOutputAudit output={pipelineResult} locale={locale} />
+            <ToolQa toolSlug="tool-018-hpta-recovery" locale={locale} />
           </div>
         )}
         {pipelineStatus === 'error' && pipelineError && (

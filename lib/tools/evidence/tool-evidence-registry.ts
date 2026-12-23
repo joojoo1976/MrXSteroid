@@ -7,6 +7,9 @@
  * as if it had signed off every sentence of a tool.
  */
 import { TOOL_036_EVIDENCE } from '@/lib/tools/tool-036-v4/evidence';
+import { TOOL_056_EVIDENCE } from '@/lib/tools/tool-056-mini-pct-calculator/evidence';
+import { TOOL_057_EVIDENCE } from '@/lib/tools/tool-057-free-testosterone-manager/evidence';
+import { TOOL_058_EVIDENCE } from '@/lib/tools/tool-058-androgenic-balance-calculator/evidence';
 import { TOOL_074_EVIDENCE } from '@/lib/tools/tool-074-blood-pressure-tracker/evidence';
 import { contractClaimsForTool } from '@/lib/tools/evidence/contract-claim-inventory';
 import {
@@ -21,6 +24,12 @@ export const TOOL_EVIDENCE_PACKS: Readonly<Record<string, UniversalEvidencePack>
   'tool-036-v4': TOOL_036_EVIDENCE,
   'tool-036-injection-schedule': TOOL_036_EVIDENCE,
   'tool-036': TOOL_036_EVIDENCE,
+  'tool-056-mini-pct-calculator': TOOL_056_EVIDENCE,
+  'tool-056': TOOL_056_EVIDENCE,
+  'tool-057-free-testosterone-manager': TOOL_057_EVIDENCE,
+  'tool-057': TOOL_057_EVIDENCE,
+  'tool-058-androgenic-balance-calculator': TOOL_058_EVIDENCE,
+  'tool-058': TOOL_058_EVIDENCE,
   'tool-074-blood-pressure-tracker': TOOL_074_EVIDENCE,
   'mrx.tool.074-blood-pressure-tracker': TOOL_074_EVIDENCE,
   'tool-074': TOOL_074_EVIDENCE,

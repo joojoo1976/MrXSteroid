@@ -55,6 +55,9 @@ describe('tool-064 descriptive UI', () => {
     expect(document.body.textContent).not.toContain('85');
     expect(document.body.textContent).not.toContain('recovered-context');
     expect(document.body.textContent).not.toContain('wait_spermatogenesis');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12', async () => {

@@ -23,7 +23,8 @@ describe('UniversalEvidencePanel — claim-level and suppressed claims', () => {
     expect(section).toHaveAttribute('dir', 'rtl');
     expect(section).toHaveAttribute('data-evidence-level', 'E3');
     expect(screen.getAllByTestId('evidence-claim')).toHaveLength(6);
-    expect(screen.getAllByTestId('evidence-source')).toHaveLength(4);
+    expect(screen.getAllByTestId('evidence-source')).toHaveLength(5);
+    expect(screen.getByTestId('tool-qa')).toBeTruthy();
     expect(screen.queryAllByText('SUPPRESSED')).toHaveLength(0);
     const links = screen.getAllByRole('link').filter((link) => link.getAttribute('href')?.startsWith('https://'));
     expect(links.length).toBeGreaterThan(0);
@@ -54,8 +55,25 @@ describe('UniversalEvidencePanel — claim-level and suppressed claims', () => {
     for (const claim of claims) expect(claim).toHaveAttribute('data-suppressed', 'true');
     expect(screen.getAllByText('SUPPRESSED')).toHaveLength(claims.length);
     expect(screen.queryAllByText('NOT_VERIFIED')).toHaveLength(0);
+    expect(screen.queryByTestId('tool-qa')).toBeNull();
     expect(
       screen.getAllByText(/recorded in the tool contract but suppressed/i).length,
     ).toBe(claims.length);
+  });
+
+  it('keeps Q&A closed on owner-blocked tools 075 and 076', () => {
+    for (const toolId of ['tool-075-genius12', 'tool-076-genius12']) {
+      const view = render(
+        <UniversalEvidencePanel
+          locale="en"
+          toolId={toolId}
+          toolTitleEn="Blocked tool"
+          toolTitleAr="أداة محجوبة"
+          categorySlug="medical-monitoring"
+        />,
+      );
+      expect(view.queryByTestId('tool-qa')).toBeNull();
+      view.unmount();
+    }
   });
 });

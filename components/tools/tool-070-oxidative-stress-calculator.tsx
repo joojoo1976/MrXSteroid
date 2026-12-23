@@ -22,6 +22,7 @@ import {
   type OxidativeStressBuildOptions,
 } from '@/lib/tools/r6/tool-070-oxidative-stress-calculator-pipeline';
 import Tool070Genius from './tool-070-oxidative-stress-calculator.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-070-oxidative-stress-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -361,6 +362,8 @@ export default function Tool070OxidativeStressCalculator() {
         </button>
         <span className="text-[10px] text-zinc-500">{canExport ? String(t.export_note) : String(t.export_disabled)}</span>
       </div>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool070Genius
         result={result}

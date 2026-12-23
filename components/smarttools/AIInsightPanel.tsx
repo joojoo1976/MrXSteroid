@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAIInsightContext } from '@/components/smarttools/AIInsightContext';
 import { useToolDisplayPreferences } from '@/components/tools/useToolDisplayPreferences';
 
@@ -36,6 +36,14 @@ export default function AIInsightPanel({ toolSlug, findings: providedFindings, p
   const [submittedQuestion, setSubmittedQuestion] = useState('');
   const [source, setSource] = useState<Source | null>(null);
   const [disclaimer, setDisclaimer] = useState('');
+  const [evidence, setEvidence] = useState<{ level: string; claimLevelCitations: boolean } | null>(null);
+  const [analysis, setAnalysis] = useState<{
+    contradictions: Array<{ code: string; messageAr: string; messageEn: string }>;
+    warnings: Array<{ code: string; messageAr: string; messageEn: string }>;
+    knowledgeBoundary?: { statementAr: string; statementEn: string };
+  } | null>(null);
+  const requestSeq = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -50,6 +58,10 @@ export default function AIInsightPanel({ toolSlug, findings: providedFindings, p
   }, []);
 
   useEffect(() => {
+    // A new context or tool invalidates and aborts any pending explanation.
+    requestSeq.current += 1;
+    abortRef.current?.abort();
+    abortRef.current = null;
     setIncludeResults(false);
     setExplanation('');
     setQuestion('');
@@ -57,10 +69,24 @@ export default function AIInsightPanel({ toolSlug, findings: providedFindings, p
     setSubmittedQuestion('');
     setSource(null);
     setDisclaimer('');
+    setEvidence(null);
+    setAnalysis(null);
     setState('idle');
   }, [findings, provenanceLine, toolSlug]);
 
+  useEffect(
+    () => () => {
+      requestSeq.current += 1;
+      abortRef.current?.abort();
+    },
+    [],
+  );
+
   const explain = useCallback(async () => {
+    const requestId = ++requestSeq.current;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     setState('loading');
     setSubmittedQuestion(question.trim());
     try {
@@ -71,17 +97,35 @@ export default function AIInsightPanel({ toolSlug, findings: providedFindings, p
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         cache: 'no-store',
+        signal: controller.signal,
         body: JSON.stringify({ toolSlug, locale, context, question: question.trim() || undefined }),
       });
+      if (requestSeq.current !== requestId) return;
       if (!res.ok) throw new Error('http_' + res.status);
-      const json: { ok: boolean; source: Source; explanation: string; disclaimer: string } = await res.json();
+      const json: {
+        ok: boolean;
+        source: Source;
+        explanation: string;
+        disclaimer: string;
+        evidence?: { level: string; claimLevelCitations: boolean };
+        analysis?: {
+          contradictions: Array<{ code: string; messageAr: string; messageEn: string }>;
+          warnings: Array<{ code: string; messageAr: string; messageEn: string }>;
+          knowledgeBoundary?: { statementAr: string; statementEn: string };
+        };
+      } = await res.json();
+      if (requestSeq.current !== requestId) return;
       if (!json.ok) throw new Error('not_ok');
       setExplanation(json.explanation);
       setSource(json.source);
       setDisclaimer(json.disclaimer);
+      setEvidence(json.evidence ?? null);
+      setAnalysis(json.analysis ?? null);
       setState('done');
     } catch {
-      setState('error');
+      if (requestSeq.current === requestId && !controller.signal.aborted) setState('error');
+    } finally {
+      if (requestSeq.current === requestId) abortRef.current = null;
     }
   }, [findings, hasResults, includeResults, locale, provenanceLine, question, toolSlug]);
 
@@ -149,6 +193,33 @@ export default function AIInsightPanel({ toolSlug, findings: providedFindings, p
         <div aria-live="polite">
           {submittedQuestion && <p className="mb-2 text-xs font-bold text-zinc-500 dark:text-zinc-400">{submittedQuestion}</p>}
           <p className="whitespace-pre-line text-sm leading-7 text-zinc-700 dark:text-zinc-300">{explanation}</p>
+          {analysis?.contradictions.length ? (
+            <ul role="alert" className="mt-3 space-y-1 rounded-lg border border-rose-300 bg-rose-50 p-2 text-xs leading-6 text-rose-900 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-200">
+              {analysis.contradictions.map((item) => (
+                <li key={item.code}>{isRtl ? item.messageAr : item.messageEn}</li>
+              ))}
+            </ul>
+          ) : null}
+          {analysis?.warnings.length ? (
+            <ul className="mt-2 space-y-1 text-[11px] leading-6 text-amber-800 dark:text-amber-200">
+              {analysis.warnings.slice(0, 2).map((item) => (
+                <li key={item.code}>{isRtl ? item.messageAr : item.messageEn}</li>
+              ))}
+            </ul>
+          ) : null}
+          {evidence ? (
+            <p className="mt-2 text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
+              {isRtl ? 'مستوى الدليل:' : 'Evidence level:'} {evidence.level} ·{' '}
+              {evidence.claimLevelCitations
+                ? (isRtl ? 'إسناد على مستوى الادعاء' : 'claim-level citations')
+                : (isRtl ? 'مراجع فئة فقط' : 'category references only')}
+            </p>
+          ) : null}
+          {analysis?.knowledgeBoundary ? (
+            <p className="mt-1 text-[10px] leading-5 text-zinc-500 dark:text-zinc-400">
+              {isRtl ? analysis.knowledgeBoundary.statementAr : analysis.knowledgeBoundary.statementEn}
+            </p>
+          ) : null}
           <p className="mt-3 text-[10px] font-bold text-zinc-500 dark:text-zinc-400">
             {source === 'model'
               ? (isRtl ? 'المصدر: إجابة نموذج ذكاء اصطناعي حي' : 'Source: live AI model response')

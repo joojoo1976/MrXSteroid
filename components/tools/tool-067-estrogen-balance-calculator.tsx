@@ -21,6 +21,7 @@ import {
   type BalanceBuildOptions,
 } from '@/lib/tools/r6/tool-067-estrogen-balance-calculator-pipeline';
 import Tool067Genius from './tool-067-estrogen-balance-calculator.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-067-estrogen-balance-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -270,6 +271,8 @@ export default function Tool067EstrogenBalanceCalculator() {
         </button>
         <span className="text-[10px] text-zinc-500">{canExport ? String(t.export_note) : String(t.export_disabled)}</span>
       </div>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool067Genius
         result={result}

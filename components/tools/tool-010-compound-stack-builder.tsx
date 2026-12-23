@@ -13,6 +13,8 @@ import { useToolI18n } from '@/lib/tools/i18nHelper';
 import { useToolDisplayPreferences } from '@/components/tools/useToolDisplayPreferences';
 import { runCompoundStackBuilder, type CompoundStackBuilderBuildOptions } from '@/lib/tools/r6/tool-010-compound-stack-builder-pipeline';
 import { requireTool } from '@/lib/tools/registry';
+import EngineOutputAudit from '@/components/tools/r6/EngineOutputAudit';
+import ToolQa from '@/components/tools/r6/ToolQa';
 
 /* ============================================================================
  * TYPE DEFINITIONS
@@ -360,11 +362,15 @@ export default function Tool010CompoundStackBuilder() {
           </div>
         )}
         {pipelineStatus === 'done' && pipelineResult && (
-          <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4">
-            <p className="font-semibold text-green-100">✓ تم التحقق من الحزمة عبر R6 Pipeline</p>
-            <p className="mt-1 text-sm text-green-200">معرف الأداة: {pipelineResult.toolId}</p>
-            <p className="mt-1 text-sm text-green-200">الوحدة: {pipelineResult.provenance.unit}</p>
-            <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance.source}</p>
+          <div className="space-y-4">
+            <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4">
+              <p className="font-semibold text-green-100">✓ تم التحقق من الحزمة عبر R6 Pipeline</p>
+              <p className="mt-1 text-sm text-green-200">معرف الأداة: {pipelineResult.toolId}</p>
+              <p className="mt-1 text-sm text-green-200">الوحدة: {pipelineResult.provenance.unit}</p>
+              <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance.source}</p>
+            </div>
+            <EngineOutputAudit output={pipelineResult} locale={locale} />
+            <ToolQa toolSlug="tool-010-compound-stack-builder" locale={locale} />
           </div>
         )}
         {pipelineStatus === 'error' && pipelineError && (

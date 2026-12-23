@@ -21,6 +21,7 @@ import {
   type SuppressionBuildOptions,
 } from '@/lib/tools/r6/tool-063-testicular-suppression-calculator-pipeline';
 import Tool063Genius from './tool-063-testicular-suppression-calculator.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-063-testicular-suppression-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -265,6 +266,8 @@ export default function Tool063TesticularSuppressionCalculator() {
         </button>
         <span className="text-[10px] text-zinc-500">{canExport ? String(t.export_note) : String(t.export_disabled)}</span>
       </div>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool063Genius
         result={result}

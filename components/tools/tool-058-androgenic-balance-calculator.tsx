@@ -25,6 +25,7 @@ import {
   type Tool058UiState,
 } from '@/lib/tools/r6/tool-058-androgenic-balance-calculator-contract';
 import Tool058Genius from './tool-058-androgenic-balance-calculator.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-058-androgenic-balance-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -257,6 +258,8 @@ export default function Tool058AndrogenicBalanceCalculator() {
           <p className="text-xs text-zinc-500">{String(t.calc_note)}</p>
         </section>
       ) : null}
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool058Genius
         locale={locale}

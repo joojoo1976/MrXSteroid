@@ -47,6 +47,7 @@ describe('/api/smarttools/ai/explain', () => {
     expect(json.source).toBe('deterministic');
     expect(json.explanation).toContain('42%');
     expect(json.disclaimer.length).toBeGreaterThan(20);
+    expect(json.evidence).toMatchObject({ claimLevelCitations: false, claimCount: 0 });
   });
 
   it('400 on invalid payload', async () => {

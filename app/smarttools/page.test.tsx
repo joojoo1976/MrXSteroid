@@ -45,7 +45,9 @@ describe('SmartTools catalog-wide search integration', () => {
 
     expect(screen.getByRole('link', { name: /Smart Food & Macro Substitution Engine/ }))
       .toHaveAttribute('href', '/smarttools/nutrition/tool-111-smart-food-macro-substitution');
-    expect(screen.getByText('Search results: 1 of 268 tools')).toBeInTheDocument();
+    // Tool 076 now documents its data provenance in visible UI copy too, so
+    // the phrase legitimately indexes two tools; 111 must remain one of them.
+    expect(screen.getByText('Search results: 2 of 268 tools')).toBeInTheDocument();
   });
 
   it('finds the same localized tool by its Arabic UI copy', () => {

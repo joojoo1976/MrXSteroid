@@ -17,6 +17,8 @@ import {
   type TrustedSource,
   type UniversalEvidencePack,
 } from '@/lib/tools/evidence/universal-evidence';
+import { isContextQaEnabled } from '@/lib/tools/evidence/result-intelligence';
+import { ToolQa } from './ToolQa';
 
 interface UniversalEvidencePanelProps {
   locale: 'ar' | 'en';
@@ -422,6 +424,8 @@ export function UniversalEvidencePanel({
             ))}
           </dl>
         </details>
+
+        {isContextQaEnabled(toolId) ? <ToolQa toolSlug={toolId} locale={locale} /> : null}
 
         <details className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3 dark:border-emerald-900 dark:bg-emerald-950/20">
           <summary className="cursor-pointer text-sm font-bold text-emerald-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 dark:text-emerald-200">

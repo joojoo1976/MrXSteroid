@@ -27,6 +27,7 @@ import {
   type Tool057UiState,
 } from '@/lib/tools/r6/tool-057-free-testosterone-manager-contract';
 import Tool057Genius from './tool-057-free-testosterone-manager.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-057-free-testosterone-manager.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -247,6 +248,8 @@ export default function Tool057FreeTestosteroneManager() {
           {t.degraded_panel}
         </div>
       )}
+
+      {run && run.ok ? <EngineOutputAudit output={run.output} locale={locale} /> : null}
 
       <Tool057Genius
         locale={locale}

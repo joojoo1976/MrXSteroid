@@ -41,15 +41,15 @@ describe('Tool 025 medication session list', () => {
     expect(screen.getByRole('status').textContent).toContain('NOT_AVAILABLE');
     expect(screen.getByRole('status').textContent).toContain('No validated interaction source');
 
-    fireEvent.click(screen.getByRole('button', { name: /Add to temporary list/ }));
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Add item/ })).toBeDisabled();
 
     fireEvent.change(screen.getByLabelText('Medication or item name'), { target: { value: 'User supplied item' } });
-    fireEvent.change(screen.getByLabelText('Dose or label details (as written)'), { target: { value: 'label text' } });
-    fireEvent.click(screen.getByRole('button', { name: /Add to temporary list/ }));
+    fireEvent.change(screen.getByLabelText('Item type'), { target: { value: 'supplement' } });
+    fireEvent.change(screen.getByLabelText('Dose or label details (optional)'), { target: { value: 'label text' } });
+    fireEvent.click(screen.getByRole('button', { name: /Add item/ }));
     expect(screen.getByText('User supplied item')).toBeInTheDocument();
-    expect(screen.getByText('USER_PROVIDED · not independently verified')).toBeInTheDocument();
-    expect(screen.queryByText(/\bcritical\b|recommendation|score/i)).toBeNull();
+    expect(screen.getByText(/USER_PROVIDED/)).toBeInTheDocument();
+    expect(screen.queryByText(/critical interaction|recommendation|interaction score|confidence score/i)).toBeNull();
     expect(localStorage.setItem).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
@@ -60,8 +60,8 @@ describe('Tool 025 medication session list', () => {
   it('uses Arabic labels and RTL while keeping the interaction limitation explicit', () => {
     const { container } = renderWithLocale('ar');
     expect(container.querySelector('section')).toHaveAttribute('dir', 'rtl');
-    expect(screen.getByRole('heading', { name: 'قائمة مؤقتة للأدوية والمركّبات' })).toBeInTheDocument();
-    expect(screen.getByRole('status').textContent).toContain('NOT_AVAILABLE');
+    expect(screen.getByRole('heading', { name: 'قائمة جلسة الأدوية والمركبات' })).toBeInTheDocument();
+    expect(screen.getByRole('status').textContent).toContain('غير متاح');
     expect(screen.queryByRole('button', { name: /metric|imperial|وحدات/i })).toBeNull();
   });
 });

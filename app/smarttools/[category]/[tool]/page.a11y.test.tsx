@@ -8,6 +8,10 @@ vi.mock('next/navigation', () => ({
     },
 }));
 
+vi.mock('next/headers', () => ({
+    headers: async () => new Map([['x-locale', 'en']]),
+}));
+
 vi.mock('next/link', async () => {
     const ReactModule = await import('react');
     return {
@@ -35,6 +39,7 @@ vi.mock('@/lib/tools/categories', () => ({
     getCategory: (slug: string) =>
         slug === 'body-composition' ? { slug: 'body-composition', nameEn: 'Body Composition' } : null,
     getCategoryOfSlug: () => 'body-composition',
+    toHierarchicalHref: (slug: string) => `/smarttools/body-composition/${slug}`,
 }));
 
 vi.mock('@/lib/tools/loaders', () => ({

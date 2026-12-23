@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import i18nJson from '@/i18n/tool-024-bloodwork-interpreter.json';
 import { useToolI18n } from '@/lib/tools/i18nHelper';
+import { useToolDisplayPreferences } from '@/components/tools/useToolDisplayPreferences';
 import {
   BloodworkComparisonInputSchema,
   BloodworkComparisonRecordSchema,
@@ -11,6 +12,9 @@ import {
 } from '@/lib/tools/schemas/tool-024-bloodwork-interpreter';
 import { runBloodworkInterpreter, type BloodworkInterpreterBuildOptions } from '@/lib/tools/r6/tool-024-bloodwork-interpreter-pipeline';
 import { requireTool } from '@/lib/tools/registry';
+
+import EngineOutputAudit from '@/components/tools/r6/EngineOutputAudit';
+import ToolQa from '@/components/tools/r6/ToolQa';
 
 interface Draft {
   markerName: string;
@@ -34,6 +38,7 @@ const EMPTY_DRAFT: Draft = {
 
 export default function Tool024PostCycleBloodworkInterpreter() {
   const t = useToolI18n(i18nJson);
+  const { locale } = useToolDisplayPreferences();
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [records, setRecords] = useState<BloodworkComparisonRecord[]>([]);
   const [result, setResult] = useState<BloodworkComparisonResult | null>(null);
@@ -53,9 +58,16 @@ export default function Tool024PostCycleBloodworkInterpreter() {
     snapshotType: 'draft',
   };
 
+  const resetComparison = () => {
+    setResult(null);
+    setPipelineResult(null);
+    setPipelineError(null);
+    setPipelineStatus('idle');
+  };
+
   const updateDraft = (key: keyof Draft, value: string) => {
     setDraft((current) => ({ ...current, [key]: value }));
-    setResult(null);
+    resetComparison();
   };
 
   const addRecord = () => {
@@ -76,7 +88,7 @@ export default function Tool024PostCycleBloodworkInterpreter() {
     setRecords((current) => [...current, parsed.data]);
     setDraft(EMPTY_DRAFT);
     setValidationError(false);
-    setResult(null);
+    resetComparison();
   };
 
   const compare = () => {
@@ -105,13 +117,13 @@ export default function Tool024PostCycleBloodworkInterpreter() {
 
   const removeRecord = (id: string) => {
     setRecords((current) => current.filter((record) => record.id !== id));
-    setResult(null);
+    resetComparison();
   };
 
   const displayResult = pipelineStatus === 'done' && pipelineResult ? pipelineResult.result : result;
 
   return (
-    <section className="pct-timing-tool p-6" dir={t.dir}>
+    <section className="pct-timing-tool p-6" dir={t.dir} data-r6-tool="tool-024-bloodwork-interpreter">
       <h2 className="mb-3 text-2xl font-bold">{t.tool_name}</h2>
       <p role="note" className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
         {t.scope_note}
@@ -125,10 +137,14 @@ export default function Tool024PostCycleBloodworkInterpreter() {
         </div>
       )}
       {pipelineStatus === 'done' && pipelineResult && (
-        <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4">
-          <p className="font-semibold text-green-100">✓ تمت المقارنة عبر R6 Pipeline</p>
-          <p className="mt-1 text-sm text-green-200">عدد المقارنات: {pipelineResult.result.comparisons.length}</p>
-          <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance.source}</p>
+        <div className="space-y-4">
+          <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4">
+            <p className="font-semibold text-green-100">✓ تمت المقارنة عبر R6 Pipeline</p>
+            <p className="mt-1 text-sm text-green-200">عدد المقارنات: {pipelineResult.result.comparisons.length}</p>
+            <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance.source}</p>
+          </div>
+          <EngineOutputAudit output={pipelineResult} locale={locale} />
+          <ToolQa toolSlug="tool-024-bloodwork-interpreter" locale={locale} />
         </div>
       )}
       {pipelineStatus === 'error' && pipelineError && (

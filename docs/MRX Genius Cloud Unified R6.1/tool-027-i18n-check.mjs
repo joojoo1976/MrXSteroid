@@ -39,6 +39,8 @@ const missingInEn = arKeys.filter((key) => !(key in en));
 
 console.log(`[ar] missing: ${missingInAr.length}`, missingInAr.slice(0, 10).join(', '));
 console.log(`[en] missing: ${missingInEn.length}`, missingInEn.slice(0, 10).join(', '));
+const absent = missingInAr.length + missingInEn.length;
+console.log('required keys absent:', absent === 0 ? 'none' : absent);
 
 if (missingInAr.length) problems.push(`${missingInAr.length} key(s) missing in ar`);
 if (missingInEn.length) problems.push(`${missingInEn.length} key(s) missing in en`);

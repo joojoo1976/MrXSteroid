@@ -18,6 +18,7 @@ import {
   type ReceptorContextBuildOptions,
 } from '@/lib/tools/r6/tool-059-androgen-receptor-optimizer-pipeline';
 import Tool059Genius from './tool-059-androgen-receptor-optimizer.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-059-androgen-receptor-optimizer.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -150,6 +151,8 @@ export default function Tool059AndrogenReceptorOptimizer() {
           </div>
         ) : null}
       </section>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool059Genius
         locale={locale}

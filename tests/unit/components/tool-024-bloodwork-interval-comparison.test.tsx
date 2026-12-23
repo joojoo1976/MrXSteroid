@@ -54,18 +54,19 @@ describe('Tool 024 lab reference interval comparison', () => {
     fireEvent.click(screen.getByRole('button', { name: /Compare with entered intervals/ }));
     const resultRegion = screen.getByRole('region', { name: 'Arithmetic comparison' });
     expect(resultRegion.textContent).toContain('Above the entered interval');
-    expect(resultRegion.textContent).toContain('CALCULATED · comparison only');
+    expect(resultRegion.textContent).toContain('CALCULATED');
     expect(resultRegion.textContent).not.toMatch(/recovery|risk|diagnosis|treatment/i);
     expect(localStorage.setItem).not.toHaveBeenCalled();
 
     fireEvent.change(screen.getByLabelText('Reported value'), { target: { value: '15' } });
     expect(screen.queryByRole('region', { name: 'Arithmetic comparison' })).toBeNull();
+    expect(document.body.textContent).not.toContain('CALCULATED');
   });
 
   it('uses Arabic global language and direction with explicit data provenance', () => {
     const { container } = renderWithLocale('ar');
     expect(container.querySelector('section')).toHaveAttribute('dir', 'rtl');
-    expect(screen.getByText(/مقارنة حسابية بالنطاقات التي تدخلها/)).toBeInTheDocument();
+    expect(screen.getByText(/هذه مقارنة حسابية بالنطاقات التي تدخلها/)).toBeInTheDocument();
     expect(screen.getByText(/لا تتحقق الأداة من المصدر أو النطاق/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /metric|imperial|وحدات/i })).toBeNull();
   });

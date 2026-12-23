@@ -729,8 +729,6 @@ export const arContent: ContentStrings = {
     },
     backToHome: "العودة للرئيسية",
     viewFullDatabase: "عرض قاعدة البيانات الكاملة",
-    eliteSchedulesTitle: "جدوال <span class='text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-gold-600'>النخبة</span>",
-    eliteSchedulesSubtitle: "احصل على بروتوكولات عالمية المستوى مصممة للأبطال.",
     expertProtocol: "بروتوكول الخبراء",
     allTopics: "كل المواضيع",
     noFaqsFound: "لم يتم العثور على إجابات مشفرة تطابق بحثك.",
@@ -863,20 +861,7 @@ export const arContent: ContentStrings = {
             category: "safety"
         }
     ],
-    scheduleData: [
-        { id: 1, phase: 'الأسابيع 1-4', focus: 'زيادة الكتلة', protocol: 'Test E + Deca', status: 'ACTIVE', intensity: 'HIGH' },
-        { id: 2, phase: 'الأسابيع 5-8', focus: 'التنشيف والصلابة', protocol: 'Test P + Tren A', status: 'PENDING', intensity: 'EXTREME' },
-        { id: 3, phase: 'الأسابيع 9-12', focus: 'أسبوع القمة', protocol: 'Masteron + Anavar', status: 'LOCKED', intensity: 'MAX' },
-    ],
-    scheduleTableTitle: "تحضير مستر أولمبيا",
-    scheduleTableDescription: "البروتوكول الدقيق الذي يستخدمه أفضل 1%.",
-    scheduleHeaders: {
-        phase: 'المرحلة',
-        focus: 'التركيز',
-        protocol: 'البروتوكول',
-        status: 'الحالة'
-    },
-    hlTotal: "إجمالي المصل",
+        hlTotal: "إجمالي المصل",
     hlStartsDay: "يوم بدء بروتوكول التعافي",
     hlRecoveryPower: "تقييم استشفاء المحور الهرموني",
     hlDrug: "المركب",
@@ -1027,7 +1012,7 @@ export const arContent: ContentStrings = {
     nextStepLabel: "الخطوة التالية",
     ageVerificationRequired: "مطلوب التحقق من العمر",
     ageVerificationDesc: "المحتوى الموجود على هذه المنصة مخصص لأغراض تعليمية وتقليل الضرر فقط. يجب أن يكون عمرك 18 عاماً على الأقل للدخول.",
-    medicalDisclaimerPoint1: "1. ليست نصيحة طبية: مستر إكس ستيرويد والمواد المرتبطة به مخصصة للأغراض الإعلامية فقط. نحن لسنا أطباء. استشر طبيباً قبل البدء في أي بروتوكول.",
+    medicalDisclaimerPoint1: "1. ليست نصيحة طبية: مستر إكس ستيرويد والمواد المرتبطة به مخصصة للأغراض الإعلامية فقط. نحن لسنا أطباء. استشر طبيباً قبل اتخاذ أي قرار صحي.",
     medicalDisclaimerPoint2: "2. تحمل المخاطر: استخدام أي مركب يتم مناقشته هنا يحمل مخاطر متأصلة. بالمضي قدماً، فإنك توافق على إبراء ذمة مستر إكس ستيرويد من أي مسؤولية.",
     medicalDisclaimerPoint3: "3. الامتثال: أنت توافق على الالتزام بجميع القوانين واللوائح المحلية المتعلقة بالمواد الخاضعة للرقابة في ولايتك القضائية.",
     agreeButton: "أوافق وأتحمل المسؤولية الكاملة (18+)",
@@ -1914,7 +1899,6 @@ export const arContent: ContentStrings = {
         form: {
             startDateLabel: "تاريخ البدء",
             compoundLabel: "المادة",
-            dosageLabel: "الجرعة (ملجم)",
             frequencyLabel: "التكرار",
             weeksLabel: "المدة (أسبوع)",
             halfLifeLabel: "نصف العمر (أيام) - لحساب التنظيف",
@@ -1939,7 +1923,19 @@ export const arContent: ContentStrings = {
         },
         pctEventSummary: "🔰 ابدأ بروتوكول التنظيف (PCT) 🔰",
         pctEventDescription: "انتهت فترة بقاء الهرمون في الجسم. ابدأ أدوية التنظيف (SERMs) الآن.",
-        stealthPctAlias: "بداية مرحلة الاستشفاء"
+        stealthPctAlias: "بداية مرحلة الاستشفاء",
+        clearanceInfoLabel: "نصف العمر وفقاً للامتداد",
+        injectionSiteLabel: "موقع الحقن الموصى به",
+        clearanceCategories: {
+            short: "قصير المدة",
+            shortDesc: "يختفي خلال 24-48 ساعة",
+            medium: "متوسط المدة",
+            mediumDesc: "يختفي خلال 3-7 أيام",
+            long: "طويل المدة",
+            longDesc: "يختفي خلال 1-2 أسبوع",
+            extended: "ممتد المدة",
+            extendedDesc: "يختفي خلال 2-4 أسبوع"
+        }
     },
     units: {
         mg: "مجم",
@@ -2087,7 +2083,7 @@ export const arContent: ContentStrings = {
     pricingPlans: [
         {
             id: 'digital',
-            name: "البروتوكول الرقمي",
+            name: "النسخة الرقمية الكاملة",
             description: "وصول فوري.. بدون عوائق.",
             features: [
                 "📖 الكتاب الإلكتروني بصيغتي PDF / EPUB",
@@ -2177,7 +2173,7 @@ export const arContent: ContentStrings = {
     contactSocialYoutube: "يوتيوب",
     contactDirectSecureLine: "خط اتصال مباشر آمن",
     contactSupportCommandCenter: "مركز قيادة الدعم",
-    contactLeadArchitectLabel: "معماري البروتوكول الرئيسي",
+    contactLeadArchitectLabel: "معماري رئيسي",
     contactRelayActiveLabel: "في القيادة / تتابع 24 ساعة",
     contactTransmissionProtocolLabel: "نموذج التواصل المباشر",
     contactEncryptedLabel: "اتصال آمن ومشفر",

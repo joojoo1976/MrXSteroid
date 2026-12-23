@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import i18nJson from '@/i18n/tool-007-bloodwork-analyzer.json';
 import { useToolI18n } from '@/lib/tools/i18nHelper';
 import { useToolDisplayPreferences } from '@/components/tools/useToolDisplayPreferences';
@@ -8,6 +8,7 @@ import { runBloodworkAnalyzer, type BloodworkAnalyzerBuildOptions } from '@/lib/
 import type { BloodworkRecord } from '@/lib/tools/schemas/tool-007-bloodwork-analyzer';
 import type { BloodworkSessionV7 } from '@/lib/tools/engines/tool-007-bloodwork-analyzer';
 import { requireTool, getToolNeighbors } from '@/lib/tools/registry';
+import EngineOutputAudit from '@/components/tools/r6/EngineOutputAudit';
 
 interface Draft {
   markerName: string;
@@ -29,21 +30,25 @@ const EMPTY_DRAFT: Draft = {
 
 export default function Tool007BloodworkAnalyzer() {
   const t = useToolI18n(i18nJson);
-  const { isRtl } = useToolDisplayPreferences();
+  const { locale, unitSystem, isRtl } = useToolDisplayPreferences();
   const tool = requireTool('tool-007-bloodwork-analyzer');
   const neighbors = getToolNeighbors('tool-007-bloodwork-analyzer');
   const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [records, setRecords] = useState<BloodworkRecord[]>([]);
   const [validationError, setValidationError] = useState(false);
-  const [session, setSession] = useState<BloodworkSessionV7 | null>(null);
 
-  const options: BloodworkAnalyzerBuildOptions = {
-    calculatedAt: new Date().toISOString(),
-    recordedAt: new Date().toISOString(),
-    locale: 'en',
-    unitSystem: 'metric',
-    snapshotType: 'draft',
-  };
+  const options = useMemo<BloodworkAnalyzerBuildOptions>(
+    () => ({
+      calculatedAt: new Date().toISOString(),
+      recordedAt: new Date().toISOString(),
+      locale,
+      unitSystem,
+      snapshotType: 'draft',
+      timezone: 'UTC',
+      source: 'manual',
+    }),
+    [locale, unitSystem],
+  );
 
   const updateDraft = (key: keyof Draft, value: string) => {
     setDraft((current) => ({ ...current, [key]: value }));
@@ -67,10 +72,16 @@ export default function Tool007BloodworkAnalyzer() {
     setValidationError(false);
     setRecords((current) => [...current, pipelineResult.output.result.records[0]].slice(-200));
     setDraft(EMPTY_DRAFT);
-    setSession(pipelineResult.output.result);
   };
 
   const removeRecord = (id: string) => setRecords((current) => current.filter((record) => record.id !== id));
+
+  // Build current session output for audit display
+  const sessionOutput = useMemo(() => {
+    if (records.length === 0) return null;
+    const result = runBloodworkAnalyzer(records, options);
+    return result.ok ? result.output : null;
+  }, [records, options]);
 
   return (
     <section className="pct-timing-tool p-6" dir={isRtl ? 'rtl' : 'ltr'}>
@@ -123,14 +134,23 @@ export default function Tool007BloodworkAnalyzer() {
         </button>
       </div>
 
+      {sessionOutput && (
+        <section className="mt-8" aria-labelledby="tool-007-audit-heading">
+          <h3 id="tool-007-audit-heading" className="mb-3 text-lg font-semibold">
+            {locale === 'ar' ? 'تدقيق النتيجة' : 'Result Audit'}
+          </h3>
+          <EngineOutputAudit output={sessionOutput} locale={locale} />
+        </section>
+      )}
+
       <section aria-labelledby="tool-007-records-heading" className="mt-8 rounded bg-zinc-50 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 id="tool-007-records-heading" className="font-semibold">{t.records}: {session?.records.length ?? records.length}</h3>
+          <h3 id="tool-007-records-heading" className="font-semibold">{t.records}: {records.length}</h3>
           {records.length > 0 && <button type="button" onClick={() => setRecords([])} className="rounded border px-3 py-2 text-sm">{t.clear_all}</button>}
         </div>
-        {session?.records.length === 0 ? <p className="mt-3 text-sm text-zinc-600">{t.empty}</p> : (
+        {records.length === 0 ? <p className="mt-3 text-sm text-zinc-600">{t.empty}</p> : (
           <ul className="mt-3 space-y-3">
-            {session?.records.map((record) => (
+            {records.map((record) => (
               <li key={record.id} className="rounded border bg-white p-3">
                 <div className="flex items-start justify-between gap-3">
                   <div>

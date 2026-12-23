@@ -177,6 +177,15 @@ describe('Tool 047 fertility — five states and the pipeline', () => {
     expect(summary?.textContent).toContain('2 — Moderate');
   });
 
+  it('mounts the deterministic audit on the same pipeline output', async () => {
+    renderTool();
+    fillFull();
+    await waitForState('FULL');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
+  });
+
   it('accepts a typed zero horizon as a real value', async () => {
     renderTool();
     fillFull({ horizonMonths: '0' });

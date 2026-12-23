@@ -192,6 +192,15 @@ describe('Tool 049 bone density — five states and the pipeline', () => {
     expect(summary?.textContent).toContain('Optimal');
   });
 
+  it('mounts the deterministic audit on the same pipeline output', async () => {
+    renderTool();
+    fillFull();
+    await waitForState('FULL');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
+  });
+
   it('re-renders the score when smoking changes', async () => {
     renderTool();
     fillFull();

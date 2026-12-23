@@ -24,6 +24,19 @@ describe('Tool 035 hormone unit converter UI', () => {
     expect(screen.queryByText(/مثبط الأروماتاز المقترح|حالة الإستراديول/)).not.toBeInTheDocument();
   });
 
+  it('renders the deterministic audit from the canonical envelope without changing the conversion', () => {
+    renderTool(Language.AR);
+    fireEvent.change(screen.getByLabelText('قيمة النتيجة المخبرية'), { target: { value: '100' } });
+    fireEvent.change(screen.getByLabelText('تاريخ النتيجة'), { target: { value: '2026-10-25' } });
+    fireEvent.change(screen.getByLabelText(/اسم المختبر أو مصدر التقرير/), { target: { value: 'Lab report' } });
+
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit).toHaveAttribute('data-r6-engine-audit', 'CONSISTENT');
+    expect(screen.getByText('تدقيق النتيجة الحتمية')).toBeInTheDocument();
+    expect(screen.getByText('100 ng/dL = 3.4674 nmol/L')).toBeInTheDocument();
+  });
+
   it('converts an explicitly entered lab value and follows header language preference', () => {
     const view = renderTool(Language.AR);
     fireEvent.change(screen.getByLabelText('قيمة النتيجة المخبرية'), { target: { value: '100' } });

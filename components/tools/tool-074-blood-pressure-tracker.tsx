@@ -5,7 +5,7 @@
  * pulse pressure. No defaults, diagnosis, emergency rule, persistence,
  * history or AI.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useToolDisplayPreferences } from './useToolDisplayPreferences';
 import {
   TOOL_074_CSV_FILENAME,
@@ -22,8 +22,10 @@ import {
 } from '@/lib/tools/r6/tool-074-blood-pressure-tracker-pipeline';
 import type { BloodPressureCategory } from '@/lib/tools/schemas/tool-074-blood-pressure-tracker';
 import Tool074Genius from './tool-074-blood-pressure-tracker.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-074-blood-pressure-tracker.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
+import { publishToolResult, type ToolResultFinding } from './r6/tool-result-store';
 
 const ISSUE_KEY: Record<Tool074Issue | 'schema_mismatch', string> = {
   invalid_number: 'error_invalid_number',
@@ -137,6 +139,61 @@ export default function Tool074BloodPressureTracker() {
     : run && !run.ok
       ? String(t[ISSUE_KEY.schema_mismatch])
       : null;
+  const resultContext = useMemo<{ findings: ToolResultFinding[]; provenanceLine?: string }>(() => {
+    if (!result) return { findings: [] };
+    const copy = pickToolI18n(i18nJson, locale);
+    const categoryKey = CATEGORY_KEY[result.category];
+    const severity =
+      result.category === 'severe-range' || result.category === 'stage-2-hypertension'
+        ? 'important'
+        : result.category === 'normal'
+          ? 'info'
+          : 'monitor';
+    return {
+      findings: [
+        {
+          code: 'BP_CATEGORY',
+          labelAr: 'فئة ضغط الدم',
+          labelEn: 'Blood pressure category',
+          value: String(copy[categoryKey]) + ' (' + result.category + ')',
+          severity,
+        },
+        {
+          code: 'MAP',
+          labelAr: 'متوسط الضغط الشرياني',
+          labelEn: 'Mean arterial pressure',
+          value: result.mean_arterial_pressure + ' mmHg',
+          severity: 'info',
+        },
+        {
+          code: 'PULSE_PRESSURE',
+          labelAr: 'ضغط النبض',
+          labelEn: 'Pulse pressure',
+          value: result.pulse_pressure + ' mmHg',
+          severity: 'info',
+        },
+        {
+          code: 'FOLLOW_UP',
+          labelAr: 'الحاجة إلى إعادة القياس',
+          labelEn: 'Recheck needed',
+          value: result.follow_up_needed
+            ? locale === 'ar' ? 'نعم' : 'Yes'
+            : locale === 'ar' ? 'لا' : 'No',
+          severity: result.follow_up_needed ? 'important' : 'info',
+        },
+      ],
+      provenanceLine:
+        'AHA/ACC 2025 adult blood-pressure categories · deterministic engine · ' +
+        (output?.calculatedAt ?? 'unknown'),
+    };
+  }, [result, output?.calculatedAt, locale]);
+
+  useEffect(() => {
+    publishToolResult('tool-074-blood-pressure-tracker', resultContext.findings, resultContext.provenanceLine);
+    return () => {
+      publishToolResult('tool-074-blood-pressure-tracker', []);
+    };
+  }, [resultContext]);
 
   const exportCsv = () => {
     if (!output || !evaluation.input) return;
@@ -263,6 +320,8 @@ export default function Tool074BloodPressureTracker() {
         </a>
         <p className="mt-1 text-zinc-500">{String(t.source_note)}</p>
       </div>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool074Genius
         result={result}

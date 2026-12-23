@@ -47,6 +47,9 @@ const EMPTY_DRAFT: Tool041Draft = {
   sex: '',
   onCycle: '',
   weeksRemaining: '',
+  feelingEnergy: '',
+  feelingFatigue: '',
+  feelingMood: '',
 };
 
 const STATE_KEY: Record<Tool041UiState, string> = {
@@ -286,6 +289,73 @@ export default function Tool041HematocritMonitor() {
           </select>
         </label>
       </div>
+
+      {/* Optional feeling inputs — Expansion C, section 13.1. Never affects calculation. */}
+      <fieldset className="mb-3">
+        <legend className="mb-2 text-sm font-black text-zinc-700 dark:text-zinc-200">
+          {t.feeling_title}
+        </legend>
+        <p className="mb-2 text-[10px] text-zinc-500">{t.feeling_why}</p>
+        <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+          <label className="text-[10px] font-bold text-zinc-500">
+            {t.feeling_energy_label}
+            <select
+              data-r6-field="feeling-energy"
+              value={draft.feelingEnergy}
+              onChange={(event) =>
+                setDraft((previous) => ({
+                  ...previous,
+                  feelingEnergy: event.target.value as Tool041Draft['feelingEnergy'],
+                }))
+              }
+              className="mt-0.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-xs text-white"
+            >
+              <option value="">{t.not_answered}</option>
+              <option value="low">{t.feeling_low}</option>
+              <option value="medium">{t.feeling_medium}</option>
+              <option value="high">{t.feeling_high}</option>
+            </select>
+          </label>
+          <label className="text-[10px] font-bold text-zinc-500">
+            {t.feeling_fatigue_label}
+            <select
+              data-r6-field="feeling-fatigue"
+              value={draft.feelingFatigue}
+              onChange={(event) =>
+                setDraft((previous) => ({
+                  ...previous,
+                  feelingFatigue: event.target.value as Tool041Draft['feelingFatigue'],
+                }))
+              }
+              className="mt-0.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-xs text-white"
+            >
+              <option value="">{t.not_answered}</option>
+              <option value="low">{t.feeling_low}</option>
+              <option value="medium">{t.feeling_medium}</option>
+              <option value="high">{t.feeling_high}</option>
+            </select>
+          </label>
+          <label className="text-[10px] font-bold text-zinc-500">
+            {t.feeling_mood_label}
+            <select
+              data-r6-field="feeling-mood"
+              value={draft.feelingMood}
+              onChange={(event) =>
+                setDraft((previous) => ({
+                  ...previous,
+                  feelingMood: event.target.value as Tool041Draft['feelingMood'],
+                }))
+              }
+              className="mt-0.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-xs text-white"
+            >
+              <option value="">{t.not_answered}</option>
+              <option value="low">{t.feeling_low}</option>
+              <option value="medium">{t.feeling_medium}</option>
+              <option value="high">{t.feeling_high}</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
 
       {uiState === 'INVALID' && (
         <div role="alert" className="mb-3 rounded-lg border border-red-500/40 bg-red-500/10 p-3">

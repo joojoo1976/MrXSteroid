@@ -80,6 +80,9 @@ describe('tool-073 descriptive UI', () => {
     expect(document.querySelectorAll('[data-core]')).toHaveLength(5);
     expect(document.body.textContent).not.toContain('robust-resilience');
     expect(document.body.textContent).not.toContain('80/100');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('echoes a supplied vitamin D and never replaces it with a default', async () => {

@@ -17,6 +17,7 @@ import {
   type Tool051UiState,
 } from '@/lib/tools/r6/tool-051-peptide-dosage-contract';
 import Tool051Genius from './tool-051-peptide-dosage-calculator.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-051-peptide-dosage-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -196,6 +197,8 @@ export default function Tool051PeptideDose() {
           {t.state_hint_degraded}
         </div>
       )}
+
+      {run?.ok && <EngineOutputAudit output={run.output} locale={locale} />}
 
       <Tool051Genius
         locale={locale}

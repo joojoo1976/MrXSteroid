@@ -56,8 +56,8 @@ describe('Tool 074 evidence pack', () => {
 
   it('resolves every claim to at least one listed source', () => {
     expect(TOOL_074_EVIDENCE.claims).toHaveLength(6);
-    expect(TOOL_074_EVIDENCE.sources).toHaveLength(4);
-    expect(uniqueSources(TOOL_074_EVIDENCE.sources)).toHaveLength(4);
+    expect(TOOL_074_EVIDENCE.sources).toHaveLength(5);
+    expect(uniqueSources(TOOL_074_EVIDENCE.sources)).toHaveLength(5);
     const sourceIds = new Set(TOOL_074_EVIDENCE.sources.map((source) => source.id));
     for (const claim of TOOL_074_EVIDENCE.claims) {
       expect(claim.sourceIds.length).toBeGreaterThan(0);
@@ -79,13 +79,13 @@ describe('Tool 074 evidence pack', () => {
     expect(new Set(grouped.map((claim) => claim.id)).size).toBe(TOOL_074_EVIDENCE.claims.length);
   });
 
-  it('keeps the safety boundary and the 2025 citation gap visible', () => {
+  it('keeps the safety boundary and cites the 2025 guideline as primary', () => {
     const text = [
       ...TOOL_074_EVIDENCE.safety.map((item) => item.en),
       ...TOOL_074_EVIDENCE.limitations.map((item) => item.en),
     ].join(' ');
     expect(text).toMatch(/not medical advice/i);
-    expect(text).toMatch(/2025/);
-    expect(text).toMatch(/pending/i);
+    expect(text).toMatch(/2025 AHA\/ACC guideline is the primary citation/i);
+    expect(text).not.toMatch(/still pending/i);
   });
 });

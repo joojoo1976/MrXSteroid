@@ -6,6 +6,11 @@
  * invents numbers, cites studies, or diagnoses. This is the guaranteed
  * service level: AI features degrade to this, calculators never break.
  */
+import type { AiEvidenceSummary } from './contracts';
+import type { QuestionBoundary } from '../../lib/tools/evidence/question-boundary';
+import type { ResultIntelligence } from '../../lib/tools/evidence/result-intelligence';
+import { getBoundaryErrorMessage } from '../../lib/tools/evidence/question-boundary';
+
 export interface FallbackToolInfo {
   titleAr: string;
   titleEn: string;
@@ -33,8 +38,10 @@ export function deterministicExplanation(input: {
   findings?: Array<{ labelAr: string; labelEn: string; value: string; severity: string }>;
   provenanceLine?: string;
   question?: string;
+  evidence?: AiEvidenceSummary;
+  analysis?: ResultIntelligence;
 }): string {
-  const { locale, tool, findings = [], provenanceLine, question } = input;
+  const { locale, tool, findings = [], provenanceLine, question, evidence, analysis } = input;
   const ar = locale === 'ar';
   const title = ar ? tool.titleAr : tool.titleEn;
   const description = ar ? tool.descriptionAr : tool.descriptionEn;
@@ -62,12 +69,46 @@ export function deterministicExplanation(input: {
     );
   }
 
+  if (analysis && findings.length > 0) {
+    if (analysis.contradictions.length > 0) {
+      lines.push(ar ? 'فحص الاتساق وجد تعارضًا في السياق المرفق:' : 'The consistency check found a contradiction in the attached context:');
+      for (const item of analysis.contradictions) {
+        lines.push(ar ? `- ${item.messageAr}` : `- ${item.messageEn}`);
+      }
+    } else if (analysis.warnings.length > 0) {
+      lines.push(ar ? 'تنبيهات السياق المرفق:' : 'Attached-context warnings:');
+      for (const item of analysis.warnings) {
+        lines.push(ar ? `- ${item.messageAr}` : `- ${item.messageEn}`);
+      }
+    }
+    if (analysis.profile) {
+      lines.push(ar ? `المنهجية: ${analysis.profile.methodologyAr}` : `Methodology: ${analysis.profile.methodologyEn}`);
+    }
+    lines.push(ar ? analysis.knowledgeBoundary.statementAr : analysis.knowledgeBoundary.statementEn);
+    lines.push(ar ? analysis.recommendationReasonAr : analysis.recommendationReasonEn);
+  }
+
   if (question) {
     lines.push(
       ar
         ? 'بخصوص سؤالك: لا يجوز لهذه الخدمة الحتمية تقديم تشخيص أو جرعات جديدة؛ اعتبر مخرجات الأداة نفسها المرجع الحسابي.'
         : 'Regarding your question: this deterministic service must not diagnose or suggest new doses; treat the tool output itself as the computational reference.',
     );
+  }
+
+  if (evidence) {
+    lines.push(
+      ar
+        ? 'سجل الأدلة: مستوى ' + evidence.level + '؛ إسناد كل ادعاء بمصدر: ' + (evidence.claimLevelCitations ? 'نعم' : 'لا') + '؛ الادعاءات المسجّلة: ' + evidence.claimCount + '؛ المصادر: ' + evidence.sourceCount + '.'
+        : 'Evidence ledger: level ' + evidence.level + '; claim-level citations: ' + (evidence.claimLevelCitations ? 'yes' : 'no') + '; registered claims: ' + evidence.claimCount + '; sources: ' + evidence.sourceCount + '.',
+    );
+    if (!evidence.claimLevelCitations) {
+      lines.push(
+        ar
+          ? 'لا توجد أدلة على مستوى الادعاء لهذه الأداة بعد؛ المصادر مراجع فئة وليست إسنادًا لكل عبارة.'
+          : 'No claim-level evidence is registered for this tool yet; the sources are category references, not per-sentence validation.',
+      );
+    }
   }
 
   lines.push(
@@ -77,4 +118,31 @@ export function deterministicExplanation(input: {
   );
 
   return lines.join(' ');
+}
+
+/**
+ * Deterministic refusal for personal diagnosis, prescribing, dose, or emergency
+ * prompts. It reuses the evidence-aware fallback so no invented result or source
+ * is introduced, and it never echoes the raw question.
+ */
+export function boundaryExplanation(input: {
+  locale: 'ar' | 'en';
+  tool: FallbackToolInfo;
+  boundary: QuestionBoundary;
+  evidence?: AiEvidenceSummary;
+  findings?: Array<{ labelAr: string; labelEn: string; value: string; severity: string }>;
+  provenanceLine?: string;
+  analysis?: ResultIntelligence;
+}): string {
+  const ar = input.locale === 'ar';
+  const base = deterministicExplanation({
+    locale: input.locale,
+    tool: input.tool,
+    evidence: input.evidence,
+    findings: input.findings,
+    provenanceLine: input.provenanceLine,
+    analysis: input.analysis,
+  });
+  const note = getBoundaryErrorMessage(input.boundary, ar);
+  return base + ' ' + note;
 }

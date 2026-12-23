@@ -58,6 +58,9 @@ describe('tool-061 descriptive UI', () => {
     expect(document.querySelector('[data-r6-stage="NOT_AVAILABLE"]')?.textContent).toContain('NOT AVAILABLE');
     expect(document.querySelector('[data-r6-clinical="NOT_AVAILABLE"]')?.textContent).toContain('NOT AVAILABLE');
     expect(document.querySelector('[data-r6-dht="NOT_AVAILABLE"]')?.textContent).toContain('NOT AVAILABLE');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('renders all twelve GENIUS boxes and the five CORE marks', async () => {

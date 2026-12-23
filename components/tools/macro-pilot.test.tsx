@@ -54,7 +54,9 @@ describe('MacroPilotTool integration', () => {
     expect((screen.getByLabelText('Age (years)') as HTMLInputElement).value).toBe('');
     expect((screen.getByLabelText('Weight (kg)') as HTMLInputElement).value).toBe('');
     await waitFor(() => expect(screen.getByText('Enter the required values to begin.')).toBeInTheDocument());
-    expect(screen.getByTestId('macro-status')).toHaveTextContent('Inputs incomplete');
+    // The engine resolves asynchronously; wait for its status transition instead
+    // of reading the initial idle label before the first effect flush.
+    await waitFor(() => expect(screen.getByTestId('macro-status')).toHaveTextContent('Inputs incomplete'));
     expect(screen.queryByTestId('macro-result')).not.toBeInTheDocument();
   });
 

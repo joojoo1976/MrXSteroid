@@ -7,8 +7,11 @@ import { r6RunHalfLife } from '@/lib/tools/r6/tool-016-half-life-pipeline';
 import { requireTool } from '@/lib/tools/registry';
 import i18nJson from '@/i18n/tool-016-half-life-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
+import EngineOutputAudit from '@/components/tools/r6/EngineOutputAudit';
 import {
+  TOOL_016_BOOK,
   TOOL_016_CROSS_TOOL_LINKS,
+  TOOL_016_FEELING_LABELS,
   buildHalfLifeCsv,
   formatDays,
   mirroredElapsedDays,
@@ -76,6 +79,77 @@ export default function Tool016Genius({ locale, state, draft, input, output, opt
 
   const anyFlip = probes.some((p) => p.changed);
 
+  /* Feeling context (Expansion C, section 13.1) — self-reported, separate from biomarkers */
+
+  const renderFeelingContext = (): React.ReactNode => {
+    const hasFeeling =
+      draft.feelingEnergy !== '' ||
+      draft.feelingFatigue !== '' ||
+      draft.feelingMood !== '';
+    if (!hasFeeling) return null;
+    const label = (key: 'feelingEnergy' | 'feelingFatigue' | 'feelingMood', variant: '' | 'low' | 'medium' | 'high') => {
+      if (variant === '') return t.not_answered;
+      const mapKey = key === 'feelingEnergy' ? 'energy' : key === 'feelingFatigue' ? 'fatigue' : 'mood';
+      const map = TOOL_016_FEELING_LABELS[mapKey as keyof typeof TOOL_016_FEELING_LABELS];
+      return t[map[variant as 'low' | 'medium' | 'high']] ?? variant;
+    };
+    return (
+      <div className="mt-3 rounded border border-zinc-800 bg-zinc-950/70 p-2 text-[11px]">
+        <p className="text-xs font-bold text-zinc-200">{t.feeling_title}</p>
+        <ul className="mt-1 space-y-0.5 text-zinc-300">
+          <li>
+            <span className="font-bold text-zinc-400">{t.feeling_energy_label}:</span> {label('feelingEnergy', draft.feelingEnergy)}
+          </li>
+          <li>
+            <span className="font-bold text-zinc-400">{t.feeling_fatigue_label}:</span> {label('feelingFatigue', draft.feelingFatigue)}
+          </li>
+          <li>
+            <span className="font-bold text-zinc-400">{t.feeling_mood_label}:</span> {label('feelingMood', draft.feelingMood)}
+          </li>
+        </ul>
+        <p className="mt-1 text-[10px] text-zinc-500">{t.feeling_why}</p>
+      </div>
+    );
+  };
+
+  /* Scientific / pharmacology info (Expansion B, section 12) */
+
+  const renderScientific = (): React.ReactNode => (
+    <div className="space-y-2 text-sm">
+      <p className="text-xs font-bold text-zinc-200">{t.sci_what_is_half_life}</p>
+      <p className="mt-1 text-[11px] text-zinc-300">{t.sci_mechanism}</p>
+      <p className="mt-1 text-[11px] text-zinc-300">{t.sci_normal_range}</p>
+      <p className="mt-1 text-[11px] text-zinc-300">{t.sci_factors}</p>
+      <p className="mt-1 text-[11px] text-zinc-300">{t.sci_uncertainty}</p>
+    </div>
+  );
+
+  /* Book recommendation (Expansion C, section 13.2) */
+
+  const renderBook = (): React.ReactNode => (
+    <div data-r6-core="book" className="space-y-2 text-sm">
+      <p className="text-xs font-bold text-zinc-200">{t.book_section_title}</p>
+      <p className="mt-1 text-[11px] text-zinc-300">{t.book_explain}</p>
+      <div className="rounded border border-zinc-800 bg-zinc-950/70 p-3 text-[11px]">
+        <p className="font-bold text-zinc-200">{t.book_title_label}</p>
+        <p className="mt-1 text-zinc-400">{t.book_subject_label}</p>
+        {TOOL_016_BOOK.chapterKey && (
+          <p className="mt-1 text-zinc-400">{t.book_chapter_label}</p>
+        )}
+        <p className="mt-1 text-zinc-400">{t.book_benefit_label}</p>
+        <p className="mt-2 text-zinc-500">{t.book_medical_disclaimer}</p>
+        <a
+          href={TOOL_016_BOOK.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-block rounded border border-cyan-500/40 bg-cyan-500/10 px-3 py-1 text-xs font-bold text-cyan-300 hover:bg-cyan-500/20"
+        >
+          {t.book_purchase_label}
+        </a>
+      </div>
+    </div>
+  );
+
   const renderPrimaryResult = (): React.ReactNode => (
     <div data-r6-core="c1" className="space-y-2 text-sm">
       {result ? (
@@ -89,6 +163,8 @@ export default function Tool016Genius({ locale, state, draft, input, output, opt
           <p className="text-[11px] text-zinc-400">{t.confidence}: <span className="font-bold">{t.confidence_not_assessed}</span></p>
           <p className="text-[11px] text-zinc-500">{t.primary_heuristic_note}</p>
           <p className="text-[11px] text-zinc-500">{t.not_a_prescription}</p>
+          {output && <EngineOutputAudit output={output} locale={locale} />}
+          {renderFeelingContext()}
         </>
       ) : (
         <p className="text-xs text-zinc-400">{t.state_waiting} — {t.state_no_result}</p>
@@ -222,6 +298,10 @@ export default function Tool016Genius({ locale, state, draft, input, output, opt
     </div>
   );
 
+  const renderBox9Content = (): React.ReactNode => (
+    <div className="space-y-2 text-sm">{renderSources()}{renderScientific()}{renderBook()}</div>
+  );
+
   const renderNextActions = (): React.ReactNode => (
     <div data-r6-core="c5" className="space-y-2 text-sm">
       <div>
@@ -305,7 +385,7 @@ export default function Tool016Genius({ locale, state, draft, input, output, opt
     { n: 6, id: 'sensitivity', titleKey: 'box6_title', source: 'engine', content: renderSensitivity() },
     { n: 7, id: 'safety', titleKey: 'box7_title', source: 'engine', content: renderSafety() },
     { n: 8, id: 'cross-tool', titleKey: 'box8_title', source: 'static', content: renderCrossTool() },
-    { n: 9, id: 'sources', titleKey: 'box9_title', source: 'not_available', content: renderSources() },
+    { n: 9, id: 'sources', titleKey: 'box9_title', source: 'not_available', content: renderBox9Content() },
     { n: 10, id: 'export', titleKey: 'box10_title', source: 'static', content: renderExport() },
     { n: 11, id: 'history', titleKey: 'box11_title', source: 'not_available', content: <p className="text-xs text-zinc-400">{t.box11_na}</p> },
     { n: 12, id: 'next-actions', titleKey: 'box12_title', source: 'static', content: renderNextActions() },

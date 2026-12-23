@@ -107,6 +107,15 @@ describe('Tool 058 androgenic balance — five states', () => {
     });
   });
 
+  it('mounts the deterministic audit on the same pipeline output', async () => {
+    renderTool();
+    fillAll();
+    await waitForState('FULL');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
+  });
+
   it('shows no low/normal/balanced/high band and no reference number', async () => {
     renderTool();
     fillAll();

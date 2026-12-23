@@ -592,7 +592,6 @@ export interface CycleArchitectContent {
   form: {
     startDateLabel: string;
     compoundLabel: string;
-    dosageLabel: string;
     frequencyLabel: string;
     weeksLabel: string;
     halfLifeLabel: string; // Added for PCT calc
@@ -604,6 +603,18 @@ export interface CycleArchitectContent {
       twiceWeekly: string;
       weekly: string;
     };
+  };
+  clearanceInfoLabel: string;
+  injectionSiteLabel: string;
+  clearanceCategories: {
+    short: string;
+    shortDesc: string;
+    medium: string;
+    mediumDesc: string;
+    long: string;
+    longDesc: string;
+    extended: string;
+    extendedDesc: string;
   };
   premiumLock: {
     lockedTitle: string;
@@ -670,8 +681,6 @@ export interface ContentStrings {
   };
   backToHome?: string;
   viewFullDatabase?: string;
-  eliteSchedulesTitle?: string;
-  eliteSchedulesSubtitle?: string;
   expertProtocol?: string;
   allTopics?: string;
   noFaqsFound?: string;
@@ -987,22 +996,6 @@ export interface ContentStrings {
   returnPolicyNonReturnableReason3?: string;
   returnPolicyHowToStepsTitle?: string;
   returnPolicyHowToStepsText?: string;
-  scheduleData?: {
-    id: number;
-    phase: string;
-    focus: string;
-    protocol: string;
-    status: string;
-    intensity: string;
-  }[];
-  scheduleTableTitle?: string;
-  scheduleTableDescription?: string;
-  scheduleHeaders?: {
-    phase: string;
-    focus: string;
-    protocol: string;
-    status: string;
-  };
   hlTotal?: string;
   hlStartsDay?: string;
   hlRecoveryPower?: string;

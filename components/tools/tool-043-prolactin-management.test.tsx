@@ -49,6 +49,17 @@ describe('Tool 043 — R6.1 Parity (Tool 039 Standard)', () => {
     expect(document.querySelector('[data-r6-state="INVALID"]')).not.toBeNull();
   });
 
+  it('renders the deterministic audit from the canonical envelope for a valid result', () => {
+    renderTool();
+    fireEvent.change(screen.getByLabelText(/Prolactin ng\/mL/i), { target: { value: '28.5' } });
+    fireEvent.change(screen.getByLabelText(/Current cabergoline/i), { target: { value: '250' } });
+
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit).toHaveAttribute('data-r6-engine-audit', 'CONSISTENT');
+    expect(screen.getByText(/Deterministic result audit/i)).toBeInTheDocument();
+  });
+
   // P-01: Visual layer
   it('renders visual layer with data-r6-visual', () => {
     renderTool();

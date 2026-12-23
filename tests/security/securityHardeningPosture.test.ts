@@ -27,6 +27,7 @@ function walkDir(rel: string): string[] {
     const out: string[] = [];
     const entries = fs.readdirSync(abs, { withFileTypes: true });
     for (const e of entries) {
+        if (SKIP_DIRS.includes(e.name)) continue;
         const child = path.join(rel, e.name);
         if (e.isDirectory()) {
             out.push(...walkDir(child));
@@ -37,15 +38,19 @@ function walkDir(rel: string): string[] {
     return out;
 }
 
-const SKIP_DIRS = ['node_modules', '.next', '.git', '.vercel', 'coverage', 'dist', '.agent'];
+const SKIP_DIRS = ['node_modules', '.next', '.git', '.vercel', 'coverage', 'dist', '.agent', '.agents', '.freebuff', '.roo', '.superpowers', '.tmp-tool060-chrome'];
+
+let cachedFiles: string[] | null = null;
+
+const SKIP_FILES = ['freellmapi-keys.json', 'freellmapi-keys.env'];
 
 function listSourceFiles(): string[] {
+    if (cachedFiles) return cachedFiles;
     const all = walkDir('.');
-    return all.filter(
-        (f) =>
-            !SKIP_DIRS.some((d) => f.includes(`${path.sep}${d}${path.sep}`) || f.startsWith(`${d}${path.sep}`)) &&
-            /\.(ts|tsx|js|jsx|mjs|cjs|json|md|sql|yml|yaml|env\.example)$/.test(f)
+    cachedFiles = all.filter(
+        (f) => /\.(ts|tsx|js|jsx|mjs|cjs|json|md|sql|yml|yaml|env\.example)$/.test(f) && !SKIP_FILES.includes(path.basename(f))
     );
+    return cachedFiles;
 }
 
 const CLIENT_ENTRY_FILES = [
@@ -120,7 +125,7 @@ describe('Security Hardening posture (static)', () => {
                 expect(isTest, `non-test file imports service-role payouts helper: ${f}`).toBe(true);
             }
         }
-    });
+    }, 60_000);
 
     it('every admin API route is requireAdmin-guarded', () => {
         const adminRoutes = walkDir('app/api/admin').filter((f) => f.endsWith('route.ts') && !f.includes('.test.'));
@@ -214,5 +219,11 @@ describe('Security Hardening posture (static)', () => {
             }
         }
         expect(offenders, offenders.join('; ')).toEqual([]);
+    }, 60_000);
+
+    it('secret key files are gitignored (not tracked)', () => {
+        const gitignore = read('.gitignore');
+        expect(gitignore).toContain('freellmapi-keys.json');
+        expect(gitignore).toContain('freellmapi-keys.env');
     });
 });

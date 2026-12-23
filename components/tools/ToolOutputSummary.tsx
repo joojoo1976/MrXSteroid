@@ -5,6 +5,7 @@ import { useEffect, useMemo } from 'react';
 import type { ToolOutput } from '@/lib/tools/contracts';
 import { getTool } from '@/lib/tools/registry';
 import AIInsightPanel from '@/components/smarttools/AIInsightPanel';
+import EngineOutputAudit from '@/components/tools/r6/EngineOutputAudit';
 import { toAIInsightContext, useAIInsightContext } from '@/components/smarttools/AIInsightContext';
 
 interface ToolOutputSummaryProps<T> {
@@ -74,6 +75,7 @@ export default function ToolOutputSummary<T>({ output, locale }: ToolOutputSumma
           </li>
         ))}
       </ul>
+      <EngineOutputAudit output={output} locale={locale} />
       <dl className="mt-3 grid grid-cols-2 gap-2 text-[10px] text-zinc-400">
         <div><dt>{ar ? 'المصدر' : 'Source'}</dt><dd className="text-zinc-200">{output.provenance.source === 'manual' ? (ar ? 'مدخلات المستخدم' : 'User input') : output.provenance.source}</dd></div>
         <div><dt>{ar ? 'طريقة المعالجة' : 'Method'}</dt><dd className="text-zinc-200">{output.provenance.measurementMethod ? methodLabels[output.provenance.measurementMethod] ?? output.provenance.measurementMethod : (ar ? 'غير محددة' : 'Unspecified')}</dd></div>

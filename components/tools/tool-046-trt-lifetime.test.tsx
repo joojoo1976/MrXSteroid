@@ -185,6 +185,15 @@ describe('Tool 046 TRT lifetime — five states and the pipeline', () => {
     expect(summary?.textContent).toContain('40–55');
   });
 
+  it('mounts the deterministic audit on the same pipeline output', async () => {
+    renderTool();
+    fillFull();
+    await waitForState('FULL');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
+  });
+
   it('accepts a typed zero for years and costs as a real value', async () => {
     renderTool();
     fillFull({ yearsOnTrt: '0', monthlyCost: '0', monitoringCost: '0' });

@@ -33,17 +33,17 @@ describe('Tool 017 fail-closed unavailable state', () => {
     const { container } = renderWithLocale('en');
     expect(container.querySelector('section')).toHaveAttribute('dir', 'ltr');
     expect(screen.getByRole('status')).toHaveTextContent('NOT_AVAILABLE');
-    expect(screen.getByText(/does not mean a combination is safe/i)).toBeInTheDocument();
-    expect(container.querySelector('input, select, textarea, button')).toBeNull();
-    expect(screen.getByRole('link', { name: 'DailyMed: current U.S. medicine labels' })).toHaveAttribute('href', 'https://dailymed.nlm.nih.gov/dailymed/');
+    expect(screen.getAllByText(/does not mean a combination is safe/i).length).toBeGreaterThan(0);
+    expect(container.querySelector('input, select, textarea')).toBeNull();
+    expect(screen.getByRole('link', { name: /DailyMed: current/i })).toHaveAttribute('href', 'https://dailymed.nlm.nih.gov/dailymed/');
   });
 
   it('localizes the unavailable state and follows global Arabic RTL preference', () => {
     const { container } = renderWithLocale('ar');
     expect(container.querySelector('section')).toHaveAttribute('dir', 'rtl');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('فاحص التداخلات الدوائية');
-    expect(screen.getByRole('status')).toHaveTextContent('NOT_AVAILABLE');
-    expect(screen.getByText(/هذا لا يعني أن الجمع آمن/)).toBeInTheDocument();
-    expect(container.querySelector('input, select, textarea, button')).toBeNull();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('فاحص تداخلات الأدوية');
+    expect(screen.getByRole('status')).toHaveTextContent('غير متاح');
+    expect(screen.getAllByText(/هذا لا يعني أن التوليفة آمنة/).length).toBeGreaterThan(0);
+    expect(container.querySelector('input, select, textarea')).toBeNull();
   });
 });

@@ -1,7 +1,3 @@
-import { permanentRedirect } from 'next/navigation';
-import { toHierarchicalHref } from '@/lib/tools/categories';
+import Tool019CardioMonitor from '@/components/tools/tool-019-cardio-monitor';
 
-/** Flat legacy href - 301 to hierarchical canonical. */
-export default function LegacyTool019CardioMonitorRedirectPage() {
-  permanentRedirect(toHierarchicalHref('tool-019-cardio-monitor') ?? '/smarttools');
-}
+export default Tool019CardioMonitor;

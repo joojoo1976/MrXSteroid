@@ -67,6 +67,9 @@ describe('tool-066 descriptive UI', () => {
     expect(document.body.textContent).toContain('NOT_AVAILABLE');
     expect(document.body.textContent).not.toContain('normal range');
     expect(document.body.textContent).not.toContain('high-sensitivity');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('records E2 as optional context and can complete without it', async () => {

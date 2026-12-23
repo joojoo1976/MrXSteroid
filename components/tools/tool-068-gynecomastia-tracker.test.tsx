@@ -87,6 +87,9 @@ describe('tool-068 descriptive UI', () => {
     expect(document.body.textContent).not.toContain('early-budding');
     expect(document.body.textContent).not.toContain('established-fibrotic');
     expect(document.body.textContent).not.toContain('clinical_evaluation_advised');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12', async () => {

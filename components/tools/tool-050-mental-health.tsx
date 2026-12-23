@@ -47,6 +47,7 @@ import {
   type Tool050UiState,
 } from '@/lib/tools/r6/tool-050-mental-health-contract';
 import Tool050Genius from './tool-050-mental-health.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-050-mental-health.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -281,6 +282,8 @@ export default function Tool050MentalHealth() {
           {t.state_hint_degraded}
         </div>
       )}
+
+      {run?.ok && <EngineOutputAudit output={run.output} locale={locale} />}
 
       <Tool050Genius
         locale={locale}

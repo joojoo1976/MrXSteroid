@@ -17,6 +17,20 @@ const VERSION = 'tool-074-evidence-2026-12-03';
 
 export const TOOL_074_EVIDENCE_SOURCES: readonly TrustedSource[] = [
   {
+    id: 'aha-acc-2025-bp',
+    titleEn: '2025 AHA/ACC guideline for the prevention, detection, evaluation and management of high blood pressure in adults',
+    titleAr: 'دليل AHA/ACC لعام 2025 للوقاية من ضغط الدم المرتفع وتحديده وتقييمه وتدبيره عند البالغين',
+    publisherEn: 'American Heart Association / American College of Cardiology',
+    publisherAr: 'جمعية القلب الأمريكية / الكلية الأمريكية لأمراض القلب',
+    url: 'https://www.ahajournals.org/doi/10.1161/HYP.0000000000000249',
+    year: '2025',
+    kind: 'guideline',
+    tier: 'A',
+    accessedAt: UNIVERSAL_REVIEWED_AT,
+    scopeEn: 'Current adult blood-pressure categories (Table 4) and the repeated-measurement basis of diagnosis.',
+    scopeAr: 'فئات ضغط الدم الحالية عند البالغين (الجدول 4) وأساس التشخيص القائم على القياس المتكرر.',
+  },
+  {
     id: 'aha-acc-2017-bp',
     titleEn: '2017 ACC/AHA guideline for high blood pressure in adults',
     titleAr: 'دليل ACC/AHA لعام 2017 لضغط الدم المرتفع عند البالغين',
@@ -81,10 +95,10 @@ const CLAIMS: readonly EvidenceClaim[] = [
     claimEn:
       'The engine assigns one adult reading to an AHA/ACC band: normal <120/<80, elevated 120–129/<80, stage 1 130–139 or 80–89, stage 2 ≥140 or ≥90, severe >180 or >120 mmHg.',
     claimAr:
-      'يصيف المحرك قراءة واحدة لبالغ إلى فئة AHA/ACC: طبيعي <120/<80، مرتفع 120–129/<80، المرحلة 1 عند 130–139 أو 80–89، المرحلة 2 عند ≥140 أو ≥90، والنطاق الشديد عند >180 أو >120 ملم زئبق.',
+      'يصنّف المحرك قراءة واحدة لبالغ إلى فئة AHA/ACC: طبيعي <120/<80، مرتفع 120–129/<80، المرحلة 1 عند 130–139 أو 80–89، المرحلة 2 عند ≥140 أو ≥90، والنطاق الشديد عند >180 أو >120 ملم زئبق.',
     valueEn: 'normal <120/<80; elevated 120–129/<80; stage 1 130–139 or 80–89; stage 2 ≥140 or ≥90; severe >180 or >120',
     valueAr: 'طبيعي <120/<80؛ مرتفع 120–129/<80؛ المرحلة 1 130–139 أو 80–89؛ المرحلة 2 ≥140 أو ≥90؛ شديد >180 أو >120',
-    sourceIds: ['aha-acc-2017-bp', 'cdc-high-blood-pressure'],
+    sourceIds: ['aha-acc-2025-bp', 'aha-acc-2017-bp', 'cdc-high-blood-pressure'],
     confidence: 'High',
     uncertaintyEn:
       'Band labels are population categories for one reading. They are not a diagnosis and do not account for repeated measurements, device accuracy, or individual risk.',
@@ -100,7 +114,7 @@ const CLAIMS: readonly EvidenceClaim[] = [
       'القيمة الأعلى من الانقباضي أو الانبساطي هي التي تحدد الفئة عند تعارض المعيارين.',
     valueEn: 'max(systolic band, diastolic band)',
     valueAr: 'الأعلى بين فئة الانقباضي وفئة الانبساطي',
-    sourceIds: ['aha-acc-2017-bp'],
+    sourceIds: ['aha-acc-2025-bp', 'aha-acc-2017-bp'],
     confidence: 'High',
     uncertaintyEn:
       'This is the category rule, not a treatment threshold. Clinical decisions require repeated validated readings and clinician review.',
@@ -164,7 +178,7 @@ const CLAIMS: readonly EvidenceClaim[] = [
       'قراءة واحدة وملخصاتها الحسابية لا تكفي لتشخيص ارتفاع ضغط الدم؛ والأداة لا تشخّص ولا تعالج ولا تصف دواءً.',
     valueEn: 'educational only; confirmation and management require clinician review',
     valueAr: 'تعليمي فقط؛ التأكيد والتدبير يتطلبان مراجعة مختص',
-    sourceIds: ['nice-hypertension', 'cdc-high-blood-pressure'],
+    sourceIds: ['aha-acc-2025-bp', 'nice-hypertension', 'cdc-high-blood-pressure'],
     confidence: 'High',
     uncertaintyEn:
       'The tool cannot see symptoms, medicines, pregnancy, kidney disease, or prior readings, so it cannot rule in or rule out any condition.',
@@ -201,7 +215,7 @@ export const TOOL_074_EVIDENCE = buildUniversalEvidencePack({
     { en: 'The visitor enters one adult reading in mmHg from a device they trust.', ar: 'يُدخل الزائر قراءة واحدة لبالغ بوحدة ملم زئبق من جهاز يثق به.' },
   ],
   limitations: [
-    { en: 'The engine label says AHA/ACC 2025. This pack cites the 2017 ACC/AHA guideline and current AHA/CDC pages; a 2025-specific threshold source is still pending.', ar: 'يشير وسم المحرك إلى AHA/ACC 2025. تستند هذه الحزمة إلى دليل ACC/AHA 2017 وصفحات AHA/CDC الحالية؛ ويبقى مصدر الحدود الخاص بـ2025 معلّقًا.' },
+    { en: 'The 2025 AHA/ACC guideline is the primary citation for the adult band boundaries and the repeated-measurement basis of diagnosis. The 2017 guideline is retained only for the >180/>120 urgent-follow-up boundary, which the 2025 category table does not define as a separate severe band.', ar: 'دليل AHA/ACC 2025 هو الإسناد الأساسي لحدود فئات البالغين وأساس التشخيص القائم على القياس المتكرر. ويُحتفظ بدليل 2017 فقط لحد المتابعة العاجلة >180/>120، لأن جدول فئات 2025 لا يعرّف نطاقًا شديدًا منفصلًا.' },
     { en: 'One reading is not enough to confirm hypertension; repeat validated measurements are required.', ar: 'قراءة واحدة لا تكفي لتأكيد ارتفاع ضغط الدم؛ يلزم تكرار القياسات المتحقق منها.' },
     { en: 'The pack does not cover paediatric, pregnancy, or emergency-blood-pressure protocols.', ar: 'لا تغطي الحزمة بروتوكولات الأطفال أو الحمل أو ضغط الدم الطارئ.' },
   ],
@@ -217,10 +231,10 @@ export const TOOL_074_EVIDENCE = buildUniversalEvidencePack({
       answerAr: 'لا. يعني أن قراءة واحدة تقع في تلك الفئة السكانية. التشخيص يحتاج قياسات متكررة متحققًا منها ومراجعة مختص.',
     },
     {
-      questionEn: 'Why does the tool not use the 2025 label everywhere?',
-      questionAr: 'لماذا لا تستخدم الأداة وسم 2025 في كل مكان؟',
-      answerEn: 'The engine label says 2025, but this evidence pack has not yet obtained a 2025-specific threshold citation. That gap is recorded rather than hidden.',
-      answerAr: 'يشير وسم المحرك إلى 2025، لكن هذه الحزمة لم تحصل بعد على استشهاد بالحدود الخاصة بـ2025. الفجوة مسجّلة لا مخفية.',
+      questionEn: 'Which guideline does the 2025 label refer to?',
+      questionAr: 'إلى أي دليل يشير وسم 2025؟',
+      answerEn: 'It refers to the 2025 AHA/ACC adult high-blood-pressure guideline. That guideline supplies the category table and the repeated-measurement basis for diagnosis. The separate >180/>120 urgent-follow-up flag still cites the 2017 guideline and CDC.',
+      answerAr: 'يشير إلى دليل AHA/ACC 2025 لضغط الدم المرتفع عند البالغين. يوفّر ذلك الدليل جدول الفئات وأساس القياس المتكرر للتشخيص. أما وسم المتابعة العاجلة >180/>120 فيظل مسندًا إلى دليل 2017 وCDC.',
     },
   ],
   claims: CLAIMS,

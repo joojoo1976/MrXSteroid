@@ -115,9 +115,20 @@ describe('Tool 041 hematocrit monitor — five states and the pipeline', () => {
     renderTool();
     expect(document.querySelector('[data-r6-state="EMPTY"]')?.textContent).toContain('Empty');
     expect(runSpy).not.toHaveBeenCalled();
-    for (const field of Array.from(document.querySelectorAll('[data-r6-field]')) as HTMLInputElement[]) {
+    const requiredFields = ['hct', 'date', 'sex', 'on-cycle', 'weeks'];
+    for (const fieldName of requiredFields) {
+      const field = document.querySelector(`[data-r6-field="${fieldName}"]`) as HTMLInputElement;
+      expect(field).not.toBeNull();
       expect(field.value).toBe('');
       expect(field.getAttribute('aria-required')).toBe('true');
+    }
+    // Feeling fields are optional (Expansion C, section 13.1): no aria-required
+    const feelingFields = ['feeling-energy', 'feeling-fatigue', 'feeling-mood'];
+    for (const fieldName of feelingFields) {
+      const field = document.querySelector(`[data-r6-field="${fieldName}"]`) as HTMLInputElement;
+      expect(field).not.toBeNull();
+      expect(field.value).toBe('');
+      expect(field.getAttribute('aria-required')).toBeNull();
     }
   });
 
@@ -258,7 +269,12 @@ describe('Tool 041 hematocrit monitor — GENIUS-12 and CORE-5', () => {
     expect(text).toMatch(/NOT_AVAILABLE/);
     expect(text).toMatch(/pending approval/i);
     expect(text).toMatch(/Pending medical review/i);
-    expect(box(9).querySelectorAll('a')).toHaveLength(0);
+    // Box 9 contains the educational book link (Expansion C, section 13.2),
+    // clearly marked as non-medical. No engine/source links are fabricated.
+    const links = box(9).querySelectorAll('a');
+    expect(links.length).toBe(1);
+    expect(links[0].textContent).toMatch(/Open book|افتح الكتاب/i);
+    expect(text).toMatch(/does not replace medical care|لا يغني عن الرعاية الطبية/i);
   });
 
   it('C5 gives the next step, what not to do and when to seek care, and labels the rating session-only', async () => {
@@ -403,6 +419,63 @@ describe('Tool 041 hematocrit monitor — Arabic, accessibility and persistence'
       return style.minWidth !== '' && style.minWidth !== '0px' && style.minWidth !== 'auto';
     });
     expect(wide).toEqual([]);
+  });
+
+  /* Expansion C — optional feeling inputs (section 13.1) */
+  it('feeling inputs are optional and never affect calculation', async () => {
+    renderTool();
+    fillFull();
+    await waitForState('FULL');
+    // Set feeling values
+    setField('feeling-energy', 'high');
+    setField('feeling-fatigue', 'low');
+    setField('feeling-mood', 'medium');
+    // The state should still be FULL (feelings don't affect calculation)
+    expect(document.querySelector('[data-r6-state="FULL"]')).not.toBeNull();
+    // Feeling context should appear in box 2 (C1)
+    const text = box(2).textContent ?? '';
+    expect(text).toContain('High'); // energy
+    expect(text).toContain('Low'); // fatigue
+    expect(text).toContain('Medium'); // mood
+  });
+
+  it('feeling context is separate from biomarker data', async () => {
+    renderTool();
+    fillFull({ values: ['53', '55'] });
+    setField('feeling-energy', 'high');
+    setField('feeling-fatigue', 'low');
+    setField('feeling-mood', 'medium');
+    await waitForState('FULL');
+    const text = box(2).textContent ?? '';
+    // Hematocrit value is from engine
+    expect(text).toContain('53.0');
+    // Feeling is separate section
+    expect(text).toContain('How you feel today');
+    expect(text).toContain('These answers are optional');
+    // Feeling values are shown separately from biomarker values
+    expect(text).toContain('High');
+    expect(text).toContain('Low');
+    expect(text).toContain('Medium');
+  });
+
+  /* Expansion C — book recommendation (section 13.2) */
+  it('book recommendation is educational with medical disclaimer', async () => {
+    renderTool();
+    fillFull();
+    await waitForState('FULL');
+    const text = box(9).textContent ?? '';
+    expect(text).toMatch(/Suggested reading|اقتراح قراءة/);
+    expect(text).toMatch(/does not replace medical care|لا يغني عن الرعاية الطبية/);
+  });
+
+  /* Expansion B — scientific info (section 12) */
+  it('scientific info is displayed in box 9', async () => {
+    renderTool();
+    fillFull();
+    await waitForState('FULL');
+    const text = box(9).textContent ?? '';
+    expect(text).toMatch(/What is hematocrit\?|ما هو الهيماتوكريت؟/);
+    expect(text).toMatch(/How it works|كيف يعمل/);
   });
 
   it('has NO persistence and never calls the network, the engine or the adapter', () => {

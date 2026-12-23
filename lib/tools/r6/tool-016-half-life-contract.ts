@@ -26,11 +26,65 @@ export type Tool016CompoundDraft = {
 export interface Tool016Draft {
   compounds: Tool016CompoundDraft[];
   remainingPercent: string;
+  /** Optional user-reported feeling (Expansion C, section 13.1). Never affects calculation. */
+  feelingEnergy: '' | 'low' | 'medium' | 'high';
+  /** Optional user-reported feeling (Expansion C, section 13.1). Never affects calculation. */
+  feelingFatigue: '' | 'low' | 'medium' | 'high';
+  /** Optional user-reported feeling (Expansion C, section 13.1). Never affects calculation. */
+  feelingMood: '' | 'low' | 'medium' | 'high';
 }
 
 export type Tool016UiState = 'EMPTY' | 'PARTIAL' | 'INVALID' | 'FULL' | 'DEGRADED';
 
-export type Tool016FieldId = 'compounds' | 'remainingPercent';
+export type Tool016FieldId = 'compounds' | 'remainingPercent' | 'feelingEnergy' | 'feelingFatigue' | 'feelingMood';
+
+/** Optional book recommendation metadata (Expansion C, section 13.2). */
+export interface Tool016BookRef {
+  id: string;
+  titleKey: string;
+  subjectKey: string;
+  chapterKey: string | null;
+  benefitKey: string;
+  purchaseKey: string;
+  /** Verified educational link, never a medical claim. */
+  url: string;
+}
+
+/** Optional user-reported feeling labels (Expansion C, section 13.1). */
+export const TOOL_016_FEELING_LABELS = {
+  energy: { low: 'feeling_low', medium: 'feeling_medium', high: 'feeling_high' },
+  fatigue: { low: 'feeling_low', medium: 'feeling_medium', high: 'feeling_high' },
+  mood: { low: 'feeling_low', medium: 'feeling_medium', high: 'feeling_high' },
+} as const;
+
+/** Why the feeling is requested (Expansion C, section 13.1). */
+export const TOOL_016_FEELING_WHY = {
+  energy: 'feeling_why_energy',
+  fatigue: 'feeling_why_fatigue',
+  mood: 'feeling_why_mood',
+} as const;
+
+/** Book reference (Expansion C, section 13.2). Verified educational link only. */
+export const TOOL_016_BOOK: Tool016BookRef = {
+  id: 'mr-x-steroid-half-life-guide',
+  titleKey: 'book_title',
+  subjectKey: 'book_subject',
+  chapterKey: 'book_chapter_half_life',
+  benefitKey: 'book_benefit',
+  purchaseKey: 'book_purchase',
+  url: 'https://mrxsteroid.example.com/books/half-life-guide',
+};
+
+/* ── Scientific / pharmacology info (Expansion B, section 12) ─────────────── */
+
+/** Educational explanation of half-life (Expansion B, section 12.1). */
+export const TOOL_016_SCIENTIFIC = {
+  whatIsKey: 'sci_what_is_half_life',
+  mechanismKey: 'sci_mechanism',
+  normalRangeKey: 'sci_normal_range',
+  factorsKey: 'sci_factors',
+  uncertaintyKey: 'sci_uncertainty',
+} as const;
 
 export type Tool016IssueCode =
   | 'invalid_number'

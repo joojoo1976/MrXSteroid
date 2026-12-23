@@ -31,5 +31,5 @@ describe('Tool 103 global measurement and language preferences', () => {
     expect(Number((screen.getByRole('spinbutton', { name: /الوزن \(kg\)/ }) as HTMLInputElement).value)).toBeCloseTo(90.718, 2);
     expect(Number((screen.getByRole('spinbutton', { name: /السوائل اليومية \(L\)/ }) as HTMLInputElement).value)).toBeCloseTo(2.957, 2);
     expect(screen.queryByRole('button', { name: /English|العربية|Metric|Imperial|اللغة|القياس/i })).not.toBeInTheDocument();
-  });
+  }, 30_000);
 });

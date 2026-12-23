@@ -1,82 +1,44 @@
 /**
- * Tool #036 SUPREME V3 — dark-OS dashboard contract.
- * The feature flag was removed on commit b913b104: V3 is the unconditional
- * surface for this route, so no test stubs NEXT_PUBLIC_FT_TOOL036_SUPREME_V2.
+ * Tool #036 route contract for the current R6 pipeline surface.
+ * The former V3 dark-OS dashboard contract (body map, calendar, PDF, pain
+ * tracker) no longer describes this route; the accepted V4 shell has its own
+ * dedicated suite under components/tools/tool-036-v4. This file verifies the
+ * legacy surface that actually mounts here so it cannot silently regress.
  */
-import { describe, it, expect, afterEach, vi } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 import React from 'react';
-import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import Tool036InjectionSchedule from './tool-036-injection-schedule';
 
-afterEach(() => {
-  cleanup();
-  vi.restoreAllMocks();
-});
+afterEach(() => cleanup());
 
-describe('tool-036 SUPREME V3 dark-OS dashboard', () => {
-  it('renders the V3 shell with the live weekly mg metric', () => {
+describe('tool-036 current R6 injection schedule', () => {
+  it('renders the CHRONO-INJECT shell and computes a schedule from the default inputs', () => {
     render(<Tool036InjectionSchedule />);
-    expect(screen.getByTestId('v3-shell')).toBeTruthy();
-    expect(screen.getByTestId('v3-title').textContent).toMatch(/CHRONO-INJECT/i);
-    const mg = screen.getByTestId('weekly-mg').textContent ?? '';
-    expect(mg).toMatch(/\d+\s*mg/);
+    expect(screen.getByRole('heading', { level: 1, name: 'CHRONO-INJECT OS' })).toBeInTheDocument();
+    const result = screen.getByText('نتائج الجدول (R6 Pipeline)').closest('section');
+    expect(result).not.toBeNull();
+    expect(within(result as HTMLElement).getByText('إجمالي الحقن')).toBeInTheDocument();
+    expect(within(result as HTMLElement).getByText('الحجم الأسبوعي')).toBeInTheDocument();
+    expect(within(result as HTMLElement).getByText('اليوم الأكثر ازدحاماً')).toBeInTheDocument();
   });
 
-  it('renders a next-injection countdown', () => {
+  it('adds and removes compounds while keeping at least one row', () => {
     render(<Tool036InjectionSchedule />);
-    expect(screen.getByTestId('next-injection').textContent).toMatch(/\d/);
+    expect(screen.getAllByPlaceholderText('المركّب')).toHaveLength(1);
+    fireEvent.click(screen.getAllByRole('button', { name: 'أضف' })[0]);
+    expect(screen.getAllByPlaceholderText('المركّب')).toHaveLength(2);
+    const removes = screen.getAllByRole('button', { name: '✕' });
+    fireEvent.click(removes[1]);
+    expect(screen.getAllByPlaceholderText('المركّب')).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: '✕' })[0]).toBeDisabled();
   });
 
-  it('renders the 2D SVG body map with all 8 sites and >=44px targets', () => {
+  it('adds a rotation site and recomputes without crashing', () => {
     const { container } = render(<Tool036InjectionSchedule />);
-    expect(screen.getByTestId('body-map').tagName.toLowerCase()).toBe('svg');
-    const sites = screen.getAllByTestId(/^bodysite-/);
-    expect(sites).toHaveLength(8);
-    const targets = container.querySelectorAll('g[data-testid^="bodysite-"] rect');
-    expect(targets).toHaveLength(8);
-    targets.forEach((r) => {
-      expect(Number(r.getAttribute('width'))).toBeGreaterThanOrEqual(44);
-      expect(Number(r.getAttribute('height'))).toBeGreaterThanOrEqual(44);
-    });
-  });
-
-  it('exposes a volume-guard badge and its evidence tooltip', () => {
-    render(<Tool036InjectionSchedule />);
-    const badge = screen.getByTestId('volume-badge');
-    expect(['green', 'yellow', 'red']).toContain(badge.getAttribute('data-zone'));
-    expect(screen.getByTestId('volume-tooltip').tagName.toLowerCase()).toBe('details');
-    expect((screen.getByTestId('volume-tooltip').textContent ?? '').length).toBeGreaterThan(10);
-  });
-
-  it('averages the last 5 comfort scores and reports the healing window', () => {
-    render(<Tool036InjectionSchedule />);
-    fireEvent.change(screen.getByTestId('pain-input'), { target: { value: '8' } });
-    fireEvent.click(screen.getByTestId('pain-add'));
-    expect(screen.getByTestId('pain-average').textContent).toBe('8.00');
-    fireEvent.change(screen.getByTestId('pain-input'), { target: { value: '2' } });
-    fireEvent.click(screen.getByTestId('pain-add'));
-    expect(screen.getByTestId('pain-average').textContent).toBe('5.00');
-    expect(screen.getByTestId('healing-state').textContent).toMatch(/7|14/);
-  });
-
-  it('mounts the lazy weekly calendar inside its placeholder', () => {
-    render(<Tool036InjectionSchedule />);
-    expect(screen.getByTestId('v3-calendar')).toBeTruthy();
-  });
-
-  it('lists this week in the Gantt and the auto rotation order', () => {
-    render(<Tool036InjectionSchedule />);
-    expect(screen.getByTestId('gantt-week')).toBeTruthy();
-    const rotation = screen.getByTestId('rotation-plan').textContent ?? '';
-    expect(rotation).toContain('dorso-l');
-    expect(rotation).toContain('ventro-l');
-  });
-
-  it('exports to PDF through window.print only (no PDF library)', () => {
-    const print = vi.fn();
-    Object.defineProperty(window, 'print', { value: print, configurable: true });
-    render(<Tool036InjectionSchedule />);
-    fireEvent.click(screen.getByTestId('pdf-export'));
-    expect(print).toHaveBeenCalledTimes(1);
+    expect(container.querySelector('main')).toHaveAttribute('dir', 'rtl');
+    fireEvent.click(screen.getAllByRole('button', { name: 'أضف' })[1]);
+    expect(screen.getByDisplayValue('new_site')).toBeInTheDocument();
+    expect(screen.getByText('نتائج الجدول (R6 Pipeline)')).toBeInTheDocument();
   });
 });

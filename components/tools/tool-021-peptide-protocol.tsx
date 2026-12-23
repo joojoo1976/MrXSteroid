@@ -14,11 +14,14 @@ import { useToolI18n } from '@/lib/tools/i18nHelper';
 import { useToolDisplayPreferences } from '@/components/tools/useToolDisplayPreferences';
 import { requireTool } from '@/lib/tools/registry';
 
+import EngineOutputAudit from '@/components/tools/r6/EngineOutputAudit';
+import ToolQa from '@/components/tools/r6/ToolQa';
+
 const KG_PER_LB = 0.45359237;
 
 export default function Tool021PeptideProtocolPlanner() {
   const i18nData = useToolI18n(i18nJson);
-  const { unitSystem } = useToolDisplayPreferences();
+  const { unitSystem, locale } = useToolDisplayPreferences();
   const { data: savedState } = useUserToolState('user-id');
   const { mutate: updateToolState, isPending } = useUpdateToolState();
   const debouncedSave = useDebounce(updateToolState, 1000);
@@ -85,7 +88,8 @@ export default function Tool021PeptideProtocolPlanner() {
       name_ar: 'BPC-157',
       category: 'bpc-157',
       concentration_mg_ml: 2,
-      default_dose_mcg_kg: 0.01,
+      // Keep the built-in row inside the runtime schema floor (>= 0.1).
+      default_dose_mcg_kg: 0.1,
       half_life_hours: 4,
       administration: 'subcutaneous',
       description_text: 'Body protection compound',
@@ -136,11 +140,15 @@ export default function Tool021PeptideProtocolPlanner() {
           </div>
         )}
         {pipelineStatus === 'done' && pipelineResult && (
-          <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4">
-            <p className="font-semibold text-green-100">✓ تم الحساب عبر R6 Pipeline</p>
-            <p className="mt-1 text-sm text-green-200">الجرعة اليومية: {pipelineResult.result.daily_dose_mcg} mcg</p>
-            <p className="mt-1 text-sm text-green-200">عدد الحقن: {pipelineResult.result.total_injections}</p>
-            <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance.source}</p>
+          <div className="space-y-4">
+            <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4">
+              <p className="font-semibold text-green-100">✓ تم الحساب عبر R6 Pipeline</p>
+              <p className="mt-1 text-sm text-green-200">الجرعة اليومية: {pipelineResult.result.daily_dose_mcg} mcg</p>
+              <p className="mt-1 text-sm text-green-200">عدد الحقن: {pipelineResult.result.total_injections}</p>
+              <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance.source}</p>
+            </div>
+            <EngineOutputAudit output={pipelineResult} locale={locale} />
+            <ToolQa toolSlug="tool-021-peptide-protocol" locale={locale} />
           </div>
         )}
         {pipelineStatus === 'error' && pipelineError && (

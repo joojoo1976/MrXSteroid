@@ -81,6 +81,9 @@ describe('tool-072 descriptive UI', () => {
     expect(document.querySelectorAll('[data-core]')).toHaveLength(5);
     expect(document.body.textContent).not.toContain('low-inflammatory-burden');
     expect(document.body.textContent).not.toContain('10/100');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('echoes a supplied hs-CRP and never replaces it with a default', async () => {

@@ -1,7 +1,3 @@
-import { permanentRedirect } from 'next/navigation';
-import { toHierarchicalHref } from '@/lib/tools/categories';
+import Tool024BloodworkInterpreter from '@/components/tools/tool-024-bloodwork-interpreter';
 
-/** Flat legacy href - 301 to hierarchical canonical. */
-export default function LegacyTool024BloodworkInterpreterRedirectPage() {
-  permanentRedirect(toHierarchicalHref('tool-024-bloodwork-interpreter') ?? '/smarttools');
-}
+export default Tool024BloodworkInterpreter;

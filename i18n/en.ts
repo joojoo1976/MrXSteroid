@@ -726,8 +726,6 @@ export const enContent: ContentStrings = {
     },
     backToHome: "Back to Home",
     viewFullDatabase: "View Full Database",
-    eliteSchedulesTitle: "ELITE <span class='text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-gold-600'>SCHEDULES</span>",
-    eliteSchedulesSubtitle: "Access world-class protocols designed for champions.",
     expertProtocol: "EXPERT PROTOCOL",
     allTopics: "ALL TOPICS",
     noFaqsFound: "No encrypted answers found matching your search.",
@@ -892,20 +890,7 @@ export const enContent: ContentStrings = {
             category: "safety"
         }
     ],
-    scheduleData: [
-        { id: 1, phase: 'WEEKS 1-4', focus: 'MASS GAIN', protocol: 'Test E + Deca', status: 'ACTIVE', intensity: 'HIGH' },
-        { id: 2, phase: 'WEEKS 5-8', focus: 'HARDENING', protocol: 'Test P + Tren A', status: 'PENDING', intensity: 'EXTREME' },
-        { id: 3, phase: 'WEEKS 9-12', focus: 'PEAK WEEK', protocol: 'Masteron + Anavar', status: 'LOCKED', intensity: 'MAX' },
-    ],
-    scheduleTableTitle: "MR. OLYMPIA PREP",
-    scheduleTableDescription: "The exact protocol used by the top 1%.",
-    scheduleHeaders: {
-        phase: 'PHASE',
-        focus: 'FOCUS',
-        protocol: 'PROTOCOL',
-        status: 'STATUS'
-    },
-    hlTotal: "TOTAL SERUM",
+        hlTotal: "TOTAL SERUM",
     hlStartsDay: "PCT Initiation Day",
     hlRecoveryPower: "HPTA RECOVERY RATING",
     hlDrug: "Compound",
@@ -1061,7 +1046,7 @@ These Terms shall be governed and construed in accordance with the laws of <stro
     nextStepLabel: "NEXT STEP",
     ageVerificationRequired: "Age Verification Required",
     ageVerificationDesc: "The content on this platform is for educational and harm-reduction purposes only. You must be at least 18 years old to enter.",
-    medicalDisclaimerPoint1: "1. No Medical Advice: Mr. X-Steroid and associated materials are strictly for informational purposes. We are not doctors. Consult a physician before starting any protocol.",
+    medicalDisclaimerPoint1: "1. No Medical Advice: Mr. X-Steroid and associated materials are strictly for informational purposes. We are not doctors. Consult a physician before making any health decision.",
     medicalDisclaimerPoint2: "2. Assumption of Risk: Usage of any compound discussed here carries inherent risks. By proceeding, you agree to hold Mr. X-Steroid harmless from any liability.",
     medicalDisclaimerPoint3: "3. Compliance: You agree to comply with all local laws and regulations regarding controlled substances in your jurisdiction.",
     agreeButton: "I Agree & Take Full Responsibility (18+)",
@@ -1916,7 +1901,6 @@ These Terms shall be governed and construed in accordance with the laws of <stro
         form: {
             startDateLabel: "Protocol Start Date",
             compoundLabel: "Compound / Substance",
-            dosageLabel: "Dosage (mg per injection)",
             frequencyLabel: "Injection Frequency",
             weeksLabel: "Cycle Duration (Weeks)",
             halfLifeLabel: "Half-Life (Days) — For PCT Timing",
@@ -1941,7 +1925,19 @@ These Terms shall be governed and construed in accordance with the laws of <stro
         },
         pctEventSummary: "🔰 INITIATE PCT PROTOCOL 🔰",
         pctEventDescription: "Full compound clearance confirmed. Begin SERM-based recovery protocol immediately.",
-        stealthPctAlias: "Recovery Phase — Day 1"
+        stealthPctAlias: "Recovery Phase — Day 1",
+        clearanceInfoLabel: "Half-Life Clearance",
+        injectionSiteLabel: "Recommended Injection Site",
+        clearanceCategories: {
+            short: "Short-Acting",
+            shortDesc: "Clears within 24-48 hours",
+            medium: "Medium-Acting",
+            mediumDesc: "Clears within 3-7 days",
+            long: "Long-Acting",
+            longDesc: "Clears within 1-2 weeks",
+            extended: "Extended-Acting",
+            extendedDesc: "Clears within 2-4 weeks"
+        }
     },
     units: {
         mg: "mg",
@@ -2089,7 +2085,7 @@ These Terms shall be governed and construed in accordance with the laws of <stro
     pricingPlans: [
         {
             id: 'digital',
-            name: "Digital Protocol",
+            name: "Full Digital Copy",
             description: "Immediate Access. Zero Friction.",
             features: [
                 "📖 eBook (PDF/EPUB) — Both Formats",
@@ -2181,7 +2177,7 @@ These Terms shall be governed and construed in accordance with the laws of <stro
     contactSocialYoutube: "YouTube",
     contactDirectSecureLine: "Direct Secure Line",
     contactSupportCommandCenter: "Support Command Center",
-    contactLeadArchitectLabel: "Lead Protocol Architect",
+    contactLeadArchitectLabel: "Lead Architect",
     contactRelayActiveLabel: "In Command / 24h Relay",
     contactTransmissionProtocolLabel: "Secure Contact Form",
     contactEncryptedLabel: "Encrypted & Secure",

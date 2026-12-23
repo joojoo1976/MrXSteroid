@@ -24,6 +24,7 @@ describe('Tool 140 lab result unit converter', () => {
     fireEvent.click(screen.getByRole('button', { name: 'حوّل النتيجة' }));
     expect(screen.getByText(/5.55 mmol\/L/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Labcorp SI Unit Conversion Table' })).toHaveAttribute('href', 'https://www.labcorp.com/test-menu/resources/si-unit-conversion-table');
+    expect(document.querySelector('[data-r6-engine-audit="CONSISTENT"]')).not.toBeNull();
     fireEvent.change(screen.getByRole('spinbutton'), { target: { value: '120' } });
     expect(screen.queryByText(/5.55 mmol\/L/)).not.toBeInTheDocument();
   });

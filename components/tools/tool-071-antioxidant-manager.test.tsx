@@ -77,6 +77,9 @@ describe('tool-071 descriptive UI', () => {
     expect(document.querySelectorAll('[data-r6-box]')).toHaveLength(12);
     expect(document.querySelectorAll('[data-core]')).toHaveLength(5);
     expect(document.body.textContent).not.toContain('Robust antioxidant defense');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('keeps export disabled until the record is complete', async () => {

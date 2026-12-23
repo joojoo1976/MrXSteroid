@@ -1,7 +1,3 @@
-import { permanentRedirect } from 'next/navigation';
-import { toHierarchicalHref } from '@/lib/tools/categories';
+import Tool021PeptideProtocolPlanner from '@/components/tools/tool-021-peptide-protocol';
 
-/** Flat legacy href - 301 to hierarchical canonical. */
-export default function LegacyTool021PeptideProtocolRedirectPage() {
-  permanentRedirect(toHierarchicalHref('tool-021-peptide-protocol') ?? '/smarttools');
-}
+export default Tool021PeptideProtocolPlanner;

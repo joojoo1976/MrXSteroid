@@ -64,6 +64,7 @@ export function r6BuildHalfLifeOutput(
       recordedAt: options.recordedAt,
       timezone: options.timezone ?? 'UTC',
       unit: R6_HALF_LIFE_RESULT_UNIT,
+      measurementMethod: 'Single-exponential elimination scenario from user-entered half-life and threshold; no drug-specific pharmacokinetics',
       confidence: 1,
       dataQuality: 'high',
       referenceRange: {

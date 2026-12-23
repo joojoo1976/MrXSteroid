@@ -15,8 +15,9 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useToolDisplayPreferences } from './useToolDisplayPreferences';
 import { manageProlactin, type ProlactinResult } from '@/lib/tools/engines/tool-043-prolactin-management';
-import { buildProlactinOutput } from '@/lib/tools/adapters/tool-043-prolactin-management';
-import { AUTO_DRAFT_DEBOUNCE_MS, buildAiContext, clearDraft, commitDashboardSnapshot, loadDraft, saveDraft } from '@/lib/tools/adapters/toolLogAdapter';
+import { buildProlactinManagementOutput } from '@/lib/tools/r6/tool-043-prolactin-management-pipeline';
+import { isToolOutput } from '@/lib/tools/contracts';
+import { AUTO_DRAFT_DEBOUNCE_MS, clearDraft, commitDashboardSnapshot, loadDraft, saveDraft } from '@/lib/tools/adapters/toolLogAdapter';
 import { getToolNeighbors, requireTool } from '@/lib/tools/registry';
 import { ProlactinInputSchema } from '@/lib/tools/schemas/tool-043-prolactin-management';
 import i18nJson from '@/i18n/tool-043-prolactin-management.json';
@@ -26,6 +27,7 @@ import Tool043Visual from './tool-043-prolactin-management.visual';
 import Tool043Genius from './tool-043-prolactin-management.genius';
 import Tool043OcrModal from './tool-043-prolactin-management.ocr';
 import Tool043PdfButton from './tool-043-prolactin-management.pdf';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 
 const TOOL_SLUG = 'tool-043-prolactin-management';
 type Symptom = 'libido_loss' | 'edema' | 'galactorrhea' | 'mood_low';
@@ -127,24 +129,31 @@ export default function Tool043ProlactinManagement() {
     return 'FULL';
   }, [inputs, parsed]);
 
-  const result = useMemo<ProlactinResult | null>(() => {
+  const engineResult = useMemo<ProlactinResult | null>(() => {
     if (!parsed || !parsed.success) return null;
     return manageProlactin(parsed.data);
   }, [parsed]);
 
-  const aiContext = useMemo(() => {
-    if (!result || !parsed || !parsed.success) return null;
-    const now = '1970-01-01T00:00:00.000Z';
-    const output = buildProlactinOutput(parsed.data, {
-      locale,
-      unitSystem,
-      snapshotType: 'draft',
-      calculatedAt: now,
-      recordedAt: now,
-      timezone: 'UTC',
-    });
-    return buildAiContext({ ...output, result });
-  }, [result, parsed, locale, unitSystem]);
+  const canonicalOutput = useMemo(() => {
+    if (!engineResult || !parsed || !parsed.success) return null;
+    const now = new Date().toISOString();
+    const recordedAt = inputs.panelDate ? `${inputs.panelDate}T00:00:00.000Z` : now;
+    try {
+      const candidate = buildProlactinManagementOutput(parsed.data, engineResult, {
+        locale,
+        unitSystem,
+        snapshotType: 'draft',
+        calculatedAt: now,
+        recordedAt,
+        timezone: 'UTC',
+        source: 'manual',
+      });
+      return isToolOutput(candidate) ? candidate : null;
+    } catch {
+      return null;
+    }
+  }, [engineResult, parsed, inputs.panelDate, locale, unitSystem]);
+  const result = canonicalOutput?.result ?? null;
 
   useEffect(() => {
     if (parsed && !parsed.success) {
@@ -184,20 +193,22 @@ export default function Tool043ProlactinManagement() {
   };
 
   const handleSave = async () => {
-    if (!parsed || !parsed.success || !result) {
+    if (!parsed || !parsed.success || !engineResult) {
       setSaveStatus(isRtl ? 'أصلح أخطاء الإدخال أولاً' : 'Fix input errors first');
       return;
     }
     setIsSaving(true);
     try {
       const now = new Date().toISOString();
-      const output = buildProlactinOutput(parsed.data, {
+      const recordedAt = inputs.panelDate ? `${inputs.panelDate}T00:00:00.000Z` : now;
+      const output = buildProlactinManagementOutput(parsed.data, engineResult, {
         locale,
         unitSystem,
         snapshotType: 'dashboard_projection',
         calculatedAt: now,
-        recordedAt: now,
+        recordedAt,
         timezone: 'UTC',
+        source: 'manual',
       });
       const { submitted, projection } = await commitDashboardSnapshot(output, parsed.data);
       if (submitted.ok && projection.ok) {
@@ -368,6 +379,7 @@ export default function Tool043ProlactinManagement() {
               </ul>
             </div>
           )}
+          {canonicalOutput && <EngineOutputAudit output={canonicalOutput} locale={locale} />}
           <div className="flex flex-col md:flex-row justify-between items-center pt-3 mt-3 border-t border-zinc-800 gap-3">
             <span className="text-xs text-zinc-500 font-mono">{saveStatus}</span>
             <button

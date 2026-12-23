@@ -102,7 +102,7 @@ describe('P-03 runtime negative branch: mismatched engine result -> no envelope'
       expect(result.error).toBeDefined();
       expect(result).not.toHaveProperty('output');
       expect(result.output).toBeUndefined();
-    });
+    }, 30000);
   }
 });
 

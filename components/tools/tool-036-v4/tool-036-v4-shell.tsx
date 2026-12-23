@@ -43,6 +43,7 @@ import { siteRecencyFromEvents } from '@/lib/tools/tool-036-v4/engine/recency';
 import { buildDriftReport } from '@/lib/tools/tool-036-v4/engine/drift';
 import { fmt, dirFor } from '@/lib/tools/tool-036-v4/i18n';
 import type { CopyDict, CopyKey, UiLocale } from '@/lib/tools/tool-036-v4/i18n';
+import { publishToolResult, type ToolResultFinding } from '@/components/tools/r6/tool-result-store';
 
 /**
  * Planning horizon, in weeks. The approved design fixes a FULL 12-week horizon
@@ -254,6 +255,49 @@ export default function Tool036V4Shell({
     const weeklyMg = state.plan.compounds.reduce((sum, c) => sum + c.weeklyDoseMg, 0);
     return { proposal, findings, recency, drift, weeklyMg, computedAt: nowIso };
   }, [state, clockIso]);
+
+  const resultContext = useMemo<{ findings: ToolResultFinding[]; provenanceLine?: string }>(() => {
+    if (!derived) return { findings: [] };
+    const contextLocale = state?.prefs.locale ?? 'ar';
+    const findings: ToolResultFinding[] = [
+      {
+        code: 'WEEKLY_DOSE_TOTAL',
+        labelAr: 'إجمالي الجرعة الأسبوعية',
+        labelEn: 'Weekly dose total',
+        value: derived.weeklyMg + ' mg',
+        severity: 'info',
+      },
+      ...derived.findings.slice(0, 6).map((finding, index) => ({
+        code: 'ROTATION_GAP_' + index,
+        labelAr: 'فجوة تدوير الموقع',
+        labelEn: 'Site rotation gap',
+        value:
+          finding.gapDays +
+          (contextLocale === 'ar' ? ' يومًا' : ' days') +
+          ' — ' +
+          siteLabel(contextLocale, finding.siteId),
+        severity: 'monitor',
+      })),
+    ];
+    return {
+      findings,
+      provenanceLine:
+        'tool 036 V4 deterministic engine · computed at ' +
+        derived.computedAt +
+        ' · tz ' +
+        (state?.prefs.tz ?? 'UTC'),
+    };
+  }, [derived, state]);
+
+  useEffect(() => {
+    const slugs = ['tool-036-v4', 'tool-036-injection-schedule', 'tool-036'];
+    for (const slug of slugs) {
+      publishToolResult(slug, resultContext.findings, resultContext.provenanceLine);
+    }
+    return () => {
+      for (const slug of slugs) publishToolResult(slug, []);
+    };
+  }, [resultContext]);
 
   if (!state || !derived) {
     // The stored locale is unknown until state loads, so this first frame uses

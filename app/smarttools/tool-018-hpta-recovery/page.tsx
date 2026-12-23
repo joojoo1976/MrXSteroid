@@ -1,7 +1,3 @@
-import { permanentRedirect } from 'next/navigation';
-import { toHierarchicalHref } from '@/lib/tools/categories';
+import Tool018HPTARecovery from '@/components/tools/tool-018-hpta-recovery';
 
-/** Flat legacy href - 301 to hierarchical canonical. */
-export default function LegacyTool018HptaRecoveryRedirectPage() {
-  permanentRedirect(toHierarchicalHref('tool-018-hpta-recovery') ?? '/smarttools');
-}
+export default Tool018HPTARecovery;
