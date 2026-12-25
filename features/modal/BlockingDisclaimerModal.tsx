@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { AlertTriangle, ShieldCheck, ShieldAlert, ChevronRight, ChevronLeft } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AlertTriangle, ShieldCheck, ShieldAlert } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { ContentStrings } from '@/shared/types/types';
 import { getCookie, setCookie } from '../../shared/lib/logic';
 import { StyledBrandName } from '../../shared/ui/StyledBrandName';
@@ -10,7 +10,6 @@ const BlockingDisclaimerModal: React.FC<{ content: ContentStrings }> = ({ conten
     const { isRTL } = usePreferences();
     const [mounted, setMounted] = useState(false);
     const [show, setShow] = useState(false);
-    const [step, setStep] = useState(1);
 
     useEffect(() => {
         setMounted(true);
@@ -34,67 +33,6 @@ const BlockingDisclaimerModal: React.FC<{ content: ContentStrings }> = ({ conten
 
     if (!mounted || !show) return null;
 
-    const steps = [
-        {
-            id: 1,
-            title: content.disclaimerStep1Title || content.disclaimerTitle,
-            icon: <AlertTriangle className="w-8 h-8 text-gold-500 shrink-0" />,
-            content: (
-                <div className="prose dark:prose-invert max-w-none text-justify leading-relaxed whitespace-pre-wrap text-base md:text-lg text-zinc-700 dark:text-zinc-300">
-                    <StyledBrandName text={content.disclaimerContent || ""} />
-                </div>
-            )
-        },
-        {
-            id: 2,
-            title: content.disclaimerStep2Title || "Verification",
-            icon: <ShieldAlert className="w-8 h-8 text-red-500 shrink-0 animate-pulse" />,
-            content: (
-                <div className="flex flex-col items-center justify-center py-10 space-y-8">
-                    <div className="w-24 h-24 bg-red-500/10 rounded-full flex items-center justify-center border-2 border-red-500/20 shadow-[0_0_30px_rgba(239,68,68,0.2)]">
-                        <AlertTriangle className="w-12 h-12 text-red-500" />
-                    </div>
-                    <div className="text-center space-y-4">
-                        <h3 className="text-3xl font-black text-white uppercase tracking-tighter">
-                            {content.ageVerificationRequired}
-                        </h3>
-                        <p className="text-zinc-400 font-bold max-w-md mx-auto text-lg leading-relaxed">
-                            {content.ageVerificationDesc}
-                        </p>
-                    </div>
-                </div>
-            )
-        },
-        {
-            id: 3,
-            title: content.disclaimerStep3Title || "Medical",
-            icon: <ShieldCheck className="w-8 h-8 text-gold-500 shrink-0" />,
-            content: (
-                <div className="space-y-6 text-left">
-                    <div className="bg-black/40 p-8 rounded-2xl border border-zinc-800 space-y-6">
-                        <div className="space-y-2">
-                            <h4 className="text-white font-black uppercase text-sm tracking-widest">{content.medicalDisclaimerPoint1?.split(':')[0]}</h4>
-                            <p className="text-zinc-400 text-base leading-relaxed">{content.medicalDisclaimerPoint1?.split(':').slice(1).join(':').trim()}</p>
-                        </div>
-                        <div className="space-y-2">
-                            <h4 className="text-white font-black uppercase text-sm tracking-widest">{content.medicalDisclaimerPoint2?.split(':')[0]}</h4>
-                            <p className="text-zinc-400 text-base leading-relaxed">{content.medicalDisclaimerPoint2?.split(':').slice(1).join(':').trim()}</p>
-                        </div>
-                        <div className="space-y-2">
-                            <h4 className="text-white font-black uppercase text-sm tracking-widest">{content.medicalDisclaimerPoint3?.split(':')[0]}</h4>
-                            <p className="text-zinc-400 text-base leading-relaxed">{content.medicalDisclaimerPoint3?.split(':').slice(1).join(':').trim()}</p>
-                        </div>
-                    </div>
-                    <p className="text-sm text-zinc-500 dark:text-zinc-400 text-center italic">
-                        {content.disclaimerAcknowledgement}
-                    </p>
-                </div>
-            )
-        }
-    ];
-
-    const currentStep = steps[step - 1];
-
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
             <motion.div
@@ -106,80 +44,75 @@ const BlockingDisclaimerModal: React.FC<{ content: ContentStrings }> = ({ conten
             <motion.div
                 initial={{ scale: 0.9, opacity: 0, y: 20 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
-                className="bg-white dark:bg-background w-full max-w-5xl h-[85vh] rounded-2xl shadow-2xl relative z-10 flex flex-col border border-zinc-200 dark:border-gold-500/30 overflow-hidden"
+                className="bg-white dark:bg-background w-full max-w-6xl max-h-[90vh] rounded-2xl shadow-2xl relative z-10 flex flex-col border border-zinc-200 dark:border-gold-500/30 overflow-hidden"
             >
-                {/* Progress Bar */}
-                <div className="h-1.5 w-full bg-zinc-800">
-                    <motion.div
-                        className="h-full bg-gold-500 shadow-[0_0_10px_#eab308]"
-                        initial={{ width: "33.33%" }}
-                        animate={{ width: `${(step / 3) * 100}%` }}
-                    />
-                </div>
-
                 {/* Header */}
                 <div className="p-6 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50 dark:bg-card">
                     <div className="flex items-center gap-4">
-                        {currentStep.icon}
+                        <AlertTriangle className="w-8 h-8 text-gold-500 shrink-0" />
                         <h2 className="text-xl md:text-2xl font-black text-zinc-900 dark:text-white uppercase tracking-tighter">
-                            {currentStep.title}
+                            {content.disclaimerTitleCombined || content.disclaimerTitle || "إخلاء مسؤولية هام"}
                         </h2>
                     </div>
-                    <div className="text-xs font-mono text-zinc-500 tracking-widest uppercase">
-                        Page {step} / 3
+                </div>
+
+                {/* Content Area - 3 Cards Side by Side */}
+                <div className="flex-1 overflow-y-auto p-6 md:p-8 bg-white dark:bg-background scrollbar-thin scrollbar-thumb-gold-500 scrollbar-track-zinc-200 dark:scrollbar-track-zinc-800">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {/* Card 1: Legal Disclaimer */}
+                        <div className="bg-zinc-900/60 p-6 rounded-2xl border border-zinc-800 flex flex-col gap-4 shadow-xl">
+                            <h4 className="text-gold-500 font-black uppercase text-sm tracking-widest flex items-center gap-2 border-b border-zinc-800 pb-3">
+                                <AlertTriangle className="w-5 h-5 shrink-0" /> 
+                                <span>{content.disclaimerStep1Title || "إخلاء مسؤولية قانوني"}</span>
+                            </h4>
+                            <div className="text-zinc-300 text-xs md:text-sm leading-relaxed flex-1 max-h-[300px] overflow-y-auto pr-2 scrollbar-thin">
+                                <StyledBrandName text={content.disclaimerContent || ""} />
+                            </div>
+                        </div>
+
+                        {/* Card 2: Age Verification (18+) */}
+                        <div className="bg-zinc-900/60 p-6 rounded-2xl border border-zinc-800 flex flex-col gap-4 shadow-xl">
+                            <h4 className="text-red-500 font-black uppercase text-sm tracking-widest flex items-center gap-2 border-b border-zinc-800 pb-3">
+                                <ShieldAlert className="w-5 h-5 shrink-0" /> 
+                                <span>{content.disclaimerStep2Title || "التحقق من العمر (18+)"}</span>
+                            </h4>
+                            <div className="text-zinc-300 text-sm leading-relaxed flex-1 flex flex-col items-center justify-center text-center space-y-4 py-4">
+                                <div className="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center border border-red-500/20">
+                                    <span className="text-red-500 font-black text-2xl">18+</span>
+                                </div>
+                                <p className="font-bold text-white text-base">{content.ageVerificationRequired}</p>
+                                <p className="text-zinc-400 text-xs md:text-sm">{content.ageVerificationDesc}</p>
+                            </div>
+                        </div>
+
+                        {/* Card 3: Medical Disclaimer */}
+                        <div className="bg-zinc-900/60 p-6 rounded-2xl border border-zinc-800 flex flex-col gap-4 shadow-xl">
+                            <h4 className="text-gold-500 font-black uppercase text-sm tracking-widest flex items-center gap-2 border-b border-zinc-800 pb-3">
+                                <ShieldCheck className="w-5 h-5 shrink-0" /> 
+                                <span>{content.disclaimerStep3Title || "إخلاء مسؤولية طبي"}</span>
+                            </h4>
+                            <div className="text-zinc-300 text-xs md:text-sm leading-relaxed flex-1 space-y-4 max-h-[300px] overflow-y-auto pr-2 scrollbar-thin">
+                                <p className="font-semibold text-zinc-200">{content.medicalDisclaimerPoint1}</p>
+                                <p className="font-semibold text-zinc-200">{content.medicalDisclaimerPoint2}</p>
+                                <p className="font-semibold text-zinc-200">{content.medicalDisclaimerPoint3}</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                {/* Content Area */}
-                <div className="flex-1 overflow-y-auto p-6 md:p-10 bg-white dark:bg-background scrollbar-thin scrollbar-thumb-gold-500 scrollbar-track-zinc-200 dark:scrollbar-track-zinc-800">
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={step}
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            exit={{ opacity: 0, x: -20 }}
-                            transition={{ duration: 0.3 }}
+                {/* Footer Actions with Single Agree Button */}
+                <div className="p-6 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-card flex flex-col items-center space-y-3">
+                    <p className="text-xs text-zinc-400 text-center max-w-xl">
+                        {content.disclaimerAcknowledgement}
+                    </p>
+                    <div className="w-full max-w-xl">
+                        <button
+                            onClick={handleAgree}
+                            className="w-full py-4 bg-gold-500 hover:bg-gold-400 text-black font-black text-lg rounded-xl shadow-lg shadow-gold-500/20 active:scale-95 flex items-center justify-center gap-2 transition-all animate-shimmer bg-[linear-gradient(110deg,#eab308,45%,#fde047,55%,#eab308)] bg-[length:200%_100%]"
                         >
-                            {currentStep.content}
-                        </motion.div>
-                    </AnimatePresence>
-                </div>
-
-                {/* Footer Actions */}
-                <div className="p-6 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-card flex flex-col items-center">
-                    <div className="w-full max-w-2xl flex flex-col md:flex-row gap-4">
-                        {step > 1 ? (
-                            <button
-                                onClick={() => setStep(step - 1)}
-                                className="flex-1 py-4 bg-zinc-800 hover:bg-zinc-700 text-white font-bold rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 order-2 md:order-1"
-                            >
-                                <ChevronLeft className={`w-5 h-5 ${isRTL ? 'rotate-180' : ''}`} />
-                                <span>{isRTL ? "السابق" : "Previous"}</span>
-                            </button>
-                        ) : (
-                            // Placeholder to keep "Next" button on the same side or centered
-                            <div className="flex-1 hidden md:block order-2 md:order-1" />
-                        )}
-
-                        <div className="flex-[2] order-1 md:order-2">
-                            {step < 3 ? (
-                                <button
-                                    onClick={() => setStep(step + 1)}
-                                    className="w-full py-4 bg-gold-500 hover:bg-gold-400 text-black font-black text-lg rounded-xl shadow-lg shadow-gold-500/20 flex items-center justify-center gap-2 group transition-all"
-                                >
-                                    <span className="whitespace-nowrap">{content.nextStepLabel}</span>
-                                    <ChevronRight className={`w-5 h-5 group-hover:translate-x-1 transition-transform ${isRTL ? 'rotate-180 group-hover:-translate-x-1' : ''}`} />
-                                </button>
-                            ) : (
-                                <button
-                                    onClick={handleAgree}
-                                    className="w-full py-4 bg-gold-500 hover:bg-gold-400 text-black font-black text-lg rounded-xl shadow-lg shadow-gold-500/20 active:scale-95 flex items-center justify-center gap-2 transition-all animate-shimmer bg-[linear-gradient(110deg,#eab308,45%,#fde047,55%,#eab308)] bg-[length:200%_100%]"
-                                >
-                                    <ShieldCheck className="w-6 h-6 shrink-0" />
-                                    <span className="whitespace-nowrap">{content.agreeButton}</span>
-                                </button>
-                            )}
-                        </div>
+                            <ShieldCheck className="w-6 h-6 shrink-0" />
+                            <span className="whitespace-nowrap">{content.agreeButton}</span>
+                        </button>
                     </div>
                 </div>
             </motion.div>

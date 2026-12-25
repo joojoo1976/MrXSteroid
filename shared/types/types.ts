@@ -741,6 +741,7 @@ export interface ContentStrings {
   pricingSubtitle: string;
   pricingTiers: PricingTier[];
   disclaimerTitle?: string;
+  disclaimerTitleCombined?: string;
   disclaimerContent?: string;
   agreeButton?: string;
   disclaimerAcknowledgement?: string;
