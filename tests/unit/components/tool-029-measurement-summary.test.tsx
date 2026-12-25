@@ -37,21 +37,19 @@ describe('Tool 029 personal measurement summary', () => {
   it('validates user readings and shows arithmetic summaries without clinical interpretation', () => {
     renderWithLocale('en');
     expect(screen.getByRole('status').textContent).toContain('NOT_AVAILABLE');
-    expect(screen.getByRole('button', { name: 'Calculate descriptive summary' })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: /calculate/i })).toBeNull();
 
     fireEvent.change(screen.getByLabelText('Reading date'), { target: { value: '2026-10-20' } });
     fireEvent.change(screen.getByLabelText('Systolic pressure (mmHg)'), { target: { value: '120' } });
     fireEvent.change(screen.getByLabelText('Diastolic pressure (mmHg)'), { target: { value: '80' } });
-    fireEvent.click(screen.getByRole('button', { name: /Add user-entered reading/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Add reading/ }));
 
     fireEvent.change(screen.getByLabelText('Reading date'), { target: { value: '2026-10-21' } });
     fireEvent.change(screen.getByLabelText('Systolic pressure (mmHg)'), { target: { value: '140' } });
     fireEvent.change(screen.getByLabelText('Diastolic pressure (mmHg)'), { target: { value: '90' } });
-    fireEvent.click(screen.getByRole('button', { name: /Add user-entered reading/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Calculate descriptive summary' }));
+    fireEvent.click(screen.getByRole('button', { name: /Add reading/ }));
 
     const result = screen.getByRole('region', { name: 'Descriptive summary' });
-    expect(result.textContent).toContain('CALCULATED');
     expect(result.textContent).toContain('NOT_AVAILABLE');
     expect(result.textContent).toContain('130 mmHg');
     expect(result.textContent).toContain('85 mmHg');

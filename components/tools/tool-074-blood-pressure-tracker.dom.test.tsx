@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { withToolPreferences } from './tool-preferences.test-utils';
 import Tool074BloodPressureTracker from './tool-074-blood-pressure-tracker';
+import { getToolResultContext } from './r6/tool-result-store';
 
 afterEach(() => {
   cleanup();
@@ -19,6 +20,20 @@ describe('Tool 074 blood-pressure UI states and safety copy', () => {
     expect(container.querySelector('[data-r6-state="EMPTY"]')).not.toBeNull();
     expect(screen.queryByText('Normal range')).not.toBeInTheDocument();
     expect(container.firstElementChild).toHaveAttribute('dir', 'ltr');
+  });
+
+  it('publishes only its own Q&A context and clears it on unmount', async () => {
+    const { unmount } = render(withToolPreferences(<Tool074BloodPressureTracker />, 'en', 'metric'));
+    fireEvent.change(screen.getByLabelText(/Systolic Blood Pressure/), { target: { value: '115' } });
+    fireEvent.change(screen.getByLabelText(/Diastolic Blood Pressure/), { target: { value: '75' } });
+    await waitFor(() => expect(getToolResultContext('tool-074-blood-pressure-tracker').findings.length).toBeGreaterThan(0));
+    const category = getToolResultContext('tool-074-blood-pressure-tracker').findings.find((finding) => finding.code === 'BP_CATEGORY');
+    expect(category?.value).toContain('Normal');
+    expect(category?.value).toContain('(normal)');
+    expect(category?.value).not.toMatch(/[\u0600-\u06FF]/);
+    expect(getToolResultContext('tool-036-v4')).toEqual({ findings: [] });
+    unmount();
+    expect(getToolResultContext('tool-074-blood-pressure-tracker')).toEqual({ findings: [] });
   });
 
   it('keeps PARTIAL without inventing the missing value', async () => {
@@ -48,6 +63,7 @@ describe('Tool 074 blood-pressure UI states and safety copy', () => {
     expect(container.querySelector('[data-r6-na="diagnosis"]')).toHaveTextContent('NOT AVAILABLE');
     expect(container.querySelector('[data-r6-na="emergency_determination"]')).toHaveTextContent('NOT AVAILABLE');
     expect(container.querySelector('[data-r6-guidance="normal"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-r6-engine-audit]')?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('shows severe-range recheck and symptom-dependent emergency guidance, not an emergency finding', async () => {

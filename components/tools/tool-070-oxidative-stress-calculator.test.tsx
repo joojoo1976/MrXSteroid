@@ -79,6 +79,9 @@ describe('tool-070 descriptive UI', () => {
     expect(document.querySelector('[data-r6-confidence]')?.getAttribute('data-r6-confidence')).toBe('NOT_ASSESSED');
     expect(document.querySelectorAll('[data-r6-box]')).toHaveLength(12);
     expect(document.querySelectorAll('[data-core]')).toHaveLength(5);
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('keeps export disabled until the record is complete', async () => {

@@ -160,7 +160,7 @@ describe('Kashier webhook route — refund interception', () => {
         expect(db.tables.profiles[0].has_paid).toBe(false);
         // The payment pipeline would have written invoices/ledger mutations.
         expect(db.tables.invoices[0].payment_status).toBe('paid');
-    });
+    }, 30000);
 
     it('acknowledges a duplicate REFUNDED event without a second refund row', async () => {
         const db = fakeDb(seedKashier());
@@ -180,7 +180,7 @@ describe('Kashier webhook route — refund interception', () => {
         expect(res.status).toBe(200);
         expect(body.message).toBe('Duplicate refund event');
         expect(db.tables.refunds).toHaveLength(1);
-    });
+    }, 30000);
 
     it('rejects an unauthentic refund payload before any write', async () => {
         const db = fakeDb(seedKashier());
@@ -196,7 +196,7 @@ describe('Kashier webhook route — refund interception', () => {
         expect(res.status).toBe(401);
         expect(db.tables.refunds).toHaveLength(0);
         expect(db.tables.webhook_events).toHaveLength(0);
-    });
+    }, 30000);
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

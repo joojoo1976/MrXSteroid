@@ -42,6 +42,7 @@ import {
   type Tool046UiState,
 } from '@/lib/tools/r6/tool-046-trt-lifetime-contract';
 import Tool046Genius from './tool-046-trt-lifetime.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-046-trt-lifetime.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -281,6 +282,8 @@ export default function Tool046TrtLifetime() {
           {t.state_hint_degraded}
         </div>
       )}
+
+      {run?.ok && <EngineOutputAudit output={run.output} locale={locale} />}
 
       <Tool046Genius
         locale={locale}

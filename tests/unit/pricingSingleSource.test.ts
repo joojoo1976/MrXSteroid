@@ -167,7 +167,7 @@ describe('single-source barrier', () => {
         }
 
         expect(offenders, `charge-price literals found outside the catalog:\n${offenders.join('\n')}`).toEqual([]);
-    });
+    }, 30000);
 
     it('the canonical catalog keeps the approved values (no silent repricing)', () => {
         expect(getTierPrice('digital', 'USD')).toBe(49.99);

@@ -65,7 +65,8 @@ export default function Tool029MeasurementSummary() {
         </div>
       </div>
       <p className="mb-2 text-xs text-zinc-500 dark:text-zinc-400">{t[HINT_KEY[uiState]]}</p>
-      <p role="note" className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-100">{t.scope_note}</p>
+      <p role="note" className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-100">{t.scope_note} {t.emergency_note}</p>
+      <p role="status" className="mb-4 rounded border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-bold text-amber-200">{t.assessment_unavailable}</p>
 
       <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-2">
         <label className="text-[10px] font-bold text-zinc-500">{t.reading_date}
@@ -108,8 +109,9 @@ export default function Tool029MeasurementSummary() {
       )}
 
       {uiState === 'FULL' && result && (
-        <div data-r6-summary="full" className="mb-4 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4">
-          <p className="text-sm font-bold text-zinc-100">{t.descriptive_summary}</p>
+        <div role="region" aria-labelledby={`${uid}-summary-title`} data-r6-summary="full" className="mb-4 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4">
+          <h2 id={`${uid}-summary-title`} className="text-sm font-bold text-zinc-100">{t.descriptive_summary}</h2>
+          <p className="mt-1 text-xs text-zinc-400">{t.assessment_unavailable}</p>
           <p className="mt-1 text-xs text-zinc-400">{result.readings.length} {t.observation_count}</p>
           <ul className="mt-2 space-y-2">{result.summaries.map((s) => (
             <li key={s.metric} className="rounded border border-zinc-800 bg-zinc-950/70 p-2 text-xs text-zinc-200">

@@ -21,6 +21,7 @@ import {
   type SensitivityBuildOptions,
 } from '@/lib/tools/r6/tool-066-estrogen-sensitivity-manager-pipeline';
 import Tool066Genius from './tool-066-estrogen-sensitivity-manager.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-066-estrogen-sensitivity-manager.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -286,6 +287,8 @@ export default function Tool066EstrogenSensitivityManager() {
         </button>
         <span className="text-[10px] text-zinc-500">{canExport ? String(t.export_note) : String(t.export_disabled)}</span>
       </div>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool066Genius
         result={result}

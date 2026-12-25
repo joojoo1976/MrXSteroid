@@ -3,11 +3,13 @@
 import { useMemo, useState } from 'react';
 import {
   ASSAY_MASS_TO_GRAMS,
-  calculateUserAssayMassV6,
   UserAssayMassInputSchema,
   type UserAssayMassInput,
   type UserAssayMassResult,
 } from '@/lib/tools/engines/tool-142-compound-purity-active-yield-estimator.v6';
+import type { ToolOutput } from '@/lib/tools/contracts';
+import { r6RunAssayMass } from '@/lib/tools/r6/tool-142-assay-mass-pipeline';
+import Tool142AssayMassResult from './r6/Tool142AssayMassResult';
 import { useToolDisplayPreferences } from './useToolDisplayPreferences';
 
 type Draft = {
@@ -27,14 +29,16 @@ const initialDraft = (): Draft => ({
 });
 const inputClass = 'mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white';
 
-function format(value: number, locale: 'ar' | 'en'): string {
-  return new Intl.NumberFormat(locale, { maximumSignificantDigits: 8 }).format(value);
+export interface Tool142UserAssayMassCalculatorProps {
+  /** Injected only for deterministic callers/tests; never called during render. */
+  now?: () => Date;
 }
 
-export default function Tool142UserAssayMassCalculator() {
+export default function Tool142UserAssayMassCalculator({ now = () => new Date() }: Tool142UserAssayMassCalculatorProps = {}) {
   const { locale, unitSystem, isRtl } = useToolDisplayPreferences();
   const [draft, setDraft] = useState<Draft>(() => initialDraft());
-  const [result, setResult] = useState<UserAssayMassResult | null>(null);
+  const [output, setOutput] = useState<ToolOutput<UserAssayMassResult> | null>(null);
+  const [pipelineError, setPipelineError] = useState(false);
   const t = (ar: string, en: string) => locale === 'ar' ? ar : en;
   const massUnit: UserAssayMassInput['massUnit'] = unitSystem === 'imperial' ? 'oz' : 'g';
   const displayedSampleMass = draft.sampleMassGrams.trim() === ''
@@ -60,13 +64,37 @@ export default function Tool142UserAssayMassCalculator() {
   const inputState = parsedInput ? 'READY' : hasNumericalInputs && !hasProvenance ? 'NOT_AVAILABLE' : hasNumericalInputs ? 'INVALID' : 'PARTIAL';
 
   const update = (key: keyof Draft, value: string) => {
-    setResult(null);
+    setOutput(null);
+    setPipelineError(false);
     setDraft((old) => ({ ...old, [key]: value }));
   };
 
   const onCalculate = () => {
     if (!parsedInput) return;
-    setResult(calculateUserAssayMassV6(parsedInput));
+    setPipelineError(false);
+    try {
+      const instant = now();
+      if (!(instant instanceof Date) || !Number.isFinite(instant.getTime())) {
+        setOutput(null);
+        setPipelineError(true);
+        return;
+      }
+      const run = r6RunAssayMass(parsedInput, {
+        calculatedAt: instant.toISOString(),
+        locale,
+        unitSystem,
+        snapshotType: 'draft',
+      });
+      if (!run.ok) {
+        setOutput(null);
+        setPipelineError(true);
+        return;
+      }
+      setOutput(run.output);
+    } catch {
+      setOutput(null);
+      setPipelineError(true);
+    }
   };
 
   const fields = [
@@ -84,7 +112,8 @@ export default function Tool142UserAssayMassCalculator() {
     <section className="grid gap-4 sm:grid-cols-2">
       <label className="block text-sm text-zinc-200">{t('كتلة العينة', 'Sample mass')} ({massUnit})
         <input className={inputClass} type="number" min="0" step="any" inputMode="decimal" value={displayedSampleMass} onChange={(event) => {
-          setResult(null);
+          setOutput(null);
+          setPipelineError(false);
           const enteredMass = event.target.value.trim() ? Number(event.target.value) : NaN;
           const grams = Number.isFinite(enteredMass) ? String(enteredMass * ASSAY_MASS_TO_GRAMS[massUnit]) : '';
           setDraft((old) => ({ ...old, sampleMassGrams: grams }));
@@ -110,20 +139,9 @@ export default function Tool142UserAssayMassCalculator() {
     </p>}
     <div className="flex gap-2">
       <button type="button" disabled={!parsedInput} onClick={onCalculate} className="rounded-lg bg-lime-400 px-4 py-2 text-sm font-bold text-black disabled:opacity-40">{t('احسب الكتلة الحسابية', 'Calculate arithmetic mass')}</button>
-      <button type="button" onClick={() => { setDraft(initialDraft()); setResult(null); }} className="rounded-lg border border-zinc-600 px-4 py-2 text-sm text-white">{t('إعادة الضبط', 'Reset')}</button>
+      <button type="button" onClick={() => { setDraft(initialDraft()); setOutput(null); setPipelineError(false); }} className="rounded-lg border border-zinc-600 px-4 py-2 text-sm text-white">{t('إعادة الضبط', 'Reset')}</button>
     </div>
-    {result && <section aria-live="polite" className="space-y-2 rounded-xl border border-zinc-700 p-4 text-white">
-      <h2 className="text-lg font-bold">{t('نتيجة حسابية فقط', 'Arithmetic result only')} · {result.resultType}</h2>
-      <p>{t('الكتلة المركزية المحسوبة', 'Calculated central mass')}: <strong>{format(result.centralMass * ASSAY_MASS_TO_GRAMS[result.unit] / ASSAY_MASS_TO_GRAMS[massUnit], locale)} {massUnit}</strong></p>
-      <p>{t('الحدان الحسابيان', 'Arithmetic bounds')}: {format(result.lowerArithmeticBound * ASSAY_MASS_TO_GRAMS[result.unit] / ASSAY_MASS_TO_GRAMS[massUnit], locale)}–{format(result.upperArithmeticBound * ASSAY_MASS_TO_GRAMS[result.unit] / ASSAY_MASS_TO_GRAMS[massUnit], locale)} {massUnit}</p>
-      <p>{t('المعادلة', 'Formula')}: {t('كتلة العينة × نسبة الاختبار ÷ 100', 'sample mass × assay percentage ÷ 100')}</p>
-      <dl className="grid gap-1 text-sm text-zinc-300">
-        <div><dt className="inline font-semibold">{t('المصدر', 'Source')}: </dt><dd className="inline">{result.sourceReference}</dd></div>
-        <div><dt className="inline font-semibold">{t('الطريقة', 'Method')}: </dt><dd className="inline">{result.methodDescription}</dd></div>
-        <div><dt className="inline font-semibold">{t('تاريخ التقرير', 'Report date')}: </dt><dd className="inline">{result.reportDate}</dd></div>
-        <div><dt className="inline font-semibold">{t('وصف عدم اليقين', 'Uncertainty description')}: </dt><dd className="inline">{result.uncertaintyDescription}</dd></div>
-      </dl>
-      <p className="text-sm text-amber-200">{t('المدخلات منقولة من المستخدم ولم يتم التحقق منها. النتيجة لا تثبت نقاء المادة أو جودتها أو صلاحيتها ولا توجه استخدامها.', 'Inputs were transcribed by the user and were not verified. This result does not establish purity, quality or suitability and does not guide use.')}</p>
-    </section>}
+    {output && <Tool142AssayMassResult output={output} locale={locale} displayUnit={massUnit} />}
+    {pipelineError && <p role="alert" className="text-sm text-red-300">{t('تعذر إنشاء نتيجة منظمة من هذه المدخلات؛ لم تُعرض نتيجة حسابية.', 'The structured result could not be built from these inputs; no arithmetic result is displayed.')}</p>}
   </main>;
 }

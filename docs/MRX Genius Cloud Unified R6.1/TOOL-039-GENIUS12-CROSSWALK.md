@@ -33,8 +33,8 @@
 | — (no SPEC box) | 6 (Sensitivity) | Box 6: one input changed at a time (marker value ×2, oral-steroids answer, alcohol) with the measured effect on the status | test "computes what-if scenarios and sensitivity through the same pipeline" | **Implemented** |
 | — (no SPEC box) | 9 (Evidence/sources, = C4) | Box 9: four NIH references with publisher, review date, evidence level E2 and links | test "C4 publishes sources with publisher, review date, evidence level and link" | **Implemented** |
 | — (no SPEC box) | 10 (Export) | Box 10: client-side CSV of the readings and the computed result | contract test "exports a CSV with the readings, the answers and the computed result" + the Download button test | **Implemented** |
-| — (no SPEC box) | 11 (History) | Box 11 renders with status `not_applicable` and a reason, but **no history data source exists**: storing results needs the approved session/backup design (W18), which is not approved | test "marks the history box NOT_APPLICABLE with a real reason instead of hiding it" | **NOT_AVAILABLE** — applicable requirement, capability missing (BLOCKED by W18). Counted as open |
-| — (no SPEC box, legacy five) | 12 (second half) | Box 12 also carries the 1–5 rating + comment | the rating control is not rendered; the box states the reason (`data-r6-rating="not_available"`) | **NOT_AVAILABLE** — applicable requirement, capability missing (no storage layer). Counted as open |
+| — (no SPEC box) | 11 (History) | Box 11 renders the local, device-only history list (`Tool039HistoryList`) plus a save action that appears only after explicit consent. No server, cloud or tenant storage is involved. D-08 Option A is Tool-039-only and is not transferable. | tests "saves the result only after an explicit consent and an explicit action", "restores the saved result after a page reload", "performs no network call in the local mode", "does not store the medical values as readable plain text in the device storage" | **Implemented (local device-only, D-08)** — cloud/tenant history remains blocked |
+| — (no SPEC box, legacy five) | 12 (second half) | Box 12 also carries a local 1–5 rating + comment (`Tool039RatingPanel`), bound to one saved result and stored device-only under D-08. | tests "binds the rating to the selected result, not to the tool", "binds a rating to exactly one result and leaves the others untouched", "rejects a rating that is out of range instead of storing it", "clears a rating and its comment" | **Implemented (local device-only, D-08)** — cloud/tenant rating remains blocked |
 
 ---
 
@@ -50,17 +50,16 @@
 
 ---
 
-## 3. Contradiction resolved
+## 3. Resolution updated 2026-12-04: D-08 local history/rating shipped
 
-The previous report contained an internal inconsistency: **GENIUS12-12** was described in one place as "not applicable" and in another as "NOT_AVAILABLE, open".
+The earlier version of this crosswalk recorded boxes 11 and 12 as `NOT_AVAILABLE` because no storage layer existed. **That statement is no longer current.** Owner decision D-08 (Option A) authorized **local, device-only** history and rating for Tool 039 only, and both are now implemented and wired.
 
-**Resolution (now binding on the ledger):**
+**Current resolution:**
 
-- GENIUS12-12 is **APPLICABLE** to Tool 039 (it is one of the twelve mandatory boxes and its C5 half is implemented).
-- Its **rating/comment half is NOT_AVAILABLE**: the requirement applies, the capability does not exist, and it is therefore **not** excluded from the denominator and **not** counted as complete.
-- The box **is rendered**, with its status and reason visible (SPEC §5.4).
-- The same rule is applied to GENIUS12-11 (History): applicable, NOT_AVAILABLE, rendered with a reason, counted as open.
-- `NOT_APPLICABLE` is used only where the requirement itself does not apply to this tool, and every such row carries its proof in the ledger.
+- GENIUS12-11 (History) is **implemented local-device-only**: explicit consent, save, restore, stale-at-read, delete/withdraw, CSV export, no network.
+- GENIUS12-12 rating/comment is **implemented local-device-only**, bound to one saved result.
+- The D-08 exception is **Tool-039-only and non-transferable**. No cloud, session, tenant, Supabase/RLS or server storage is claimed or authorized by it.
+- `NOT_APPLICABLE` remains reserved for requirements that do not apply to this tool; boxes 11/12 are no longer in that category.
 
 ---
 
@@ -90,5 +89,5 @@ Browser evidence for the whole group: `docs/MRX Genius Cloud Unified R6.1/eviden
 ## 5. What this crosswalk does not claim
 
 - It does not claim that Tool 039 renders the shared `ResultBoxes` component's legacy numbering; it does not, and the shared component is not used for this tool (the slug is in `R6_EXEMPT_SLUGS`).
-- It does not claim History, Rating, Current Feeling, AI Coach or intervention-alternatives exist. Each of them is either rendered as a status + reason, or recorded as an open/blocked row in the ledger, or recorded in the system register for platform ownership.
+- It does not claim that History or Rating exist outside the **D-08 local device-only** exception, nor that the exception transfers to another tool. It does not claim Current Feeling, AI Coach or intervention alternatives exist; those remain rendered as a status + reason, recorded as open/blocked, or assigned to platform ownership.
 - It does not claim an independent E5 audit; the owner review is the remaining step.

@@ -22,6 +22,7 @@ import {
   type AntioxidantBuildOptions,
 } from '@/lib/tools/r6/tool-071-antioxidant-manager-pipeline';
 import Tool071Genius from './tool-071-antioxidant-manager.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-071-antioxidant-manager.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -354,6 +355,8 @@ export default function Tool071AntioxidantManager() {
         </button>
         <span className="text-[10px] text-zinc-500">{canExport ? String(t.export_note) : String(t.export_disabled)}</span>
       </div>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool071Genius
         result={result}

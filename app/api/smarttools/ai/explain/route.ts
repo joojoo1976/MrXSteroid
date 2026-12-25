@@ -4,7 +4,7 @@
  *
  *  POST /api/smarttools/ai/explain
  *    body: AiExplainRequestSchema (server/ai/contracts.ts)
- *    → 200 { ok, source: 'model'|'deterministic', explanation, disclaimer }
+ *    → 200 { ok, source: 'model'|'deterministic', explanation, disclaimer, evidence }
  *    → 400 invalid payload · 404 unknown/planned tool · 429 rate-limited
  *
  *  GET → capability probe: { ok, configured } — never exposes credentials.

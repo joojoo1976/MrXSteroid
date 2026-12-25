@@ -192,16 +192,12 @@ const CycleCalendarExporter: React.FC<CycleCalendarExporterProps> = ({ content, 
                             {compounds.map((comp) => (
                                 <div key={comp.id} className="p-4 rounded-2xl bg-zinc-50 dark:bg-background border border-zinc-200 dark:border-zinc-800 relative group">
                                     <button aria-label="Remove Compound" onClick={() => removeCompound(comp.id)} className="absolute top-2 right-2 text-zinc-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"><X className="w-4 h-4" /></button>
-                                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                                    <div className="grid grid-cols-1 md:grid-cols-10 gap-4 items-end">
                                         <div className="md:col-span-4 space-y-1">
                                             <label htmlFor={`compound-${comp.id}`} className="text-xs font-bold text-zinc-500 uppercase">{content.cycleArchitect.form.compoundLabel}</label>
                                             <input id={`compound-${comp.id}`} type="text" value={comp.name} onChange={e => updateCompound(comp.id, 'name', e.target.value)} className="w-full bg-white dark:bg-background border border-zinc-200 dark:border-zinc-800 rounded-lg p-2 text-base outline-none" />
                                         </div>
                                         <div className="md:col-span-2 space-y-1">
-                                            <label htmlFor={`dosage-${comp.id}`} className="text-xs font-bold text-zinc-500 uppercase">{content.cycleArchitect.form.dosageLabel} ({isImperial ? 'oz' : 'mg'})</label>
-                                            <input id={`dosage-${comp.id}`} type="number" step="0.01" value={comp.dosage} onChange={e => updateCompound(comp.id, 'dosage', e.target.value)} className="w-full bg-white dark:bg-background border border-zinc-200 dark:border-zinc-800 rounded-lg p-2 text-base outline-none" />
-                                        </div>
-                                        <div className="md:col-span-3 space-y-1">
                                             <label htmlFor={`freq-${comp.id}`} className="text-xs font-bold text-zinc-500 uppercase">{content.cycleArchitect.form.frequencyLabel}</label>
                                             <select id={`freq-${comp.id}`} value={comp.freq} onChange={e => updateCompound(comp.id, 'freq', e.target.value)} className="w-full bg-white dark:bg-background border border-zinc-200 dark:border-zinc-800 rounded-lg p-2 text-base outline-none">
                                                 {Object.entries(content.cycleArchitect.form.frequencies).map(([k, v]) => <option key={k} value={k}>{v as string}</option>)}

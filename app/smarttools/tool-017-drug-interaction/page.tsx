@@ -1,7 +1,3 @@
-import { permanentRedirect } from 'next/navigation';
-import { toHierarchicalHref } from '@/lib/tools/categories';
+import Tool017DrugInteraction from '@/components/tools/tool-017-drug-interaction';
 
-/** Flat legacy href - 301 to hierarchical canonical. */
-export default function LegacyTool017DrugInteractionRedirectPage() {
-  permanentRedirect(toHierarchicalHref('tool-017-drug-interaction') ?? '/smarttools');
-}
+export default Tool017DrugInteraction;

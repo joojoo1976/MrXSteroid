@@ -76,7 +76,7 @@ describe('contract inventory evidence pack', () => {
   });
 
   it('keeps the legacy single-argument call working', () => {
-    expect(getToolEvidencePack('tool-056-mini-pct-calculator')).toBeUndefined();
+    expect(getToolEvidencePack('tool-056-mini-pct-calculator')?.verification.evidenceLevel).toBe('E3');
     expect(getToolEvidencePack('tool-036-v4')?.verification.evidenceLevel).toBe('E3');
   });
 });

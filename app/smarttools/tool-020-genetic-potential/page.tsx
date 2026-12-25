@@ -1,7 +1,3 @@
-import { permanentRedirect } from 'next/navigation';
-import { toHierarchicalHref } from '@/lib/tools/categories';
+import Tool020GeneticPotential from '@/components/tools/tool-020-genetic-potential';
 
-/** Flat legacy href - 301 to hierarchical canonical. */
-export default function LegacyTool020GeneticPotentialRedirectPage() {
-  permanentRedirect(toHierarchicalHref('tool-020-genetic-potential') ?? '/smarttools');
-}
+export default Tool020GeneticPotential;

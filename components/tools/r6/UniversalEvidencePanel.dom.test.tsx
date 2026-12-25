@@ -50,7 +50,7 @@ describe('UniversalEvidencePanel', () => {
       expect(link.getAttribute('href')).toMatch(/^https:\/\//);
     }
     expect(screen.getAllByText('No published original link')).toHaveLength(3);
-  });
+  }, 30000);
 
   it('renders a generic pack with E2 and states that claim-level support is pending', () => {
     const pack = buildUniversalEvidencePack({

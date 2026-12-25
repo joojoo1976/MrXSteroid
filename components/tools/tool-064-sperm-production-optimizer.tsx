@@ -22,6 +22,7 @@ import {
   type SpermTimelineBuildOptions,
 } from '@/lib/tools/r6/tool-064-sperm-production-optimizer-pipeline';
 import Tool064Genius from './tool-064-sperm-production-optimizer.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-064-sperm-production-optimizer.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -246,6 +247,8 @@ export default function Tool064SpermProductionOptimizer() {
         </button>
         <span className="text-[10px] text-zinc-500">{canExport ? String(t.export_note) : String(t.export_disabled)}</span>
       </div>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool064Genius
         result={result}

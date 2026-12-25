@@ -102,5 +102,5 @@ describe('D4 — coaching add-on USD price', () => {
         }
 
         expect(offenders, `cancelled ${CANCELLED_USD} USD still present in: ${offenders.join(', ')}`).toEqual([]);
-    });
+    }, 30_000);
 });

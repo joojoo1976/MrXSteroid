@@ -107,6 +107,15 @@ describe('Tool 057 free testosterone manager — states', () => {
     expect(passed).toEqual({ total_test_ng_dl: 500, shbg_nmol_l: 30, albumin_g_dl: 4.2 });
   });
 
+  it('mounts the deterministic audit on the same pipeline output', async () => {
+    renderTool();
+    fillAll();
+    await waitForState('FULL');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
+  });
+
   it('shows no low/normal/high band anywhere in the rendered page', async () => {
     renderTool();
     fillAll();

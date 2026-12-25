@@ -47,6 +47,7 @@ import {
   type Tool047UiState,
 } from '@/lib/tools/r6/tool-047-fertility-preservation-contract';
 import Tool047Genius from './tool-047-fertility-preservation.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-047-fertility-preservation.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -277,6 +278,8 @@ export default function Tool047FertilityPreservation() {
           {t.state_hint_degraded}
         </div>
       )}
+
+      {run?.ok && <EngineOutputAudit output={run.output} locale={locale} />}
 
       <Tool047Genius
         locale={locale}

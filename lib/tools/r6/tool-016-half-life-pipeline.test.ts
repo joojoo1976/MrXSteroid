@@ -63,6 +63,7 @@ describe('Slice C — tool-016 half-life end-to-end integration', () => {
     ]);
 
     expect(output.provenance.unit).toBe('day');
+    expect(output.provenance.measurementMethod).toContain('Single-exponential elimination scenario');
     expect(output.provenance.dataQuality).toBe('high');
     expect(output.provenance.confidence).toBe(1);
     expect(output.provenance.source).toBe('manual');

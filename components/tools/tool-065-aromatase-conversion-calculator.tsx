@@ -21,6 +21,7 @@ import {
   type ExposureBuildOptions,
 } from '@/lib/tools/r6/tool-065-aromatase-conversion-calculator-pipeline';
 import Tool065Genius from './tool-065-aromatase-conversion-calculator.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-065-aromatase-conversion-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -244,6 +245,8 @@ export default function Tool065AromataseConversionCalculator() {
         </button>
         <span className="text-[10px] text-zinc-500">{canExport ? String(t.export_note) : String(t.export_disabled)}</span>
       </div>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool065Genius
         result={result}

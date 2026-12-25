@@ -34,6 +34,14 @@ export async function GET(req: NextRequest) {
         const supabase = getSupabaseAdmin();
         const auth = await getAuthenticatedUser(req);
 
+        // Authorization: require authentication for any invoice/order lookup
+        if (auth.status !== 'AUTHENTICATED') {
+            return NextResponse.json(
+                { verified: false, error: 'Authentication required' },
+                { status: 401 }
+            );
+        }
+
         let invoice: { id: string; user_id: string | null; payment_status: string; tier_id: string | null; amount: number } | null = null;
 
         if (invoiceId) {
@@ -43,6 +51,14 @@ export async function GET(req: NextRequest) {
                 .eq('id', invoiceId)
                 .maybeSingle();
             invoice = data;
+
+            // Ownership verification
+            if (invoice && invoice.user_id && invoice.user_id !== auth.userId) {
+                return NextResponse.json(
+                    { verified: false, error: 'Forbidden: Invoice belongs to another user' },
+                    { status: 403 }
+                );
+            }
         }
 
         if (!invoice && orderId) {
@@ -59,7 +75,22 @@ export async function GET(req: NextRequest) {
                     .eq('id', order.invoice_id)
                     .maybeSingle();
                 invoice = data;
+
+                // Ownership verification
+                if (invoice && invoice.user_id && invoice.user_id !== auth.userId) {
+                    return NextResponse.json(
+                        { verified: false, error: 'Forbidden: Invoice belongs to another user' },
+                        { status: 403 }
+                    );
+                }
             } else if (order) {
+                // Ownership verification for order
+                if (order.user_id && order.user_id !== auth.userId) {
+                    return NextResponse.json(
+                        { verified: false, error: 'Forbidden: Order belongs to another user' },
+                        { status: 403 }
+                    );
+                }
                 const isPaid = order.payment_status === 'paid';
                 return NextResponse.json({
                     verified: isPaid,
@@ -73,14 +104,6 @@ export async function GET(req: NextRequest) {
             return NextResponse.json(
                 { verified: false, status: 'not_found', error: 'Payment record not found' },
                 { status: 404 }
-            );
-        }
-
-        // Authorization check if user is authenticated
-        if (auth.status === 'AUTHENTICATED' && invoice.user_id && invoice.user_id !== auth.userId) {
-            return NextResponse.json(
-                { verified: false, error: 'Forbidden: Invoice belongs to another user' },
-                { status: 403 }
             );
         }
 

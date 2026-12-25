@@ -33,6 +33,9 @@ import Tool023PdfButton from './tool-023-trt-optimization.pdf';
 import i18nJson from '@/i18n/tool-023-trt-optimization.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
+import EngineOutputAudit from '@/components/tools/r6/EngineOutputAudit';
+import ToolQa from '@/components/tools/r6/ToolQa';
+
 interface Draft {
   age: string;
   troughT: string;
@@ -81,6 +84,9 @@ export default function Tool023TrTOptimizationEngine() {
   const [isOcrOpen, setIsOcrOpen] = useState(false);
   const [compactGenius, setCompactGenius] = useState(false);
   const [result, setResult] = useState<TrtResult | null>(null);
+  const [pipelineResult, setPipelineResult] = useState<any>(null);
+  const [pipelineError, setPipelineError] = useState<string | null>(null);
+  const [pipelineStatus, setPipelineStatus] = useState<'idle' | 'calculating' | 'done' | 'error'>('idle');
   const [degradedError, setDegradedError] = useState<string | null>(null);
 
   const ageId = useId();
@@ -180,11 +186,15 @@ export default function Tool023TrTOptimizationEngine() {
   // Debounced execution when in FULL state
   useEffect(() => {
     if (currentState !== 'FULL') {
+      setPipelineResult(null);
+      setPipelineError(null);
+      setPipelineStatus('idle');
       setResult(null);
       return;
     }
 
     const timer = setTimeout(() => {
+      setPipelineStatus('calculating');
       try {
         const input = {
           age: parseInt(draft.age, 10),
@@ -208,13 +218,22 @@ export default function Tool023TrTOptimizationEngine() {
 
         const out = runTrtOptimization(input, options);
         if (out.ok) {
+          setPipelineResult(out.output);
+          setPipelineError(null);
+          setPipelineStatus('done');
           setResult(out.output.result);
           setDegradedError(null);
         } else {
+          setPipelineResult(null);
+          setPipelineError(String(out.error));
+          setPipelineStatus('error');
           setResult(null);
           setDegradedError(String(out.error));
         }
       } catch (err) {
+        setPipelineResult(null);
+        setPipelineError(err instanceof Error ? err.message : String(err));
+        setPipelineStatus('error');
         setResult(null);
         setDegradedError(err instanceof Error ? err.message : String(err));
       }
@@ -266,6 +285,7 @@ export default function Tool023TrTOptimizationEngine() {
     <div
       className="pct-timing-tool p-6 max-w-4xl mx-auto space-y-6"
       dir={isRtl ? 'rtl' : 'ltr'}
+      data-r6-tool="tool-023-trt-optimization"
       data-r6-state={currentState}
     >
       {/* Header and Toolbar */}
@@ -494,6 +514,30 @@ export default function Tool023TrTOptimizationEngine() {
         onToggleCompact={() => setCompactGenius(c => !c)}
         locale={locale}
       />
+
+      {/* R6 Pipeline Result */}
+      {pipelineStatus === 'calculating' && (
+        <div className="rounded-lg border border-blue-500/50 bg-blue-950/20 p-4" dir="rtl">
+          <p className="font-semibold">جاري التحليل عبر R6 Pipeline…</p>
+        </div>
+      )}
+      {pipelineStatus === 'done' && pipelineResult && (
+        <div className="space-y-4">
+          <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4" dir="rtl">
+            <p className="font-semibold text-green-100">✓ تم التحليل عبر R6 Pipeline</p>
+            <p className="mt-1 text-sm text-green-200">النتيجة: {pipelineResult.result.stage || 'TRT Optimization Complete'}</p>
+            <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance?.source || 'manual'}</p>
+          </div>
+          <EngineOutputAudit output={pipelineResult} locale={locale} />
+          <ToolQa toolSlug="tool-023-trt-optimization" locale={locale} />
+        </div>
+      )}
+      {pipelineStatus === 'error' && pipelineError && (
+        <div className="rounded-lg border border-red-500/50 bg-red-950/20 p-4 text-red-100" dir="rtl">
+          <p className="font-semibold">خطأ في التحليل</p>
+          <p className="mt-1 text-sm">{pipelineError}</p>
+        </div>
+      )}
 
       {/* Disclaimer */}
       <p className="text-xs text-zinc-500 text-center pt-4">

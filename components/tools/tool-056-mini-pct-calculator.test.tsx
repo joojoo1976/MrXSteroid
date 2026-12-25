@@ -161,6 +161,15 @@ describe('Tool 056 mini PCT timeline — states and arithmetic', () => {
     expect(document.querySelector('[data-r6-summary="full"]')).toBeNull();
   });
 
+  it('mounts the deterministic audit on the same pipeline output', async () => {
+    renderTool();
+    fillAll();
+    await waitForState('FULL');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
+  });
+
   it('shows DEGRADED when the guarded pipeline fails', async () => {
     renderTool();
     fillAll();

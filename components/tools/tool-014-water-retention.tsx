@@ -41,7 +41,7 @@ export default function Tool014WaterRetention() {
       <p className="mb-4 text-xs text-zinc-500 dark:text-zinc-400">{t[HINT_KEY[uiState]]}</p>
 
       {uiState === 'FULL' && result && (
-        <div data-r6-summary="full" className="mb-4 rounded-2xl border border-amber-500/40 bg-amber-950/20 p-4">
+        <div role="status" data-r6-summary="full" className="mb-4 rounded-2xl border border-amber-500/40 bg-amber-950/20 p-4">
           <p className="text-sm font-bold text-amber-200">{result.status}</p>
           <p className="mt-1 text-xs text-zinc-300">{t.model_unavailable_reason}</p>
         </div>

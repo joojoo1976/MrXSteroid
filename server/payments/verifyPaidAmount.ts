@@ -80,13 +80,6 @@ export async function verifyPaidAmount(
     }
 
     // Currency verification if reported
-    if (paidCurrency && invoice.currency && paidCurrency.toUpperCase() !== invoice.currency.toUpperCase()) {
-        console.error(
-            `❌ [VerifyAmount] Currency mismatch for invoice ${invoiceId}: paid ${paidCurrency} vs expected ${invoice.currency}`
-        );
-        return { ok: false, expected: Number(invoice.amount), paid: Number(paidAmount), currency: invoice.currency };
-    }
-
     const expected = Number(invoice.amount);
     const paid = Number(paidAmount);
     const invoiceCurrency = String(invoice.currency || '').toUpperCase();

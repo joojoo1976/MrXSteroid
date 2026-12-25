@@ -19,6 +19,7 @@ import {
   type HairLossBuildOptions,
 } from '@/lib/tools/r6/tool-061-hair-loss-tracker-pipeline';
 import Tool061Genius from './tool-061-hair-loss-tracker.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-061-hair-loss-tracker.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -230,6 +231,8 @@ export default function Tool061HairLossTracker() {
         </ul>
         <p className="mt-2 text-[11px] text-zinc-500">{String(t.privacy_note)}</p>
       </section>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool061Genius
         locale={locale}

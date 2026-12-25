@@ -72,6 +72,15 @@ describe('tool-059 surface states and boundaries', () => {
     expect(document.querySelector('[data-r6-kpi="score"]')).toBeNull();
   });
 
+  it('mounts the deterministic audit on the same pipeline output', async () => {
+    renderTool();
+    fill();
+    await stateIs('FULL');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
+  });
+
   it('renders Arabic RTL with translated labels', async () => {
     renderTool('ar');
     expect(document.querySelector('[dir="rtl"]')).not.toBeNull();

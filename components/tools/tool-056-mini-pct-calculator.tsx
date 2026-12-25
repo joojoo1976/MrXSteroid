@@ -29,6 +29,7 @@ import {
   type Tool056UiState,
 } from '@/lib/tools/r6/tool-056-mini-pct-calculator-contract';
 import Tool056Genius from './tool-056-mini-pct-calculator.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-056-mini-pct-calculator.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -318,6 +319,8 @@ export default function Tool056MiniPctCalculator() {
           {t.degraded_panel}
         </div>
       )}
+
+      {run && run.ok ? <EngineOutputAudit output={run.output} locale={locale} /> : null}
 
       <Tool056Genius
         locale={locale}

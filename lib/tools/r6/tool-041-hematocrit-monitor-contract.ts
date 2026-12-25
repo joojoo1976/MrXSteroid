@@ -40,11 +40,29 @@ export interface Tool041Draft {
   /** Tri-state so "not answered" is never silently treated as "no". */
   onCycle: '' | 'yes' | 'no';
   weeksRemaining: string;
+  /** Optional user-reported feeling (Expansion C, section 13). Never affects calculation. */
+  feelingEnergy: '' | 'low' | 'medium' | 'high';
+  /** Optional user-reported feeling (Expansion C, section 13). Never affects calculation. */
+  feelingFatigue: '' | 'low' | 'medium' | 'high';
+  /** Optional user-reported feeling (Expansion C, section 13). Never affects calculation. */
+  feelingMood: '' | 'low' | 'medium' | 'high';
 }
 
 export type Tool041UiState = 'EMPTY' | 'PARTIAL' | 'INVALID' | 'FULL' | 'DEGRADED';
 
-export type Tool041FieldId = 'hct' | 'date' | 'sex' | 'onCycle' | 'weeksRemaining';
+export type Tool041FieldId = 'hct' | 'date' | 'sex' | 'onCycle' | 'weeksRemaining' | 'feelingEnergy' | 'feelingFatigue' | 'feelingMood';
+
+/** Optional book recommendation metadata (Expansion C, section 13.2). */
+export interface Tool041BookRef {
+  id: string;
+  titleKey: string;
+  subjectKey: string;
+  chapterKey: string | null;
+  benefitKey: string;
+  purchaseKey: string;
+  /** Verified educational link, never a medical claim. */
+  url: string;
+}
 
 export type Tool041IssueCode = 'invalid_number' | 'out_of_range' | 'invalid_date' | 'required';
 
@@ -324,3 +342,41 @@ export function buildHematocritCsv(
   ];
   return rows.map((row) => row.map((cell) => csvCell(cell)).join(',')).join('\n');
 }
+
+/* ── Optional user-reported feeling labels (Expansion C, section 13.1) ─────── */
+
+/** Labels for the optional feeling inputs. Never used in calculation. */
+export const TOOL_041_FEELING_LABELS = {
+  energy: { low: 'feeling_low', medium: 'feeling_medium', high: 'feeling_high' },
+  fatigue: { low: 'feeling_low', medium: 'feeling_medium', high: 'feeling_high' },
+  mood: { low: 'feeling_low', medium: 'feeling_medium', high: 'feeling_high' },
+} as const;
+
+/** Why the feeling is requested (Expansion C, section 13.1). */
+export const TOOL_041_FEELING_WHY = {
+  energy: 'feeling_why_energy',
+  fatigue: 'feeling_why_fatigue',
+  mood: 'feeling_why_mood',
+} as const;
+
+/** Book reference (Expansion C, section 13.2). Verified educational link only. */
+export const TOOL_041_BOOK: Tool041BookRef = {
+  id: 'mr-x-steroid-blood-markers-guide',
+  titleKey: 'book_title',
+  subjectKey: 'book_subject',
+  chapterKey: 'book_chapter_hematocrit',
+  benefitKey: 'book_benefit',
+  purchaseKey: 'book_purchase',
+  url: 'https://mrxsteroid.example.com/books/blood-markers-guide',
+};
+
+/* ── Scientific / pharmacology info (Expansion B, section 12) ─────────────── */
+
+/** Educational explanation of hematocrit (Expansion B, section 12.1). */
+export const TOOL_041_SCIENTIFIC = {
+  whatIsKey: 'sci_what_is_hct',
+  mechanismKey: 'sci_mechanism',
+  normalRangeKey: 'sci_normal_range',
+  factorsKey: 'sci_factors',
+  uncertaintyKey: 'sci_uncertainty',
+} as const;

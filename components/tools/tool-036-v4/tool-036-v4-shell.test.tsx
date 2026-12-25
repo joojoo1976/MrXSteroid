@@ -19,6 +19,7 @@ import { DICT } from '@/lib/tools/tool-036-v4/i18n-copy';
 import { RULE_BY_ID } from '@/lib/tools/tool-036-v4/rules/registry';
 import { buildEnvelope } from '@/lib/tools/tool-036-v4/state/envelope';
 import { applyAction, initialState } from '@/lib/tools/tool-036-v4/state/reducer';
+import { getToolResultContext } from '@/components/tools/r6/tool-result-store';
 
 const STORAGE_KEY = 'mrx.tool-036-v4.state';
 
@@ -65,6 +66,7 @@ function installMemoryStorage(): Map<string, string> {
 let storageMap: Map<string, string>;
 
 beforeEach(() => {
+  cleanup();
   storageMap = installMemoryStorage();
 });
 
@@ -138,6 +140,16 @@ describe('V4 shell — decision R2 (silence is stated, never inferred)', () => {
   });
 });
 
+describe('V4 shell — result context lifecycle (Q&A bridge)', () => {
+  it('publishes only its own context and clears it on unmount', async () => {
+    const { unmount } = await renderLoaded();
+    expect(getToolResultContext('tool-036-v4').findings.length).toBeGreaterThan(0);
+    expect(getToolResultContext('tool-074-blood-pressure-tracker')).toEqual({ findings: [] });
+    unmount();
+    expect(getToolResultContext('tool-036-v4')).toEqual({ findings: [] });
+  });
+});
+
 describe('V4 shell — drift truthfulness (scenario S2)', () => {
   it('logging an actual 7h after its slot reports «متأخر» with the declared delta', async () => {
     await renderLoaded();
@@ -179,7 +191,12 @@ describe('V4 shell — drift truthfulness (scenario S2)', () => {
 
     expect(screen.getByTestId('drift-status-late')).toBeTruthy();
     const chip = screen.getByTestId('drift-delta').textContent ?? '';
-    const reason = screen.getByTestId('drift-reason').textContent ?? '';
+    // Drift renders one reason per item; the late item is the one carrying the 6.03 delta.
+    const lateReason = screen
+      .getAllByTestId('drift-reason')
+      .find((element) => (element.textContent ?? '').includes('6.03'));
+    expect(lateReason).toBeTruthy();
+    const reason = lateReason!.textContent ?? '';
 
     // The chip no longer reads as the rounded tolerance it actually overran.
     expect(chip).toContain('6.03');

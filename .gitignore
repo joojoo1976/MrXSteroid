@@ -137,6 +137,10 @@ tmp/
 .dev-out.log
 dev.log
 
+# ------ Local API Keys (never commit) ----------------
+freellmapi-keys.json
+freellmapi-keys.env
+
 .vercel
 .env*
 

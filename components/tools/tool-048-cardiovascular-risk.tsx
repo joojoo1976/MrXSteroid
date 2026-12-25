@@ -45,6 +45,7 @@ import {
   type Tool048UiState,
 } from '@/lib/tools/r6/tool-048-cardiovascular-risk-contract';
 import Tool048Genius from './tool-048-cardiovascular-risk.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-048-cardiovascular-risk.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -285,6 +286,8 @@ export default function Tool048CardiovascularRisk() {
           {t.state_hint_degraded}
         </div>
       )}
+
+      {run?.ok && <EngineOutputAudit output={run.output} locale={locale} />}
 
       <Tool048Genius
         locale={locale}

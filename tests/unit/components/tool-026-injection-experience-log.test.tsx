@@ -39,29 +39,29 @@ describe('Tool 026 injection experience log', () => {
   it('stores only user notes in page state and rejects missing required fields', () => {
     renderWithLocale('en');
     expect(screen.getByRole('status').textContent).toContain('NOT_AVAILABLE');
-    fireEvent.click(screen.getByRole('button', { name: /Add session note/ }));
-    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Add note/ })).toBeDisabled();
 
     fireEvent.change(screen.getByLabelText('Date of event'), { target: { value: '2026-10-25' } });
     fireEvent.change(screen.getByLabelText('Your experience or notes'), { target: { value: 'User-authored note.' } });
-    fireEvent.click(screen.getByRole('button', { name: /Add session note/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Add note/ }));
     expect(screen.getByText('User-authored note.')).toBeInTheDocument();
-    expect(screen.getByText('USER_PROVIDED · not independently assessed')).toBeInTheDocument();
+    expect(screen.getByText(/USER_PROVIDED/)).toBeInTheDocument();
     expect(screen.queryByText(/mL|safe volume|solvent|temperature recommendation|pain score/i)).toBeNull();
     expect(localStorage.setItem).not.toHaveBeenCalled();
   });
 
-  it('uses Arabic and RTL and lets the user clear the session list', () => {
+  it('uses Arabic and RTL and lets the user remove a session entry', () => {
     const { container } = renderWithLocale('ar');
     expect(container.querySelector('section')).toHaveAttribute('dir', 'rtl');
     expect(screen.getByRole('heading', { name: 'سجل تجربة الحقن' })).toBeInTheDocument();
-    expect(screen.getByRole('status').textContent).toContain('NOT_AVAILABLE');
+    expect(screen.getByRole('status').textContent).toContain('غير متاح');
     expect(screen.queryByRole('button', { name: /metric|imperial|وحدات/i })).toBeNull();
 
-    fireEvent.change(screen.getByLabelText('تاريخ التجربة'), { target: { value: '2026-10-25' } });
-    fireEvent.change(screen.getByLabelText('وصف التجربة أو ملاحظاتك'), { target: { value: 'ملاحظة المستخدم' } });
-    fireEvent.click(screen.getByRole('button', { name: /إضافة ملاحظة للجلسة/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'مسح الملاحظات' }));
+    fireEvent.change(screen.getByLabelText('تاريخ الحدث'), { target: { value: '2026-10-25' } });
+    fireEvent.change(screen.getByLabelText('تجربتك أو ملاحظاتك'), { target: { value: 'ملاحظة المستخدم' } });
+    fireEvent.click(screen.getByRole('button', { name: /إضافة ملاحظة/ }));
+    expect(screen.getByText('ملاحظة المستخدم')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'إزالة' }));
     expect(screen.queryByText('ملاحظة المستخدم')).toBeNull();
     expect(localStorage.setItem).not.toHaveBeenCalled();
   });

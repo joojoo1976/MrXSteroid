@@ -38,6 +38,7 @@ import {
   type Tool045UiState,
 } from '@/lib/tools/r6/tool-045-cycle-break-planner-contract';
 import Tool045Genius from './tool-045-cycle-break-planner.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-045-cycle-break-planner.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -359,6 +360,8 @@ export default function Tool045CycleBreakPlanner() {
           {t.state_hint_degraded}
         </div>
       )}
+
+      {run?.ok && <EngineOutputAudit output={run.output} locale={locale} />}
 
       <Tool045Genius
         locale={locale}

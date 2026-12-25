@@ -38,6 +38,7 @@ function renderWithLocale(locale: 'en' | 'ar') {
 describe('Tool 007 bloodwork record log', () => {
   it('requires explicit input and records values as USER_PROVIDED without interpreting them', () => {
     renderWithLocale('en');
+    expect(screen.getByText('No results have been added to this session.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Add to this session' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Enter a marker, finite value, unit, source, and valid sample date.');
     expect(screen.getByText('No results have been added to this session.')).toBeInTheDocument();
@@ -71,5 +72,6 @@ describe('Tool 007 bloodwork record log', () => {
     expect(screen.getByText('مؤشر تجريبي: 0 mg/L')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'مسح الجلسة' }));
     expect(screen.queryByText('مؤشر تجريبي: 0 mg/L')).toBeNull();
+    expect(screen.getByText('لم تُضف نتائج إلى هذه الجلسة.')).toBeInTheDocument();
   });
 });

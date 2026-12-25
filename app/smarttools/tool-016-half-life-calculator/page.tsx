@@ -1,7 +1,3 @@
-import { permanentRedirect } from 'next/navigation';
-import { toHierarchicalHref } from '@/lib/tools/categories';
+import Tool016HalfLifeCalculator from '@/components/tools/tool-016-half-life-calculator';
 
-/** Flat legacy href - 301 to hierarchical canonical. */
-export default function LegacyTool016HalfLifeCalculatorRedirectPage() {
-  permanentRedirect(toHierarchicalHref('tool-016-half-life-calculator') ?? '/smarttools');
-}
+export default Tool016HalfLifeCalculator;

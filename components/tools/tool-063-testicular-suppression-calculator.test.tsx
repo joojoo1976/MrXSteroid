@@ -54,6 +54,9 @@ describe('tool-063 descriptive UI', () => {
     expect(document.body.textContent).not.toContain('40%');
     expect(document.body.textContent).not.toContain('95%');
     expect(document.body.textContent).not.toContain('6 months');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
   });
 
   it('renders exactly 12 GENIUS boxes and marks CORE-5 as 2,3,7,9,12', async () => {

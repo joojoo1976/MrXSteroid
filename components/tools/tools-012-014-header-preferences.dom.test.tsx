@@ -44,10 +44,10 @@ describe('legacy tools 012–014 follow global header preferences', () => {
     expect(firstWeightInput()).toHaveValue(25); // age is first
     const weight = document.querySelectorAll('input[type="number"]')[1] as HTMLInputElement;
     const height = document.querySelectorAll('input[type="number"]')[2] as HTMLInputElement;
-    expect(weight).toHaveValue(85);
+    expect(weight).toHaveValue(80);
     expect(height).toHaveValue(180);
     rerender(withPreferences(<Tool012CalorieAdjuster />, 'en', 'imperial'));
-    expect(weight).toHaveValue(187.39);
+    expect(weight).toHaveValue(176.37);
     expect(height).toHaveValue(70.87);
     expect(document.body.textContent).toContain('Weight (lb;');
     expect(document.body.textContent).toContain('Height (in;');
@@ -59,11 +59,11 @@ describe('legacy tools 012–014 follow global header preferences', () => {
   it('validates Tool 012 before calculating and clears results when inputs change', () => {
     render(withPreferences(<Tool012CalorieAdjuster />, 'en', 'metric'));
     fireEvent.click(screen.getByRole('button', { name: 'Calculate target' }));
-    expect(document.body.textContent).toContain('TDEE (Daily Calories): 2875 kcal/day');
+    expect(document.body.textContent).toContain('TDEE (Daily Calories): 2798 kcal/day');
 
     const age = document.querySelector('input[type="number"]') as HTMLInputElement;
     fireEvent.change(age, { target: { value: '18' } });
-    expect(document.body.textContent).not.toContain('TDEE (Daily Calories): 2875 kcal/day');
+    expect(document.body.textContent).not.toContain('TDEE (Daily Calories): 2798 kcal/day');
     fireEvent.click(screen.getByRole('button', { name: 'Calculate target' }));
     expect(screen.getByRole('alert')).toHaveTextContent(/Check the entered values/);
   });
@@ -106,11 +106,11 @@ describe('legacy tools 012–014 follow global header preferences', () => {
 
   it('shows Tool 014 as unavailable until a validated model exists', () => {
     const { rerender, container } = render(withPreferences(<Tool014WaterRetention />, 'ar', 'metric'));
-    expect(container.querySelector('.pct-timing-tool')).toHaveAttribute('dir', 'rtl');
-    expect(screen.getByRole('status')).toHaveTextContent('غير متاح حالياً');
+    expect(container.querySelector('section')).toHaveAttribute('dir', 'rtl');
+    expect(screen.getByRole('status')).toHaveTextContent('لا يتوفر حالياً');
     expect(document.querySelector('input')).toBeNull();
     rerender(withPreferences(<Tool014WaterRetention />, 'ar', 'imperial'));
-    expect(screen.getByRole('status')).toHaveTextContent('لا يتوفر حالياً نموذج حسابي موثّق');
+    expect(screen.getByRole('status')).toHaveTextContent('لا يتوفر حالياً نموذج حساب مُتحقق منه');
     expect(document.getElementById('metric-btn')).toBeNull();
     expect(document.getElementById('imperial-btn')).toBeNull();
   });

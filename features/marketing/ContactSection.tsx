@@ -241,7 +241,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({ content }) => {
                                 )}
                             </h2>
                             <p className="text-lg text-zinc-400 font-medium leading-relaxed max-w-lg">
-                                {content.contactPageSubtitle || "Direct relay for cycle optimization, technical support, and protocol verification. Secure, encrypted, and authoritative."}
+                                {content.contactPageSubtitle || "Direct relay for technical support and general inquiries. Secure, encrypted, and authoritative."}
                             </p>
                         </div>
 
@@ -289,13 +289,15 @@ const ContactSection: React.FC<ContactSectionProps> = ({ content }) => {
                             {/* Social Grid */}
                             <div className="grid grid-cols-3 gap-3">
                                 {[
-                                    { icon: Instagram, label: content.contactSocialInstagram || 'Instagram', color: 'hover:text-pink-500' },
-                                    { icon: Twitter, label: content.contactSocialTwitter || 'X (Twitter)', color: 'hover:text-blue-400' },
-                                    { icon: Youtube, label: content.contactSocialYoutube || 'YouTube', color: 'hover:text-red-500' }
+                                    { icon: Instagram, label: content.contactSocialInstagram || 'Instagram', color: 'hover:text-pink-500', href: 'https://instagram.com/mrxsteroid' },
+                                    { icon: Twitter, label: content.contactSocialTwitter || 'X (Twitter)', color: 'hover:text-blue-400', href: 'https://x.com/mrxsteroid' },
+                                    { icon: Youtube, label: content.contactSocialYoutube || 'YouTube', color: 'hover:text-red-500', href: 'https://youtube.com/@mrxsteroid' }
                                 ].map((social, i) => (
                                     <motion.a
                                         key={i}
-                                        href="#"
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                         whileHover={{ scale: 1.05, backgroundColor: 'rgba(212, 175, 55, 0.1)' }}
                                         className="flex flex-row items-center justify-center gap-2 p-1.5 bg-zinc-900/50 border border-zinc-800 rounded-lg transition-all hover:border-gold-500/30 hover:shadow-[0_0_10px_rgba(234,179,8,0.1)] group"
                                     >

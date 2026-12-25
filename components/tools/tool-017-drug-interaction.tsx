@@ -40,6 +40,11 @@ export default function Tool017DrugInteraction() {
       </div>
       <p className="mb-4 text-xs text-zinc-500 dark:text-zinc-400">{t[HINT_KEY[uiState]]}</p>
 
+      <div role="status" data-r6-unavailable className="mb-4 rounded-2xl border border-amber-500/40 bg-amber-950/20 p-4">
+        <p className="text-sm font-bold text-amber-200">{t.unavailable_reason}</p>
+        <p className="mt-1 text-xs text-zinc-300">{t.no_safety_claim}</p>
+      </div>
+
       {uiState === 'FULL' && result && (
         <div data-r6-summary="full" className="mb-4 rounded-2xl border border-amber-500/40 bg-amber-950/20 p-4">
           <p className="text-sm font-bold text-amber-200">{result.status}</p>

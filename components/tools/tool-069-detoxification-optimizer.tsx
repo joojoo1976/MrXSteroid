@@ -22,6 +22,7 @@ import {
   type DetoxificationBuildOptions,
 } from '@/lib/tools/r6/tool-069-detoxification-optimizer-pipeline';
 import Tool069Genius from './tool-069-detoxification-optimizer.genius';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import i18nJson from '@/i18n/tool-069-detoxification-optimizer.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
 
@@ -361,6 +362,8 @@ export default function Tool069DetoxificationOptimizer() {
         </button>
         <span className="text-[10px] text-zinc-500">{canExport ? String(t.export_note) : String(t.export_disabled)}</span>
       </div>
+
+      {output ? <EngineOutputAudit output={output} locale={locale} /> : null}
 
       <Tool069Genius
         result={result}

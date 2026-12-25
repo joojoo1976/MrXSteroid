@@ -13,7 +13,6 @@ import Hero from '../../shared/ui/Hero';
 import AdPlaceholder from '../../shared/ui/AdPlaceholder';
 import { ArabicVideoSection } from '../../features/marketing/ArabicVideoSection';
 import Features from '../../features/marketing/Features';
-import LiveSchedule from '../../features/marketing/LiveSchedule';
 import SteroidReadinessQuiz from '../../features/calculator/SteroidReadinessQuiz';
 import DailyIQChallenge from '../../features/calculator/DailyIQChallenge';
 import AuthorSection from '../../features/marketing/AuthorSection';
@@ -120,11 +119,7 @@ export default function FullOriginalHomePage() {
                     <Features content={content} />
                 </RevealOnScroll>
 
-                {/* Live Schedule */}
-                <RevealOnScroll>
-                    <LiveSchedule content={content} />
-                </RevealOnScroll>
-
+                
                 {/* Steroid Readiness Quiz */}
                 <RevealOnScroll>
                     <SteroidReadinessQuiz content={content} onComplete={() => navigateTo(Page.SIGNUP)} />

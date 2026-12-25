@@ -52,6 +52,7 @@ describe('Tool 075 arterial-health UI states and safety copy', () => {
     expect(container.querySelector('[data-r6-na="arterial_risk_score"]')).toHaveTextContent('NOT AVAILABLE');
     expect(container.querySelector('[data-r6-na="stiffness_risk_band"]')).toHaveTextContent('NOT AVAILABLE');
     expect(container.querySelector('[data-r6-guidance="normal"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-r6-engine-audit]')?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
     expect(container.querySelector('[data-r6-ratio="tc_hdl"]')).toHaveTextContent('Not available');
   });
 

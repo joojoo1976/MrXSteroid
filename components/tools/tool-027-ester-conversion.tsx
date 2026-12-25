@@ -131,6 +131,7 @@ export default function Tool027EsterConversion() {
         </div>
       </div>
       <p className="mb-4 text-xs text-zinc-500 dark:text-zinc-400">{t[HINT_KEY[uiState]]}</p>
+      <p role="note" className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-100">{t.primary_heuristic_note}</p>
 
       <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-2">
         {textField('sourceSubstanceLabel', 'field_source_substance')}

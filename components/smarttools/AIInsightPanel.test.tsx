@@ -95,6 +95,65 @@ describe('AIInsightPanel result privacy', () => {
     expect(screen.getByRole('button', { name: 'Ask assistant' })).toBeDisabled();
   });
 
+  it('renders the server evidence boundary and contradiction audit instead of hiding them', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true, configured: true }) })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ok: true,
+          source: 'deterministic',
+          explanation: 'The attached values are inconsistent.',
+          disclaimer: 'Informational only.',
+          evidence: { level: 'E2', claimLevelCitations: false, claimCount: 0, sourceCount: 0 },
+          analysis: {
+            state: 'CONTRADICTORY',
+            contradictions: [{ code: 'VALUE_MISMATCH', messageAr: 'القيم غير متسقة.', messageEn: 'The values are inconsistent.' }],
+            warnings: [{ code: 'SINGLE_READING', messageAr: 'قراءة واحدة فقط.', messageEn: 'A single reading only.' }],
+            knowledgeBoundary: { statementAr: 'حدود المعرفة.', statementEn: 'Knowledge boundary.' },
+          },
+        }),
+      });
+    vi.stubGlobal('fetch', fetchMock);
+    render(withPreferences(<AIInsightPanel toolSlug="tool-144-homebrew-chemistry-calculator" />));
+    fireEvent.click(await screen.findByRole('button', { name: 'Explain this tool' }));
+    expect(await screen.findByText('The attached values are inconsistent.')).toBeInTheDocument();
+    expect(screen.getByRole('alert').textContent).toContain('The values are inconsistent.');
+    expect(screen.getByText(/A single reading only/)).toBeInTheDocument();
+    expect(screen.getByText(/Evidence level:/).textContent).toContain('E2');
+    expect(screen.getByText(/category references only/)).toBeInTheDocument();
+    expect(screen.getByText('Knowledge boundary.')).toBeInTheDocument();
+  });
+
+  it('aborts a pending explanation and ignores it when the result context changes', async () => {
+    let resolvePost!: (value: unknown) => void;
+    const pendingPost = new Promise((resolve) => {
+      resolvePost = resolve;
+    });
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true, configured: true }) })
+      .mockReturnValueOnce(pendingPost);
+    vi.stubGlobal('fetch', fetchMock);
+
+    const view = render(withPreferences(<AIInsightPanel
+      toolSlug="tool-144-homebrew-chemistry-calculator"
+      findings={[{ code: 'OLD', labelAr: 'قديم', labelEn: 'Old', value: '1', severity: 'info' }]}
+    />));
+    fireEvent.click(await screen.findByRole('button', { name: 'Explain this tool' }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    const request = fetchMock.mock.calls[1][1] as RequestInit;
+
+    view.rerender(withPreferences(<AIInsightPanel
+      toolSlug="tool-144-homebrew-chemistry-calculator"
+      findings={[{ code: 'NEW', labelAr: 'جديد', labelEn: 'New', value: '2', severity: 'info' }]}
+    />));
+    await waitFor(() => expect((request.signal as AbortSignal).aborted).toBe(true));
+
+    resolvePost({ ok: true, json: async () => ({ ok: true, source: 'model', explanation: 'STALE PANEL ANSWER', disclaimer: 'Informational only.' }) });
+    await waitFor(() => expect(screen.queryByText('STALE PANEL ANSWER')).toBeNull());
+    expect(screen.getByRole('button', { name: 'Explain this tool' })).toBeEnabled();
+  });
+
   it('does not present free-form questions as AI when no live provider is configured', async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce({ ok: true, json: async () => ({ ok: true, configured: false }) })

@@ -8,7 +8,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useToolDisplayPreferences } from './useToolDisplayPreferences';
 import { calculateHormoneConversion } from '@/lib/tools/engines/tool-035-hormone-conversion';
-import { buildConversionOutput } from '@/lib/tools/adapters/tool-035-hormone-conversion';
+import { buildHormoneConversionOutput } from '@/lib/tools/r6/tool-035-hormone-conversion-pipeline';
+import { isToolOutput } from '@/lib/tools/contracts';
+import EngineOutputAudit from './r6/EngineOutputAudit';
 import { AUTO_DRAFT_DEBOUNCE_MS, clearDraft, commitDashboardSnapshot, loadDraft, saveDraft } from '@/lib/tools/adapters/toolLogAdapter';
 import { getToolNeighbors, requireTool } from '@/lib/tools/registry';
 import { ConversionInputSchema } from '@/lib/tools/schemas/tool-035-hormone-conversion';
@@ -67,7 +69,25 @@ export default function Tool035HormoneConversion() {
   }), [analyte, value, unit, measurementDate, readingSource]);
 
   const parsed = useMemo(() => ConversionInputSchema.safeParse(inputs), [inputs]);
-  const result = useMemo(() => parsed.success ? calculateHormoneConversion(parsed.data) : null, [parsed]);
+  const engineResult = useMemo(() => parsed.success ? calculateHormoneConversion(parsed.data) : null, [parsed]);
+  const canonicalOutput = useMemo(() => {
+    if (!engineResult || !parsed.success) return null;
+    const now = new Date().toISOString();
+    try {
+      const candidate = buildHormoneConversionOutput(parsed.data, engineResult, {
+        locale,
+        unitSystem,
+        snapshotType: 'draft',
+        calculatedAt: now,
+        recordedAt: `${parsed.data.measurement_date}T00:00:00.000Z`,
+        timezone: 'UTC',
+      });
+      return isToolOutput(candidate) ? candidate : null;
+    } catch {
+      return null;
+    }
+  }, [engineResult, parsed, locale, unitSystem]);
+  const result = canonicalOutput?.result ?? null;
 
   // Lifecycle state
   const lifecycleState = useMemo(() => {
@@ -127,12 +147,12 @@ export default function Tool035HormoneConversion() {
   };
 
   const handleSave = async () => {
-    if (!parsed.success || !result) { setSaveStatus(t.save_invalid); return; }
+    if (!parsed.success || !engineResult) { setSaveStatus(t.save_invalid); return; }
     setIsSaving(true);
     setSaveStatus(t.saving);
     try {
       const now = new Date().toISOString();
-      const output = buildConversionOutput(parsed.data, {
+      const output = buildHormoneConversionOutput(parsed.data, engineResult, {
         locale,
         unitSystem,
         snapshotType: 'dashboard_projection',
@@ -291,6 +311,7 @@ export default function Tool035HormoneConversion() {
           <p className="text-2xl font-bold font-mono text-cyan-300" dir="ltr">{result.input_value} {result.input_unit} = {result.result_value} {result.result_unit}</p>
           <p className="mt-2 text-xs text-zinc-400">{t.method}: 1 molar mass-based conversion · {t.calculated_only}</p>
           <p className="mt-1 text-xs text-zinc-500">{t.measurement_date}: {result.measurement_date} · {t.reading_source}: <span dir="auto">{result.reading_source}</span></p>
+          {canonicalOutput && <EngineOutputAudit output={canonicalOutput} locale={locale} />}
           <div className="mt-4 flex flex-col md:flex-row justify-between items-center gap-3 border-t border-zinc-800 pt-3">
             <span className="text-xs text-zinc-500 font-mono" role="status">{saveStatus}</span>
             <button type="button" onClick={handleSave} disabled={isSaving || !parsed.success} className="w-full md:w-auto rounded-lg bg-lime-500 px-5 py-2 text-xs font-bold text-slate-950 transition hover:bg-lime-400 disabled:opacity-50">{isSaving ? t.saving : t.save}</button>

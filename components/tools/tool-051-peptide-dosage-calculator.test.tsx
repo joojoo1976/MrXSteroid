@@ -113,6 +113,15 @@ describe('Tool 051 peptide dosage calculator — states and calculation', () => 
     expect(summary?.textContent).toContain('20');
   });
 
+  it('mounts the deterministic audit on the same pipeline output', async () => {
+    renderTool();
+    fillFull();
+    await waitForState('FULL');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toBe('CONSISTENT');
+  });
+
   it('accepts the declared lower boundaries and reports a clamp warning without raw codes', async () => {
     renderTool();
     fillFull({ vialMg: '100', bacWaterMl: '0.1', desiredDoseMg: '0.01' });

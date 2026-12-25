@@ -1,0 +1,63 @@
+r6_1_feature,route_path,method,handler_file,purpose,status,priority
+Webhook Handler,/api/payments/webhook,POST,server/payments/webhook.ts,Multi-gateway webhook processing with HMAC verification,active,critical
+Payment Gateway Detection,,auto,server/payments/gateways/PaymentFactory.ts,Detects gateway from request headers/params,active,critical
+Kashier Gateway,/api/payments/kashier,...,server/payments/gateways/KashierGateway.ts,Kashier EGP/USD gateway with RAW secret key auth,active,critical
+Fourthwall Gateway,/api/webhooks/fourthwall,POST,server/payments/gateways/FourthwallGateway.ts,Fourthwall USD webhook handler,active,high
+Stripe Gateway,/api/payments/stripe,...,server/payments/gateways/StripeGateway.ts,Stripe embedded payment integration,active,high
+InstaPay Service,server/payments/instapayCheckoutService.ts,,InstaPay manual review checkout flow,active,medium
+Paymob Gateway,,,...,Paymob gateway integration,active,medium
+PayPal Gateway,,,...,PayPal gateway integration,active,medium
+Reconciliation Runner,,cron,tests/integration/reconciliationRunner.test.ts,Payment reconciliation cron job,active,high
+Split Engine,server/payments/splitEngine.ts,internal,Calculates 85/10/5 revenue splits via Hare-Niemeyer,active,critical
+Gateway Fee Resolver,server/payments/gatewayFee.ts,internal,Resolves gateway fees with precedence chain,active,critical
+Fulfillment Service,server/payments/fulfillmentService.ts,internal,Canonical state path for payment verifications,active,critical
+Multi-Leg Service,server/payments/multiLegPaymentService.ts,internal,Manages multi-leg payment consolidation,active,critical
+Financial Ledger Service,server/payments/ledgerService.ts,internal,Double-entry journal system for financials,active,critical
+Invoice Service,server/payments/invoice.ts,internal,Creates invoices and payment intents,active,critical
+Refund Event Processor,server/payments/refund/refundEvent.ts,internal,Processes refund/void/cancel/dispute events,active,high
+Combined Checkout Session,server/payments/checkout/combinedCheckoutSessionService.ts,internal,Consolidates checkout sessions,active,high
+Payment Service,server/payments/paymentService.ts,internal,Core payment orchestration,active,high
+Client useCheckout,app/hooks/useCheckout.ts,/useCheckout,Client-side checkout initiation hook,active,critical
+Client useCheckoutSubmit,app/hooks/useCheckoutSubmit.ts,/useCheckoutSubmit,Submit checkout and create invoice,active,critical
+Universal Evidence Panel,components/tools/r6/UniversalEvidencePanel.tsx,/tool/[id],Displays evidence with DOM/suppressed modes,active,critical
+Tool 016 Half-Life Calculator,app/smarttools/tool-016-half-life-calculator/page.tsx,/tool/016,Technical calculator for peptide half-lives,active,medium
+Tool 017 Drug Interaction,app/smarttools/tool-017-drug-interaction/page.tsx,/tool/017,Drug interaction analysis tool,active,medium
+Tool 018 HPTA Recovery,app/smarttools/tool-018-hpta-recovery/page.tsx,/tool/018,HPTA recovery protocol calculator,active,medium
+Tool 019 Cardio Monitor,app/smarttools/tool-019-cardio-monitor/page.tsx,/tool/019,Cardio monitoring calculations,active,medium
+Tool 020 Genetic Potential,app/smarttools/tool-020-genetic-potential/page.tsx,/tool/020,Genetic potential assessment tool,active,medium
+Tool 021 Peptide Protocol,app/smarttools/tool-021-peptide-protocol/page.tsx,/tool/021,Comprehensive peptide protocol guide,active,high
+Tool 022 Half-Life Stacker,app/smarttools/tool-022-half-life-stacker/page.tsx,/tool/022,Half-life stacking calculator,active,medium
+Tool 023 TRT Optimization,app/smarttools/tool-023-trt-optimization/page.tsx,/tool/023,TRT optimization tool,active,medium
+Tool 024 Bloodwork Interpreter,app/smarttools/tool-024-bloodwork-interpreter/page.tsx,/tool/024,Bloodwork analysis and interpretation,active,high
+Tool 025 Drug Interaction Pro,app/smarttools/tool-025-drug-interaction-pro/page.tsx,/tool/025,Advanced drug interaction analysis,active,medium
+API Explain Route,app/api/smarttools/ai/explain/route.ts,/api/smarttools/ai/explain,AI-powered tool explanations,active,high
+AI Insight Panel,components/smarttools/AIInsightPanel.tsx,,Displays AI insights for smart tools,active,critical
+Payment Webhook Tests,tests/integration/webhookRouteV31.test.ts,,V3.1 webhook integration tests,active,critical
+Kashier Gateway Tests,tests/unit/kashierGatewayV3.test.ts,,Kashier integration unit tests,active,critical
+Kashier Verification Tests,tests/unit/kashierVerification.test.ts,,Kashier outcome resolution tests,active,critical
+Kashier Fee Fixtures,tests/helpers/kashierFeeFixtures.ts,test helper,Approved fee schedules for testing,active,high
+Multi-Leg Checkout Tests,tests/unit/multiLegCheckoutIntegration.test.ts,,Multi-leg payment integration tests,active,critical
+Gateway Fee Net Tests,tests/unit/gatewayFeeNet.test.ts,,§6.3 gateway fee net accounting tests,active,high
+Split Engine Tests,tests/unit/splitEngine.test.ts,,Revenue split algorithm tests,active,critical
+Fulfillment Fail-Closed Tests,tests/unit/fulfillmentFailClosed.test.ts,,Settlement fail-closed contract tests,active,critical
+Financial Ledger Service Tests,tests/unit/financialLedgerService.test.ts,,Ledger service validation tests,active,high
+Fourthwall Webhook Tests,tests/integration/fourthwallWebhookRoute.test.ts,,Fourthwall webhook integration tests,active,high
+InstaPay Checkout Tests,tests/unit/instapayCheckoutService.test.ts,,InstaPay service unit tests,active,medium
+Reconciliation Runner Tests,tests/integration/reconciliationRunner.test.ts,,Reconciliation runner integration tests,active,high
+Webhook Route A11Y Test,app/smarttools/[category]/[tool]/page.a11y.test.tsx,,Accessibility tests for tool pages,active,medium
+Smarttools Page Test,app/smarttools/page.test.tsx,,Main smarttools page tests,active,medium
+Tool-016 DOM Tests,components/tools/tool-016-half-life-calculator.dom.test.tsx,,DOM tests for half-life calculator,active,medium
+Tool-016 Genius Tests,components/tools/tool-016-half-life-calculator.genius.tsx,,Genius mode tests for half-life calculator,active,medium
+Tool-017 DOM Tests,components/tools/tool-017-drug-interaction.dom.test.tsx,,DOM tests for drug interaction tool,active,medium
+Tool-021 Peptide Protocol Tests,components/tools/tool-021-peptide-protocol.test.ts,,Unit tests for peptide protocol tool,active,medium
+Tool-022 Half-Life Stacker Tests,components/tools/tool-022-half-life-stacker.test.ts,,Unit tests for half-life stacker,active,medium
+AI Insight Panel Tests,components/smarttools/AIInsightPanel.test.tsx,,Tests for AI insight panel component,active,high
+Tool Output Summary Tests,components/tools/ToolOutputSummary.tsx,,,Summary component tests,active,low
+Payment Invariant Edge Cases Tests,tests/unit/paymentInvariantEdgeCases.test.ts,,Edge case tests for payment invariants,active,high
+Payment Edge Scenarios Tests,tests/unit/paymentEdgeScenarios.test.ts,,Payment edge scenario tests,active,high
+Consolidated Internal Invoice Multi-Leg Tests,tests/unit/consolidatedInternalInvoiceMultiLeg.test.ts,,Multi-leg payment contract tests,active,high
+Kashier Verification Matrix Tests,tests/unit/kashierVerificationMatrix.test.ts,,Official test card matrix verification,active,high
+Universal Evidence Panel DOM Tests,components/tools/r6/UniversalEvidencePanel.dom.test.tsx,,DOM-specific tests for evidence panel,active,high
+Universal Evidence Panel Suppressed DOM Tests,components/tools/r6/UniversalEvidencePanel.suppressed.dom.test.tsx,,Suppressed DOM mode tests,active,high
+Macro Pilot Tests,components/tools/macro-pilot.test.tsx,,Macro pilot functionality tests,active,medium
+R6.1 Tool 036 Evidence Pack,server/payments/r6.1/tool-036.ts,,R6.1 evidence pack implementation,active,critical

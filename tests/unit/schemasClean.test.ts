@@ -27,7 +27,9 @@ describe('tool schemas hygiene', () => {
     for (const f of readdirSync(SCHEMAS_DIR)) {
       if (!f.endsWith('.ts')) continue;
       const lines = readFileSync(join(SCHEMAS_DIR, f), 'utf8').split(/\r?\n/);
-      if (lines.some((l) => /^`/.test(l.trim()))) offenders.push(f);
+      // A backtick that starts a legitimate template literal is not an artifact;
+      // only a line consisting solely of a backtick is stray.
+      if (lines.some((l) => /^`\s*$/.test(l.trim()))) offenders.push(f);
     }
     expect(offenders).toEqual([]);
   });

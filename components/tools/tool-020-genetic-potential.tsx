@@ -8,12 +8,15 @@ import { useToolI18n } from '@/lib/tools/i18nHelper';
 import { useToolDisplayPreferences } from '@/components/tools/useToolDisplayPreferences';
 import { requireTool } from '@/lib/tools/registry';
 
+import EngineOutputAudit from '@/components/tools/r6/EngineOutputAudit';
+import ToolQa from '@/components/tools/r6/ToolQa';
+
 const KG_PER_LB = 2.20462;
 const CM_PER_IN = 2.54;
 
 export default function Tool020GeneticPotential() {
   const i18nData = useToolI18n(i18nJson);
-  const { unitSystem, isRtl } = useToolDisplayPreferences();
+  const { unitSystem, isRtl, locale } = useToolDisplayPreferences();
   const { data: savedState, isLoading: stateLoading } = useUserToolState('user-id');
   const { mutate: updateToolState, isPending } = useUpdateToolState();
   const debouncedSave = useDebounce(updateToolState, 1000);
@@ -98,11 +101,15 @@ export default function Tool020GeneticPotential() {
           </div>
         )}
         {pipelineStatus === 'done' && pipelineResult && (
-          <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4">
-            <p className="font-semibold text-green-100">✓ تم الحساب عبر R6 Pipeline</p>
-            <p className="mt-1 text-sm text-green-200">النقاط الإجمالية: {pipelineResult.result.potential_score}/100</p>
-            <p className="mt-1 text-sm text-green-200">تقييم نوع الجسد: {pipelineResult.result.body_type_assessment}</p>
-            <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance.source}</p>
+          <div className="space-y-4">
+            <div className="rounded-lg border border-green-500/50 bg-green-950/20 p-4">
+              <p className="font-semibold text-green-100">✓ تم الحساب عبر R6 Pipeline</p>
+              <p className="mt-1 text-sm text-green-200">النقاط الإجمالية: {pipelineResult.result.potential_score}/100</p>
+              <p className="mt-1 text-sm text-green-200">تقييم نوع الجسد: {pipelineResult.result.body_type_assessment}</p>
+              <p className="mt-1 text-sm text-green-200">مصدر البيانات: {pipelineResult.provenance.source}</p>
+            </div>
+            <EngineOutputAudit output={pipelineResult} locale={locale} />
+            <ToolQa toolSlug="tool-020-genetic-potential" locale={locale} />
           </div>
         )}
         {pipelineStatus === 'error' && pipelineError && (
