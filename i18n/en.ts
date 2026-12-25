@@ -1883,7 +1883,7 @@ These Terms shall be governed and construed in accordance with the laws of <stro
         subtitle: "New question every 24h. Answer correctly to unlock an instant discount.",
         challengeLabel: "DAILY CHALLENGE",
         winTitle: "Correct! You're sharp.",
-        winDesc: "You proved your knowledge. Here is your discount code (Valid for 60 mins).",
+        winDesc: "You proved your knowledge. Here is your Mr. X-Steroid discount code (valid until the end of tomorrow).",
         loseTitle: "Incorrect",
         loseDesc: "Don't worry, learning is part of the game. Come back tomorrow for a new question.",
         explanationLabel: "Explanation:",

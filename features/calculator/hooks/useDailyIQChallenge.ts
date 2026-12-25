@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { ContentStrings } from '@/shared/types/types';
+import { iqQuestionIndex, todayIqCode } from '@/shared/lib/iqCode';
 
 interface UseDailyIQChallengeOptions {
     content: ContentStrings;
@@ -13,8 +14,17 @@ export const useDailyIQChallenge = ({ content, onWin }: UseDailyIQChallengeOptio
     const [answered, setAnswered] = useState(false);
     const [correct, setCorrect] = useState(false);
 
-    // We only use the first question for now as per original component logic
-    const question = content.dailyIQ.questions[0];
+    // A new question each business day (the page copy promises "every 24h").
+    // The previous version always rendered questions[0], so the challenge was
+    // the same question forever.
+    const questions = content.dailyIQ.questions;
+    const question = useMemo(
+        () => questions[iqQuestionIndex(questions.length)],
+        [questions]
+    );
+
+    // The reward is the code the pricing engine actually honours today.
+    const reward = useMemo(() => todayIqCode(), []);
 
     const handleOption = useCallback((idx: number) => {
         setAnswered(true);
@@ -41,6 +51,7 @@ export const useDailyIQChallenge = ({ content, onWin }: UseDailyIQChallengeOptio
         answered,
         correct,
         question,
+        reward,
         handleOption,
         reset,
         copyToClipboard

@@ -1,4 +1,5 @@
 import CheckoutRouteClient from './CheckoutRouteClient';
+import './checkout-theme.css';
 
 /**
  * Phase 5: the direct-services section is gated by a server-only env flag.

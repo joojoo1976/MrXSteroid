@@ -9,6 +9,7 @@
  *   digital 499 · bundle 749 · coaching 849 · shipping 199
  *   coaching add-on 9,999 (applies once to any `_plus` tier)
  */
+import { issueIqCode } from '../../shared/lib/iqCode';
 import { describe, it, expect } from 'vitest';
 import { computeCombinedOrder, CombinedOrderValidationError } from '../../server/payments/combinedOrder';
 import { DEFAULT_PRICING, basePricing } from '../../server/payments/pricing';
@@ -184,15 +185,23 @@ describe('computeCombinedOrder — discount', () => {
         expect(r.total).toBe(BUNDLE + COACHING + SHIPPING - 1);
     });
 
-    it('applies a percentage promo to the combined subtotal', () => {
+    it('applies a percentage promo to the combined subtotal using the code the challenge issued today', () => {
         const r = egp(
             [
                 { kind: 'product', tierId: 'bundle' },
                 { kind: 'product', tierId: 'coaching' },
             ],
-            { promoCode: 'IQ1P-ABCD' }
+            { promoCode: issueIqCode('IQ1P') }
         );
         expect(r.discount).toBeCloseTo((BUNDLE + COACHING) * 0.01, 2);
+    });
+
+    it('refuses a quiz-shaped code that the challenge never issued', () => {
+        const r = egp(
+            [{ kind: 'product', tierId: 'bundle' }],
+            { promoCode: 'IQ1P-ABCD' }
+        );
+        expect(r.discount).toBe(0);
     });
 
     it('ignores an unknown promo code', () => {
@@ -295,14 +304,27 @@ describe('computeCombinedOrder — line shape and primary tier', () => {
         expect(r.primaryTierId).toBe('bundle');
     });
 
-    it('keeps the consultation line addressable for the D6 decision', () => {
-        // D6 is still OPEN, so the consultation is REFUSED rather than priced
-        // from a neighbouring tier. It previously resolved to the 849 EGP
-        // coaching tier, which silently charged a different product's price.
-        expect(() => egp([{ kind: 'consultation', tierId: 'coaching' }]))
-            .toThrow(CombinedOrderValidationError);
-        expect(() => egp([{ kind: 'consultation', tierId: 'coaching' }]))
-            .toThrow(/D6 is still open/);
+    it('prices the consultation from its own canonical service entry', () => {
+        // Owner decision 2026-12-12: the consultation is sold as its own line in
+        // both regions, at 299 EGP locally and 30 USD globally. It is never
+        // priced from a neighbouring book tier.
+        const local = egp([{ kind: 'consultation', tierId: 'consultation' }]);
+        expect(local.subtotal).toBe(299);
+        expect(local.lines[0]).toMatchObject({
+            kind: 'consultation',
+            unitAmount: 299,
+            amount: 299,
+            shippable: false,
+        });
+        expect(local.primaryTierId).toBe('consultation');
+
+        const global = computeCombinedOrder(DEFAULT_PRICING, {
+            lines: [{ kind: 'consultation', tierId: 'consultation' }],
+            region: 'GLOBAL',
+            currency: 'USD',
+        });
+        expect(global.subtotal).toBe(30);
+        expect(global.shippingCost).toBe(0);
     });
 });
 
