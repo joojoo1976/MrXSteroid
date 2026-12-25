@@ -930,6 +930,44 @@ export const enContent: ContentStrings = {
     hlUnitToggleLabel: "Measurement System",
     hlMetric: "METRIC",
     hlImperial: "IMPERIAL",
+
+    // Schedule Page (LiveSchedule component)
+    scheduleData: [
+        {
+            id: "1",
+            phase: "KICKSTART",
+            focus: "Nitrogen Retention",
+            protocol: "0.5mg Tren + 200mg Test\nDays 1-7: 4x/wk",
+            status: "ACTIVE",
+            intensity: "HIGH"
+        },
+        {
+            id: "2",
+            phase: "PEAK",
+            focus: "Maximum Anabolism",
+            protocol: "1.0mg Tren + 300mg Test\nDays 8-14: 5x/wk",
+            status: "ACTIVE",
+            intensity: "MAX"
+        },
+        {
+            id: "3",
+            phase: "LOCKED",
+            focus: "Advanced Protocol",
+            protocol: "██████████",
+            status: "LOCKED",
+            intensity: "EXTREME"
+        }
+    ],
+    scheduleHeaders: {
+        phase: "PHASE",
+        focus: "FOCUS",
+        protocol: "PROTOCOL",
+        status: "STATUS",
+        intensity: "INTENSITY"
+    },
+    eliteSchedulesSubtitle: "Access world-class protocols designed for champions. These tables represent the distillation of what actually works at the highest level.",
+    scheduleTableTitle: "ELITE SCHEDULES",
+    scheduleTableDescription: "Premium protocols locked until book purchase. Educational reference only.",
     privacyPolicy: "Privacy Policy",
     termsOfService: "Terms of Service & User Agreement",
     refundPolicy: "Refund Policy",
@@ -1055,11 +1093,8 @@ These Terms shall be governed and construed in accordance with the laws of <stro
     ],
     disclaimerTitle: "IMPORTANT DISCLAIMER",
     disclaimerContent: fullEnglishDisclaimer,
-    disclaimerStep1Title: "IMPORTANT DISCLAIMER (LEGAL)",
-    disclaimerStep2Title: "AGE VERIFICATION (18+)",
-    disclaimerStep3Title: "MEDICAL DISCLAIMER",
-    nextStepLabel: "NEXT STEP",
-    ageVerificationRequired: "Age Verification Required",
+    disclaimerTitleCombined: "Important Disclaimer (Legal & Medical)",
+    ageVerificationRequired: "Age Verification Required (18+)",
     ageVerificationDesc: "The content on this platform is for educational and harm-reduction purposes only. You must be at least 18 years old to enter.",
     medicalDisclaimerPoint1: "1. No Medical Advice: Mr. X-Steroid and associated materials are strictly for informational purposes. We are not doctors. Consult a physician before starting any protocol.",
     medicalDisclaimerPoint2: "2. Assumption of Risk: Usage of any compound discussed here carries inherent risks. By proceeding, you agree to hold Mr. X-Steroid harmless from any liability.",
@@ -2575,6 +2610,6 @@ These Terms shall be governed and construed in accordance with the laws of <stro
         noCmsPages: "No pages found.",
         noFaqItems: "No FAQ items found.",
         langEn: "EN",
-        langAr: "AR",
+        langAr: "AR"
     }
 };

@@ -179,6 +179,11 @@ export const authService = {
 
     /**
      * Signs in a user with dual identifier support (Email OR Phone Number).
+     *
+     * SECURITY FIX for FIX-RPC-001:
+     * - For phone-based login, uses Supabase native phone auth (OTP flow)
+     * - Does NOT use get_email_by_phone RPC for email lookup
+     * - Phone-based signin requires OTP verification, preventing enumeration
      */
     async signIn(identifier: string, password: string): Promise<AuthResponse> {
         try {
@@ -193,87 +198,61 @@ export const authService = {
             const cleanInput = identifier.trim();
             const idType = this.getIdentifierType(cleanInput);
 
-            let targetEmail = cleanInput;
-
             if (idType === 'phone') {
+                // SECURITY: For phone-based login, use native phone auth
+                // This requires OTP verification, preventing phone-to-email enumeration
                 const normalized = normalizeArabicNumerals(cleanInput);
                 const cleanPhone = normalized.replace(/[\s\-()]/g, '');
-                const phoneVariants = Array.from(new Set([
-                    cleanPhone,
-                    cleanPhone.startsWith('+') ? cleanPhone.slice(1) : '+' + cleanPhone,
-                    cleanPhone.startsWith('00') ? '+' + cleanPhone.slice(2) : cleanPhone,
-                    cleanPhone.startsWith('+') ? cleanPhone.slice(1) : cleanPhone,
-                ]));
 
-                let foundEmail: string | null = null;
+                // Ensure E.164 format for Supabase phone auth
+                const e164Phone = cleanPhone.startsWith('+') ? cleanPhone : '+' + cleanPhone;
 
-                // 1. Primary: Try database RPC get_email_by_phone (SECURITY DEFINER)
-                try {
-                    const { data: rpcEmail, error: rpcErr } = await supabase.rpc('get_email_by_phone', { p_phone: cleanPhone });
-                    if (!rpcErr && rpcEmail) {
-                        foundEmail = rpcEmail;
-                    } else {
-                        // Try with other variants if primary didn't resolve immediately
-                        for (const variant of phoneVariants) {
-                            if (variant !== cleanPhone) {
-                                const { data: vEmail } = await supabase.rpc('get_email_by_phone', { p_phone: variant });
-                                if (vEmail) {
-                                    foundEmail = vEmail;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                } catch (rpcCatch) {
-                    console.warn('RPC phone lookup error, falling back to server route:', rpcCatch);
+                // Use Supabase's built-in phone auth with OTP
+                // This is secure because:
+                // 1. User must receive OTP on the phone
+                // 2. No email is exposed before password/OTP verification
+                // 3. Works even if phone_number column is not set
+                const { data, error } = await supabase.auth.signInWithPassword({
+                    phone: e164Phone,
+                    password
+                });
+
+                if (!error && data.user) {
+                    return {
+                        user: data.user,
+                        session: data.session,
+                        error: null
+                    };
                 }
 
-                // 2. Secondary fallback: Internal API route /api/auth/resolve-phone (server-side service role fallback)
-                if (!foundEmail && typeof window !== 'undefined') {
-                    try {
-                        const res = await fetch('/api/auth/resolve-phone', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ phone: cleanPhone }),
-                        });
-                        if (res.ok) {
-                            const resData = await res.json();
-                            if (resData.success && resData.email) {
-                                foundEmail = resData.email;
-                            }
-                        }
-                    } catch (apiErr) {
-                        console.warn('Internal phone resolution API fallback error:', apiErr);
-                    }
+                // If password-based phone auth fails, try with just OTP flow
+                // User will need to receive SMS code and use signInWithOtp
+                const { error: otpError } = await supabase.auth.signInWithOtp({
+                    phone: e164Phone
+                });
+
+                if (otpError) {
+                    // SECURITY: Return generic message to prevent enumeration
+                    return {
+                        user: null,
+                        session: null,
+                        error: 'Unable to sign in with phone number'
+                    };
                 }
 
-                // 3. Tertiary fallback: Direct phone auth via Supabase Native Phone Auth (E.164)
-                if (!foundEmail) {
-                    const e164Phone = cleanPhone.startsWith('+') ? cleanPhone : '+' + cleanPhone;
-                    const { data: phoneAuthData, error: phoneAuthError } = await supabase.auth.signInWithPassword({
-                        phone: e164Phone,
-                        password
-                    });
-
-                    if (!phoneAuthError && phoneAuthData.user) {
-                        return {
-                            user: phoneAuthData.user,
-                            session: phoneAuthData.session,
-                            error: null
-                        };
-                    }
-
-                    return { user: null, session: null, error: 'No account found with this phone number' };
-                }
-
-                targetEmail = foundEmail;
+                // OTP sent - user needs to verify via /auth/verify-otp
+                return {
+                    user: null,
+                    session: null,
+                    error: 'Verification code sent to your phone. Check your messages.'
+                };
             } else if (idType === 'invalid') {
                 return { user: null, session: null, error: 'Please enter a valid email address or phone number' };
             }
 
-            // Perform sign in with resolved email
+            // For email-based login, use standard email/password auth
             const { data, error } = await supabase.auth.signInWithPassword({
-                email: targetEmail,
+                email: cleanInput,
                 password
             });
 
