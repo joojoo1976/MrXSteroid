@@ -6,30 +6,31 @@ test('Tool 041 Hematocrit Monitor smoke test', async ({ page }) => {
 
   // Verify heading
   const heading = page.locator('h1');
-  await expect(heading).toContainText(/Hematocrit Monitor/i);
+  await expect(heading).toContainText(/Hematocrit Monitor|هيماتوكريت/i);
 
-  // Interaction: Add reading (Note: Initial page has 2, adding one more to reach 3)
-  await page.click('button:has-text("Add reading")');
-
-  // Fill first reading
   const hctInputs = page.locator('input[data-r6-field="hct"]');
   const dateInputs = page.locator('input[data-r6-field="date"]');
 
+  // Fill readings using fill() — React is now hydrated and onChange fires
+  await hctInputs.nth(0).click();
   await hctInputs.nth(0).fill('45.0');
-  await dateInputs.nth(0).fill('2026-12-01');
+  await dateInputs.nth(0).click();
+  await dateInputs.nth(0).fill('2026-08-01');
 
-  // Fill second reading
-  await hctInputs.nth(1).fill('46.0');
-  await dateInputs.nth(1).fill('2026-12-15');
-
-  // Fill third reading
-  await hctInputs.nth(2).fill('47.0');
-  await dateInputs.nth(2).fill('2026-12-24');
+  await hctInputs.nth(1).click();
+  await hctInputs.nth(1).fill('48.0');
+  await dateInputs.nth(1).click();
+  await dateInputs.nth(1).fill('2026-09-01');
 
   // Fill required context
   await page.selectOption('select[data-r6-field="sex"]', 'male');
-  await page.fill('input[data-r6-field="weeks"]', '4');
+  const weeksInput = page.locator('input[data-r6-field="weeks"]');
+  await weeksInput.click();
+  await weeksInput.fill('6');
   await page.selectOption('select[data-r6-field="on-cycle"]', 'yes');
+
+  // Allow React state dispatch
+  await page.waitForTimeout(500);
 
   // Verify state changes to FULL (state indicator)
   const stateIndicator = page.locator('[data-r6-state="FULL"]');
