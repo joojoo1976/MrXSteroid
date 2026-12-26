@@ -90,35 +90,36 @@ export default function Tool016HalfLifeCalculator() {
   const issueFor = (field: Tool016FieldId) => evaluation.issues.find((issue) => issue.field === field);
 
   // R6.1: Publish tool result context for ToolQa to consume
-  const resultContext = useMemo<{ findings: ToolResultFinding[]; provenanceLine?: string }>(() => {
-    if (!result || !runOutput) return { findings: [] };
-    return {
-      findings: [
-        {
-          code: 'HALF_LIFE_RESULT',
-          labelAr: 'نتيجة نصف العمر',
-          labelEn: 'Half-life result',
-          value: result.compounds.map((c) => `${c.name}: ${formatDays(c.elapsed_days)} ${t.days}`).join('؛ '),
-          severity: 'info',
-        },
-        {
-          code: 'THRESHOLD_REMAINING',
-          labelAr: 'النسبة المتبقية',
-          labelEn: 'Remaining percentage',
-          value: `${draft.remainingPercent ?? result.compounds[0]?.remaining_percent ?? 0}%`,
-          severity: 'info',
-        },
-      ],
-      provenanceLine: 'Deterministic engine · ' + (runOutput.calculatedAt ?? 'unknown'),
-    };
-  }, [result, runOutput, draft.remainingPercent, t.days]);
+  const findings: ToolResultFinding[] = result && runOutput ? [
+    {
+      code: 'HALF_LIFE_RESULT',
+      labelAr: 'نتيجة نصف العمر',
+      labelEn: 'Half-life result',
+      value: result.compounds.map((c) => `${c.name}: ${formatDays(c.elapsed_days)} ${t.days}`).join('؛ '),
+      severity: 'info' as const,
+    },
+    {
+      code: 'THRESHOLD_REMAINING',
+      labelAr: 'النسبة المتبقية',
+      labelEn: 'Remaining percentage',
+      value: `${draft.remainingPercent ?? result.compounds[0]?.remaining_percent ?? 0}%`,
+      severity: 'info' as const,
+    },
+  ] : [];
+
+  const provenanceLine = runOutput ? 'Deterministic engine · ' + (runOutput.calculatedAt ?? 'unknown') : undefined;
+
+  // We use stable primitives for the effect dependencies to avoid infinite loops or compiler issues
+  const compoundsSummary = result?.compounds.map(c => `${c.name}:${c.elapsed_days}`).join(',') ?? '';
+  const calcAt = runOutput?.calculatedAt ?? '';
 
   useEffect(() => {
-    publishToolResult(TOOL_SLUG, resultContext.findings, resultContext.provenanceLine);
+    publishToolResult(TOOL_SLUG, findings, provenanceLine);
     return () => {
       publishToolResult(TOOL_SLUG, []);
     };
-  }, [resultContext]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compoundsSummary, draft.remainingPercent, calcAt]);
 
   const issueMessage = (code: Tool016IssueCode): string => t[ERROR_KEY[code]] ?? t.error_required;
 

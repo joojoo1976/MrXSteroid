@@ -1,58 +1,53 @@
 -- ═══════════════════════════════════════════════════════════════════════════
 -- MIGRATION: 20261225000001_expire_guest_order_claims.sql
 -- DESCRIPTION: Close expired guest order claims by marking them as 'expired'
--- 
--- STATUS: NOT EXECUTED - Requires owner DB access to:
---   1. Review pending claims that have expired
---   2. Verify no successful redemptions
---   3. Apply expiration update
---
--- SAFETY: This migration is SAFE TO RUN MULTIPLE TIMES (idempotent)
+--              ATOMIC AUDIT: Records updated IDs into _migration_20261225000001_affected_ids
+--              for exact, safe rollback.
 -- ═══════════════════════════════════════════════════════════════════════════
 
--- ──────────────────────────────────────────────────────────────────────────────
--- VERIFY: Find expired-but-still-pending claims
--- ──────────────────────────────────────────────────────────────────────────────
-SELECT 
-    id,
-    invoice_id,
-    email,
-    status,
-    expires_at,
-    created_at
-FROM public.guest_order_claims
-WHERE status = 'pending' AND expires_at < NOW()
-ORDER BY expires_at ASC;
+BEGIN;
 
 -- ──────────────────────────────────────────────────────────────────────────────
--- CORRECTION: Mark expired claims as 'expired'
--- Only run AFTER verifying no successful redemptions
+-- 1. Create audit table for exact rollback tracking (idempotent)
 -- ──────────────────────────────────────────────────────────────────────────────
-UPDATE public.guest_order_claims
-SET status = 'expired',
-    updated_at = NOW()
-WHERE status = 'pending' 
-  AND expires_at < NOW()
-RETURNING id, invoice_id, email;
+CREATE TABLE IF NOT EXISTS public._migration_20261225000001_affected_ids (
+    claim_id uuid PRIMARY KEY,
+    captured_at timestamptz NOT NULL DEFAULT now()
+);
+
+COMMENT ON TABLE public._migration_20261225000001_affected_ids IS
+    'Audit table recording exact guest_order_claims IDs modified by migration 20261225000001. Required for safe rollback.';
 
 -- ──────────────────────────────────────────────────────────────────────────────
--- ADD TRIGGER: Auto-expire claims on insert (future-proof)
+-- 2. Atomically update expired pending claims AND record their IDs
 -- ──────────────────────────────────────────────────────────────────────────────
--- Optional: Add automatic expiration check via trigger
--- CREATE OR REPLACE FUNCTION public.expire_guest_claims_fn()
--- RETURNS trigger AS $$
--- BEGIN
---     IF NEW.status = 'pending' AND NEW.expires_at < NOW() THEN
---         NEW.status = 'expired';
---     END IF;
---     RETURN NEW;
--- END;
--- $$ LANGUAGE plpgsql;
+WITH updated_claims AS (
+    UPDATE public.guest_order_claims
+    SET status = 'expired',
+        updated_at = NOW()
+    WHERE status = 'pending'
+      AND expires_at < NOW()
+    RETURNING id, invoice_id, email
+),
+recorded_ids AS (
+    INSERT INTO public._migration_20261225000001_affected_ids (claim_id)
+    SELECT id FROM updated_claims
+    ON CONFLICT (claim_id) DO NOTHING
+    RETURNING claim_id
+)
+SELECT
+    uc.id AS claim_id,
+    uc.invoice_id,
+    uc.email,
+    'expired' AS new_status
+FROM updated_claims uc;
 
 -- ──────────────────────────────────────────────────────────────────────────────
--- VERIFICATION: Ensure no pending expired claims remain
+-- 3. Verification check
 -- ──────────────────────────────────────────────────────────────────────────────
-SELECT 
+SELECT
     COUNT(*) as remaining_pending_expired
 FROM public.guest_order_claims
 WHERE status = 'pending' AND expires_at < NOW();
+
+COMMIT;
