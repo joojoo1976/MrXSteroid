@@ -1,3 +1,6 @@
+// This suite pins the opt-out policy; the checkout default is enabled.
+process.env.GLOBAL_SHIPPING_MODE = 'off';
+
 /**
  * P0 regression — shipping cost must never be client-controlled.
  *

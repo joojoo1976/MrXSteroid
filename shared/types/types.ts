@@ -1023,6 +1023,25 @@ export interface ContentStrings {
   hlMetric?: string;
   hlImperial?: string;
 
+  // Schedule Page (LiveSchedule component)
+  scheduleData?: Array<{
+    id: string | number;
+    phase: string;
+    focus: string;
+    protocol: string;
+    status: 'ACTIVE' | 'PENDING' | 'LOCKED';
+    intensity: 'HIGH' | 'EXTREME' | 'MAX' | 'MEDIUM' | 'LOW';
+  }>;
+  scheduleHeaders?: {
+    phase?: string;
+    focus?: string;
+    protocol?: string;
+    status?: string;
+    intensity?: string;
+  };
+  eliteSchedulesSubtitle?: string;
+  scheduleTableTitle?: string;
+  scheduleTableDescription?: string;
 
   // Privacy & Terms
   privacyCollectionTitle?: string;
@@ -1361,6 +1380,7 @@ export interface ContentStrings {
     peakTimelineTitle?: string;
     compoundBreakdownTitle?: string;
     clearanceChartLabel?: string;
+    scheduleData?: any;
     compounds: Compound[];
     frequencies: {
       ed: string;
@@ -2094,7 +2114,29 @@ export interface ContentStrings {
     noFaqItems: string;
     langEn: string;
     langAr: string;
+    scheduleData?: SchedulePhase[];
+    scheduleHeaders?: ScheduleHeaders;
+    eliteSchedulesSubtitle?: string;
+    scheduleTableTitle?: string;
+    scheduleTableDescription?: string;
   };
+}
+
+export interface SchedulePhase {
+    id: string;
+    phase: string;
+    focus: string;
+    protocol: string;
+    status: string;
+    intensity: string;
+}
+
+export interface ScheduleHeaders {
+    phase: string;
+    focus: string;
+    protocol: string;
+    status: string;
+    intensity: string;
 }
 
 export interface TableRow {

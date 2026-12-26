@@ -1,5 +1,6 @@
 import type { ContentStrings, Language, PricingTier, ProductVariant } from '@/shared/types/types';
 import type { useCheckout } from './hooks/useCheckout';
+import type { CartLinePayload } from './cart/useCart';
 
 /** Full return surface of the checkout controller hook. */
 export type CheckoutController = ReturnType<typeof useCheckout>;
@@ -32,5 +33,15 @@ export interface CheckoutFormProps {
     onShippingChange?: (cost: number) => void;
     onDiscountChange?: (discountAmount: number) => void;
     totalAmount: number;
+    /**
+     * Multi-line cart priced by the server. When present the checkout creates
+     * ONE combined invoice for the whole cart instead of a single-tier invoice.
+     */
+    lines?: CartLinePayload[];
+    /** Changes whenever the cart changes; used to invalidate pending sessions. */
+    cartSignature?: string;
+    /** Any cart line requires a shipping address, regardless of the primary tier. */
+    hasPhysicalItems?: boolean;
+    bookLanguage?: 'ar' | 'en';
     openLegal?: (key: 'privacy' | 'terms' | 'refund' | 'disclaimer') => void;
 }

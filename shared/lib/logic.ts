@@ -8,6 +8,7 @@ import {
     getShippingPrice,
     getTierPrice,
 } from '../../server/payments/pricing';
+import { IQ_LEGACY_CODE, verifyIqCode } from './iqCode';
 /**
  * SHARED & COOKIE UTILITIES
  */
@@ -379,24 +380,18 @@ export const validatePromoCode = async (
     }
 
     // ── Quiz-generated IQ codes: IQ1P-XXXX (1%) or IQ05-XXXX (0.5%) ──────
-    // Format: IQ1P-[4 alphanumeric chars]
-    const onePercentMatch = /^IQ1P-[A-Z0-9]{4}$/.test(normalizeCode);
-    if (onePercentMatch) {
+    // Accepted only when the challenge actually issued that code for today or
+    // yesterday; the pattern alone is not enough. The SERVER repeats this exact
+    // check in `computePromoDiscount`, which is the amount that gets charged.
+    const iq = verifyIqCode(normalizeCode);
+    if (iq.valid) {
+        const label = normalizeCode === IQ_LEGACY_CODE
+            ? 'Daily Steroid IQ reward'
+            : `Steroid IQ Code Applied — ${iq.pct}% Discount`;
         return {
             valid: true,
-            message: "🔥 Steroid IQ Code Applied — 1% Discount",
-            discountPct: 1,        // 1 percent
-            codeType: 'pct'
-        };
-    }
-
-    // Format: IQ05-[4 alphanumeric chars]
-    const halfPercentMatch = /^IQ05-[A-Z0-9]{4}$/.test(normalizeCode);
-    if (halfPercentMatch) {
-        return {
-            valid: true,
-            message: "🔥 Steroid IQ Code Applied — 0.5% Discount",
-            discountPct: 0.5,      // 0.5 percent
+            message: `🔥 ${label}`,
+            discountPct: iq.pct,
             codeType: 'pct'
         };
     }

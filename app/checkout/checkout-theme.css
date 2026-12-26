@@ -1,0 +1,409 @@
+/*
+ * Checkout visual system — one calm palette, one accent, no motion.
+ *
+ * The checkout predates the site-wide theme and pulls in gold/blue/green/amber
+ * utilities plus gradients and motion. Rather than restyle every legacy class
+ * call site, this scoped sheet replaces those tokens inside the checkout shell
+ * and enforces one type scale, one radius set and one shadow.
+ */
+
+.checkout-shell {
+    --ck-bg: #0b0b0c;
+    --ck-surface: #111113;
+    --ck-surface-2: #0e0e10;
+    --ck-line: #26262a;
+    --ck-line-strong: #333338;
+    --ck-text: #edebe6;
+    --ck-text-muted: #a3a19b;
+    --ck-text-dim: #7c7a75;
+    --ck-accent: #c4a76a;
+    --ck-accent-soft: rgba(196, 167, 106, 0.12);
+    --ck-accent-hover: #d2b67c;
+    --ck-accent-ink: #141210;
+    --ck-danger: #c97a6d;
+    --ck-danger-soft: rgba(201, 122, 109, 0.1);
+
+    background: var(--ck-bg);
+    color: var(--ck-text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ── One type scale: 22/600 for the page title, 14/400 for everything else ── */
+.checkout-shell h1,
+.checkout-shell h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+.checkout-shell h3,
+.checkout-shell h4,
+.checkout-shell h5 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.5;
+}
+
+.checkout-shell p,
+.checkout-shell span,
+.checkout-shell label,
+.checkout-shell li,
+.checkout-shell a,
+.checkout-shell button,
+.checkout-shell input,
+.checkout-shell select,
+.checkout-shell textarea {
+    font-size: 14px;
+}
+
+/* Two sizes only: 22 for the page title, 14 for everything else. */
+.checkout-shell [class*="text-[9px]"],
+.checkout-shell [class*="text-[10px]"],
+.checkout-shell [class*="text-[11px]"],
+.checkout-shell [class*="text-[12px]"],
+.checkout-shell [class*="text-[13px]"],
+.checkout-shell .text-xs,
+.checkout-shell .text-sm,
+.checkout-shell .text-base,
+.checkout-shell .text-lg,
+.checkout-shell .text-xl,
+.checkout-shell .text-2xl,
+.checkout-shell .text-3xl {
+    font-size: 14px !important;
+}
+
+/* Tailwind's weight utilities inside checkout: only 400 and 600 exist. */
+.checkout-shell .font-black,
+.checkout-shell .font-bold,
+.checkout-shell .font-extrabold,
+.checkout-shell .font-semibold {
+    font-weight: 600 !important;
+}
+
+.checkout-shell .font-medium,
+.checkout-shell .font-normal,
+.checkout-shell .font-light {
+    font-weight: 400 !important;
+}
+
+/* ── One shadow for every surface, and no glow ── */
+.checkout-shell .shadow-xl,
+.checkout-shell .shadow-2xl,
+.checkout-shell .shadow-3xl,
+.checkout-shell .shadow-lg,
+.checkout-shell .shadow-md,
+.checkout-shell [class*="shadow-["] {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ── Fixed radii: 16 for cards, 12 for controls ── */
+.checkout-shell .rounded-3xl,
+.checkout-shell [class*="rounded-[2"] {
+    border-radius: 16px !important;
+}
+
+.checkout-shell .rounded-2xl {
+    border-radius: 16px !important;
+}
+
+.checkout-shell .rounded-xl,
+.checkout-shell .rounded-lg,
+.checkout-shell .rounded-md {
+    border-radius: 12px !important;
+}
+
+/* ── No animation, no pulsing, no scale effects in checkout ── */
+.checkout-shell *,
+.checkout-shell *::before,
+.checkout-shell *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+.checkout-shell [class*="bg-gradient-to"] {
+    background-image: none !important;
+    background-color: var(--ck-surface) !important;
+}
+
+.checkout-shell .hover\:scale-\[1\.01\]:hover,
+.checkout-shell .hover\:scale-\[0\.99\]:hover,
+.checkout-shell .hover\:scale-105:hover,
+.checkout-shell .active\:scale-\[0\.99\]:active,
+.checkout-shell .active\:scale-95:active {
+    transform: none !important;
+}
+
+/* ── Neutralise the multi-colour accents into the single accent ── */
+.checkout-shell .text-gold-500,
+.checkout-shell .text-gold-400,
+.checkout-shell .text-amber-400,
+.checkout-shell .text-amber-500,
+.checkout-shell .text-blue-300,
+.checkout-shell .text-blue-400,
+.checkout-shell .text-blue-500,
+.checkout-shell .text-emerald-400,
+.checkout-shell .text-emerald-500,
+.checkout-shell .text-green-500,
+.checkout-shell .text-green-400 {
+    color: var(--ck-accent) !important;
+}
+
+.checkout-shell .text-zinc-200,
+.checkout-shell .text-zinc-300 {
+    color: var(--ck-text) !important;
+}
+
+.checkout-shell .text-zinc-400,
+.checkout-shell .text-zinc-500 {
+    color: var(--ck-text-muted) !important;
+}
+
+.checkout-shell .text-zinc-600 {
+    color: var(--ck-text-dim) !important;
+}
+
+.checkout-shell .text-red-400,
+.checkout-shell .text-red-500 {
+    color: var(--ck-danger) !important;
+}
+
+.checkout-shell .bg-gold-500,
+.checkout-shell .bg-amber-500,
+.checkout-shell .bg-blue-500,
+.checkout-shell .bg-blue-600,
+.checkout-shell .bg-emerald-500,
+.checkout-shell .bg-green-500 {
+    background-color: var(--ck-accent) !important;
+    color: var(--ck-accent-ink) !important;
+}
+
+.checkout-shell [class*="bg-gold-500/"],
+.checkout-shell [class*="bg-amber-500/"],
+.checkout-shell [class*="bg-blue-500/"],
+.checkout-shell [class*="bg-emerald-500/"],
+.checkout-shell [class*="bg-green-500/"] {
+    background-color: var(--ck-accent-soft) !important;
+}
+
+.checkout-shell [class*="bg-red-500/"] {
+    background-color: var(--ck-danger-soft) !important;
+}
+
+.checkout-shell .border-gold-500,
+.checkout-shell .border-amber-500,
+.checkout-shell .border-blue-500,
+.checkout-shell .border-emerald-500,
+.checkout-shell .border-green-500 {
+    border-color: var(--ck-accent) !important;
+}
+
+.checkout-shell [class*="border-gold-500/"],
+.checkout-shell [class*="border-amber-500/"],
+.checkout-shell [class*="border-blue-500/"],
+.checkout-shell [class*="border-emerald-500/"],
+.checkout-shell [class*="border-green-500/"] {
+    border-color: var(--ck-line-strong) !important;
+}
+
+.checkout-shell [class*="border-red-500"] {
+    border-color: var(--ck-danger) !important;
+}
+
+.checkout-shell .bg-zinc-800,
+.checkout-shell .bg-zinc-900,
+.checkout-shell .bg-zinc-900\/50,
+.checkout-shell .bg-zinc-900\/40,
+.checkout-shell .bg-black\/60,
+.checkout-shell .bg-black\/50,
+.checkout-shell .bg-black\/40,
+.checkout-shell .bg-black\/30,
+.checkout-shell .bg-black\/20 {
+    background-color: var(--ck-surface) !important;
+}
+
+.checkout-shell .border-zinc-700,
+.checkout-shell .border-zinc-800,
+.checkout-shell .border-zinc-800\/60,
+.checkout-shell .border-zinc-700\/60 {
+    border-color: var(--ck-line) !important;
+}
+
+/* Inputs and selects share one treatment. */
+.checkout-shell input:not([type="checkbox"]):not([type="radio"]),
+.checkout-shell select,
+.checkout-shell textarea {
+    background-color: var(--ck-surface-2) !important;
+    border: 1px solid var(--ck-line-strong) !important;
+    border-radius: 12px !important;
+    color: var(--ck-text) !important;
+    height: 44px;
+    padding-inline: 12px;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.checkout-shell input:not([type="checkbox"]):not([type="radio"]):focus,
+.checkout-shell select:focus,
+.checkout-shell textarea:focus {
+    border-color: var(--ck-accent) !important;
+    box-shadow: none !important;
+}
+
+.checkout-shell input::placeholder,
+.checkout-shell textarea::placeholder {
+    color: var(--ck-text-dim) !important;
+}
+
+.checkout-shell input[aria-invalid="true"],
+.checkout-shell .border-red-500 {
+    border-color: var(--ck-danger) !important;
+}
+
+/* Native select arrow stays visible on the dark surface. */
+.checkout-shell select {
+    appearance: none;
+}
+
+/* Checkboxes/radios use the accent only when checked. */
+.checkout-shell input[type="checkbox"],
+.checkout-shell input[type="radio"] {
+    accent-color: var(--ck-accent);
+}
+
+/* Buttons: one primary, one secondary, identical height and radius. */
+.checkout-shell .ck-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    width: 100%;
+    border-radius: 12px;
+    background: var(--ck-accent);
+    color: var(--ck-accent-ink);
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.checkout-shell .ck-primary:hover {
+    background: var(--ck-accent-hover);
+}
+
+.checkout-shell .ck-primary:disabled {
+    opacity: 0.45;
+}
+
+.checkout-shell .ck-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--ck-line-strong);
+    background: transparent;
+    color: var(--ck-text);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.checkout-shell .ck-secondary:hover {
+    background: #18181b;
+}
+
+.checkout-shell .ck-surface {
+    background: var(--ck-surface);
+    border: 1px solid var(--ck-line);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.checkout-shell .ck-divider {
+    border-color: var(--ck-line);
+}
+
+.checkout-shell .ck-muted {
+    color: var(--ck-text-muted);
+}
+
+.checkout-shell .ck-accent {
+    color: var(--ck-accent);
+}
+
+.checkout-shell .ck-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ck-text);
+    letter-spacing: -0.01em;
+}
+
+.checkout-shell .ck-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ck-text);
+}
+
+/* The page title is the only 22px text; everything else is 14px. */
+.checkout-shell .ck-title,
+.checkout-shell h1 {
+    font-size: 22px !important;
+}
+
+
+/* The checkout lives inside the site header/footer; while it is on screen the
+   surrounding chrome adopts the same neutral surface so the page reads as one
+   calm composition. */
+body:has(.checkout-shell),
+body:has(.checkout-shell) .bg-background {
+    background: #0b0b0c !important;
+    background-color: #0b0b0c !important;
+    background-image: none !important;
+}
+
+body:has(.checkout-shell) header > div {
+    background: #0b0b0c !important;
+    border-bottom-color: #26262a !important;
+    backdrop-filter: none !important;
+}
+
+body:has(.checkout-shell) header .bg-gold-500 {
+    background-color: #c4a76a !important;
+    color: #141210 !important;
+}
+
+body:has(.checkout-shell) header .text-gold-500,
+body:has(.checkout-shell) header .text-gold-400 {
+    color: #c4a76a !important;
+}
+
+body:has(.checkout-shell) header [class*="bg-gradient-to"] {
+    background-image: none !important;
+    background-color: #c4a76a !important;
+    color: #141210 !important;
+}
+
+body:has(.checkout-shell) footer {
+    background: #0b0b0c !important;
+    border-top-color: #26262a !important;
+}
+
+/* Tinted surfaces inside payment methods resolve to the neutral surface. */
+.checkout-shell [class*="bg-emerald-950"],
+.checkout-shell [class*="bg-zinc-950"] {
+    background-color: var(--ck-surface) !important;
+}
+
+/* Header accents that are not part of the checkout palette are muted while the
+   checkout is open; the header keeps its structure and links. */
+body:has(.checkout-shell) header .text-blue-500,
+body:has(.checkout-shell) header .text-blue-400,
+body:has(.checkout-shell) header .text-cyan-400,
+body:has(.checkout-shell) header .text-emerald-400,
+body:has(.checkout-shell) header .text-green-500,
+body:has(.checkout-shell) header .text-red-400 {
+    color: #a3a19b !important;
+}

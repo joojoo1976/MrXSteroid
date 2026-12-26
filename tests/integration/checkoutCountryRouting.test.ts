@@ -1,3 +1,6 @@
+// This suite pins the opt-out policy; the checkout default is enabled.
+process.env.GLOBAL_SHIPPING_MODE = 'off';
+
 /**
  * P0 regression — the checkout region must come from the SHIPPING DESTINATION,
  * not from which gateway happened to be selected.

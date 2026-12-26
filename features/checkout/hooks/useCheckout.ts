@@ -15,6 +15,7 @@ import { calculateCheckoutTotals } from '../lib/checkoutTotals';
 import { usePromoCode } from './usePromoCode';
 import { useCheckoutSubmit } from './useCheckoutSubmit';
 import { usePreferences } from '../../../context/PreferencesContext';
+import type { CartLinePayload } from '../cart/useCart';
 
 export interface CheckoutFormData {
     fullName: string;
@@ -47,6 +48,13 @@ export interface useCheckoutOptions {
     onLocationChange: (isEg: boolean) => void;
     onDiscountChange?: (discountAmount: number) => void;
     quantity?: number;
+    /** Multi-line cart. When present the submission creates one combined invoice. */
+    lines?: CartLinePayload[];
+    /** Changes whenever the cart changes; invalidates pending sessions. */
+    cartSignature?: string;
+    /** Any line ships, even when the primary product is digital. */
+    hasPhysicalItems?: boolean;
+    bookLanguage?: 'ar' | 'en';
     userId?: string;
     userEmail?: string;
     userName?: string;
@@ -62,7 +70,7 @@ export type PaymobMethod = 'card' | 'wallet' | 'kiosk' | 'paypal' | 'stripe' | '
 export type RegionOption = 'EG' | 'GLOBAL';
 
 export const useCheckout = (options: useCheckoutOptions) => {
-    const { content, lang, selectedTier, totalAmount, productVariant, isEg: isEgProp, onLocationChange, onDiscountChange, quantity, userId, userEmail, userName, instapayRef, instapayFile, onInstaPaySuccess } = options;
+    const { content, lang, selectedTier, totalAmount, productVariant, isEg: isEgProp, onLocationChange, onDiscountChange, quantity, lines, cartSignature, hasPhysicalItems, bookLanguage, userId, userEmail, userName, instapayRef, instapayFile, onInstaPaySuccess } = options;
     const [isProcessing, setIsProcessing] = useState(false);
     const [isRedirecting, setIsRedirecting] = useState(false);
     const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
@@ -72,9 +80,7 @@ export const useCheckout = (options: useCheckoutOptions) => {
     const [isLoadingShipping, setIsLoadingShipping] = useState(false);
     const shippingRequestId = useRef(0);
 
-    // Region & Paymob Payment Method Selection
-    // Single source of truth: `isEg` prop (from CheckoutPage). regionOption is
-    // derived so every region toggle across the page stays in sync.
+    // Region is derived from the `isEg` prop so every toggle stays in sync.
     const regionOption: RegionOption = isEgProp ? 'EG' : 'GLOBAL';
     const [paymobMethod, setPaymobMethod] = useState<PaymobMethod>(regionOption === 'EG' ? 'kashier' : 'stripe');
 
@@ -95,7 +101,6 @@ export const useCheckout = (options: useCheckoutOptions) => {
         legs: ClientPaymentLeg[];
     } | null>(null);
 
-    // Check for returning multi-leg checkout session
     useEffect(() => {
         if (typeof window === 'undefined') return;
         const raw = window.localStorage.getItem('mrx_active_multileg_invoice');
@@ -135,7 +140,7 @@ export const useCheckout = (options: useCheckoutOptions) => {
     const { currency, formatPrice: globalFormatPrice } = usePreferences();
     const { promoCode, setPromoCode, promoStatus, isPromoLoading, handleApplyPromo } = usePromoCode(isAr);
     const DIGITAL_VARIANTS: ProductVariant[] = ['digital', 'digital_plus'];
-    const isPhysical = !DIGITAL_VARIANTS.includes(productVariant);
+    const isPhysical = hasPhysicalItems ?? !DIGITAL_VARIANTS.includes(productVariant);
 
     // Validation Schema
     const schema = buildCheckoutSchema({ content, isAr, selectedTier });
@@ -168,13 +173,12 @@ export const useCheckout = (options: useCheckoutOptions) => {
         selectedShippingId,
         regionOption,
         paymobMethod,
+        cartSignature,
     ]);
     const selectionSignatureRef = useRef(currentSelectionSignature);
     selectionSignatureRef.current = currentSelectionSignature;
 
-    // A quote, invoice, or embedded Stripe session is specific to the current
-    // plan, amount, country, and region. Invalidate it as soon as any input to
-    // that selection changes; late responses are compared to the live signature.
+    // Invalidate any session that belongs to a selection the user has changed.
     useEffect(() => {
         setStripeClientSecret(null);
         setStripeInvoiceId(null);
@@ -182,7 +186,6 @@ export const useCheckout = (options: useCheckoutOptions) => {
         setRedirectUrl(null);
     }, [selectedTier.id, productVariant, totalAmount, quantity, selectedCountry, selectedShippingId, regionOption, paymobMethod]);
 
-    // Reset Stripe embedded state whenever the payment method changes
     useEffect(() => {
         if (paymobMethod !== 'stripe') {
             setStripeClientSecret(null);
@@ -191,7 +194,6 @@ export const useCheckout = (options: useCheckoutOptions) => {
         }
     }, [paymobMethod]);
 
-    // Handle Region Toggle Change
     const handleRegionChange = (newRegion: RegionOption) => {
         const isEgyptRegion = newRegion === 'EG';
         form.setValue('country', isEgyptRegion ? 'EG' : 'US');
@@ -227,7 +229,6 @@ export const useCheckout = (options: useCheckoutOptions) => {
         setIsStripeReady(false);
     }, [isEgProp, form]);
 
-    // Handle Country Change & Auto Shipping Provider Selection
     useEffect(() => {
         const requestId = ++shippingRequestId.current;
         const isEgFromCountry = selectedCountry === 'EG';

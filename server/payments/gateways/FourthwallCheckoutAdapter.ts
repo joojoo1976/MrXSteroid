@@ -33,6 +33,24 @@ export class FourthwallCheckoutAdapter implements CombinedCheckoutGateway {
             );
         }
 
+        // A Fourthwall storefront cart charges the catalogue price of each
+        // variant; there is no field that subtracts a promo. Charging the full
+        // price against a discounted invoice is exactly the "invoice says 500,
+        // gateway collected more" defect — refuse instead of overcharging.
+        const declaredDiscount = Number((params.metadata as Record<string, unknown> | undefined)?.discount ?? 0);
+        if (Number.isFinite(declaredDiscount) && declaredDiscount > 0.011) {
+            console.error(`[FourthwallCheckoutAdapter] ${JSON.stringify({
+                event: 'amount_mismatch',
+                context: 'fourthwall_discount_uncollectible',
+                discount: declaredDiscount,
+                invoiceAmount: params.amount,
+                currency: params.currency,
+            })}`);
+            throw new CheckoutValidationError(
+                'This discount cannot be applied to international book orders. Remove the code and try again.'
+            );
+        }
+
         const lines = params.lines || [];
         if (lines.length === 0) {
             throw new CheckoutValidationError(

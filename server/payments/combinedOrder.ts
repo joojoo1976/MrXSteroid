@@ -56,17 +56,21 @@ export interface CombinedLineInput {
      * - `addon`        → a `*_plus` tier id, priced with `computeAddonAmount`.
      *                    The base product is a separate line; pricing the add-on
      *                    through `computeAmount` would re-charge that base.
-     * - `consultation` → REJECTED. D6 is still open, see the resolver below.
+     * - `consultation` → a standalone direct service priced from
+     *                    `PricingConfig.services.consultation`.
      */
-    tierId: TierId;
+    tierId: TierId | 'consultation';
     quantity?: number;
+    /** Book language selected by the customer (books only). */
+    language?: 'ar' | 'en';
 }
 
 /** A fully resolved, priced line. Persisted verbatim as the order breakdown. */
 export interface ResolvedOrderLine {
     kind: CombinedLineKind;
-    tierId: TierId;
+    tierId: TierId | 'consultation';
     quantity: number;
+    language: 'ar' | 'en' | null;
     /** Canonical unit price for this line in the order currency. */
     unitAmount: number;
     /** The line's own authoritative amount, rounded to 2dp. */
@@ -113,7 +117,7 @@ export interface CombinedOrderTotals {
      * aggregate tiers (`bundle_plus`, `coaching_plus`) already follow. The full
      * line set always travels alongside it in `metadata` / `orders.items`.
      */
-    primaryTierId: TierId;
+    primaryTierId: string;
     requiresShipping: boolean;
 }
 
@@ -155,25 +159,29 @@ export function computeCombinedOrder(
             throw new CombinedOrderValidationError(`Unsupported order line kind: ${String(line.kind)}`);
         }
 
-        // D6 / MRX-CONSULT is still OPEN. The consultation exists in the product
-        // catalog and has an owner-supplied price, but it has no canonical entry
-        // in `PricingConfig.tiers`. Pricing it from any existing tier would
-        // silently charge a DIFFERENT product's price (e.g. the 849 EGP coaching
-        // tier) and misstate the contract, so it is refused outright. This
-        // rejects rather than guesses; it is removed the moment D6 closes and
-        // `consultation` is added to the canonical pricing table.
-        if (line.kind === 'consultation') {
-            throw new CombinedOrderValidationError(
-                'Consultation lines cannot be purchased yet: the consultation price is not ' +
-                'available in canonical server pricing (decision D6 is still open).'
-            );
-        }
-
+        // The consultation is a standalone direct service. It is priced from
+        // `PricingConfig.services.consultation` — the same canonical entry the
+        // quote path uses — and never from a neighbouring book tier.
         const quantity = normalizeQuantity(line.quantity);
-        const shippable = isShippableTier(line.tierId);
+        const shippable = line.kind === 'consultation' ? false : isShippableTier(line.tierId);
 
         let amount: number;
-        if (line.kind === 'addon') {
+        if (line.kind === 'consultation') {
+            if (quantity > 1) {
+                throw new CombinedOrderValidationError(
+                    'A consultation session is charged once per order. Add one line per session instead of a quantity.'
+                );
+            }
+            const currencyKey = input.currency.toUpperCase() === 'EGP' ? 'egp' : 'usd';
+            const service = cfg.services?.consultation;
+            const unit = service?.[currencyKey];
+            if (typeof unit !== 'number' || !(unit > 0)) {
+                throw new CombinedOrderValidationError(
+                    `No configured ${input.currency} price for the consultation service.`
+                );
+            }
+            amount = unit;
+        } else if (line.kind === 'addon') {
             // An add-on is charged ONCE per order, exactly as `computeAmount`
             // charges it for a `*_plus` tier. Buying several add-ons is
             // represented by several lines, so a quantity above 1 is ambiguous
@@ -189,7 +197,7 @@ export function computeCombinedOrder(
             // Canonical, server-side product pricing. Shipping and discount are
             // excluded here because they belong to the order, not to any line.
             amount = computeAmount(cfg, {
-                tierId: line.tierId,
+                tierId: line.tierId as TierId,
                 currency: input.currency,
                 quantity,
                 shippingCost: 0,
@@ -211,6 +219,7 @@ export function computeCombinedOrder(
             kind: line.kind,
             tierId: line.tierId,
             quantity,
+            language: line.kind === 'product' ? (line.language ?? null) : null,
             unitAmount,
             amount: round2(amount),
             currency: input.currency,
@@ -276,9 +285,10 @@ export function computeCombinedOrder(
     }
 
     const firstProduct = lines.find((line) => line.kind === 'product');
-    if (!firstProduct) {
+    const firstSellable = firstProduct ?? lines.find((line) => line.kind === 'consultation');
+    if (!firstSellable) {
         throw new CombinedOrderValidationError(
-            'A combined order requires at least one product line; an add-on cannot be purchased on its own.'
+            'A combined order requires at least one product line (or a consultation service); an add-on cannot be purchased on its own.'
         );
     }
 
@@ -293,7 +303,7 @@ export function computeCombinedOrder(
         taxPolicyVersion: taxPolicy.version,
         total,
         currency: input.currency,
-        primaryTierId: firstProduct.tierId,
+        primaryTierId: firstSellable.tierId,
         requiresShipping,
     };
 }

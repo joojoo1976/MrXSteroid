@@ -124,6 +124,74 @@ The application uses Supabase for database management. You'll need to set up the
 4. `user_history` - User calculation history
 5. `contact_messages` - Contact form submissions
 
+## Checkout & Billing (combined invoice)
+
+The checkout at `/checkout` (and `/ar/checkout`) is **invoice-first**: the
+website prices the whole cart, writes ONE invoice + ONE order + ONE payment
+intent, and only then opens a payment gateway to collect that invoice's total.
+A gateway payment page (Kashier payment link, Fourthwall product page) is never
+used as a substitute for the site invoice.
+
+### How the cart is priced
+
+1. `features/checkout/cart/useCart.ts` holds the lines (product + add-on +
+   consultation) and the book language.
+2. The server re-prices every line from `server/payments/pricing.ts`
+   (`computeCombinedOrder`). No amount, shipping price or discount is accepted
+   from the browser.
+3. Regions:
+   - **Egypt (EGP):** Kashier (card/wallet) or InstaPay (manual receipt). Local
+     shipping is the approved flat **199 EGP**, charged once when the cart has a
+     physical item.
+   - **Global (USD):** Fourthwall storefront for print/digital editions, with a
+     separate Kashier service leg for coaching/consultation. DHL (or another
+     configured carrier) prices international shipping once
+     `GLOBAL_SHIPPING_MODE=flat`.
+4. Egypt prices include 14% VAT (informational breakdown on the summary); USD
+   orders carry no Egyptian VAT.
+5. Promo codes (`STEROIDIQ`, `IQ1P-XXXX`, `IQ05-XXXX`) are applied once to the
+   combined subtotal by the server.
+
+### What is stored
+
+- `invoices` + `orders` rows (one each) with the full line breakdown in
+  `orders.items` / `invoices.metadata.lines`, subtotal, shipping, discount,
+  tax and shipping provider.
+- `payment_intents` for the single total, and payment legs for a global mixed
+  cart (merchandise on Fourthwall, services on Kashier).
+- Affiliate attribution is resolved server-side (DB first, `mrx_ref` cookie
+  fallback) and recorded on the invoice; self-referrals are dropped.
+- The admin dashboard reads the same rows; guests can track via the resume
+  token stored with the invoice.
+
+### Environment needed for a real charge
+
+| Purpose | Variables |
+| --- | --- |
+| Database / auth / admin | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
+| Egypt cards (Kashier) | `KASHIER_MODE`, `KASHIER_TEST_*` or `KASHIER_LIVE_*` |
+| Quote signing | `QUOTE_TOKEN_SECRET` (falls back to the service-role key) |
+| Global storefront (Fourthwall) | `FOURTHWALL_STOREFRONT_TOKEN`, `FOURTHWALL_SHOP_DOMAIN`, `FOURTHWALL_PRODUCT_*` |
+| International shipping | `GLOBAL_SHIPPING_MODE=flat`, `GLOBAL_SHIPPING_DEFAULT_PROVIDER`, `PRICING_SHIPPING_*_USD` |
+| Carrier APIs (later) | `DHL_API_KEY`/`DHL_API_SECRET`, `SHIPPO_TOKEN`, `BOSTA_API_KEY` |
+
+Local shipping (199 EGP) needs no key. InstaPay needs no key either: the
+customer uploads a transfer receipt and an admin verifies it.
+
+### Verify locally
+
+```bash
+npm install
+npx tsc --noEmit
+npx vitest run tests/unit/combinedOrder.test.ts tests/unit/checkoutQuote.test.ts \
+  tests/unit/instapayCheckoutService.test.ts tests/unit/phase10CheckoutDecomposition.test.ts
+npm run build
+npm run dev   # open http://localhost:3000/checkout
+```
+
+Without Supabase credentials the page renders and validates, but submitting
+returns a server error because no invoice can be written.
+
 ## Security Features
 
 ### Data Protection

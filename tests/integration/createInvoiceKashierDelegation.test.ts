@@ -1,3 +1,6 @@
+// This suite pins the opt-out policy; the checkout default is enabled.
+process.env.GLOBAL_SHIPPING_MODE = 'off';
+
 /**
  * Integration tests for /api/payments/create-invoice Kashier delegation (Phase 4).
  *

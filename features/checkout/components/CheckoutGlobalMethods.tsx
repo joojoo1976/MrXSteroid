@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Zap, Globe, CheckCircle2 } from 'lucide-react';
 import { cn } from '../../../shared/lib/utils';
 import type { CheckoutController } from '../checkoutFormTypes';
@@ -15,9 +14,8 @@ export function CheckoutGlobalMethods({ isAr, checkout }: CheckoutGlobalMethodsP
 
     return (
         <>
-                                <motion.div
+                                <div
                                     id="checkout-method-stripe"
-                                    whileHover={{ scale: 1.01 }}
                                     onClick={() => setPaymobMethod('stripe')}
                                     className={cn(
                                         "p-4 rounded-2xl border-2 cursor-pointer transition-all flex items-center justify-between gap-4",
@@ -45,12 +43,11 @@ export function CheckoutGlobalMethods({ isAr, checkout }: CheckoutGlobalMethodsP
                                         </span>
                                         {paymobMethod === 'stripe' && <CheckCircle2 className="w-5 h-5 text-[#635bff]" />}
                                     </div>
-                                </motion.div>
+                                </div>
 
                                 {/* Option 3: Kashier Global (كاشير الدولي) */}
-                                <motion.div
+                                <div
                                     id="checkout-method-kashier-global"
-                                    whileHover={{ scale: 1.01 }}
                                     onClick={() => setPaymobMethod('kashier')}
                                     className={cn(
                                         "p-4 rounded-2xl border-2 cursor-pointer transition-all flex items-center justify-between gap-4",
@@ -78,7 +75,7 @@ export function CheckoutGlobalMethods({ isAr, checkout }: CheckoutGlobalMethodsP
                                         </span>
                                         {paymobMethod === 'kashier' && <CheckCircle2 className="w-5 h-5 text-amber-500" />}
                                     </div>
-                                </motion.div>
+                                </div>
         </>
     );
 }
