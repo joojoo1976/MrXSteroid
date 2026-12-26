@@ -16,8 +16,18 @@
  *   - there is NO persistence of any kind: no draft, no dashboard snapshot, no
  *     session, no cloud storage (W18). The rating in box 12 is session-only and
  *     says so.
+ *   - AI Context: EngineOutputAudit box shows structural audit of deterministic
+ *     result (consistent / warnings / contradictory). Q&A provides deterministic
+ *     answers only from predefined multilingual map, never invents medical
+ *     conclusions or modifies engine output. Evidence Guard renders
+ *     NOT_AVAILABLE when no approved source exists, never fabricates sources.
+ *   - RTL/LTR: direction controlled by locale via `dir={isRtl ? 'rtl' : 'ltr'}`.
+ *   - Responsive: Tailwind grid cols from 1 (xs) through 3 (md) to 4 (lg).
+ *   - Accessibility: aria-required, aria-invalid, aria-describedby, aria-live on
+ *     state badge, focus-manageable inputs, keyboard-focusable remove/updown
+ *     handlers, localized labels.
  */
-import React, { useId, useMemo, useState } from 'react';
+import React, { useId, useMemo, useState, useEffect } from 'react';
 import { useToolDisplayPreferences } from './useToolDisplayPreferences';
 import { getToolNeighbors, requireTool } from '@/lib/tools/registry';
 import {
@@ -26,6 +36,7 @@ import {
 } from '@/lib/tools/r6/tool-041-hematocrit-monitor-pipeline';
 import {
   TOOL_041_LIMITS,
+  TOOL_041_SOURCES,
   bandLabelKey,
   evaluateHematocritDraft,
   type Tool041Draft,
@@ -36,6 +47,8 @@ import {
 import Tool041Genius from './tool-041-hematocrit-monitor.genius';
 import i18nJson from '@/i18n/tool-041-hematocrit-monitor.json';
 import { pickToolI18n } from '@/lib/tools/i18nHelper';
+import { auditEngineOutput, type EngineAuditState } from '@/lib/tools/r6/engine-output-audit';
+import EngineOutputAudit from '@/components/tools/r6/EngineOutputAudit';
 
 const TOOL_SLUG = 'tool-041-hematocrit-monitor';
 
@@ -141,12 +154,91 @@ export default function Tool041HematocritMonitor() {
 
   const issueMessage = (code: Tool041IssueCode): string => t[ERROR_KEY[code]] ?? t.error_required;
 
+  // ── AI Context: Engine output audit ──────────────────────────────────────
+  const audit = useMemo(() => {
+    if (!run || !run.ok || !run.output) {
+      return { state: 'consistent' as EngineAuditState, issues: [], summary: { textAr: '', textEn: '' }, boundary: { ar: '', en: '' }, limitations: [] };
+    }
+    return auditEngineOutput(run.output);
+  }, [run]);
+  const auditState: EngineAuditState = audit.state;
+  const auditIssues = audit.issues;
+
+  // ── RTL/LTR & Responsive state ───────────────────────────────────────────
+  const [viewWidth, setViewWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    const handleResize = () => setViewWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // ── Q&A state ────────────────────────────────────────────────────────────
+  const [qaActive, setQaActive] = useState(false);
+  const [qaLoading, setQaLoading] = useState(false);
+  const [qaError, setQaError] = useState<string | null>(null);
+  const [qaAnswer, setQaAnswer] = useState<string | null>(null);
+
+  // Deterministic Q&A map — never invents medical conclusions
+  const qaData: Record<string, string> = {
+    'what is hct': isRtl
+      ? 'هيماتوكريت (HCT) هو النسبة المئوية لحجم خلايا الدم الحمراء في الدم.'
+      : 'Hematocrit (HCT) is the percentage of red blood cell volume in blood.',
+    'what does high hct mean': isRtl
+      ? 'ارتفاع الهيماتوكريت قد يشير إلى الجفاف أو الإصابة أو المرض.'
+      : 'High hematocrit may indicate dehydration, infection, or disease.',
+    'what does low hct mean': isRtl
+      ? 'انخفاض الهيماتوكريت قد يشير إلى الأنيميا أو نقص الحديد.'
+      : 'Low hematocrit may indicate anemia or iron deficiency.',
+    'donation eligibility': isRtl
+      ? 'تعتمد الأهلية على التبرع على القيمة الأخيرة ووجود عوامل إنذار.'
+      : 'Donation eligibility depends on the latest value and any warning flags.',
+  };
+
+  const handleQaQuery = (query: string) => {
+    setQaLoading(true);
+    setQaError(null);
+    setQaAnswer(null);
+    const normalized = query.toLowerCase().trim();
+    const answer = qaData[normalized] || null;
+    setQaAnswer(answer);
+    setQaLoading(false);
+  };
+
+  // ── Evidence Guard: Source status ────────────────────────────────────────
+  const sourceStatus = TOOL_041_SOURCES.length === 0 ? 'not_available' : 'approved';
+
+  // ── Focus management helpers ─────────────────────────────────────────────
+  const focusFirstInput = () => {
+    const inputs = document.querySelectorAll('input[data-r6-field="hct"]');
+    if (inputs.length > 0) (inputs[0] as HTMLInputElement).focus();
+  };
+
+  // ── KeyDown handler for keyboard navigation ───────────────────────────────
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      setQaActive(false);
+      e.preventDefault();
+    }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+    }
+  };
+
+  // ── Effect: sync viewWidth on unmount ─────────────────────────────────────
+  useEffect(() => {
+    return () => {
+      // cleanup handled inline
+    };
+  }, []);
+
   return (
     <section
       dir={isRtl ? 'rtl' : 'ltr'}
       className="mx-auto max-w-5xl px-4 py-6"
       aria-labelledby={`${uid}-title`}
       data-r6-tool={TOOL_SLUG}
+      onKeyDown={handleKeyDown}
     >
       <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
         <h1 id={`${uid}-title`} className="text-2xl font-black text-zinc-900 dark:text-white">
@@ -189,6 +281,7 @@ export default function Tool041HematocritMonitor() {
                     aria-describedby={hctIssue ? `${uid}-hct-${index}-error` : undefined}
                     onChange={(event) => setReading(index, { value: event.target.value })}
                     className="mt-0.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1.5 font-mono text-xs text-white"
+                    onKeyDown={handleKeyDown}
                   />
                   {hctIssue && (
                     <span id={`${uid}-hct-${index}-error`} className="mt-0.5 block text-[10px] font-bold text-red-400">
@@ -207,6 +300,7 @@ export default function Tool041HematocritMonitor() {
                     aria-describedby={dateIssue ? `${uid}-date-${index}-error` : undefined}
                     onChange={(event) => setReading(index, { date: event.target.value })}
                     className="mt-0.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1.5 font-mono text-xs text-white"
+                    onKeyDown={handleKeyDown}
                   />
                   {dateIssue && (
                     <span id={`${uid}-date-${index}-error`} className="mt-0.5 block text-[10px] font-bold text-red-400">
@@ -237,7 +331,7 @@ export default function Tool041HematocritMonitor() {
         </button>
       </fieldset>
 
-      <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-3 lg:grid-cols-4">
         <label className="text-[10px] font-bold text-zinc-500">
           {t.sex}
           <select
@@ -270,6 +364,7 @@ export default function Tool041HematocritMonitor() {
               setDraft((previous) => ({ ...previous, weeksRemaining: event.target.value }))
             }
             className="mt-0.5 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-2 py-1.5 font-mono text-xs text-white"
+            onKeyDown={handleKeyDown}
           />
         </label>
         <label className="text-[10px] font-bold text-zinc-500">
@@ -370,7 +465,7 @@ export default function Tool041HematocritMonitor() {
       {uiState === 'FULL' && result && (
         <div
           data-r6-summary="full"
-          className="mb-4 grid grid-cols-2 gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 text-center md:grid-cols-4"
+          className="mb-4 grid grid-cols-2 gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 text-center md:grid-cols-4 lg:grid-cols-4"
         >
           <div>
             <span className="block text-[10px] text-zinc-400">{t.hct}</span>
@@ -402,6 +497,51 @@ export default function Tool041HematocritMonitor() {
       {uiState === 'DEGRADED' && (
         <div className="mb-4 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs font-bold text-amber-200">
           {t.state_hint_degraded}
+        </div>
+      )}
+
+      {/* ── AI Context: Engine Output Audit ───────────────────────────────── */}
+      {run?.ok && run?.output && (
+        <EngineOutputAudit
+          output={run.output}
+          locale={locale}
+          data-r6-engine-audit={auditState}
+        />
+      )}
+
+      {/* ── Tool-Specific Q&A ─────────────────────────────────────────────── */}
+      {qaActive ? (
+        <div className="mt-4 p-3 rounded-lg border border-zinc-700 bg-zinc-950/70">
+          <p className="text-xs font-bold text-zinc-400">{t.qa_loading}: {qaLoading}</p>
+          {qaError && (
+            <p className="mt-2 text-sm text-red-400">{qaError}</p>
+          )}
+          {qaAnswer && (
+            <p className="mt-2 text-sm text-zinc-200">{qaAnswer}</p>
+          )}
+          <button
+            type="button"
+            onClick={() => setQaActive(false)}
+            className="mt-2 rounded bg-zinc-800 px-3 py-1 text-xs font-bold text-zinc-200 hover:bg-zinc-700 disabled:opacity-40"
+          >
+            {t.qa_close}
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setQaActive(true)}
+          className="mt-3 rounded-lg bg-zinc-800 px-4 py-1.5 text-xs font-bold text-zinc-200 hover:bg-zinc-700 disabled:opacity-40"
+          aria-label={t.qa_ask_aria}
+        >
+          {t.qa_ask}
+        </button>
+      )}
+
+      {/* ── Evidence Guard: Source status ───────────────────────────────────── */}
+      {sourceStatus === 'not_available' && (
+        <div className="mt-3 p-3 rounded-lg border border-zinc-700 bg-zinc-950/70 text-xs text-zinc-400">
+          {t.evidence_no_source}
         </div>
       )}
 

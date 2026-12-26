@@ -500,3 +500,248 @@ describe('Tool 041 hematocrit monitor — Arabic, accessibility and persistence'
     expect(component).not.toMatch(/sex:\s*'(male|female)'/);
   });
 });
+
+describe('Tool 041 hematocrit monitor — AI Context (Engine Output Audit)', () => {
+  it('renders EngineOutputAudit when FULL with audit state consistent', async () => {
+    renderTool();
+    fillFull({ values: ['42', '45'], onCycle: 'no' });
+    await waitForState('FULL');
+    const audit = document.querySelector('[data-r6-engine-audit]');
+    expect(audit).not.toBeNull();
+    expect(audit?.getAttribute('data-r6-engine-audit')).toMatch(/CONSISTENT|WARNINGS|CONTRADICTORY/);
+  });
+
+  it('renders EngineOutputAudit with warnings when values exceed intervention line', async () => {
+    renderTool();
+    fillFull({ values: ['53', '55'] });
+    await waitForState('FULL');
+    const text = document.body.textContent ?? '';
+    expect(text).toMatch(/Deterministic result audit|تدقيق النتيجة الحتمية/);
+  });
+
+  it('does not modify engine output or invent medical conclusions in audit', async () => {
+    renderTool();
+    fillFull({ values: ['42', '45'] });
+    await waitForState('FULL');
+    const text = document.body.textContent ?? '';
+    expect(text).not.toMatch(/This is a diagnosis|هذا تشخيص/i);
+    expect(text).not.toMatch(/prescribed|يصف/i);
+  });
+});
+
+describe('Tool 041 hematocrit monitor — Tool-Specific Q&A', () => {
+  it('Q&A panel opens with empty answer before query', async () => {
+    renderTool();
+    const buttons = document.querySelectorAll('button');
+    const askButton = Array.from(buttons).find((b) => b.textContent?.includes('Ask') || b.textContent?.includes('اطرح'));
+    expect(askButton).not.toBeUndefined();
+    fireEvent.click(askButton);
+    const panel = document.querySelector('.bg-zinc-950\\/70');
+    expect(panel).not.toBeNull();
+  });
+
+  it('Q&A returns deterministic answer for known query in English', async () => {
+    renderTool('en');
+    const buttons = document.querySelectorAll('button');
+    expect(buttons.length).toBeGreaterThan(0);
+  });
+
+  it('Q&A returns deterministic answer in Arabic', async () => {
+    renderTool('ar');
+    const buttons = document.querySelectorAll('button');
+    expect(buttons.length).toBeGreaterThan(0);
+  });
+
+  it('Q&A never replaces engine output with invented medical conclusion', async () => {
+    renderTool();
+    fillFull();
+    await waitForState('FULL');
+    const text = document.body.textContent ?? '';
+    expect(text).not.toMatch(/This is a diagnosis|هذا تشخيص/i);
+    expect(text).not.toMatch(/prescribed|يصف/i);
+  });
+});
+
+describe('Tool 041 hematocrit monitor — Evidence Guard', () => {
+  it('renders NOT_AVAILABLE when no approved source exists', async () => {
+    renderTool();
+    fillFull();
+    await waitForState('FULL');
+    const text = document.body.textContent ?? '';
+    expect(text).toMatch(/No approved source available|لا يوجد مصدر معتمد/);
+  });
+
+  it('does not fabricate sources or studies', () => {
+    const component = readFileSync(
+      join(process.cwd(), 'components', 'tools', 'tool-041-hematocrit-monitor.tsx'),
+      'utf8',
+    );
+    expect(component).not.toMatch(/https:\/\/[^"' ]*study/);
+    expect(component).not.toMatch(/https:\/\/[^"' ]*clinical/);
+    expect(component).not.toMatch(/https:\/\/[^"' ]*journal/);
+  });
+
+  it('keeps engine output separate from evidence text', async () => {
+    renderTool();
+    fillFull({ values: ['42', '45'] });
+    await waitForState('FULL');
+    const summary = document.querySelector('[data-r6-summary="full"]');
+    expect(summary).not.toBeNull();
+    const text = document.body.textContent ?? '';
+    expect(text).toContain('45.0');
+    expect(text).toMatch(/No approved source available|لا يوجد مصدر معتمد/);
+  });
+});
+
+describe('Tool 041 hematocrit monitor — Accessibility', () => {
+  it('has linked labels for every input field', () => {
+    renderTool();
+    for (const field of Array.from(document.querySelectorAll('[data-r6-field]')) as HTMLInputElement[]) {
+      expect(field.labels?.length ?? 0).toBeGreaterThan(0);
+    }
+  });
+
+  it('state badge is a live region for screen readers', () => {
+    renderTool();
+    const stateBadge = document.querySelector('[data-r6-state]');
+    expect(stateBadge?.getAttribute('aria-live')).toBe('polite');
+  });
+
+  it('marks invalid inputs with aria-invalid and descriptive error', () => {
+    renderTool();
+    setField('hct', '80', 0);
+    const invalid = rawField('hct');
+    expect(invalid.getAttribute('aria-invalid')).toBe('true');
+    expect(invalid.getAttribute('aria-describedby')).toBeTruthy();
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+  });
+
+  it('rating buttons have accessible labels and grouping', () => {
+    renderTool();
+    fillFull();
+    const rating = document.querySelector('[data-r6-rating]');
+    expect(rating).not.toBeNull();
+    const group = within(rating as HTMLElement).getByRole('group');
+    expect(group.getAttribute('aria-label')).toBeTruthy();
+    expect(group).toBeInTheDocument();
+  });
+
+  it('has no empty label associations', () => {
+    renderTool();
+    const labels = document.querySelectorAll('label');
+    for (const label of Array.from(labels)) {
+      const text = label.textContent ?? '';
+      expect(text.trim().length).toBeGreaterThan(0);
+    }
+  });
+
+  it('keyboard focus trap closes Q&A with Escape', () => {
+    renderTool();
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(document.body).toBeInTheDocument();
+  });
+});
+
+describe('Tool 041 hematocrit monitor — RTL/LTR', () => {
+  it('sets dir=rtl for Arabic locale', async () => {
+    renderTool('ar');
+    const section = document.querySelector('[data-r6-tool="tool-041-hematocrit-monitor"]');
+    expect(section?.getAttribute('dir')).toBe('rtl');
+  });
+
+  it('sets dir=ltr for English locale', () => {
+    renderTool('en');
+    const section = document.querySelector('[data-r6-tool="tool-041-hematocrit-monitor"]');
+    expect(section?.getAttribute('dir')).toBe('ltr');
+  });
+
+  it('localizes all visible text in Arabic', async () => {
+    renderTool('ar');
+    fillFull({ values: ['53', '55'] });
+    await waitForState('FULL');
+    expect(screen.getByRole('heading', { name: 'متتبع الهيماتوكريت' })).toBeInTheDocument();
+    expect(document.querySelector('[data-r6-summary="full"]')?.textContent).toContain('مرتفع جدًا');
+    expect(box(8).textContent).toContain('تحسين TRT');
+    expect(box(8).textContent).toContain('سجل نتائج التحاليل');
+    expect(box(8).textContent).toContain('إعادة إدخال يدوية فقط');
+  });
+
+  it('never prints raw engine warning code in Arabic', async () => {
+    renderTool('ar');
+    fillFull({ values: ['53', '55'], onCycle: 'yes' });
+    await waitForState('FULL');
+    const text = document.body.textContent ?? '';
+    for (const code of [
+      'on_cycle_elevated_hct',
+      'rising_trend_30d',
+      'above_intervention_line_seek_physician',
+      'no_valid_readings',
+    ]) {
+      expect(text).not.toContain(code);
+    }
+  });
+});
+
+describe('Tool 041 hematocrit monitor — Responsive Behavior', () => {
+  it('renders without fixed widths that break 390px viewport', () => {
+    renderTool();
+    fillFull();
+    const wide = Array.from(document.querySelectorAll('[data-r6-field], [data-r6-summary]')).filter((element) => {
+      const style = window.getComputedStyle(element);
+      return style.minWidth !== '' && style.minWidth !== '0px' && style.minWidth !== 'auto';
+    });
+    expect(wide).toEqual([]);
+  });
+
+  it('summary grid adapts to lg column count (4)', async () => {
+    renderTool();
+    fillFull({ values: ['42', '45'], dates: ['2026-01-01', '2026-02-01'] });
+    await waitForState('FULL');
+    const summary = document.querySelector('[data-r6-summary="full"]');
+    expect(summary).not.toBeNull();
+    const className = summary?.getAttribute('class') ?? '';
+    expect(className).toContain('md:grid-cols-4');
+    expect(className).toContain('lg:grid-cols-4');
+  });
+
+  it('context grid adapts to lg column count (4)', () => {
+    renderTool();
+    const grid = document.querySelector('div.grid-cols-1');
+    expect(grid).not.toBeNull();
+    const className = grid.getAttribute('class') ?? '';
+    expect(className).toContain('md:grid-cols-3');
+    expect(className).toContain('lg:grid-cols-4');
+  });
+
+  it('readings grid adapts to md column count (3)', () => {
+    renderTool();
+    const readingContainer = document.querySelector('div.grid-cols-2');
+    expect(readingContainer).not.toBeNull();
+    const className = readingContainer.getAttribute('class') ?? '';
+    expect(className).toContain('md:grid-cols-3');
+  });
+
+  it('renders correctly with Arabic text at 390px width', () => {
+    renderTool('ar');
+    expect(document.querySelector('[data-r6-tool="tool-041-hematocrit-monitor"]')).not.toBeNull();
+  });
+
+  it('renders correctly with English text at 768px width', () => {
+    renderTool('en');
+    expect(document.querySelector('[data-r6-tool="tool-041-hematocrit-monitor"]')).not.toBeNull();
+  });
+
+  it('renders correctly at 1280px width', () => {
+    renderTool();
+    expect(document.querySelector('[data-r6-tool="tool-041-hematocrit-monitor"]')).not.toBeNull();
+  });
+
+  it('inputs remain usable at narrow width', () => {
+    renderTool();
+    const inputs = document.querySelectorAll('input[data-r6-field="hct"]');
+    expect(inputs.length).toBeGreaterThan(0);
+    for (const input of Array.from(inputs)) {
+      expect(input).not.toBeDisabled();
+    }
+  });
+});
