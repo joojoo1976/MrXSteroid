@@ -45,6 +45,7 @@ import {
     type SupportedLang,
     type UnitSystemLite,
 } from './shared/lib/localeMap';
+import { findLegacyRedirect } from './shared/lib/legacyRedirects';
 
 /** D-02: the approved final fallback is English, not Arabic. */
 const DEFAULT_LANG: SupportedLang = 'en';
@@ -90,6 +91,31 @@ export function middleware(request: NextRequest) {
     if (explicitUnit) units = explicitUnit;            // user's manual choice
     else if (country) units = unitForCountry(country); // country-accurate
     else units = unitForLanguage(lang);                // language-derived fallback
+
+    // --- Permanent legacy redirects (including locale-prefixed paths) --------
+    // Next runs `redirects()` before middleware for unprefixed URLs, but an
+    // `/ar/macro` request reaches middleware first. Resolve the legacy source
+    // regardless of a `/ar` or `/en` prefix and issue the SAME permanent (308)
+    // redirect, preserving the locale prefix, so there is no legacy page left
+    // reachable under any locale and no redirect loop.
+    const unprefixedPath = pathLocale
+        ? '/' + segments.slice(2).join('/')
+        : pathname;
+    const legacy = findLegacyRedirect(unprefixedPath);
+    if (legacy) {
+        const destination = request.nextUrl.clone();
+        destination.pathname = pathLocale
+            ? `/${pathLocale}${legacy.destination}`
+            : legacy.destination;
+        destination.search = request.nextUrl.search;
+        const redirectResponse = NextResponse.redirect(destination, 308);
+        redirectResponse.cookies.set('mrx_locale', lang, {
+            path: '/',
+            maxAge: 60 * 60 * 24 * 365,
+            sameSite: 'lax',
+        });
+        return redirectResponse;
+    }
 
     // --- Build response (rewrite prefixed paths) -----------------------------
     const requestHeaders = new Headers(request.headers);
