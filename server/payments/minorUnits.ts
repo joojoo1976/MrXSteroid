@@ -301,7 +301,7 @@ export function reconcileLineTaxes(lines: ReconcilableTaxLine[]): {
     for (const group of groups.values()) {
         const groupCalc = computeTaxMinor(group.totalAmountMinor, group.rateBps, group.taxBasis);
         const lineSum = group.indices.reduce((sum, idx) => sum + results[idx].taxMinor, 0);
-        let gap = groupCalc.taxMinor - lineSum;
+        const gap = groupCalc.taxMinor - lineSum;
         totalGapDistributed += Math.abs(gap);
 
         if (gap !== 0) {

@@ -196,6 +196,131 @@ function getSupabaseAdmin(): SupabaseClient {
 
 const isUniqueViolation = (code?: string) => code === '23505';
 
+/** Provider merchant identifier derived purely from region + line kinds. */
+function expectedProviderMerchant(
+    region: MerchantRegion,
+    lines: CombinedOrderTotals['lines']
+): string {
+    if (region === 'EGYPT') return 'kashier_egypt';
+    const hasServices = lines.some((line) => isDirectServiceTier(line.tierId));
+    const hasProducts = lines.some((line) => !isDirectServiceTier(line.tierId));
+    if (hasServices && hasProducts) return 'multi_provider_consolidated';
+    return hasServices ? 'kashier_service_link' : 'fourthwall_storefront';
+}
+
+type ClientSafePaymentLeg = PaymentLeg & { isPayable?: boolean };
+
+/**
+ * Payment legs stored on the invoice carry every provider session URL. Only
+ * the currently payable leg may expose its URL; downstream legs stay hidden
+ * until the prior leg settles.
+ */
+function sanitizePaymentLegs(legs: PaymentLeg[], isMultiLeg: boolean): ClientSafePaymentLeg[] {
+    if (!isMultiLeg) {
+        return legs.map((leg) => ({ ...leg, isPayable: true }));
+    }
+    return legs.map((leg, index) => ({
+        ...leg,
+        isPayable: index === 0,
+        sessionUrl: index === 0 ? leg.sessionUrl : null,
+    }));
+}
+
+const CANONICAL_REPLAY_KEYS = [
+    'kind',
+    'tierId',
+    'quantity',
+    'unitAmount',
+    'amount',
+    'taxAmount',
+    'shippable',
+    'language',
+] as const;
+
+/** Stable string form of the priced line breakdown for replay comparison. */
+function canonicalLinesForCompare(lines: unknown): string {
+    if (!Array.isArray(lines)) return '';
+    return JSON.stringify(
+        lines.map((raw) => {
+            const line = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+            const normalized: Record<string, unknown> = {};
+            for (const key of CANONICAL_REPLAY_KEYS) {
+                if (key === 'taxAmount') normalized[key] = line[key] ?? 0;
+                else if (key === 'language') normalized[key] = line[key] ?? null;
+                else if (key === 'shippable') normalized[key] = line[key] === true;
+                else normalized[key] = line[key] ?? null;
+            }
+            return normalized;
+        })
+    );
+}
+
+const numericOr = (value: unknown, fallback: number): number =>
+    typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+
+/**
+ * A replay may only resume the SAME purchase. Anything else (different cart,
+ * customer, user, region, currency, total or merchant) is a conflict — reuse
+ * of an idempotency key must never leak or mutate another order's session.
+ */
+function assertReplayMatchesInvoice(
+    invoice: {
+        amount?: number | null;
+        currency?: string | null;
+        customer_email?: string | null;
+        user_id?: string | null;
+        region?: string | null;
+        payment_provider_merchant?: string | null;
+        metadata?: Record<string, unknown> | null;
+    },
+    expected: {
+        amount: number;
+        currency: string;
+        email: string;
+        userId: string | null;
+        region: string;
+        providerMerchant: string;
+        lines: CombinedOrderTotals['lines'];
+    }
+): void {
+    const metadata = (invoice.metadata || {}) as Record<string, unknown>;
+    const mismatches: string[] = [];
+
+    const storedAmount = Number(invoice.amount);
+    if (!Number.isFinite(storedAmount) || Math.abs(storedAmount - expected.amount) > 0.005) {
+        mismatches.push('amount');
+    }
+    if (String(invoice.currency || '').toUpperCase() !== expected.currency.toUpperCase()) {
+        mismatches.push('currency');
+    }
+    if (String(invoice.customer_email || '').trim().toLowerCase() !== expected.email.trim().toLowerCase()) {
+        mismatches.push('customer_email');
+    }
+    if (String(invoice.user_id || '') !== String(expected.userId || '')) {
+        mismatches.push('user_id');
+    }
+    if (String(invoice.region || '').toLowerCase() !== expected.region.toLowerCase()) {
+        mismatches.push('region');
+    }
+    if (
+        invoice.payment_provider_merchant &&
+        invoice.payment_provider_merchant !== expected.providerMerchant
+    ) {
+        mismatches.push('merchant');
+    }
+    const storedLines = canonicalLinesForCompare(metadata.lines);
+    if (!storedLines || storedLines !== canonicalLinesForCompare(expected.lines)) {
+        mismatches.push('lines');
+    }
+
+    if (mismatches.length > 0) {
+        throw new CheckoutConflictError(
+            `This idempotency key is already bound to a different order (${mismatches.join(', ')}). ` +
+            'Start a new checkout.'
+        );
+    }
+}
+
 /**
  * Rebuild the response for an order that already exists.
  *
@@ -215,6 +340,11 @@ async function buildIdempotentResult(
         currency?: string | null;
         kashier_session_id?: string | null;
         kashier_session_url?: string | null;
+        metadata?: Record<string, unknown> | null;
+        customer_email?: string | null;
+        user_id?: string | null;
+        region?: string | null;
+        payment_provider_merchant?: string | null;
     },
     context: {
         totals: CombinedOrderTotals;
@@ -224,8 +354,21 @@ async function buildIdempotentResult(
         environment: string;
         amount: number;
         currency: string;
+        email: string;
+        userId: string | null;
+        lines: CombinedOrderTotals['lines'];
     }
 ): Promise<CombinedCheckoutSessionResult | null> {
+    assertReplayMatchesInvoice(invoice, {
+        amount: context.amount,
+        currency: context.currency,
+        email: context.email,
+        userId: context.userId,
+        region: context.region,
+        providerMerchant: expectedProviderMerchant(context.region, context.lines),
+        lines: context.lines,
+    });
+
     if (!invoice.kashier_session_url) return null;
 
     const { data: order, error: orderError } = await supabase
@@ -239,26 +382,44 @@ async function buildIdempotentResult(
     }
     if (!order?.id) return null;
 
+    const metadata = (invoice.metadata || {}) as Record<string, unknown>;
+    const storedLines = Array.isArray(metadata.lines)
+        ? (metadata.lines as CombinedOrderTotals['lines'])
+        : context.totals.lines;
+    const isMultiLeg = metadata.is_multi_leg === true;
+    const storedLegs = Array.isArray(metadata.payment_legs)
+        ? (metadata.payment_legs as PaymentLeg[])
+        : undefined;
+
     return {
         invoiceId: invoice.id,
         orderId: order.id,
         orderRef: invoice.id,
         sessionId: invoice.kashier_session_id ?? null,
         sessionUrl: invoice.kashier_session_url,
-        amount: Number(invoice.amount ?? context.amount),
+        amount: Number(invoice.amount),
         currency: invoice.currency ?? context.currency,
         region: context.region,
         merchantId: context.merchantId,
         paymentMethods: context.paymentMethods,
         environment: context.environment,
-        lines: context.totals.lines,
-        subtotal: context.totals.subtotal,
-        shippingCost: context.totals.shippingCost,
-        discount: context.totals.discount,
-        tax: context.totals.tax,
-        shippingTaxAmount: context.totals.shippingTaxAmount,
-        taxPolicyVersion: context.totals.taxPolicyVersion,
+        lines: storedLines,
+        subtotal: numericOr(metadata.subtotal, context.totals.subtotal),
+        shippingCost: numericOr(metadata.shipping_cost, context.totals.shippingCost),
+        discount: numericOr(metadata.discount, context.totals.discount),
+        tax: numericOr(metadata.tax, context.totals.tax),
+        shippingTaxAmount: numericOr(metadata.shipping_tax_amount, context.totals.shippingTaxAmount),
+        taxPolicyVersion:
+            typeof metadata.tax_policy_version === 'string'
+                ? metadata.tax_policy_version
+                : context.totals.taxPolicyVersion,
         idempotent: true,
+        isMultiLeg,
+        paymentLegs: storedLegs ? sanitizePaymentLegs(storedLegs, isMultiLeg) : undefined,
+        resumeToken:
+            typeof metadata.guest_resume_token === 'string'
+                ? metadata.guest_resume_token
+                : undefined,
     };
 }
 
@@ -423,29 +584,12 @@ export async function createCombinedCheckoutSession(
     // ── 3. Idempotency: never mint a second payable session ──────────────────
     const { data: existing, error: lookupError } = await supabase
         .from('invoices')
-        .select('id, amount, currency, kashier_session_id, kashier_session_url, metadata')
+        .select('id, amount, currency, kashier_session_id, kashier_session_url, metadata, customer_email, user_id, region, payment_provider_merchant')
         .eq('idempotency_key', idempotencyKey)
         .maybeSingle();
 
     if (lookupError) {
         throw new Error(`[CombinedCheckout] Idempotency lookup failed: ${lookupError.message}`);
-    }
-
-    if (existing?.id) {
-        const replayed = await buildIdempotentResult(supabase, existing, {
-            totals,
-            region,
-            merchantId: merchant.merchantId,
-            paymentMethods: merchant.paymentMethods,
-            environment,
-            amount,
-            currency,
-        });
-        if (replayed) return replayed;
-
-        throw new CheckoutConflictError(
-            'A combined checkout for this idempotency key is already in progress. Retry shortly or start a new checkout.'
-        );
     }
 
     // The line breakdown travels with the invoice so the payable artifact is
@@ -458,7 +602,28 @@ export async function createCombinedCheckoutSession(
         amount: line.amount,
         taxAmount: line.taxAmount ?? 0,
         shippable: line.shippable,
+        language: line.language ?? null,
     }));
+
+    if (existing?.id) {
+        const replayed = await buildIdempotentResult(supabase, existing, {
+            totals,
+            region,
+            merchantId: merchant.merchantId,
+            paymentMethods: merchant.paymentMethods,
+            environment,
+            amount,
+            currency,
+            email: input.email,
+            userId: input.userId || null,
+            lines: totals.lines,
+        });
+        if (replayed) return replayed;
+
+        throw new CheckoutConflictError(
+            'A combined checkout for this idempotency key is already in progress. Retry shortly or start a new checkout.'
+        );
+    }
 
     // ── 3.5 Plan payment legs (Consolidated Internal Invoice Architecture) ──
     // Decomposes cart into independent provider legs tied to this purchase
@@ -543,7 +708,7 @@ export async function createCombinedCheckoutSession(
             if (isUniqueViolation(insertError?.code)) {
                 const { data: winner, error: winnerError } = await supabase
                     .from('invoices')
-                    .select('id, amount, currency, kashier_session_id, kashier_session_url')
+                    .select('id, amount, currency, kashier_session_id, kashier_session_url, metadata, customer_email, user_id, region, payment_provider_merchant')
                     .eq('idempotency_key', idempotencyKey)
                     .maybeSingle();
                 if (winnerError || !winner) {
@@ -557,6 +722,9 @@ export async function createCombinedCheckoutSession(
                     environment,
                     amount,
                     currency,
+                    email: input.email,
+                    userId: input.userId || null,
+                    lines: totals.lines,
                 });
                 if (replayed) return replayed;
                 throw new CheckoutConflictError(
@@ -661,6 +829,28 @@ export async function createCombinedCheckoutSession(
     let session: CombinedPaymentSessionResult;
     let finalLegs = boundLegs;
 
+    // A failed session mint must leave NO half-pending order: the invoice and
+    // intent are terminal `failed` (audit trail + idempotency lock), and the
+    // order is closed as failed instead of sitting in `pending` forever.
+    const failCombinedSession = async (error: unknown): Promise<void> => {
+        await markSessionCreationFailed(supabase, {
+            invoiceId,
+            intentId: intent.id,
+            intentMetadata: (intent.metadata || {}) as Record<string, unknown>,
+            error,
+        });
+        await Promise.all([
+            supabase
+                .from('invoices')
+                .update({ status: 'failed', updated_at: new Date().toISOString() })
+                .eq('id', invoiceId),
+            supabase
+                .from('orders')
+                .update({ status: 'failed', payment_status: 'failed' })
+                .eq('id', orderId),
+        ]);
+    };
+
     if (isMultiLegOrder) {
         // Multi-leg cart: create sessions for each independent provider leg
         const fourthwallAdapter = deps.fourthwallAdapter || new FourthwallCheckoutAdapter();
@@ -725,12 +915,7 @@ export async function createCombinedCheckoutSession(
                 leg.status = 'failed';
                 sessionLegs.push(leg);
                 console.error(`[CombinedCheckout] Leg ${leg.legIndex} (${leg.provider}) session failed:`, legErr);
-                await markSessionCreationFailed(supabase, {
-                    invoiceId,
-                    intentId: intent.id,
-                    intentMetadata: (intent.metadata || {}) as Record<string, unknown>,
-                    error: legErr,
-                });
+                await failCombinedSession(legErr);
                 throw legErr;
             }
         }
@@ -784,12 +969,7 @@ export async function createCombinedCheckoutSession(
                 finalLegs[0].providerReference = session.sessionId;
             }
         } catch (error) {
-            await markSessionCreationFailed(supabase, {
-                invoiceId,
-                intentId: intent.id,
-                intentMetadata: (intent.metadata || {}) as Record<string, unknown>,
-                error,
-            });
+            await failCombinedSession(error);
             throw error;
         }
     }
@@ -858,16 +1038,7 @@ export async function createCombinedCheckoutSession(
     // Store complete provider-session information on the server (persisted above).
     // Return only the currently payable leg's session URL to the client.
     // Set all downstream pending legs' sessionUrl values to null in the initial public response.
-    const clientSafeLegs = isMultiLegOrder
-        ? finalLegs.map((leg, idx) => ({
-            ...leg,
-            isPayable: idx === 0,
-            sessionUrl: idx === 0 ? leg.sessionUrl : null,
-        }))
-        : finalLegs.map((leg) => ({
-            ...leg,
-            isPayable: true,
-        }));
+    const clientSafeLegs = sanitizePaymentLegs(finalLegs, isMultiLegOrder);
 
     return {
         invoiceId,

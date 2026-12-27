@@ -45,8 +45,8 @@ interface UseCheckoutSubmitOptions {
  finalTotal: number;
  selectedShipping: ShippingProvider | undefined;
  discountAmount: number;
- lines?: CartLinePayload[];
- bookLanguage?: 'ar' | 'en';
+ lines: CartLinePayload[] | undefined;
+ bookLanguage: 'ar' | 'en' | undefined;
 }
 
 /**

@@ -248,7 +248,7 @@ function resolveWebhookUrl(region: MerchantRegion): string {
     const legacyPrefix = REGION_TO_LEGACY_PREFIX[region];
     const configured = process.env[`${legacyPrefix}_WEBHOOK_URL`]?.trim();
     if (configured) return configured;
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.mrxsteroid.com';
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://mrxsteroid.com';
     return `${siteUrl}/api/payments/webhook`;
 }
 

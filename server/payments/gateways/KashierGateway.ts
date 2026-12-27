@@ -231,7 +231,7 @@ export class KashierGateway implements IPaymentGateway {
         const host = this.getApiBaseUrl();
         const endpoint = `${host}/v3/payment/sessions`;
 
-        const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.mrxsteroid.com";
+        const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mrxsteroid.com";
         const returnUrl = params.merchantRedirect
             || `${siteUrl}/api/payments/callback?txn=${encodeURIComponent(params.orderRef)}`;
         const webhookUrl = params.serverWebhook || this.config.webhookUrl || `${siteUrl}/api/payments/webhook`;

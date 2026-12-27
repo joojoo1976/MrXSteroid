@@ -34,10 +34,12 @@ export class FourthwallCheckoutAdapter implements CombinedCheckoutGateway {
         }
 
         // A Fourthwall storefront cart charges the catalogue price of each
-        // variant; there is no field that subtracts a promo. Charging the full
-        // price against a discounted invoice is exactly the "invoice says 500,
-        // gateway collected more" defect — refuse instead of overcharging.
-        const declaredDiscount = Number((params.metadata as Record<string, unknown> | undefined)?.discount ?? 0);
+        // variant; there is no field that subtracts a promo and no field that
+        // adds international shipping. Charging the catalogue total against a
+        // discounted/shipping-inclusive invoice is exactly the "invoice says
+        // 500, gateway collected more" defect — refuse instead.
+        const metadata = (params.metadata || {}) as Record<string, unknown>;
+        const declaredDiscount = Number(metadata.discount ?? 0);
         if (Number.isFinite(declaredDiscount) && declaredDiscount > 0.011) {
             console.error(`[FourthwallCheckoutAdapter] ${JSON.stringify({
                 event: 'amount_mismatch',
@@ -48,6 +50,21 @@ export class FourthwallCheckoutAdapter implements CombinedCheckoutGateway {
             })}`);
             throw new CheckoutValidationError(
                 'This discount cannot be applied to international book orders. Remove the code and try again.'
+            );
+        }
+
+        const declaredShipping = Number(metadata.shippingCost ?? metadata.shipping_cost ?? 0);
+        if (Number.isFinite(declaredShipping) && declaredShipping > 0.011) {
+            console.error(`[FourthwallCheckoutAdapter] ${JSON.stringify({
+                event: 'amount_mismatch',
+                context: 'fourthwall_shipping_uncollectible',
+                shippingCost: declaredShipping,
+                invoiceAmount: params.amount,
+                currency: params.currency,
+            })}`);
+            throw new CheckoutValidationError(
+                '[FourthwallCheckoutAdapter] International shipping cannot be collected by a Fourthwall storefront cart. ' +
+                'Refusing to create a session whose payable amount does not match the invoice.'
             );
         }
 
@@ -69,6 +86,7 @@ export class FourthwallCheckoutAdapter implements CombinedCheckoutGateway {
 
         // 3. GAP-03: Real variant UUID resolution (Fail-closed on placeholder / missing)
         const items: Array<{ variantId: string; quantity: number }> = [];
+        let cartTotal = 0;
         for (const line of lines) {
             const mapping = this.gateway.resolveProductMapping(line.tierId);
             if (!mapping || !mapping.fourthwallProductId) {
@@ -82,11 +100,38 @@ export class FourthwallCheckoutAdapter implements CombinedCheckoutGateway {
                     `[FourthwallCheckoutAdapter] Line price does not match the canonical USD price for tier "${line.tierId}".`
                 );
             }
+            const quantity = line.quantity || 1;
             const variantId = await this.gateway.resolveVerifiedVariantId(mapping.fourthwallProductId, unitPrice);
-            items.push({ variantId, quantity: line.quantity || 1 });
+            items.push({ variantId, quantity });
+            cartTotal += unitPrice * quantity;
         }
 
-        // 4. Create multi-item Storefront cart
+        // 4. Parity: the storefront cart will charge exactly Σ(unitPrice × qty).
+        //    Any difference from the payable amount (e.g. shipping or a discount
+        //    folded into the leg amount) must fail closed BEFORE creating a cart.
+        cartTotal = Math.round(cartTotal * 100) / 100;
+        if (!Number.isFinite(params.amount) || Math.abs(cartTotal - params.amount) > 0.011) {
+            console.error(`[FourthwallCheckoutAdapter] ${JSON.stringify({
+                event: 'amount_mismatch',
+                context: 'fourthwall_cart_total_mismatch',
+                cartTotal,
+                invoiceAmount: params.amount,
+                currency: params.currency,
+                lines: lines.map((line) => ({
+                    tierId: line.tierId,
+                    quantity: line.quantity,
+                    unitAmount: line.unitAmount,
+                    amount: line.amount,
+                    shippable: line.shippable,
+                })),
+            })}`);
+            throw new CheckoutValidationError(
+                `[FourthwallCheckoutAdapter] Cart total (${cartTotal.toFixed(2)} USD) does not match the payable amount ` +
+                `(${Number(params.amount).toFixed(2)} USD). Shipping/discount adjustments cannot be collected by Fourthwall.`
+            );
+        }
+
+        // 5. Create multi-item Storefront cart
         const { cartId, checkoutUrl } = await this.gateway.createMultiItemStorefrontCart({
             items,
             customerEmail: params.customerEmail,

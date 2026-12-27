@@ -163,7 +163,10 @@ export function computeCombinedOrder(
         // `PricingConfig.services.consultation` — the same canonical entry the
         // quote path uses — and never from a neighbouring book tier.
         const quantity = normalizeQuantity(line.quantity);
-        const shippable = line.kind === 'consultation' ? false : isShippableTier(line.tierId);
+        // Only a product line can be physical. Add-ons (1-on-1 coaching) and
+        // consultations are services; stamping `coaching_plus` as shippable
+        // would add 199 EGP shipping (and require an address) on a digital cart.
+        const shippable = line.kind === 'product' ? isShippableTier(line.tierId) : false;
 
         let amount: number;
         if (line.kind === 'consultation') {
@@ -196,6 +199,14 @@ export function computeCombinedOrder(
         } else {
             // Canonical, server-side product pricing. Shipping and discount are
             // excluded here because they belong to the order, not to any line.
+            const baseTierId = line.tierId.endsWith('_plus')
+                ? line.tierId.slice(0, -'_plus'.length)
+                : line.tierId;
+            if (!cfg.tiers[baseTierId as TierId]) {
+                throw new CombinedOrderValidationError(
+                    `Unknown product tier "${line.tierId}".`
+                );
+            }
             amount = computeAmount(cfg, {
                 tierId: line.tierId as TierId,
                 currency: input.currency,

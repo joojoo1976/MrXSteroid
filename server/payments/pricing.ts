@@ -7,6 +7,8 @@
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 
+import { verifyIqCode } from '../../shared/lib/iqCode';
+
 // ═══════════════════════════════════════════════════════════════════════════
 //                              DEFAULTS
 // ═══════════════════════════════════════════════════════════════════════════
@@ -612,13 +614,12 @@ export function computePromoDiscount(
     if (normalized === 'STEROIDIQ') {
         return 1; // fixed $1 off (mirrors the storefront exactly, independent of currency)
     }
-    if (/^IQ1P-[A-Z0-9]{4}$/.test(normalized)) {
-        return round2(base * 0.01);
-    }
-    if (/^IQ05-[A-Z0-9]{4}$/.test(normalized)) {
-        return round2(base * 0.005);
-    }
-    return 0;
+    // Daily Steroid IQ codes are only honoured when the server can verify they
+    // were actually issued for the current/previous business day. A guessed
+    // pattern (e.g. IQ1P-ABCD) must never receive a discount.
+    const iq = verifyIqCode(normalized);
+    if (!iq.valid) return 0;
+    return round2(base * (iq.pct / 100));
 }
 
 /**
@@ -638,9 +639,19 @@ export function computeAmount(cfg: PricingConfig, input: ComputeAmountInput): nu
         baseTierId = baseTierId.replace('_plus', '') as string;
     }
 
-    const baseTierKey = (cfg.tiers[baseTierId as TierId] ? baseTierId : 'bundle') as TierId;
-    const tier = cfg.tiers[baseTierKey];
-    const baseUnit = tier[cur] || 0;
+    const tierKey = baseTierId as TierId;
+    const tier = cfg.tiers[tierKey];
+    if (!tier) {
+        throw new Error(
+            `[Pricing] Unknown tier "${input.tierId}". Refusing to fall back to another product's price.`
+        );
+    }
+    const baseUnit = tier[cur];
+    if (typeof baseUnit !== 'number' || !Number.isFinite(baseUnit)) {
+        throw new Error(
+            `[Pricing] No ${cur.toUpperCase()} price configured for tier "${input.tierId}".`
+        );
+    }
 
     const addon = cfg.addons[addonTierId]?.[cur] || 0;
     const quantity = Math.max(1, Math.floor(input.quantity || 1));

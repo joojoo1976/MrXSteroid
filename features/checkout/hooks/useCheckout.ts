@@ -342,6 +342,7 @@ export const useCheckout = (options: useCheckoutOptions) => {
  finalTotal,
  selectedShipping,
  discountAmount,
+ lines, bookLanguage,
  });
 
     return {
