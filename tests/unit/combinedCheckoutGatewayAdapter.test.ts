@@ -210,6 +210,44 @@ describe('FourthwallCheckoutAdapter — GAP-01, GAP-02, GAP-03', () => {
         );
         expect(result.status).toBe('ACTIVE');
     });
+
+    it('fails closed when the payable amount does not equal the cart total (shipping/discount folded into the leg)', async () => {
+        const fetchMock = vi.fn().mockImplementation(async (url: string) => {
+            if (String(url).includes('/products/93c56112-fb8e-41bd-b5f0-fa63ba276c8d')) {
+                return { ok: true, json: async () => ({ variants: [{ id: '57d6d1bc-4f39-4410-afa8-78ac62bf8541', unitPrice: { value: 49.99, currency: 'USD' } }] }) };
+            }
+            if (String(url).includes('/products/884e3b03-d051-4b2f-9152-8d6c8d2bb8cf')) {
+                return { ok: true, json: async () => ({ variants: [{ id: '7c9ae139-b68b-4b5b-8532-7bace82b5d6f', unitPrice: { value: 72, currency: 'USD' } }] }) };
+            }
+            return { ok: true, status: 200, json: async () => ({ id: 'cart_multi_item_999' }) };
+        });
+        vi.stubGlobal('fetch', fetchMock);
+
+        const adapter = new FourthwallCheckoutAdapter();
+
+        // Shipping folded into the leg amount: the cart charges 121.99, not 166.99.
+        await expect(adapter.createPaymentSession({
+            ...baseParams,
+            amount: 121.99 + 45,
+            metadata: { shippingCost: 45 },
+        })).rejects.toThrow(CheckoutValidationError);
+
+        // Shipping not declared in metadata but baked into amount.
+        await expect(adapter.createPaymentSession({
+            ...baseParams,
+            amount: 121.99 + 45,
+        })).rejects.toThrow(/does not match the payable amount/i);
+
+        // Undisclosed discount (amount lower than cart total).
+        await expect(adapter.createPaymentSession({
+            ...baseParams,
+            amount: 121.99 - 5,
+        })).rejects.toThrow(CheckoutValidationError);
+
+        // None of these may create a Fourthwall cart.
+        expect(fetchMock).toHaveBeenCalledTimes(4);
+        expect(fetchMock.mock.calls.every(([url]) => String(url).includes('/products/'))).toBe(true);
+    });
 });
 
 describe('KashierServiceLinkAdapter — VIP Coaching & Consultation Live Links', () => {

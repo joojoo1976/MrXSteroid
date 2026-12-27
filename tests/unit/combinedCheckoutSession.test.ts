@@ -8,12 +8,13 @@
  * Canonical EGP prices: digital 499 · bundle 749 · coaching 849 · shipping 199 ·
  * coaching add-on 9,999.
  */
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
     createCombinedCheckoutSession,
     type CombinedCheckoutDeps,
     type CombinedCheckoutGateway,
 } from '../../server/payments/checkout/combinedCheckoutSessionService';
+import { KashierGateway } from '../../server/payments/gateways/KashierGateway';
 import { CheckoutValidationError, CheckoutConflictError } from '../../server/payments/checkout/checkoutSessionService';
 
 type Row = Record<string, any>;
@@ -55,7 +56,11 @@ function createFakeSupabase(seed: { invoices?: Row[]; existingSession?: boolean 
                 rows.push(row);
                 return { data: row, error: null };
             }
-            const matched = rows.filter(r => Object.entries(state.filters).every(([k, v]) => r[k] === v));
+            const matched = rows.filter(r => Object.entries(state.filters).every(([k, v]) =>
+                v && typeof v === 'object' && Array.isArray((v as any).__in)
+                    ? (v as any).__in.includes(r[k])
+                    : r[k] === v
+            ));
             if (state.mode === 'update') {
                 matched.forEach(r => Object.assign(r, state.payload));
                 return { data: null, error: null };
@@ -75,6 +80,7 @@ function createFakeSupabase(seed: { invoices?: Row[]; existingSession?: boolean 
             update(payload: Row) { state.mode = 'update'; state.payload = payload; return builder; },
             delete() { state.mode = 'delete'; return builder; },
             eq(col: string, val: any) { state.filters[col] = val; return builder; },
+            in(col: string, vals: any[]) { state.filters[col] = { __in: vals }; return builder; },
             order(col: string, opts?: { ascending?: boolean }) {
                 state.orderCol = col;
                 state.ascending = opts?.ascending !== false;
@@ -295,6 +301,96 @@ describe('createCombinedCheckoutSession — one artifact per combined purchase',
         expect(supabase._db.invoices[0].discount_amount).toBe(1);
         expect(gateway.calls[0].amount).toBe(res.amount);
     });
+
+    it('Egypt 3-line cart (digital + coaching_plus + consultation) mints ONE 10797.00 EGP Kashier session', async () => {
+        const supabase = createFakeSupabase();
+        const kashierRequests: Array<{ url: string; init: RequestInit }> = [];
+        const fetchMock = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+            kashierRequests.push({ url: String(url), init: init || {} });
+            return new Response(
+                JSON.stringify({
+                    sessionUrl: 'https://test-api.kashier.io/checkout/sess-3line',
+                    sessionId: 'sess-3line',
+                    status: 'ACTIVE',
+                }),
+                { status: 200, headers: { 'content-type': 'application/json' } }
+            );
+        });
+        vi.stubGlobal('fetch', fetchMock);
+
+        try {
+            const input = {
+                ...baseInput(),
+                lines: [
+                    { kind: 'product' as const, tierId: 'digital' as const, language: 'ar' as const },
+                    { kind: 'addon' as const, tierId: 'coaching_plus' as const },
+                    { kind: 'consultation' as const, tierId: 'consultation' as const },
+                ],
+                idempotencyKey: 'k-combined-10797',
+            };
+            const options: CombinedCheckoutDeps = {
+                supabase,
+                gatewayFactory: () => new KashierGateway('egypt'),
+                pricingRows: async () => [] as any[],
+            };
+
+            const res = await createCombinedCheckoutSession(input, options);
+
+            expect(res.amount).toBe(10797);
+            expect(res.currency).toBe('EGP');
+            expect(res.region).toBe('EGYPT');
+            expect(res.isMultiLeg).toBe(false);
+            expect(res.sessionUrl).toBe('https://test-api.kashier.io/checkout/sess-3line');
+            expect(res.lines.map((line) => line.tierId)).toEqual(['digital', 'coaching_plus', 'consultation']);
+
+            // The real KashierGateway request body carries the combined total as a 2dp string.
+            expect(kashierRequests).toHaveLength(1);
+            expect(kashierRequests[0].url).toBe('https://test-api.kashier.io/v3/payment/sessions');
+            const kashierBody = JSON.parse(String(kashierRequests[0].init.body));
+            expect(kashierBody.amount).toBe('10797.00');
+            expect(kashierBody.currency).toBe('EGP');
+            expect(kashierBody.order).toBe(res.invoiceId);
+            expect(kashierBody.merchantId).toBe('MID-TEST-EG');
+
+            // Created order/invoice/intent records carry the whole cart total and breakdown.
+            const invoice = supabase._db.invoices[0];
+            const order = supabase._db.orders[0];
+            const intent = supabase._db.payment_intents[0];
+            expect(supabase._db.invoices).toHaveLength(1);
+            expect(supabase._db.orders).toHaveLength(1);
+            expect(supabase._db.payment_intents).toHaveLength(1);
+            expect(invoice.amount).toBe(10797);
+            expect(invoice.currency).toBe('EGP');
+            expect(invoice.metadata.order_kind).toBe('combined');
+            expect(invoice.metadata.lines.map((line: Row) => line.tierId)).toEqual([
+                'digital',
+                'coaching_plus',
+                'consultation',
+            ]);
+            expect(invoice.metadata.lines.map((line: Row) => line.amount)).toEqual([499, 9999, 299]);
+            expect(order.amount).toBe(10797);
+            expect(order.invoice_id).toBe(invoice.id);
+            expect(order.items).toHaveLength(3);
+            expect(intent.amount_minor).toBe(1079700);
+
+            // Replaying the same idempotency key returns the same session and mints nothing new.
+            const replay = await createCombinedCheckoutSession(input, options);
+            expect(replay.idempotent).toBe(true);
+            expect(replay.sessionUrl).toBe(res.sessionUrl);
+            expect(replay.amount).toBe(10797);
+            expect(replay.subtotal).toBe(10797);
+            expect(replay.shippingCost).toBe(0);
+            expect(replay.discount).toBe(0);
+            expect(replay.tax).toBe(res.tax);
+            expect(replay.taxPolicyVersion).toBe(res.taxPolicyVersion);
+            expect(replay.resumeToken).toBe(res.resumeToken);
+            expect(kashierRequests).toHaveLength(1);
+            expect(supabase._db.invoices).toHaveLength(1);
+            expect(supabase._db.orders).toHaveLength(1);
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
 });
 
 describe('createCombinedCheckoutSession — authority and safety', () => {
@@ -417,6 +513,84 @@ describe('createCombinedCheckoutSession — authority and safety', () => {
         expect(gateway.calls).toHaveLength(1);
     });
 
+    it('refuses to reuse an idempotency key for a different cart or total', async () => {
+        const { supabase, gateway, options } = deps();
+        const firstInput = {
+            ...baseInput(),
+            lines: [
+                { kind: 'product' as const, tierId: 'bundle' as const },
+                { kind: 'addon' as const, tierId: 'bundle_plus' as const },
+            ],
+            shippingAddress: { address: '1 Street', city: 'Cairo' },
+            idempotencyKey: 'k-replay-scope',
+        };
+        const first = await createCombinedCheckoutSession(firstInput, options);
+
+        await expect(createCombinedCheckoutSession({
+            ...firstInput,
+            lines: [{ kind: 'product', tierId: 'digital' }],
+        }, options)).rejects.toThrow(CheckoutConflictError);
+
+        expect(gateway.calls).toHaveLength(1);
+        expect(supabase._db.invoices).toHaveLength(1);
+        expect(supabase._db.invoices[0].amount).toBe(first.amount);
+    });
+
+    it('refuses to replay an idempotency key for a different customer', async () => {
+        const { supabase, gateway, options } = deps();
+        const firstInput = {
+            ...baseInput(),
+            lines: [{ kind: 'product' as const, tierId: 'bundle' as const }],
+            shippingAddress: { address: '1 Street', city: 'Cairo' },
+            idempotencyKey: 'k-replay-email',
+        };
+        await createCombinedCheckoutSession(firstInput, options);
+
+        await expect(createCombinedCheckoutSession({
+            ...firstInput,
+            email: 'someone-else@example.com',
+        }, options)).rejects.toThrow(CheckoutConflictError);
+
+        expect(gateway.calls).toHaveLength(1);
+        expect(supabase._db.invoices).toHaveLength(1);
+    });
+
+    it('closes invoice/order/intent as failed when session creation fails (no pending orphans)', async () => {
+        const supabase = createFakeSupabase();
+        const gateway = createFakeGateway();
+        (gateway as any).createPaymentSession = async (params: any) => {
+            gateway.calls.push(params);
+            throw new Error('kashier upstream unavailable');
+        };
+        const options: CombinedCheckoutDeps = {
+            supabase,
+            gatewayFactory: () => gateway,
+            pricingRows: async () => [] as any[],
+        };
+        const input = {
+            ...baseInput(),
+            lines: [{ kind: 'product' as const, tierId: 'bundle' as const }],
+            shippingAddress: { address: '1 Street', city: 'Cairo' },
+            idempotencyKey: 'k-session-fail',
+        };
+
+        await expect(createCombinedCheckoutSession(input, options)).rejects.toThrow('kashier upstream unavailable');
+
+        const invoice = supabase._db.invoices[0];
+        const order = supabase._db.orders[0];
+        const intent = supabase._db.payment_intents[0];
+        expect(invoice.status).toBe('failed');
+        expect(invoice.payment_status).toBe('failed');
+        expect(invoice.kashier_session_url).toBeUndefined();
+        expect(order.status).toBe('failed');
+        expect(order.payment_status).toBe('failed');
+        expect(intent.status).toBe('failed');
+
+        // Same key must never mint another session after the failed attempt.
+        await expect(createCombinedCheckoutSession(input, options)).rejects.toThrow(CheckoutConflictError);
+        expect(gateway.calls).toHaveLength(1);
+    });
+
     it('refuses to mint a second session when an invoice exists without one', async () => {
         const supabase = createFakeSupabase({
             invoices: [{
@@ -443,5 +617,89 @@ describe('createCombinedCheckoutSession — authority and safety', () => {
         }, options)).rejects.toThrow(CheckoutConflictError);
 
         expect(gateway.calls).toHaveLength(0);
+    });
+});
+
+describe('createCombinedCheckoutSession — GLOBAL multi-leg replay', () => {
+    const originalEnv = { ...process.env };
+
+    beforeEach(() => {
+        process.env.KASHIER_MODE = 'test';
+        process.env.KASHIER_GLOBAL_MERCHANT_ID = 'MID-TEST-GLOBAL';
+        process.env.KASHIER_GLOBAL_PAYMENT_API_KEY = 'global-api-key';
+        process.env.KASHIER_GLOBAL_SECRET_KEY = 'global-secret-key';
+    });
+    afterEach(() => { process.env = { ...originalEnv }; });
+
+    it('replays stored totals and sanitized legs without minting new provider sessions', async () => {
+        const supabase = createFakeSupabase();
+        const fourthwallCalls: any[] = [];
+        const kashierCalls: any[] = [];
+        const fourthwallAdapter = {
+            createPaymentSession: async (params: any) => {
+                fourthwallCalls.push(params);
+                return {
+                    sessionId: 'fw-sess-1',
+                    sessionUrl: 'https://fourthwall.example/leg-1',
+                    amount: params.amount,
+                    currency: 'USD',
+                    status: 'ACTIVE',
+                };
+            },
+        };
+        const kashierServiceAdapter = {
+            createPaymentSession: async (params: any) => {
+                kashierCalls.push(params);
+                return {
+                    sessionId: 'k-service-2',
+                    sessionUrl: 'https://kashier.example/leg-2',
+                    amount: params.amount,
+                    currency: 'USD',
+                    status: 'ACTIVE',
+                };
+            },
+        };
+        const options: CombinedCheckoutDeps = {
+            supabase,
+            fourthwallAdapter,
+            kashierServiceAdapter,
+            pricingRows: async () => [] as any[],
+        };
+        const input = {
+            email: 'buyer@example.com',
+            fullName: 'Global Buyer',
+            country: 'US',
+            lines: [
+                { kind: 'product' as const, tierId: 'digital' as const },
+                { kind: 'consultation' as const, tierId: 'consultation' as const },
+            ],
+            idempotencyKey: 'k-global-multileg',
+        };
+
+        const first = await createCombinedCheckoutSession(input, options);
+        expect(first.isMultiLeg).toBe(true);
+        expect(first.amount).toBe(79.99);
+        expect(first.paymentLegs).toHaveLength(2);
+        expect(first.paymentLegs![0].isPayable).toBe(true);
+        expect(first.paymentLegs![0].sessionUrl).toBe('https://fourthwall.example/leg-1');
+        expect(first.paymentLegs![1].isPayable).toBe(false);
+        expect(first.paymentLegs![1].sessionUrl).toBeNull();
+        expect(fourthwallCalls).toHaveLength(1);
+        expect(kashierCalls).toHaveLength(1);
+
+        const replay = await createCombinedCheckoutSession(input, options);
+        expect(replay.idempotent).toBe(true);
+        expect(replay.amount).toBe(79.99);
+        expect(replay.subtotal).toBe(79.99);
+        expect(replay.shippingCost).toBe(0);
+        expect(replay.tax).toBe(0);
+        expect(replay.resumeToken).toBe(first.resumeToken);
+        expect(replay.paymentLegs).toHaveLength(2);
+        expect(replay.paymentLegs![0].isPayable).toBe(true);
+        expect(replay.paymentLegs![0].sessionUrl).toBe('https://fourthwall.example/leg-1');
+        expect(replay.paymentLegs![1].isPayable).toBe(false);
+        expect(replay.paymentLegs![1].sessionUrl).toBeNull();
+        expect(fourthwallCalls).toHaveLength(1);
+        expect(kashierCalls).toHaveLength(1);
     });
 });

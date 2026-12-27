@@ -92,7 +92,7 @@ describe('IQ code issuance', () => {
 
 describe('the pricing engine charges the code the challenge shows', () => {
     it('today\'s challenge code produces a real discount', () => {
-        expect(computePromoDiscount(todayIqCode(noon).code, 1000, 'EGP')).toBe(10);
+        expect(computePromoDiscount(todayIqCode().code, 1000, 'EGP')).toBe(10);
     });
 
     it('the legacy code shown to winners is no longer a dead string', () => {

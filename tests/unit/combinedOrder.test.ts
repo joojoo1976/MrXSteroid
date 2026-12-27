@@ -91,6 +91,19 @@ describe('computeCombinedOrder — product + add-on', () => {
         expect(r.total).toBe(DIGITAL + ADDON);
     });
 
+    it('never charges shipping for an add-on (coaching_plus) on a digital cart', () => {
+        const r = egp([
+            { kind: 'product', tierId: 'digital' },
+            { kind: 'addon', tierId: 'coaching_plus' },
+            { kind: 'consultation', tierId: 'consultation' },
+        ]);
+        expect(r.lines.map((line) => line.shippable)).toEqual([false, false, false]);
+        expect(r.requiresShipping).toBe(false);
+        expect(r.shippingCost).toBe(0);
+        expect(r.subtotal).toBe(DIGITAL + ADDON + 299);
+        expect(r.total).toBe(10797);
+    });
+
     it('charges the add-on once, not per unit, for a physical base', () => {
         const r = egp([{ kind: 'product', tierId: 'bundle_plus', quantity: 2 }]);
         // base 749 × 2 + add-on 9,999 charged once
@@ -265,6 +278,10 @@ describe('computeCombinedOrder — structural validation', () => {
 
     it('rejects a line with no tierId', () => {
         expect(() => egp([{ kind: 'product', tierId: '' as never }])).toThrow(CombinedOrderValidationError);
+    });
+
+    it('rejects an unknown product tier instead of pricing it as a bundle', () => {
+        expect(() => egp([{ kind: 'product', tierId: 'ghost-book' as never }])).toThrow(CombinedOrderValidationError);
     });
 
     it('rejects an unknown line kind', () => {
