@@ -211,7 +211,20 @@ export async function POST(req: Request) {
 
         const supabase = getSupabaseAdmin();
         const provider = gatewayName.toLowerCase();
-        const providerEventId = verification.externalReferenceId || invoiceId;
+        const payloadHash = rawBody.length > 0
+            ? crypto.createHash('sha256').update(rawBody).digest('hex')
+            : null;
+        const providerEventId = verification.externalReferenceId
+            || (payloadHash ? `fallback:${payloadHash}` : (invoiceId ? `invoice:${invoiceId}` : ''));
+        if (!verification.externalReferenceId) {
+            console.warn(JSON.stringify({
+                event: 'callback_missing_provider_event_id',
+                provider,
+                invoiceId: invoiceId || null,
+                hasPayloadHash: Boolean(payloadHash),
+                fallbackProviderEventId: providerEventId || null,
+            }));
+        }
         let parsedRawPayload: Record<string, unknown> = {};
         try {
             parsedRawPayload = rawBody.length > 0 ? JSON.parse(rawBody) : {};
@@ -236,9 +249,7 @@ export async function POST(req: Request) {
                 provider_operation: verification.providerOperation || 'pay',
                 invoice_id: invoiceId,
                 event_type: verification.detailedStatus || verification.status || 'unknown',
-                payload_hash: rawBody.length > 0
-                    ? crypto.createHash('sha256').update(rawBody).digest('hex')
-                    : null,
+                payload_hash: payloadHash,
                 status: 'pending',
                 processing_status: 'pending',
                 raw_payload: parsedRawPayload,

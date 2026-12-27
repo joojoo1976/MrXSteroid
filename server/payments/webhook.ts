@@ -287,10 +287,20 @@ async function processWebhook(
 
         // â”€â”€â”€ DB-LEVEL WEBHOOK DEDUPLICATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         // Build a stable provider_event_id: for Kashier = transactionId, else externalReferenceId
-        const providerEventId = verification.externalReferenceId || invoiceId || '';
         const payloadHash = rawBody.length > 0
             ? crypto.createHash('sha256').update(rawBody).digest('hex')
             : null;
+        const providerEventId = verification.externalReferenceId
+            || (payloadHash ? `fallback:${payloadHash}` : (invoiceId ? `invoice:${invoiceId}` : ''));
+        if (!verification.externalReferenceId) {
+            console.warn(JSON.stringify({
+                event: 'webhook_missing_provider_event_id',
+                provider: gatewayName.toLowerCase(),
+                invoiceId: invoiceId || null,
+                hasPayloadHash: Boolean(payloadHash),
+                fallbackProviderEventId: providerEventId || null,
+            }));
+        }
 
         if (providerEventId) {
             const { error: dedupError } = await supabase
@@ -514,7 +524,16 @@ async function processWebhook(
         return respond(200, { status: 'ok' });
     } catch (err: unknown) {
         const errorMessage = err instanceof Error ? err.message : 'Unknown error';
-        console.error('âŒ [Webhook] Error:', errorMessage);
+        const errorStack = err instanceof Error ? err.stack : undefined;
+        console.error(JSON.stringify({
+            event: 'webhook_internal_error_acknowledged',
+            level: 'error',
+            provider: 'unknown',
+            message: errorMessage,
+            stack: errorStack,
+            // 200 is returned to prevent gateway retry storms; event may need reconciliation.
+            httpResponse: 200,
+        }));
         // Return 200 to prevent gateway retries on server errors
         return respond(200, { error: 'Internal Error', message: errorMessage });
     }
