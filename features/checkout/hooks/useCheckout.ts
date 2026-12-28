@@ -316,6 +316,7 @@ export const useCheckout = (options: useCheckoutOptions) => {
     const formattedTotal = formatAmount(finalTotal);
 
  const onSubmit = useCheckoutSubmit({
+ lines,
  currentSelectionSignature,
  submissionCount,
  setSubmissionCount,
