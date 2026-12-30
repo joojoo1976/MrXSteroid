@@ -28,6 +28,7 @@ import { FourthwallCheckoutAdapter } from '../gateways/FourthwallCheckoutAdapter
 import { KashierServiceLinkAdapter } from '../gateways/KashierServiceLinkAdapter';
 import {
     assertRegionCredentials,
+    getMerchantConfig,
     resolveRegion,
     type MerchantRegion,
     type PaymentMethodId,
@@ -506,8 +507,12 @@ export async function createCombinedCheckoutSession(
 
     // ── 1. Server-side region / merchant / currency resolution (never client) ──
     const region = resolveRegion({ country: input.country });
-    const merchant = assertRegionCredentials(region);
-    const currency = merchant.currency;
+    // GLOBAL collects through Fourthwall (books) or fixed Kashier payment links
+    // (services) and never opens a Kashier merchant session, so the GLOBAL
+    // merchant keys must not gate it. A non-throwing read keeps the fail-closed
+    // guarantee where the keys are actually used (EGYPT session creation).
+    const merchant = region === 'EGYPT' ? assertRegionCredentials(region) : getMerchantConfig('GLOBAL');
+    const currency = region === 'EGYPT' ? merchant.currency : 'USD';
     const environment = merchant.mode;
 
     if (!input.email || !/^\S+@\S+\.\S+$/.test(input.email)) {
