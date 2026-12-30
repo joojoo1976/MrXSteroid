@@ -169,18 +169,27 @@ export default function Tool043Genius({
         </p>
       ),
     },
-    // 7. Warnings & Safety
+    // 7. Warnings & Safety — ENGINE-DRIVEN
     {
       n: 7,
       id: 'warnings-safety',
       titleKey: isAr ? 'التحذيرات وموانع الاستعمال' : 'Warnings & Clinical Safety',
-      source: result && result.warnings.length > 0 ? 'engine' : 'static',
-      content: result && result.warnings.length > 0 ? (
-        <ul className="text-xs space-y-1 text-amber-400 list-disc list-inside">
-          {result.warnings.map((w, idx) => <li key={idx}>{w}</li>)}
-        </ul>
+      source: result ? 'engine' : 'not_available',
+      content: result ? (
+        <div className="text-xs space-y-1">
+          {result.warnings.length > 0 ? (
+            <ul className="text-amber-400 list-disc list-inside space-y-1">
+              {result.warnings.map((w, idx) => <li key={idx}>{w}</li>)}
+            </ul>
+          ) : (
+            <p className="text-lime-400">{isAr ? 'لا توجد تحذيرات نشطة' : 'No active warnings'}</p>
+          )}
+          {result.band === 'very-high' && (
+            <p className="text-red-300 font-bold">{isAr ? 'تحذير: مستوى برولاكتين شديد!' : 'CRITICAL: Very-high prolactin!'}</p>
+          )}
+        </div>
       ) : (
-        <p className="text-xs text-lime-400">No active high-risk flags.</p>
+        <p className="text-xs text-zinc-500">{isAr ? 'بانتظار المدخلات...' : 'Awaiting inputs...'}</p>
       ),
     },
     // 8. Cross-Tool Links
