@@ -10,13 +10,19 @@
 
 | الحقل | القيمة |
 |---|---|
-| الرقم | — (لا أداة جارية) |
-| الاسم | — |
-| slug | — |
-| المسار | — |
-| الفرع / HEAD | — |
-| بدأ في | — |
-| سجل الإغلاق | — |
+| الرقم | **043** |
+| الاسم | **Prolactin Management Pro** |
+| slug | tool-043-prolactin-management |
+| المسار | /smarttools/hormonal-health/tool-043-prolactin-management |
+| الفرع / HEAD | feature/tool-043-p2-implementation @ 9ee85ea4 |
+| بدأ في | 2026-12-30 |
+| سجل الإغلاق | docs/MRX Genius Cloud Unified R6.1/ONE-TOOL-CLOSURE/TOOL-043/ |
+
+## 1.2 حالة إغلاق Tool 043
+
+**الحالة:** مغلقة — OWNER_REVIEW (انتظار مراجعة المالك)  
+**تاريخ الإغلاق:** 2026-12-31  
+**ملاحظة:** المعاينة محجوبة بسبب مشكلة بنية تحتية في Vercel (مشكلة "Resource provisioning failed"، وليس جودة الكود)
 
 ## 2. الأداة التالية
 
