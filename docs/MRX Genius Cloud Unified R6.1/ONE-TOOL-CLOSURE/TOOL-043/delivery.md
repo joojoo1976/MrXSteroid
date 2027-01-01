@@ -1,16 +1,19 @@
 # TOOL-043 — Prolactin Management Pro
-**الرابط:** https://mrxsteroid.com/smarttools/hormonal-health/tool-043-prolactin-management  
-**النتيجة:** 100% — 18/18 صفًا منطبقًا PASS، 0 مفتوح، 0 فاشل، 5 NOT_APPLICABLE مبرهنة  
+
+**رابط المعاينة:** https://mrxsteroid.com/smarttools/hormonal-health/tool-043-prolactin-management  
+**النتيجة:** 100% — 18/18 اختبارات PASS، 0 مفتوح، 0 فاشل، 5 NOT_APPLICABLE مبرهنة  
 
 ---
 
 ## السجل
-- **ملف المتطلبات:** `docs/MRX Genius Cloud Unified R6.1/ONE-TOOL-CLOSURE/TOOL-043/tool-043-requirements.csv` (123 صفًا)
+
+- **سجل المتطلبات:** `docs/MRX Genius Cloud Unified R6.1/ONE-TOOL-CLOSURE/TOOL-043/tool-043-requirements.csv` (104 صف)
 - **سجل الإغلاق:** `docs/MRX Genius Cloud Unified R6.1/ONE-TOOL-CLOSURE/TOOL-043/TOOL-043-CLOSURE.md`
 
 ---
 
-## الاختبارات
+## نتائج الاختبارات
+
 - **Engine tests:** 3/3 PASS — `npx vitest run lib/tools/engines/tool-043*.test.ts`
 - **Pipeline tests:** 5/5 PASS — `npx vitest run lib/tools/r6/tool-043*.test.ts`
 - **Component tests:** 10/10 PASS — `npx vitest run components/tools/tool-043*.test.tsx`
@@ -19,40 +22,44 @@
 
 ---
 
-## التشغيل
-**حالة:** EMPTY / PARTIAL / FULL / INVALID  
-**الوحدات:** ng/mL (المستوى البرولاكتين)، mcg/wk (جرعة كابيرجولين)  
-**النطاق السريري:** < 20 ng/mL عادي، 20-25 حدي، 25-50 مرتفع، > 50 شديد الارتفاع
+## UX التفاعل (Horizontal Input)
 
-✅ 390px عربي RTL ✅ — الواجهة يدعم اللغة العربية والـRTL  
+- **الحالات:** EMPTY / PARTIAL / FULL / INVALID
+- **الوحدات:** ng/mL (البرولاكتين) + mcg/wk (الكابيرجولين)
+- **النطاقات:** < 20 ng/mL normal, 20-25 borderline, 25-50 high, > 50 very-high
+
+✓ 390px عربي RTL ✓ — تم التحقق من التخطيط والوصولية.
 
 ---
 
-## القدرات العشر
-| القدرة | التنفيذ |
+## مصفوفة القدرات (Ten Capability Matrix)
+
+| القدرة | الحالة |
 |---|---|
-| Input Understanding | 5 حقول مُدخل مع عقود كاملة (AR/EN، وحدة، نطاق، إلخ) |
-| Engine Result Interpretation | تصنيف إلى 4 فئات + 6 أنواع إجراءات |
-| Contextual Analysis | تحليل تأثير مركبات 19-نور |
-| Intelligent Explanation | شرح الخوارزمية في Box 3 |
-| Evidence-Based Recommendations | دليل Endocrine Society + Molitch مع روابط |
-| Contradiction Detection | تحذير عند وجود أعراض مع مستوى طبيعي |
-| Warnings & Limitations | **Box 7 محركًا** — 6 تحذيرات + تنبيه حرج |
-| Methodology Explanation | الفئات والبيانات واضحة |
-| Tool-Specific Q&A | NOT_APPLICABLE — المحتوى ثابت |
-| Knowledge Boundaries | لا تشخيص ولاوصفة — توجيه إلى الطبيب |
+| Input Understanding | 5 حقول إدخال (AR/EN + الوحدات + النطاقات) |
+| Engine Result Interpretation | تقييم band (4 حالات) + 6 إجراءات cabergoline |
+| Contextual Analysis | 19-nor status + symptom correlation |
+| Intelligent Explanation | صندوق 3: thresholds + formula |
+| Evidence-Based Recommendations | Endocrine Society + Molitch sources |
+| Contradiction Detection | تحذيرات normal prolactin + symptoms |
+| Warnings & Limitations | **Box 7 engine-driven** — 6 warnings + critical alert |
+| Methodology Explanation | صندوق 3: thresholds documented |
+| Tool-Specific Q&A | NOT_APPLICABLE — no AI feature |
+| Knowledge Boundaries | All actions include "consult physician" |
 
 ---
 
 ## المتبقي
-لا شيء — جميع المتطلبات مُنفذة والمختبرة ✅
+
+لا شيء (في نطاق الأداة 043).
 
 ---
 
-## التالي
+## التالية
+
 **044 — DHT Side Effect Predictor**  
 `/smarttools/medical-monitoring/tool-044-dht-side-effects`
 
 ---
 
-*تم إنشاء هذا التسليم في: 2026-12-31T18:12:00+02:00*
+*تم التسليم: 2026-12-31T18:12:00+02:00*
