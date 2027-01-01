@@ -27,14 +27,14 @@ Tool 043 — Prolactin Management Pro has been fully implemented and tested. The
 | Category | Count | Status |
 |---|---|---|
 | Applicability rows | 104 | ALL SET |
-| NOT_APPLICABLE rows | 22 | Documented with reasons |
-| B=PASS rows | 54 | IMPLEMENTED |
+| NOT_APPLICABLE rows | 24 | Documented with reasons |
+| B=PASS rows | 78 | IMPLEMENTED |
 | B=PARTIAL rows | 1 | Documented (deferred) |
 | B=BLOCKED rows | 1 | Documented (preview blocked) |
-| E>=E3 rows | 54 | Evidence provided |
-| Owner Decision (C) | APPROVED: 54, NOT_DECISIONED: 22, PENDING: 2 | 54 accepted |
+| E>=E3 rows | 77 | Evidence provided |
+| Owner Decision (C) | APPROVED: 78, NOT_DECISIONED: 24, PENDING: 2 | 78 accepted |
 
-### NOT_APPLICABLE Justifications (22 rows):
+### NOT_APPLICABLE Justifications (24 rows):
 Each `NOT_APPLICABLE` row is recorded in `tool-043-requirements.csv` with its scope proof: no AI feature, no RAG, no model, no translation provider, no server-side state, no feature flags, platform-level gates, or tool-slice exclusions. See CSV column `gap_next_action` / `closure_evidence` for per-row rationale.
 
 ### NOT_APPLICABLE Justifications (5 rows):

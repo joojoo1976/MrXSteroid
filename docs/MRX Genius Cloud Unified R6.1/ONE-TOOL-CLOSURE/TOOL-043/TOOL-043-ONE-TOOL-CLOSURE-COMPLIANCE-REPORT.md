@@ -3,7 +3,7 @@
 **Tool:** 043 — Prolactin Management Pro  
 **Route:** /smarttools/hormonal-health/tool-043-prolactin-management  
 **Branch:** feature/tool-043-p2-implementation  
-**Final HEAD:** `09bc659c47fea107603cc5fa4486b4459002be1a`  
+**Final HEAD:** `00fa482a1824dc62cf03d7c7329aafdf4b19bff4`  
 **Audit Date:** 2027-01-01  
 **Status:** OWNER ACCEPTED — CLOSED_WITH_LIMITATIONS  
 
@@ -50,11 +50,11 @@ The historical closure report claimed 123 rows; the actual Tool 043-specific req
 |---|---|---|
 | Applicability rows | 104 | ALL SET |
 | NOT_APPLICABLE rows | 22 | Documented with reasons |
-| B=PASS rows | 54 | IMPLEMENTED |
+| B=PASS rows | 78 | IMPLEMENTED |
 | B=PARTIAL rows | 1 | Documented (deferred — SPEC-R6.1-6.a) |
 | B=BLOCKED rows | 1 | Documented (preview blocked — LAYER-CLOSURE-01) |
-| Owner Decision (C) — APPROVED | 54 | Accepted |
-| Owner Decision (C) — NOT_DECISIONED | 22 | Pending (NOT_APPLICABLE by scope) |
+| Owner Decision (C) — APPROVED | 78 | Accepted |
+| Owner Decision (C) — NOT_DECISIONED | 24 | Pending (NOT_APPLICABLE by scope) |
 | Owner Decision (C) — PENDING | 2 | Open (deferred / preview blocked) |
 
 The requirements CSV was reconciled so that every row with B=PASS and correct alignment carries C=APPROVED. The two remaining PENDING rows are retained as documented open items: `SPEC-R6.1-6.a` (B=PARTIAL, deferred proposal) and `LAYER-CLOSURE-01` (B=BLOCKED, preview verification blocked). These are the only two non-approved rows and are explicitly documented.
